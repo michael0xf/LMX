@@ -707,6 +707,9 @@ Expression:
             field :int Printer\arena_place\field(arena owner\slot)
             if: field = Printer\field\square
                 return: squared()
+            # an item of a declaration group that a comma ended is a Structure of its own: its expressions are checked as those of the group are
+            if: field = Printer\field\group && heading\class = Binding\classes\grouped
+                return: items()
             if: field != Printer\field\frame && field != Printer\field\declaration
                 return: 0
             row :@BindingList (walk\binding\lists + index)
@@ -725,11 +728,33 @@ Expression:
             # a declaration is its first field, the NAME or, for a declaration of ONE cell, the head of its TYPE, and one value
             if: (row\class = Binding\classes\declaring || row\class = Binding\classes\declared) && count > 2U
                 return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            # the expressions of the list of a declaration group are its items: each is a NAME, or a := whose left side is one (E17)
+            if: row\class = Binding\classes\grouped
+                return: items()
             if: row\class = Binding\classes\plain
                 if: Printer\arena_name_word\equals(arena head "length") != 0 && count != 1U
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
                 if: Printer\arena_name_word\equals(arena head "return") != 0 && count > 1U
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            return: 0
+        # the items of a declaration group, the roots of its list: an operand that is an atom, a NAME declared bare, or an assignment := whose left operand is one;
+        # any other root declares nothing (E17). 0, or 1 where one is refused
+        items:
+            arena :@KernelArena walk\binding\arena
+            first :size_t walk\lists[index]\first
+            total :size_t walk\lists[index]\count
+            k :size_t 0U
+            while: k < total
+                made :@ExpressionNode (walk\nodes + (walk\roots[first + k] - 1U))
+                held :@ExpressionNode made
+                if: made\form = Expression\forms\infix
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena made\slot) ":=") = 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E17" made\slot)
+                    held := walk\nodes + (made\left - 1U)
+                # an item that a comma ended is a Structure of its own, whose list is checked by itself
+                if: held\form != Expression\forms\operand || (Printer\arena_place\field(arena held\slot) != Printer\field\atom && Printer\arena_place\field(arena held\slot) != Printer\field\group)
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" made\slot)
+                k := k + 1U
             return: 0
         # the body of a square: an index of what stands before it, or of a word it is glued to, holds one expression, or the parts of a
         # slice, one at most in each, with the colons between them; an Array literal holds elements and no colon (E17, E5). A Frame in the

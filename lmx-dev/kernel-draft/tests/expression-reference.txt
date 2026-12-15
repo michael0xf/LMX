@@ -1,19 +1,19 @@
 == priority_mul_add 627 33
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -46,20 +46,20 @@ list code
   (:= x (+ a (* b c)))
 == left_add 622 26
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -92,20 +92,20 @@ list code
   (+ (+ a b) c)
 == left_sub 622 26
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -138,20 +138,20 @@ list code
   (- (- a b) c)
 == left_product 626 32
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -184,20 +184,20 @@ list code
   (% (/ (* a b) c) d)
 == power_right 624 28
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -230,20 +230,20 @@ list code
   (** a (** b c))
 == power_and_product 642 44
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -278,20 +278,20 @@ list code
   (* (** a b) c)
 == prefix_power 621 29
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -324,20 +324,20 @@ list code
   (pre - (** a b))
 == group_power 623 48
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -372,20 +372,20 @@ list group
   (pre - a)
 == prefix_chain 618 30
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -418,20 +418,20 @@ list code
   (pre - (pre - a))
 == prefix_not_bitnot 618 30
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -464,20 +464,20 @@ list code
   (pre ! (pre ~ a))
 == prefix_increment 617 23
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -510,20 +510,20 @@ list code
   (pre ++ a)
 == suffix_then_value 619 28
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -557,20 +557,20 @@ list code
   b
 == suffix_end 617 24
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -603,20 +603,20 @@ list code
   (post -- a)
 == assign_priorities 627 33
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -649,20 +649,20 @@ list code
   (:= (+ 1 v) (+ 2 3))
 == assign_bracketed 629 55
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -697,20 +697,20 @@ list group
   (:= v 2)
 == assign_right 624 28
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -743,20 +743,20 @@ list code
   (:= v (:= w a))
 == assign_compound 623 27
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -789,20 +789,20 @@ list code
   (+= v (* a b))
 == logic 633 41
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -835,20 +835,20 @@ list code
   (|| (&& (= a b) (!= c d)) e)
 == bits 631 39
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -881,20 +881,20 @@ list code
   (| (<< a b) (^ (& c d) e))
 == adjacent 616 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -928,13 +928,13 @@ list code
   b
 == author_stream 147 40
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: e 4
-    int: f 5
-    int: g 6
-    int: h 7
+    a :int 1
+    b :int 2
+    c :int 3
+    e :int 4
+    f :int 5
+    g :int 6
+    h :int 7
     return: int
     run:
         a b c + e f g h
@@ -947,20 +947,20 @@ list code
   h
 == two_sums 624 30
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -994,20 +994,20 @@ list code
   (+ 3 4)
 == minus_binary 617 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1040,20 +1040,20 @@ list code
   (- a b)
 == minus_prefix_after_operation 619 28
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1086,20 +1086,20 @@ list code
   (- a (pre - b))
 == product_prefix 619 28
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1132,20 +1132,20 @@ list code
   (* a (pre - b))
 == not_after_value 617 26
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1179,20 +1179,20 @@ list code
   (pre ! b)
 == type_then_prefix 621 47
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1228,20 +1228,20 @@ list group
   int
 == refuse_star_star 620 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1273,20 +1273,20 @@ probe:
 refused E7 0 18 1
 == refuse_dangling 616 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1318,20 +1318,20 @@ probe:
 refused E7 0 18 1
 == refuse_type_product 622 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1363,20 +1363,20 @@ probe:
 refused E7 0 18 1
 == refuse_assign_a_type 621 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1408,20 +1408,20 @@ probe:
 refused E7 0 18 1
 == path_step 620 24
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1454,20 +1454,20 @@ list code
   (\ inner m)
 == path_chain_sum 635 47
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1500,20 +1500,20 @@ list code
   (:= x (+ (\ inner m) (\ inner n)))
 == path_deref 620 29
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1546,20 +1546,20 @@ list code
   (:= x (pre \ p))
 == call_comma 621 89
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1597,20 +1597,20 @@ list group
   (pre - b)
 == call_one_sum 620 43
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1645,20 +1645,20 @@ list frame f
   (- a b) => a
 == free_square 625 62
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1695,20 +1695,20 @@ list square
   1
 == depth_sum 626 47
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1743,20 +1743,20 @@ list depth
   (+ d 1)
 == refuse_depth_alone 619 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1788,20 +1788,20 @@ probe:
 refused E9 0 18 1
 == refuse_equal_equal 619 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1833,20 +1833,20 @@ probe:
 refused E7 0 18 1
 == cast_prefix 627 71
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1884,20 +1884,20 @@ list group
   int
 == cast_minus 626 52
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1933,20 +1933,20 @@ list frame cast
   (pre - 1)
 == cast_deref 628 73
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -1984,20 +1984,20 @@ list group
   @int
 == line_start_comma 636 86
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2036,20 +2036,20 @@ list group
   (:= (pre \ p) b)
 == member_call_no_value 638 65
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2086,20 +2086,20 @@ list frame g
   a => s
 == member_call_value 625 43
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2133,20 +2133,20 @@ list code
 list frame h
 == comment_skipped 644 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2181,20 +2181,20 @@ list code
   (+ a b)
 == empty_group 620 33
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2228,20 +2228,20 @@ list code
 list group
 == call_named 626 64
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2276,20 +2276,20 @@ list frame f
   (:= a (+ a b)) => a value (+ a b)
 == free_square_word 623 45
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2331,9 +2331,9 @@ Wrap:
     plus:
         return: 0
     probe:
-        int: a 1
-        int: b 2
-        int: c 3
+        a :int 1
+        b :int 2
+        c :int 3
         return: int
         run:
             a plus b * c
@@ -2349,8 +2349,8 @@ Wrap:
     neg:
         return: 0
     probe:
-        int: a 1
-        int: b 2
+        a :int 1
+        b :int 2
         return: int
         run:
             neg a
@@ -2367,8 +2367,8 @@ Wrap:
     inc:
         return: 0
     probe:
-        int: a 1
-        int: b 2
+        a :int 1
+        b :int 2
         return: int
         run:
             a inc
@@ -2402,7 +2402,7 @@ Prefixed:
     neg:
         return: 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         Prefixed\neg x
@@ -2416,7 +2416,7 @@ Suffixed:
     inc:
         return: 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x Suffixed\inc
@@ -2432,7 +2432,7 @@ Outer:
         plus:
             return: 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x Outer\Inner\plus 2 * 3
@@ -2448,7 +2448,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2464,7 +2464,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2480,7 +2480,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         1 * 200 Percent\addPercent 5 + 2
@@ -2496,7 +2496,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2512,7 +2512,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         2 * 200 Percent\addPercent 5
@@ -2528,7 +2528,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2544,7 +2544,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         1 * 200 Percent\addPercent 5 + 2
@@ -2560,7 +2560,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2576,7 +2576,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2591,7 +2591,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2606,7 +2606,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2621,7 +2621,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x := 200 Percent\addPercent 5
@@ -2637,7 +2637,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x := 200 Percent\addPercent 5
@@ -2653,7 +2653,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x := 200 Percent\addPercent 5
@@ -2667,7 +2667,7 @@ Suffixed:
     inc:
         return: 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x := 3 Suffixed\inc
@@ -2683,7 +2683,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2698,7 +2698,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2713,14 +2713,14 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
 refused B10 0 2 2 0
 == refuse_priority_name_in_code 81 20
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         x := sys\priority("nosuch")
@@ -2735,7 +2735,7 @@ Percent:
     addPercent:
         return: \left + \left * \right / 100
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         200 Percent\addPercent 5 * 2
@@ -2758,20 +2758,20 @@ list code
   (* 5 2)
 == cond_basic 627 29
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2804,20 +2804,20 @@ list code
   (:= x (? a b c))
 == cond_else_chain 630 30
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2850,20 +2850,20 @@ list code
   (? a b (? c d e))
 == cond_then_nested 630 30
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2896,20 +2896,20 @@ list code
   (? a (? b c d) e)
 == cond_priorities 634 40
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2942,20 +2942,20 @@ list code
   (? (+ a b) (* c d) (- e f))
 == cond_assign_first_arm 632 36
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -2988,20 +2988,20 @@ list code
   (:= (? a (:= v b) w) c)
 == cond_two_expressions 640 34
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3036,20 +3036,20 @@ list code
   (? d e f)
 == cond_group 628 53
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3084,20 +3084,20 @@ list group
   (? a b c)
 == refuse_cond_missing_colon 626 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3129,20 +3129,20 @@ probe:
 refused E1 0 18 0 1
 == refuse_cond_missing_condition 628 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3174,20 +3174,20 @@ probe:
 refused E2 0 18 0 0
 == refuse_cond_missing_first 628 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3219,20 +3219,20 @@ probe:
 refused E3 0 18 0 1
 == refuse_cond_missing_else 628 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3264,20 +3264,20 @@ probe:
 refused E4 0 18 0 1
 == refuse_colon_alone 623 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3309,20 +3309,20 @@ probe:
 refused E5 0 18 3
 == head_extent_expression 626 70
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3359,20 +3359,20 @@ list frame [a + 1]int
   z
 == head_extents_in_order 629 90
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3411,20 +3411,20 @@ list frame [a][b * 2]int
   z
 == head_extent_none 621 21
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3457,20 +3457,20 @@ list code
   z :[]int
 == head_extent_unwritten 624 56
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3498,7 +3498,7 @@ probe:
             return: 0
     return: int
     run:
-        []@int: z p
+        z :[]@int p
 list code
   []@int:
 list head
@@ -3507,20 +3507,20 @@ list frame []@int
   p
 == head_extent_unwritten_then_written 627 76
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3548,7 +3548,7 @@ probe:
             return: 0
     return: int
     run:
-        [][a]@int: z p
+        z :[][a]@int p
 list code
   [][a]@int:
 list head
@@ -3559,20 +3559,20 @@ list frame [][a]@int
   p
 == head_extent_group 632 109
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3611,20 +3611,20 @@ list frame [(a + 1) * 2]int
   z
 == head_extent_call 627 98
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3664,20 +3664,20 @@ list frame [f(a b)]int
   z
 == refuse_head_two_expressions 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3709,20 +3709,20 @@ probe:
 refused E17 0 18 0
 == refuse_head_unknown_word 632 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3754,20 +3754,20 @@ probe:
 refused B1 0 18 0
 == head_extent_conditional 630 80
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3804,20 +3804,20 @@ list frame [a ? b : c]int
   z
 == refuse_head_colon 626 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3849,20 +3849,20 @@ probe:
 refused E21 0 18 0
 == refuse_head_slice_stop_left_out 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3894,20 +3894,20 @@ probe:
 refused E21 0 18 0
 == refuse_head_slice_start_left_out 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3939,20 +3939,20 @@ probe:
 refused E21 0 18 0
 == refuse_head_slice_bare 622 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -3984,20 +3984,20 @@ probe:
 refused E21 0 18 0
 == refuse_head_slice_three_parts 630 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4029,20 +4029,20 @@ probe:
 refused E21 0 18 0
 == refuse_head_slice_four_parts 634 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4074,20 +4074,20 @@ probe:
 refused E6 0 18 0
 == refuse_head_part_two_expressions 628 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4119,20 +4119,20 @@ probe:
 refused E17 0 18 0
 == refuse_head_slice_frame_start 625 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4164,20 +4164,20 @@ probe:
 refused E21 0 18 0
 == slice_start_stop 626 61
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4215,20 +4215,20 @@ list square
   parts a | b
 == slice_open_ends 624 65
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4266,20 +4266,20 @@ list square
   parts - | - | 2
 == slice_open_stop 623 57
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4316,20 +4316,20 @@ list square
   parts 1 | -
 == slice_three_parts 626 73
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4369,20 +4369,20 @@ list square
   parts 1 | 2 | 3
 == slice_expressions 632 85
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4420,20 +4420,20 @@ list square
   parts (+ a 1) | (* b 2)
 == slice_conditional 632 77
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4471,20 +4471,20 @@ list square
   parts (? a 1 2) | 6
 == slice_conditional_group 636 104
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4524,20 +4524,20 @@ list group
   (? a 1 2)
 == index_one 622 39
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4572,20 +4572,20 @@ list square
   a
 == array_literal 625 46
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4622,20 +4622,20 @@ list square
   3
 == refuse_slice_third_separator 628 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4667,20 +4667,20 @@ probe:
 refused E6 0 18 2 5
 == refuse_slice_outer_conditional 628 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4712,20 +4712,20 @@ probe:
 refused E1 0 18 3
 == refuse_slice_inner_conditional 637 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4757,20 +4757,20 @@ probe:
 refused E1 0 18 4 1
 == refuse_slice_else_empty 632 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4802,20 +4802,20 @@ probe:
 refused E4 0 18 2 1
 == refuse_slice_double_colon 631 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4847,20 +4847,20 @@ probe:
 refused E4 0 18 2 1
 == actuals_positional 624 56
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4896,20 +4896,20 @@ list frame go
   b => t
 == actuals_fewer 622 47
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4944,20 +4944,20 @@ list frame go
   a => s
 == actuals_none 621 38
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -4991,20 +4991,20 @@ list code
 list frame go
 == actuals_named_out_of_order 635 130
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5044,20 +5044,20 @@ list group
   (:= s b)
 == actuals_named_without_commas 634 86
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5093,20 +5093,20 @@ list frame go
   (:= s b) => s value b
 == actuals_named_current_position 635 104
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5145,20 +5145,20 @@ list group
   (:= s a)
 == actuals_assignment_inside 633 82
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5195,20 +5195,20 @@ list group
   (:= s b)
 == actuals_assignment_to_path 628 62
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5243,20 +5243,20 @@ list frame go
   (:= (pre \ p) a) => s
 == actuals_call_in_call 632 88
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5294,20 +5294,20 @@ list frame g
   a => s
 == actuals_head_is_no_label 625 70
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5344,20 +5344,20 @@ list frame f
   a => a
 == actuals_depth 622 58
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5394,20 +5394,20 @@ list frame f
   a => a
 == refuse_unnamed_after_named 630 21
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5439,20 +5439,20 @@ probe:
 refused E13 0 18 2 1
 == refuse_unknown_input 627 21
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5484,20 +5484,20 @@ probe:
 refused E10 0 18 2 0
 == refuse_input_twice_named 635 23
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5529,20 +5529,20 @@ probe:
 refused E11 0 18 2 1 0
 == refuse_input_named_after_position 630 23
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5574,20 +5574,20 @@ probe:
 refused E11 0 18 2 1 0
 == refuse_more_actuals_than_inputs 626 21
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5619,20 +5619,20 @@ probe:
 refused E12 0 18 2 2
 == refuse_actual_of_no_input 622 21
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5666,27 +5666,27 @@ refused E12 0 18 2 0
 Plain:
     return: int
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
         .(2) Plain()
 refused E10 1 2 0
 == declaration_prefix_initializer 622 48
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5714,7 +5714,7 @@ probe:
             return: 0
     return: int
     run:
-        int: z -a
+        z :int -a
 list code
   int:
 list frame int
@@ -5722,20 +5722,20 @@ list frame int
   (pre - a)
 == declaration_deref_initializer 622 48
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5763,7 +5763,7 @@ probe:
             return: 0
     return: int
     run:
-        int: z \p
+        z :int \p
 list code
   int:
 list frame int
@@ -5771,20 +5771,20 @@ list frame int
   (pre \ p)
 == declaration_sum_initializer 625 46
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5812,7 +5812,7 @@ probe:
             return: 0
     return: int
     run:
-        int: z a + b
+        z :int a + b
 list code
   int:
 list frame int
@@ -5820,20 +5820,20 @@ list frame int
   (+ a b)
 == refuse_declaration_two_initializers 623 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5861,24 +5861,24 @@ probe:
             return: 0
     return: int
     run:
-        int: z 1 2
+        z :int 1 2
 refused E17 0 18 0
 == cast_structure_type 630 77
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -5950,20 +5950,20 @@ list group
   (\ @Calls Body)
 == cast_two 626 63
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6001,20 +6001,20 @@ list group
   int
 == sizeof_one 624 44
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6049,20 +6049,20 @@ list frame sizeof
   int
 == length_one 622 42
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6097,20 +6097,20 @@ list frame length
   a
 == refuse_cast_three 628 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6142,20 +6142,20 @@ probe:
 refused E17 0 18 0
 == refuse_cast_one 620 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6187,20 +6187,20 @@ probe:
 refused E17 0 18 0
 == refuse_sizeof_two 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6232,20 +6232,20 @@ probe:
 refused E17 0 18 0
 == refuse_sizeof_none 621 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6277,20 +6277,20 @@ probe:
 refused E17 0 18 0
 == refuse_length_two 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6322,20 +6322,20 @@ probe:
 refused E17 0 18 0
 == refuse_return_two 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6367,20 +6367,20 @@ probe:
 refused E17 0 18 0
 == refuse_index_empty 621 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6412,20 +6412,20 @@ probe:
 refused E17 0 18 2
 == refuse_index_two 624 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6457,20 +6457,20 @@ probe:
 refused E17 0 18 2
 == refuse_free_index_two 625 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6502,20 +6502,20 @@ probe:
 refused E17 0 18 3
 == refuse_slice_part_two 628 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6547,20 +6547,20 @@ probe:
 refused E17 0 18 2
 == slice_all_omitted 622 53
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6596,20 +6596,20 @@ list square
   parts - | -
 == refuse_literal_colon 625 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6641,20 +6641,20 @@ probe:
 refused E5 0 18 2 1
 == slice_frame_head 624 70
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6692,20 +6692,20 @@ list frame a
   b
 == slice_frame_chain 626 91
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6745,20 +6745,20 @@ list frame b
   c
 == slice_frame_omitted_stop 623 66
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6795,20 +6795,20 @@ list square
 list frame a
 == slice_atoms_then_frame 626 82
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6848,20 +6848,20 @@ list frame b
   2
 == slice_frame_ends_expression 628 82
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6899,20 +6899,20 @@ list frame b
   c
 == slice_method_is_a_call 625 62
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -6949,20 +6949,20 @@ list frame f
   a => a
 == slice_minus_is_a_sign_of_a_part 628 95
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7002,20 +7002,20 @@ list square
   parts (pre - 1) | 1 | 0
 == refuse_slice_frames_four 628 24
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7047,20 +7047,20 @@ probe:
 refused E6 0 18 2 0 0 0
 == refuse_literal_frame 623 20
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7092,20 +7092,20 @@ probe:
 refused E5 0 18 2 0
 == refuse_slice_frame_part_two 626 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7137,20 +7137,20 @@ probe:
 refused E17 0 18 2
 == matrix_infix 625 44
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7184,20 +7184,20 @@ list code
 list operation
 == matrix_priority 629 50
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7231,20 +7231,20 @@ list code
 list operation
 == matrix_with_arguments 630 55
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7279,20 +7279,20 @@ list operation
 list args
 == matrix_with_settings 643 55
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7327,20 +7327,20 @@ list operation
 list args
 == matrix_group_arguments 630 56
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7375,20 +7375,20 @@ list operation
 list args
 == matrix_prefix 627 57
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7423,20 +7423,20 @@ list operation
 list args
 == matrix_sign_then_part_is_an_index 624 53
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7479,8 +7479,8 @@ Wrap:
     max:
         return: 0
     probe:
-        int: a 1
-        int: b 2
+        a :int 1
+        b :int 2
         return: int
         run:
             a [max] b
@@ -7493,20 +7493,20 @@ list operation
 list args
 == refuse_matrix_without_right 623 18
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7538,20 +7538,20 @@ probe:
 refused E7 0 18 3
 == refuse_matrix_as_extent 629 19
 probe:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
-    int: v 6
-    int: w 7
-    int: x 8
-    int: y 9
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
     @int: p
-    int: depth 0
+    depth :int 0
     inner:
-        int: m 1
-        int: n 2
+        m :int 1
+        n :int 2
     f:
         int: s
         int: t
@@ -7875,3 +7875,18 @@ probe:
         y :int a b
         return: y
 refused E17 0 3 0
+== group_items_grouped 80 12
+probe:
+    return: int
+    run:
+        int: a b c := 1 + 2 d
+        return: 0
+PLACEHOLDER
+== group_left_side_refused 87 12
+probe:
+    b :int 1
+    return: int
+    run:
+        int: a + b := 1
+        return: 0
+PLACEHOLDER

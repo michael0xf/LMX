@@ -3,6 +3,16 @@
 # to the receiver of sys\c\callback.
 
 CallbackCheck:
+    # the native row of the owner's canonical root, read through the table of the current Thread: the entry a reference stands for
+    owner:
+        owner :@KernelLmx
+        return: @
+        bridge:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            return: Lowered\reference_to_ref\bridge(canonical\root)
+        ---
+    ---
     probe:
         argument :@
         return: int

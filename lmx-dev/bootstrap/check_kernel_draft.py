@@ -91,6 +91,7 @@ CASES = {
     "memory": "MemoryCheck\\run",
     "ownership": "OwnershipCheck\\run",
     "name_identity": "NameIdentityCheck\\run",
+    "data_contract": "DataContractCheck\\run",
     "child": "ChildCheck\\run",
     "callback": "CallbackCheck\\check\\run",
     "running_message": "RunningMessageCheck\\run",

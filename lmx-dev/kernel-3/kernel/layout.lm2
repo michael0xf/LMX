@@ -539,6 +539,29 @@ layout:
         container :@KernelLmx
         head :@KernelLmx
         source :@@
+        # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
+        data :@BindingData
+    # a place of the DATA of a method as the contract of the DATA tells it: its number among the places, in the order of their declaration, its slot, the name it
+    # declares, the head of its TYPE as written (the head of the group of a NAME, of a one-cell declaration or of a Frame; 0 for a record), the TYPE of a record (its
+    # description, the wrapper of the absence taken off; 0 for the others) and the slot of the first field of the value it is given (the record itself where it
+    # writes one; 0 where it is given none)
+    BindingFormal:
+        index :size_t
+        slot :@@
+        name :@KernelLmx
+        head :@KernelLmx
+        type :@KernelLmx
+        source :@@
+    # the contract of the DATA of a method: whether its places were told (known 0 where a scan failed or an os receiver with no target tells nothing), the places, and the
+    # answer about its result (Binding answers): present with the slot of its field return and the head of the TYPE it writes, absent where the DATA proves it gives none
+    # (no field return, or one that writes nothing), unknown where the scan could not prove it (an os receiver with no target, a DATA that was not found)
+    BindingData:
+        known :int
+        count :size_t
+        formals :@BindingFormal
+        answer :int
+        result_slot :@@
+        result_head :@KernelLmx
     # a receiver the language reads by its word, and how (Binding receivers)
     BindingContract:
         name :@KernelLmx
@@ -625,6 +648,8 @@ layout:
         # the head of the TYPE of the NAME of a declaration group that the row being made is for; taken into the row at the binding and cleared there
         declared_head :@KernelLmx
         declared_source :@@
+        # the contract of the DATA of the method this walk binds, made when it is first asked for (Binding\walk_to_ref_data own); freed with the walk
+        own :@BindingData
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

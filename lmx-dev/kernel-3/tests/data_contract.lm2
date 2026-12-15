@@ -1,0 +1,166 @@
+include: "<stddef.h>"
+
+# The contract of the DATA of a method (Binding walk_to_ref_data own, walk_result_to_ref_data target): the places of the DATA with their index, NAME, TYPE head, TYPE of
+# a record and value, and the answer about the result in three states (present with its TYPE, absent, unknown), for the owner the walk binds and for the target of a call.
+# Each case is a source whose group probe has its method run bound; the facts are read from the walk before it is released.
+DataContractCheck:
+    return: int
+    run:
+        # places of every shape: a bare NAME, a record, a one-cell declaration, the NAMEs of a group with values; the result is written
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    int: a\n    b :int 5\n    y :int (b + 1)\n    int: p := 1, q := 2\n    return: int\n    run:\n        return: a\n" 0U 1) != 0
+            return: 1
+        # a DATA with no field return proves no result
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    int: a\n    run:\n        a := 1\n" 0U 2) != 0
+            return: 2
+        # a field return that writes nothing is a method with no result: absent, and its slot is told
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    int: a\n    return:\n    run:\n        a := 1\n" 0U 3) != 0
+            return: 3
+        # an os receiver with no target tells nothing: the places are not all told, the result is unknown
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    int: a\n    os:\n        win:\n            return: int\n        default:\n            return: int\n    run:\n        a := 1\n" 0U 4) != 0
+            return: 4
+        # the same with a target: the branch it takes is read
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    int: a\n    os:\n        win:\n            return: int\n        default:\n            return: int\n    run:\n        a := 1\n" 0U 5) != 0
+            return: 5
+        # the target of a call: its places and its result are told on the row of the call
+        if: DataContractCheck\source_count_which_to_int\check("callee:\n    int: x\n    return: int\n    go:\n        return: x\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 6) != 0
+            return: 6
+        Platform\text\line("kernel data_contract: PASS")
+        return: 0
+    ---
+    source_count_which_to_int:
+        source :@char
+        count :size_t
+        which :int
+        return: int
+        # the source, parsed and built, its probe bound with the target the case names; the verdict of the facts, 0 where they are as the case says
+        check:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 1
+            bytes :size_t count
+            if: bytes = 0U
+                bytes := Memory\text\measure(source)
+            document :@P0Document Parser\arena_source_count\parse(arena source bytes)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                return: 2
+            @KernelLmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root), code := 0
+            if: group != 0
+                code := BindingCheck\arena_group\method(arena group)
+            if: code = 0
+                return: 3
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: roots = 0
+                return: 4
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := (cast: (@) document\root)
+            platform :@KernelLmx 0
+            if: which = 5
+                platform := Names\arena_bytes_count\intern(arena "win" 3U)
+            context :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots platform)
+            if: context = 0
+                return: 5
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: refusal = 0
+                return: 6
+            refusal\rule := 0
+            # an os receiver with no target is refused where it is read: the contract is made from the graph all the same
+            bound :int Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+            verdict :int 7
+            if: bound = 0 || which = 4
+                verdict := DataContractCheck\arena_context_which_to_int\facts(arena context which)
+            Binding\walk_to_int\release(context)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: verdict
+    ---
+    arena_name_word_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        word :@char
+        return: int
+        # whether a name is that word; 0 where there is none
+        is:
+            if: name = 0
+                return: 0
+            return: (cast: (int) (Printer\arena_name_word\equals(arena name word) != 0))
+    ---
+    arena_context_which_to_int:
+        arena :@KernelArena
+        context :@BindingWalk
+        which :int
+        return: int
+        # the facts of the case
+        facts:
+            if: which = 6
+                return: DataContractCheck\arena_context_to_int\call(arena context)
+            own :@BindingData Binding\walk_to_ref_data\own(context)
+            if: own = 0
+                return: 10
+            if: which = 1
+                return: DataContractCheck\arena_data_to_int\mixed(arena own)
+            if: which = 2 || which = 3
+                if: own\known != 1 || own\count != 1U || own\answer != Binding\answers\absent
+                    return: 20
+                if: which = 2 && own\result_slot != 0
+                    return: 21
+                if: which = 3 && own\result_slot = 0
+                    return: 22
+                return: 0
+            if: which = 4
+                if: own\known != 0 || own\answer != Binding\answers\unknown
+                    return: 30
+                return: 0
+            if: own\known != 1 || own\count != 1U || own\answer != Binding\answers\present || DataContractCheck\arena_name_word_to_int\is(arena own\result_head "int") = 0
+                return: 40
+            return: 0
+    ---
+    arena_data_to_int:
+        arena :@KernelArena
+        data :@BindingData
+        return: int
+        # the places of every shape, in the order of their declaration
+        mixed:
+            if: data\known != 1 || data\count != 5U || data\answer != Binding\answers\present || DataContractCheck\arena_name_word_to_int\is(arena data\result_head "int") = 0 || data\result_slot = 0
+                return: 10
+            a :@BindingFormal data\formals
+            if: a\index != 0U || DataContractCheck\arena_name_word_to_int\is(arena a\name "a") = 0 || DataContractCheck\arena_name_word_to_int\is(arena a\head "int") = 0 || a\type != 0 || a\source != 0
+                return: 20
+            b :@BindingFormal (data\formals + 1U)
+            if: b\index != 1U || DataContractCheck\arena_name_word_to_int\is(arena b\name "b") = 0 || b\head != 0 || b\type = 0 || b\source != b\slot
+                return: 30
+            y :@BindingFormal (data\formals + 2U)
+            if: y\index != 2U || DataContractCheck\arena_name_word_to_int\is(arena y\name "y") = 0 || DataContractCheck\arena_name_word_to_int\is(arena y\head "int") = 0 || y\source = 0
+                return: 40
+            p :@BindingFormal (data\formals + 3U)
+            if: p\index != 3U || DataContractCheck\arena_name_word_to_int\is(arena p\name "p") = 0 || DataContractCheck\arena_name_word_to_int\is(arena p\head "int") = 0 || p\source = 0
+                return: 50
+            q :@BindingFormal (data\formals + 4U)
+            if: q\index != 4U || DataContractCheck\arena_name_word_to_int\is(arena q\name "q") = 0 || DataContractCheck\arena_name_word_to_int\is(arena q\head "int") = 0 || q\source = 0
+                return: 60
+            return: 0
+    ---
+    arena_context_to_int:
+        arena :@KernelArena
+        context :@BindingWalk
+        return: int
+        # the row of the call of the program, and the contract of its target
+        call:
+            i :size_t 0U
+            row :@BindingResult 0
+            while: i < context\result_count
+                if: context\results[i]\noun = Binding\nouns\call && context\results[i]\kind = Binding\denotes\method
+                    row := context\results + i
+                i := i + 1U
+            if: row = 0
+                return: 10
+            data :@BindingData Binding\walk_result_to_ref_data\target(context row)
+            if: data = 0
+                return: 11
+            if: data\known != 1 || data\count != 1U || data\answer != Binding\answers\present || DataContractCheck\arena_name_word_to_int\is(arena data\result_head "int") = 0
+                return: 12
+            x :@BindingFormal data\formals
+            if: DataContractCheck\arena_name_word_to_int\is(arena x\name "x") = 0 || DataContractCheck\arena_name_word_to_int\is(arena x\head "int") = 0 || x\source != 0
+                return: 13
+            return: 0

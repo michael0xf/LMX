@@ -47,6 +47,12 @@ Binding:
         model :int 5
         signature :int 6
     ---
+    # what the contract of a DATA answers about its result
+    answers:
+        present :int 1
+        absent :int 2
+        unknown :int 3
+    ---
     # how the fields of a list are read, by the receiver they are the arguments of
     classes:
         plain :int 0
@@ -2759,6 +2765,11 @@ Binding:
         release:
             Memory\address\free(walk\levels)
             Memory\address\free(walk\frames)
+            Binding\walk_data_to_int\free(walk\own)
+            kept :size_t 0U
+            while: kept < walk\result_count
+                Binding\walk_data_to_int\free(walk\results[kept]\data)
+                kept := kept + 1U
             Memory\address\free(walk\results)
             Memory\address\free(walk\contracts)
             Memory\address\free(walk\fields)
@@ -3249,6 +3260,175 @@ Binding:
                                 j := j + 1U
                 i := i + 1U
             return: 0
+    ---
+    walk_data_to_int:
+        data :@BindingData
+        return: int
+        # the contract of a DATA made by walk_data_to_ref_data facts, freed: 0
+        free:
+            if: data = 0
+                return: 0
+            Memory\address\free(data\formals)
+            Memory\address\free(data)
+            return: 0
+    ---
+    walk_formal_to_int:
+        walk :@BindingWalk
+        formal :@BindingFormal
+        index :size_t
+        return: int
+        # the facts of the place that the last scan of a level found, the one at walk\slot in walk\container: the number it was asked for, its slot and the name it declares;
+        # then, by what it is, its TYPE and its value as the readers of that kind give them. 0, or 1 where there is no place
+        fill:
+            arena :@KernelArena walk\arena
+            place :@@ walk\slot
+            container :@KernelLmx walk\container
+            formal\index := index
+            formal\slot := place
+            if: place = 0 || container = 0
+                return: 1
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena container place)
+            formal\name := Binding\walk_container_at_to_lmx\declared(walk container at)
+            kind :int Printer\arena_place\field(arena place)
+            # a record `x :int 5`: the TYPE of the record, that of a declaration without a value being the target of its absence, and the record itself the value where it writes one
+            if: kind = Printer\field\record
+                written :@KernelLmx Records\value\type_of((cast: (@byte) place@))
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
+                formal\type := written
+                if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                    formal\type := (cast: (@KernelLmx) (fields\target)@)
+                if: Printer\arena_value_to_int\written(arena (cast: (@byte) place@)) != 0
+                    formal\source := place
+                return: 0
+            # the NAME of a declaration group: the head of its group and the field after its :=
+            if: kind = Printer\field\atom
+                formal\head := Binding\walk_container_to_lmx\group_head(walk container)
+                formal\source := Binding\walk_container_at_to_ref_slot\value(walk container at)
+                return: 0
+            # a declaration of ONE cell `y :int (x + 1)`: the head the shared reader gives and the first field after the cell of the head
+            if: kind = Printer\field\declaration
+                declared_name :@KernelLmx 0
+                formal\head := Builder\arena_place_declared_to_ref_lmx\head(arena place @declared_name)
+                one :@KernelLmx (cast: (@KernelLmx) place@)
+                first :size_t Binding\arena_list_at_to_size_t\after(arena one 1U)
+                if: first < length(one)
+                    formal\source := (cast: (@@) one\storage) + first
+                return: 0
+            # a Frame that names what it declares in its body (a TYPE written as a path, a variable of a descriptor): the head of the Frame, and the field after the name
+            if: kind = Printer\field\frame
+                formal\head := Names\arena_slot\lookup(arena place)
+                body :@KernelLmx (cast: (@KernelLmx) place@)
+                named :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+                next :size_t Binding\arena_list_at_to_size_t\after(arena body named + 1U)
+                if: next < length(body)
+                    formal\source := (cast: (@@) body\storage) + next
+            return: 0
+    ---
+    walk_data_to_ref_data:
+        walk :@BindingWalk
+        data :@KernelLmx
+        return: @BindingData
+        # the contract of the DATA at data, made from the graph by the readers of the walk: its places, those under its modifiers and under the branch of an os receiver that the
+        # target takes, in the order of their declaration (the scan the lowerer lays the frames out from), and what it says about its result: a field return, or one in the
+        # branch of an os receiver that the target takes. known is 0 where a scan failed or an os receiver with no target tells nothing; the answer about the result is then
+        # unknown unless a field return stands outside it. 0 where memory is short; the result is freed by walk_data_to_int free
+        facts:
+            arena :@KernelArena walk\arena
+            made :@BindingData (cast: (@BindingData) Memory\count_size\allocate(1U sizeof(BindingData)))
+            if: made = 0
+                return: 0
+            made\answer := Binding\answers\unknown
+            if: data = 0
+                return: made
+            # what the walk holds is kept while the scans run
+            @@: kept_slot := walk\slot
+            kept_container :@KernelLmx walk\container
+            kept_guarded :int walk\guarded
+            total :size_t Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1) 0)
+            guarded :int walk\guarded
+            if: total != (cast: (size_t) -1)
+                made\known := (cast: (int) (guarded = 0))
+                made\count := total
+                if: total != 0U
+                    made\formals := (cast: (@BindingFormal) Memory\count_size\allocate(total sizeof(BindingFormal)))
+                    if: made\formals = 0
+                        walk\slot := kept_slot
+                        walk\container := kept_container
+                        walk\guarded := kept_guarded
+                        Memory\address\free(made)
+                        return: 0
+                at :size_t 0U
+                while: at < total
+                    if: Binding\walk_level_word_occurrence\count(walk data 0 at 0) = (cast: (size_t) -1)
+                        made\known := 0
+                        made\count := at
+                        break
+                    Binding\walk_formal_to_int\fill(walk made\formals + at at)
+                    at := at + 1U
+            walk\slot := kept_slot
+            walk\container := kept_container
+            walk\guarded := kept_guarded
+            # the result: the field return of the DATA first; an os receiver tells it only where it has a target
+            slots :@@ (cast: (@@) data\storage)
+            found :@@ 0
+            unproved :int 0
+            i :size_t 0U
+            while: i < length(data)
+                if: Binding\arena_place_to_int\skipped(arena slots + i) = 0 && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    head :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                    if: found = 0 && Printer\arena_name_word\equals(arena head "return") != 0
+                        found := slots + i
+                    if: Printer\arena_name_word\equals(arena head "os") != 0
+                        if: walk\target = 0
+                            unproved := 1
+                        else:
+                            taken :@@ Binding\walk_receiver_to_ref\chosen(walk (cast: (@KernelLmx) slots[i]))
+                            if: taken != 0 && found = 0
+                                branch :@KernelLmx (cast: (@KernelLmx) taken@)
+                                inside :@@ (cast: (@@) branch\storage)
+                                j :size_t 0U
+                                while: j < length(branch)
+                                    if: found = 0 && Printer\arena_place\field(arena inside + j) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inside + j) "return") != 0
+                                        found := inside + j
+                                    j := j + 1U
+                i := i + 1U
+            if: found != 0
+                body :@KernelLmx (cast: (@KernelLmx) found@)
+                word :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+                made\result_slot := found
+                if: word < length(body)
+                    made\answer := Binding\answers\present
+                    made\result_head := Names\arena_slot\lookup(arena (cast: (@@) body\storage) + word)
+                else:
+                    made\answer := Binding\answers\absent
+                return: made
+            if: unproved = 0 && total != (cast: (size_t) -1) && guarded = 0
+                made\answer := Binding\answers\absent
+            return: made
+    ---
+    walk_to_ref_data:
+        walk :@BindingWalk
+        return: @BindingData
+        # the contract of the DATA of the method this walk binds (walk\group), for the one that reads the walk after it: made at the first call, kept with the walk and
+        # freed with it; 0 where memory is short
+        own:
+            if: walk\own = 0
+                walk\own := Binding\walk_data_to_ref_data\facts(walk walk\group)
+            return: walk\own
+    ---
+    walk_result_to_ref_data:
+        walk :@BindingWalk
+        result :@BindingResult
+        return: @BindingData
+        # the contract of the DATA of what the head of a call is bound to: made at the first call for the row, kept on it and freed with the walk. Where the row is bound to no
+        # method (a variable that is no signature, a door, a form of the language) the contract has no DATA: nothing known, the answer about the result unknown. 0 where
+        # memory is short
+        target:
+            if: result = 0
+                return: 0
+            if: result\data = 0
+                result\data := Binding\walk_data_to_ref_data\facts(walk Binding\walk_result_to_lmx\data(walk result))
+            return: result\data
     ---
     walk_slot_to_ref_result:
         walk :@BindingWalk

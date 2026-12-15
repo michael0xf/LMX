@@ -47,5 +47,5 @@ RepairGraphCheck:
         label :@KernelLmx Names\arena_bytes_count\intern(arena "x" 1U)
         if: SyntaxGraph\arena_type_name_source\single(arena integer label 0) != 0
             return: 10
-        Arena\arena\destroy(arena)
+        Arena\arena\release(arena)
         return: 0

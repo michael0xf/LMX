@@ -37,5 +37,5 @@ NamesCheck:
             return: 10
         if: Names\arena_address\lookup(arena slots[0]) != first
             return: 11
-        Arena\arena\destroy(arena)
+        Arena\arena\release(arena)
         return: 0

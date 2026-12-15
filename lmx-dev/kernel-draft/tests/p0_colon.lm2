@@ -6,9 +6,10 @@
 # (unlike the list a `head:` takes). The colon is the first piece of the name as a @ is of `@Model`. Settle, Binding and the Printer
 # read the pair afterwards (slices b to d); nothing here types a value. Kept as they were: `head:`, `:=`, `::`, the colon of `c ? a : b`,
 # every colon of a slice (`[1:3]`, `[:n]`, `[1:]`, `[::-1]`, `values[-1:]`), and `#x :int 5`, which stays refused at the `#`. Not
-# decided here: `x :type(sample) 5` (a call head), which P0 gives as its general rules do. Every source is read whole and in every
-# split of parts (ParserSetCheck), and its graph is compared exactly; a refusal by its code and place. The readings before the rule are in
-# p0-colon-before.txt, each under its label.
+# decided here: a call-headed type WITH a value, `x :type(sample) 5`: the Frame holds the call `type(sample)` and the 5 stays after it (the
+# colon marks a TYPE written as a call or as a group, `:type(sample)` and `:(T)`, which keep that expression in the Frame). Every source is read whole and in every
+# split of parts, and the graph of the PARSER is compared exactly (the Builder is not asked: BuilderPairCheck reads what it makes of the pair); a refusal by
+# its code and place. The readings before the rule are in p0-colon-before.txt, each under its label.
 P0ColonCheck:
     return: int
     run:
@@ -31,8 +32,8 @@ P0ColonCheck:
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "12 p :@Model @m" "p :@Model @m\n" "structure fields=2\n  atom \"p\"\n  frame head=\":@Model\" body=structure fields=1\n    atom \"@m\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "13 m :[][3]int" "m :[][3]int\n" "structure fields=2\n  atom \"m\"\n  frame head=\":[][3]int\" body=structure fields=0\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "14 x :T" "x :T\n" "structure fields=2\n  atom \"x\"\n  frame head=\":T\" body=structure fields=0\n")
-        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "15 x :type(sample)" "x :type(sample)\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  frame head=\"type\" body=structure fields=1\n    atom \"sample\"\n")
-        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "16 x :(T)" "x :(T)\n" "structure fields=3\n  atom \"x\"\n  atom \":\"\n  structure fields=1\n    atom \"T\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "15 x :type(sample)" "x :type(sample)\n" "structure fields=2\n  atom \"x\"\n  frame head=\":type\" body=structure fields=1\n    atom \"sample\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "16 x :(T)" "x :(T)\n" "structure fields=2\n  atom \"x\"\n  frame head=\":\" body=structure fields=1\n    atom \"T\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "17 #x :int 5" "#x :int 5\n" "REFUSED 6 1:1\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e1 pages" "pages :@KernelPages\npages := arena\\pages\n" "structure fields=7\n  atom \"pages\"\n  frame head=\":@KernelPages\" body=structure fields=0\n  atom \"pages\"\n  atom \":=\"\n  atom \"arena\"\n  atom \"\\\"\n  atom \"pages\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e2 n and \\p" "n :int 0\n\\p := m\n" "structure fields=6\n  atom \"n\"\n  frame head=\":int\" body=structure fields=1\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n")
@@ -48,9 +49,10 @@ P0ColonCheck:
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e12 comma" "ok :int 0, invalid :int 1\n" "structure fields=4\n  atom \"ok\"\n  frame head=\":int\" body=structure fields=1\n    atom \"0\"\n  atom \"invalid\"\n  frame head=\":int\" body=structure fields=1\n    atom \"1\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e13 semicolon" "static :int 1; expression :int 2\n" "structure fields=3\n  atom \"static\"\n  frame head=\":int\" body=structure fields=1\n    atom \"1\"\n  structure fields=2\n    atom \"expression\"\n    frame head=\":int\" body=structure fields=1\n      atom \"2\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e14 const" "const: text :@char\n" "structure fields=1\n  frame head=\"const\" body=structure fields=2\n    atom \"text\"\n    frame head=\":@char\" body=structure fields=0\n")
-        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e15 call head value" "x :type(sample) 5\n" "structure fields=4\n  atom \"x\"\n  atom \":\"\n  frame head=\"type\" body=structure fields=1\n    atom \"sample\"\n  atom \"5\"\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e15 call head value" "x :type(sample) 5\n" "structure fields=3\n  atom \"x\"\n  frame head=\":type\" body=structure fields=1\n    atom \"sample\"\n  atom \"5\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e16 matrix" "x: m[:, 1]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"m[\" body=structure fields=2\n      atom \":\"\n      atom \"1\"\n")
         failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e17 slice blank" "x: values[lo :hi]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"lo\"\n      frame head=\":hi\" body=structure fields=0\n")
+        failed := failed + P0ColonCheck\arena_label_source_wanted\differs(arena "e18 type call with arguments" "x :type(a, b)\n" "structure fields=2\n  atom \"x\"\n  frame head=\":type\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n")
         Arena\arena\release(arena)
         if: failed != 0
             Platform\text_code\line("differing sources:" failed)
@@ -63,11 +65,77 @@ P0ColonCheck:
         # 1 where the graph of source, read whole or in parts, is not wanted; the label and the graph read are written then
         differs:
             bytes :size_t Memory\text\measure(source)
-            if: ParserSetCheck\source_size_expected_bytes_splits\read(source, bytes, wanted, Memory\text\measure(wanted), 1) != 0
+            if: P0ColonCheck\source_size_expected\read(source, bytes, wanted) != 0
                 return: 0
             Platform\text\line(label)
-            printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source bytes bytes 0U)
+            printed :@char P0ColonCheck\source_size_first_each_to_ref_char\printed(source bytes bytes 0U)
             if: printed != 0
                 Platform\text\line(printed)
                 Memory\address\free(printed)
             return: 1
+    ---
+    source_size_expected:
+        source :@char
+        size :size_t
+        expected :@char
+        return: int
+        # 1 where the parser's graph is the expected one read whole, byte by byte, by sevens and in two parts split at every place
+        read:
+            if: P0ColonCheck\source_size_first_each_expected\matches(source, size, size, 0U, expected) = 0
+                return: 0
+            if: P0ColonCheck\source_size_first_each_expected\matches(source, size, 1U, 1U, expected) = 0 || P0ColonCheck\source_size_first_each_expected\matches(source, size, 7U, 7U, expected) = 0
+                return: 0
+            at :size_t 0U
+            while: at <= size
+                if: P0ColonCheck\source_size_first_each_expected\matches(source, size, at, 0U, expected) = 0
+                    return: 0
+                at := at + 1U
+            return: 1
+    ---
+    source_size_first_each_expected:
+        source :@char
+        size_t: size first each
+        expected :@char
+        return: int
+        matches:
+            printed :@char P0ColonCheck\source_size_first_each_to_ref_char\printed(source size first each)
+            if: printed = 0
+                return: 0
+            result :int ParserSetCheck\printed_expected_bytes\matches(printed expected Memory\text\measure(expected))
+            Memory\address\free(printed)
+            return: result
+    ---
+    source_size_first_each_to_ref_char:
+        source :@char
+        size_t: size first each
+        return: @char
+        # The graph of the parser, or its refusal, of a reading whose parts hold first bytes, then each bytes (0: the rest at once), as ParserSetCheck
+        # reads them, but not built.
+        printed:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 0
+            document :@P0Document Parser\arena_to_ref_P0Document\parse_begin(own)
+            if: document = 0
+                return: 0
+            size_t: at := 0U, take := first
+            status :int Parser\step\more
+            while: status = Parser\step\more
+                if: take > size - at
+                    take := size - at
+                if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
+                    break
+                at := at + take
+                status := Parser\document_to_int\parse_continue(document)
+                take := each
+                if: take = 0U
+                    take := size
+                ---
+            out :@char 0
+            if: document\code = 0
+                out := GraphDump\arena_structure\print(own document\root)
+            else:
+                out := ParserStreamCheck\arena_document_comments\rendered(own document 0)
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            return: out

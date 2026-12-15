@@ -353,7 +353,7 @@ Fields:
             if: at = 0U || at + 1U >= end || text[at] != ':' || Text\value\is_horizontal_space(text[at - 1U]) = 0
                 return: 0
             next :char text[at + 1U]
-            if: Scan\character\is_word_start_byte(next) = 0 && next != '@' && next != '['
+            if: Scan\character\is_word_start_byte(next) = 0 && next != '@' && next != '[' && next != '('
                 return: 0
             if: context\body\count <= context\first
                 return: 0
@@ -374,12 +374,16 @@ Fields:
                 i := start + 1U
             if: Scan\document_slice_end_cursor_out_quoted_out_implicit_to_int\scan_head(document context\slice end @i @quoted @bare) = 0
                 return: 1
-            # a head that a ( follows is a call: its colon leads nothing, as a call holds the arguments and no value after them
-            if: lead != 0 && (i <= start + 1U || (i < end && text[i] = '('))
+            # a colon with no head that a ( follows leads nothing
+            if: lead != 0 && i <= start + 1U && (i >= end || text[i] != '(')
                 lead := 0
                 i := start
                 quoted := 0
                 bare := 0
+            # a ( after the head: the colon marks a TYPE written as a call, type(sample), or as a group, (T). The Frame it names holds that
+            # expression; what stands after its ) is not part of it and is not read here
+            if: lead != 0 && i < end && text[i] = '('
+                return: Fields\document_context_start_stop_implicit_to_int\colon_call(document context start i bare)
             if: lead != 0
                 # the colon of a single declaration and the head it touches: one head, the Frame of the rest of its item; a colon
                 # glued after that head makes a Frame as any head: does
@@ -625,6 +629,9 @@ Fields:
         # a leading colon and its head: the Frame of a single declaration, its body the tail of the item
         colon_form:
             return: pushed\leading(Fields\then\colon_form)
+        # a leading colon, its head and a ( after it: the call or group of a TYPE written as an expression
+        colon_call:
+            return: pushed\leading(Fields\then\call_head)
         # the same head with a colon glued after it: a Frame of a head, whose body is a list of fields
         colon_lead:
             return: pushed\leading(Fields\then\colon_head)

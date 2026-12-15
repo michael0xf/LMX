@@ -553,7 +553,7 @@ os\path\cwalk\cwk_path_is_absolute(path)
 
 The path is absolute by its spelling. The operation does not establish that the file exists or can be read.
 
-Example and operations: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6336).
+Example and operations: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976).
 
 <a id="reading-figure-4"></a>
 
@@ -573,7 +573,7 @@ os\path\cwalk\cwk_path_join(base name output 64)
 
 With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation.
 
-Example and operations: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6339).
+Example and operations: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6082).
 
 <a id="reading-figure-5"></a>
 
@@ -597,7 +597,7 @@ os\path\cwalk\cwk_path_normalize(path output 64)
 
 The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations.
 
-Example and operations: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6341).
+Example and operations: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6162).
 
 <a id="reading-figure-6"></a>
 

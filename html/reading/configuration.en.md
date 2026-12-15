@@ -358,7 +358,7 @@ document\config\tomlc99\toml_key_exists(settings name)
 
 Key presence says nothing about its type or validity. This is the first question before choosing a default value.
 
-Example and operations: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24207).
+Example and operations: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23897).
 
 <a id="reading-figure-4"></a>
 
@@ -378,7 +378,7 @@ document\config\tomlc99\toml_int_in(settings name)
 
 The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive.
 
-Example and operations: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24206).
+Example and operations: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23872).
 
 <a id="reading-figure-5"></a>
 
@@ -402,7 +402,7 @@ document\config\tomlc99\toml_string_in(settings name)
 
 The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use.
 
-Example and operations: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24221).
+Example and operations: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23879).
 
 <a id="reading-figure-6"></a>
 

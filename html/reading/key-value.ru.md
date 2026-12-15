@@ -431,7 +431,7 @@ db\redis\hiredis\redisCommandArgv(connection 2 argv lengths)
 
 Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.
 
-Пример и операции: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20376).
+Пример и операции: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18091).
 
 <a id="reading-figure-4"></a>
 
@@ -452,7 +452,7 @@ db\redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
 
 После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.
 
-Пример и операции: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20351).
+Пример и операции: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18076).
 
 <a id="reading-figure-5"></a>
 
@@ -476,7 +476,7 @@ db\redis\hiredis\redisGetReply(connection reply_out)
 
 При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.
 
-Пример и операции: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20403).
+Пример и операции: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18171).
 
 <a id="reading-figure-6"></a>
 

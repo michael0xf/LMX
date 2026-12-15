@@ -109,7 +109,7 @@ random\libsodium\randombytes_buf(key 32)
 
 The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.
 
-Example and operations: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-585).
+Example and operations: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-496).
 
 <a id="reading-figure-4"></a>
 
@@ -129,7 +129,7 @@ random\libsodium\randombytes_uniform(6)
 
 Possible values are 0, 1, 2, 3, 4 and 5; 6 is excluded. For a conventional die, the application then adds 1.
 
-Example and operations: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-593).
+Example and operations: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-473).
 
 <a id="reading-figure-5"></a>
 
@@ -153,7 +153,7 @@ crypto\libsodium\memzero(key 32)
 
 The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material.
 
-Example and operations: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9860).
+Example and operations: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6236).
 
 <a id="reading-figure-6"></a>
 

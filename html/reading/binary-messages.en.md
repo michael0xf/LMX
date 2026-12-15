@@ -1829,7 +1829,7 @@ document\binary\cmp\cmp_write_array(writer 2)
 
 The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written.
 
-Example and operations: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2686).
+Example and operations: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1905).
 
 <a id="reading-figure-4"></a>
 
@@ -1850,7 +1850,7 @@ document\binary\cmp\cmp_write_u32(writer 7)
 
 After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers.
 
-Example and operations: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2750).
+Example and operations: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1892).
 
 <a id="reading-figure-5"></a>
 
@@ -1874,7 +1874,7 @@ document\binary\cmp\cmp_read_u32(reader value)
 
 The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”.
 
-Example and operations: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2671).
+Example and operations: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1695).
 
 <a id="reading-figure-6"></a>
 

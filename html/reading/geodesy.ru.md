@@ -210,7 +210,7 @@ Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
 
 На экваторе получается около 111 319.491 m и azimuth 90°.
 
-Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
 
 <a id="reading-figure-4"></a>
 
@@ -243,7 +243,7 @@ Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
 
 Direct calculation восстанавливает latitude 0°, longitude 1°.
 
-Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-19) · [geo\\geod\_direct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2040) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-19) · [geo\\geod\_direct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2040) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
 
 <a id="reading-figure-5"></a>
 
@@ -272,7 +272,7 @@ Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds
 
 tocoord переводит degrees/minutes в decimal degrees.
 
-Пример и операции: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru#line-9) · [geo\\minmea\_check](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3714) · [geo\\minmea\_parse\_rmc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3827) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [geo\\minmea\_tocoord](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3897).
+Пример и операции: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru#line-9) · [geo\\minmea\_check](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3714) · [geo\\minmea\_parse\_rmc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3827) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [geo\\minmea\_tocoord](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3897).
 
 <a id="reading-figure-6"></a>
 

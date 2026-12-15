@@ -414,7 +414,7 @@ net\mqtt\coremqtt\MQTT_GetPacketId(context)
 
 A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
 
-Example and operations: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29196).
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28959).
 
 <a id="reading-figure-4"></a>
 
@@ -434,7 +434,7 @@ net\mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
 
 Check the status. The fourth argument carries MQTT 5 properties in this adapter; info contains explicit payload and topic lengths.
 
-Example and operations: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29212).
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-27521).
 
 <a id="reading-figure-5"></a>
 
@@ -458,7 +458,7 @@ net\mqtt\coremqtt\MQTT_ProcessLoop(context)
 
 Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.
 
-Example and operations: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29211).
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28943).
 
 <a id="reading-figure-6"></a>
 

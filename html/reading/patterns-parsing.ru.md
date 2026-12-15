@@ -145,7 +145,7 @@ text\tiny_regex_c\re_compile(digits)
 
 Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
 
-Пример и операции: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9384).
+Пример и операции: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9339).
 
 <a id="reading-figure-4"></a>
 
@@ -165,7 +165,7 @@ text\tiny_regex_c\re_matchp(compiled text length)
 
 Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
 
-Пример и операции: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9386).
+Пример и операции: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9368).
 
 <a id="reading-figure-5"></a>
 
@@ -189,7 +189,7 @@ text\tiny_regex_c\re_match(whole text length)
 
 Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.
 
-Пример и операции: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9385).
+Пример и операции: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9353).
 
 <a id="reading-figure-6"></a>
 

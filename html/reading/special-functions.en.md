@@ -86,7 +86,7 @@ Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
 
 Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
 
-Example and operations: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-441).
+Example and operations: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36753).
 
 <a id="reading-figure-4"></a>
 
@@ -121,7 +121,7 @@ Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
 
 Threshold ≈ 124.673 is checked by calling the normal CDF back.
 
-Example and operations: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36).
+Example and operations: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36).
 
 <a id="reading-figure-5"></a>
 
@@ -149,7 +149,7 @@ Standard\assert(math\j0(3.0) < 0.0)
 
 Near 2.4048255577 the value changes sign; tolerance checks the selected node.
 
-Example and operations: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-6"></a>
 

@@ -282,7 +282,7 @@ net\dyad\dyad_update()
 
 Update services events. Long work inside a callback delays other events on that loop; async does not automatically mean parallel.
 
-Example and operations: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8189).
+Example and operations: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8037).
 
 <a id="reading-figure-4"></a>
 
@@ -302,7 +302,7 @@ net\dyad\dyad_setTimeout(stream 5.0)
 
 This is a library rule for this stream, not a timer that interrupts arbitrary application code. The loop must still continue to run.
 
-Example and operations: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8186).
+Example and operations: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7927).
 
 <a id="reading-figure-5"></a>
 
@@ -326,7 +326,7 @@ net\dyad\dyad_end(stream)
 
 End schedules closure after queued data is sent. Do not treat the object as immediately destroyed; events carry completion through.
 
-Example and operations: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8168).
+Example and operations: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8101).
 
 <a id="reading-figure-6"></a>
 

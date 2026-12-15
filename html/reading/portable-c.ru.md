@@ -467,7 +467,7 @@ text\ea_libc\lmx_ea_strlen(word)
 
 Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.
 
-Пример и операции: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1662).
+Пример и операции: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1413).
 
 <a id="reading-figure-4"></a>
 
@@ -487,7 +487,7 @@ os\memory\ea_libc\lmx_ea_memmove(dst src 4)
 
 В результате пять bytes равны AABCD. memmove допускает перекрытие; границы обоих участков всё равно должны оставаться внутри живой памяти.
 
-Пример и операции: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4626).
+Пример и операции: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4587).
 
 <a id="reading-figure-5"></a>
 
@@ -511,7 +511,7 @@ text\ea_libc\lmx_ea_strncmp(first second 5)
 
 Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.
 
-Пример и операции: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1663).
+Пример и операции: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1511).
 
 <a id="reading-figure-6"></a>
 

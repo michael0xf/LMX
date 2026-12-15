@@ -364,7 +364,7 @@ code\jit\sljit\sljit_get_compiler_error(compiler)
 
 Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.
 
-Пример и операции: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2479).
+Пример и операции: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2008).
 
 <a id="reading-figure-4"></a>
 
@@ -384,7 +384,7 @@ code\jit\sljit\sljit_get_generated_code_size(compiler)
 
 Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.
 
-Пример и операции: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2485).
+Пример и операции: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2032).
 
 <a id="reading-figure-5"></a>
 
@@ -408,7 +408,7 @@ code\jit\sljit\sljit_free_compiler(compiler)
 
 Вызов освобождает compiler. У выпущенного code buffer свой lifetime и соответствующая операция освобождения: освобождение workspace не заменяет её.
 
-Пример и операции: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2475).
+Пример и операции: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1933).
 
 <a id="reading-figure-6"></a>
 

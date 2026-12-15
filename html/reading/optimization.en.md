@@ -189,7 +189,7 @@ math\optimize\lbfgs_free(x)
 
 The result is (3,−2); the objective is checked independently of success status.
 
-Example and operations: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en#line-12) · [math\\optimize\\lbfgs\_parameter\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36557) · [math\\optimize\\lbfgs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36547) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\optimize\\lbfgs\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36567).
+Example and operations: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en#line-12) · [math\\optimize\\lbfgs\_parameter\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36557) · [math\\optimize\\lbfgs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36547) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\optimize\\lbfgs\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36567).
 
 <a id="reading-figure-4"></a>
 
@@ -226,7 +226,7 @@ Standard\assert(result\bestnorm < 1e-18)
 
 Parameters become [1,2], meaning y = 1 + 2x.
 
-Example and operations: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en#line-7) · [math\\fit\\mpfit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2784) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en#line-7) · [math\\fit\\mpfit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2784) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-5"></a>
 
@@ -257,7 +257,7 @@ Standard\assert(math\fabs(residual[0]) < 1e-12)
 
 Starting at one finds the positive root √2, a different task from general minimization.
 
-Example and operations: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en#line-7) · [math\\fit\\hybrd1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2178) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-441).
+Example and operations: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en#line-7) · [math\\fit\\hybrd1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2178) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36753).
 
 <a id="reading-figure-6"></a>
 

@@ -324,7 +324,7 @@ document\json\cjson\ParseWithLength(input input_size)
 
 Сначала проверяют полученный root. Успешный parse строит дерево JSON; правила приложения, например допустимый диапазон moons, проверяются отдельно.
 
-Пример и операции: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64127).
+Пример и операции: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63533).
 
 <a id="reading-figure-4"></a>
 
@@ -345,7 +345,7 @@ document\json\cjson\IsNumber(item)
 
 Case-sensitive lookup различает moons и Moons. Найденное поле ещё надо проверить: строка "2", число 2 и отсутствие поля — три разных состояния.
 
-Пример и операции: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64110) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64120) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63086).
+Пример и операции: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63491) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63205) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63086).
 
 <a id="reading-figure-5"></a>
 
@@ -369,7 +369,7 @@ document\json\cjson\Delete(root)
 
 Удаление root освобождает принадлежащие ему children. Item после этого недействителен; удалять его отдельно как второй owner нельзя.
 
-Пример и операции: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64096).
+Пример и операции: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63931).
 
 <a id="reading-figure-6"></a>
 

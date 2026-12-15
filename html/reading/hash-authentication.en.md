@@ -159,7 +159,7 @@ crypto\libsodium\crypto_auth(tag message length auth_key)
 
 Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents.
 
-Example and operations: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9219).
+Example and operations: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4082).
 
 <a id="reading-figure-4"></a>
 
@@ -179,7 +179,7 @@ crypto\libsodium\crypto_auth_verify(tag message length auth_key)
 
 0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison.
 
-Example and operations: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9251).
+Example and operations: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2478).
 
 <a id="reading-figure-5"></a>
 
@@ -203,7 +203,7 @@ crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
 
 The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC.
 
-Example and operations: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9384).
+Example and operations: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5585).
 
 <a id="reading-figure-6"></a>
 

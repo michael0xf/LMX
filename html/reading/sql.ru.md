@@ -432,7 +432,7 @@ db\sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
 
 После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.
 
-Пример и операции: [db\\sql\\sqlite3\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-30902).
+Пример и операции: [db\\sql\\sqlite3\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25593).
 
 <a id="reading-figure-4"></a>
 
@@ -452,7 +452,7 @@ db\sql\sqlite3\bind_int(stmt 1 100)
 
 Число 100 становится значением условия radius > ?1. Binding передаёт value; он не превращает это число в новый fragment SQL text.
 
-Пример и операции: [db\\sql\\sqlite3\\bind\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-30757).
+Пример и операции: [db\\sql\\sqlite3\\bind\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27667).
 
 <a id="reading-figure-5"></a>
 
@@ -476,7 +476,7 @@ db\sql\sqlite3\step(stmt)
 
 SQLITE_ROW означает доступную row; SQLITE_DONE — завершение; прочие результаты проверяют как status. После окончания statement освобождают через finalize.
 
-Пример и операции: [db\\sql\\sqlite3\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31022).
+Пример и операции: [db\\sql\\sqlite3\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28921).
 
 <a id="reading-figure-6"></a>
 

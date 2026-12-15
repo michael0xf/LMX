@@ -471,7 +471,7 @@ text\ea_libc\lmx_ea_strlen(word)
 
 The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader.
 
-Example and operations: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1662).
+Example and operations: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1413).
 
 <a id="reading-figure-4"></a>
 
@@ -491,7 +491,7 @@ os\memory\ea_libc\lmx_ea_memmove(dst src 4)
 
 The five bytes become AABCD. memmove permits overlap; both regions must still stay inside live storage.
 
-Example and operations: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4626).
+Example and operations: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4587).
 
 <a id="reading-figure-5"></a>
 
@@ -515,7 +515,7 @@ text\ea_libc\lmx_ea_strncmp(first second 5)
 
 A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked.
 
-Example and operations: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1663).
+Example and operations: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1511).
 
 <a id="reading-figure-6"></a>
 

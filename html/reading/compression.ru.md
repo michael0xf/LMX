@@ -1259,7 +1259,7 @@ archive\lz4\compressBound(input_size)
 
 Возвращается верхняя граница output size, а не ожидаемая степень сжатия. Buffer выделяют по этой границе до compression.
 
-Пример и операции: [archive\\lz4\\compressBound](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-3109).
+Пример и операции: [archive\\lz4\\compressBound](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1243).
 
 <a id="reading-figure-4"></a>
 
@@ -1279,7 +1279,7 @@ archive\lz4\compress_default(source compressed source_size capacity)
 
 Положительный результат — фактический compressed_size; ноль означает неуспех. Для передачи используют записанную длину, а не всю capacity.
 
-Пример и операции: [archive\\lz4\\compress\_default](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-3116).
+Пример и операции: [archive\\lz4\\compress\_default](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1349).
 
 <a id="reading-figure-5"></a>
 
@@ -1303,7 +1303,7 @@ archive\lz4\decompress_safe(compressed restored compressed_size restored_capacit
 
 Отрицательный результат — ошибка, не размер. Raw LZ4 block не хранит обе длины: container должен сохранить или вывести их из собственного договора.
 
-Пример и операции: [archive\\lz4\\decompress\_safe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-3127).
+Пример и операции: [archive\\lz4\\decompress\_safe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1328).
 
 <a id="reading-figure-6"></a>
 

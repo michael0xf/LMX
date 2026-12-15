@@ -722,7 +722,7 @@ text\search\libdivsufsort\divsufsort(text suffixes 6)
 
 При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.
 
-Пример и операции: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9221).
+Пример и операции: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8931).
 
 <a id="reading-figure-4"></a>
 
@@ -742,7 +742,7 @@ text\search\libdivsufsort\sufcheck(text suffixes 6 0)
 
 Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.
 
-Пример и операции: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9231).
+Пример и операции: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8899).
 
 <a id="reading-figure-5"></a>
 
@@ -766,7 +766,7 @@ text\search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
 
 Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.
 
-Пример и операции: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9227).
+Пример и операции: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9141).
 
 <a id="reading-figure-6"></a>
 

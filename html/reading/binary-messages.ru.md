@@ -1825,7 +1825,7 @@ document\binary\cmp\cmp_write_array(writer 2)
 
 Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.
 
-Пример и операции: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2686).
+Пример и операции: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1905).
 
 <a id="reading-figure-4"></a>
 
@@ -1846,7 +1846,7 @@ document\binary\cmp\cmp_write_u32(writer 7)
 
 Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.
 
-Пример и операции: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2750).
+Пример и операции: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1892).
 
 <a id="reading-figure-5"></a>
 
@@ -1870,7 +1870,7 @@ document\binary\cmp\cmp_read_u32(reader value)
 
 Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».
 
-Пример и операции: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2671).
+Пример и операции: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1695).
 
 <a id="reading-figure-6"></a>
 

@@ -549,7 +549,7 @@ os\path\cwalk\cwk_path_is_absolute(path)
 
 Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения.
 
-Пример и операции: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6336).
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5976).
 
 <a id="reading-figure-4"></a>
 
@@ -569,7 +569,7 @@ os\path\cwalk\cwk_path_join(base name output 64)
 
 При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения.
 
-Пример и операции: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6339).
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6082).
 
 <a id="reading-figure-5"></a>
 
@@ -593,7 +593,7 @@ os\path\cwalk\cwk_path_normalize(path output 64)
 
 Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.
 
-Пример и операции: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6341).
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6162).
 
 <a id="reading-figure-6"></a>
 

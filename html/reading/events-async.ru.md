@@ -278,7 +278,7 @@ net\dyad\dyad_update()
 
 Update обслуживает события. Долгая работа внутри callback задержит другие события того же loop; async не означает автоматически parallel.
 
-Пример и операции: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8189).
+Пример и операции: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8037).
 
 <a id="reading-figure-4"></a>
 
@@ -298,7 +298,7 @@ net\dyad\dyad_setTimeout(stream 5.0)
 
 Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться.
 
-Пример и операции: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8186).
+Пример и операции: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7927).
 
 <a id="reading-figure-5"></a>
 
@@ -322,7 +322,7 @@ net\dyad\dyad_end(stream)
 
 End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events.
 
-Пример и операции: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8168).
+Пример и операции: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8101).
 
 <a id="reading-figure-6"></a>
 

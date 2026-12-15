@@ -290,7 +290,7 @@ net\curl\curl_easy_init()
 
 Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
 
-Пример и операции: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3555).
+Пример и операции: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3004).
 
 <a id="reading-figure-4"></a>
 
@@ -310,7 +310,7 @@ net\curl\curl_easy_perform(transfer)
 
 Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.
 
-Пример и операции: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3561).
+Пример и операции: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3079).
 
 <a id="reading-figure-5"></a>
 
@@ -334,7 +334,7 @@ net\curl\curl_easy_cleanup(transfer)
 
 Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.
 
-Пример и операции: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3551).
+Пример и операции: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3104).
 
 <a id="reading-figure-6"></a>
 

@@ -101,7 +101,7 @@ crypto\libsodium\base64_encoded_len(3 variant)
 
 Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки.
 
-Пример и операции: [crypto\\libsodium\\base64\_encoded\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9147).
+Пример и операции: [crypto\\libsodium\\base64\_encoded\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2404).
 
 <a id="reading-figure-4"></a>
 
@@ -121,7 +121,7 @@ crypto\libsodium\bin2base64(output 5 input 3 variant)
 
 После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные.
 
-Пример и операции: [crypto\\libsodium\\bin2base64](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9148).
+Пример и операции: [crypto\\libsodium\\bin2base64](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2323).
 
 <a id="reading-figure-5"></a>
 
@@ -145,7 +145,7 @@ crypto\libsodium\base642bin(output 3 text 4 ignore decoded_size end_out variant)
 
 Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча.
 
-Пример и операции: [crypto\\libsodium\\base642bin](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9146).
+Пример и операции: [crypto\\libsodium\\base642bin](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5781).
 
 <a id="reading-figure-6"></a>
 

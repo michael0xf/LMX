@@ -829,7 +829,7 @@ document\markup\gumbo\gumbo_parse(source)
 
 The tree gives ul two li siblings, neighbouring elements. Missing individual `</li>` tags here do not nest Europa inside Io.
 
-Example and operations: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68048).
+Example and operations: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67904).
 
 <a id="reading-figure-4"></a>
 
@@ -849,7 +849,7 @@ document\markup\gumbo\gumbo_tag_enum(name)
 
 The result is an enum, a named code for an HTML tag. It recognizes the name without searching for an element in an existing tree.
 
-Example and operations: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68052).
+Example and operations: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67915).
 
 <a id="reading-figure-5"></a>
 
@@ -873,7 +873,7 @@ document\markup\gumbo\gumbo_destroy_output(options output)
 
 Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution.
 
-Example and operations: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68044).
+Example and operations: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67970).
 
 <a id="reading-figure-6"></a>
 

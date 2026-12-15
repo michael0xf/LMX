@@ -896,7 +896,7 @@ text\utf8\utf8valid(accent)
 
 This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count.
 
-Example and operations: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12141).
+Example and operations: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11801).
 
 <a id="reading-figure-4"></a>
 
@@ -916,7 +916,7 @@ text\utf8\utf8len(accent)
 
 The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent.
 
-Example and operations: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12119).
+Example and operations: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11821).
 
 <a id="reading-figure-5"></a>
 
@@ -940,7 +940,7 @@ text\utf8\utf8size(accent)
 
 The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme.
 
-Example and operations: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12135).
+Example and operations: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11827).
 
 <a id="reading-figure-6"></a>
 

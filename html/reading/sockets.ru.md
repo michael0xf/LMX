@@ -606,7 +606,7 @@ net\enet\enet_host_service(host event 0)
 
 Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.
 
-Пример и операции: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9403).
+Пример и операции: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8748).
 
 <a id="reading-figure-4"></a>
 
@@ -626,7 +626,7 @@ net\enet\enet_packet_create(payload 4 0)
 
 Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.
 
-Пример и операции: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9413).
+Пример и операции: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8665).
 
 <a id="reading-figure-5"></a>
 
@@ -650,7 +650,7 @@ net\enet\enet_peer_send(peer 0 packet)
 
 При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls.
 
-Пример и операции: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9432).
+Пример и операции: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8895).
 
 <a id="reading-figure-6"></a>
 

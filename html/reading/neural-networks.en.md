@@ -1668,7 +1668,7 @@ Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
 
 Prediction changes from zero to two, a local improvement on one example.
 
-Example and operations: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=en#line-17) · [ml\\genann\_run](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-341) · [ml\\genann\_train](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-356) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=en#line-17) · [ml\\genann\_run](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-341) · [ml\\genann\_train](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-356) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-5"></a>
 

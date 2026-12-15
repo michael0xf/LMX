@@ -113,7 +113,7 @@ document\markup\ezxml\ezxml_child(root child_name)
 
 The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression.
 
-Example and operations: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67805).
+Example and operations: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67649).
 
 <a id="reading-figure-4"></a>
 
@@ -133,7 +133,7 @@ document\markup\ezxml\ezxml_attr(moon attribute_name)
 
 The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document.
 
-Example and operations: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67804).
+Example and operations: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67637).
 
 <a id="reading-figure-5"></a>
 
@@ -157,7 +157,7 @@ document\markup\ezxml\ezxml_error(root)
 
 The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation.
 
-Example and operations: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67807).
+Example and operations: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67593).
 
 <a id="reading-figure-6"></a>
 

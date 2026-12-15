@@ -149,7 +149,7 @@ text\tiny_regex_c\re_compile(digits)
 
 The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
 
-Example and operations: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9384).
+Example and operations: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9339).
 
 <a id="reading-figure-4"></a>
 
@@ -169,7 +169,7 @@ text\tiny_regex_c\re_matchp(compiled text length)
 
 The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
 
-Example and operations: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9386).
+Example and operations: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9368).
 
 <a id="reading-figure-5"></a>
 
@@ -193,7 +193,7 @@ text\tiny_regex_c\re_match(whole text length)
 
 This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.
 
-Example and operations: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9385).
+Example and operations: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9353).
 
 <a id="reading-figure-6"></a>
 

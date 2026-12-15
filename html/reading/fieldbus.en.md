@@ -252,7 +252,7 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
 
 Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings.
 
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26979).
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26698).
 
 <a id="reading-figure-4"></a>
 
@@ -272,7 +272,7 @@ net\modbus\nanomodbus\nmbs_write_single_register(device 10 8)
 
 Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification.
 
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26996).
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26595).
 
 <a id="reading-figure-5"></a>
 
@@ -296,7 +296,7 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
 
 1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status.
 
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26990).
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26474).
 
 <a id="reading-figure-6"></a>
 

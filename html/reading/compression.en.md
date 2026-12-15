@@ -1263,7 +1263,7 @@ archive\lz4\compressBound(input_size)
 
 The result is an upper bound on output size, not the expected compression ratio. Allocate the buffer using this bound before compression.
 
-Example and operations: [archive\\lz4\\compressBound](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3109).
+Example and operations: [archive\\lz4\\compressBound](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1243).
 
 <a id="reading-figure-4"></a>
 
@@ -1283,7 +1283,7 @@ archive\lz4\compress_default(source compressed source_size capacity)
 
 A positive result is the actual compressed_size; zero means failure. Transmit the written length rather than the entire capacity.
 
-Example and operations: [archive\\lz4\\compress\_default](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3116).
+Example and operations: [archive\\lz4\\compress\_default](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1349).
 
 <a id="reading-figure-5"></a>
 
@@ -1307,7 +1307,7 @@ archive\lz4\decompress_safe(compressed restored compressed_size restored_capacit
 
 A negative result is an error, not a length. A raw LZ4 block does not contain both sizes; its container must store or derive them from its own contract.
 
-Example and operations: [archive\\lz4\\decompress\_safe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3127).
+Example and operations: [archive\\lz4\\decompress\_safe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1328).
 
 <a id="reading-figure-6"></a>
 

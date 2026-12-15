@@ -100,7 +100,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 
 A nonzero result means another row is available. Choose empty-cell skipping options beforehand; they affect preservation of column positions.
 
-Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103993).
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103780).
 
 <a id="reading-figure-4"></a>
 
@@ -120,7 +120,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
 
 After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type.
 
-Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103991).
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103590).
 
 <a id="reading-figure-5"></a>
 
@@ -145,7 +145,7 @@ document\sheet\xlsxio\xlsxioread_free(text)
 
 Release the string after use. Do not free a failed read result, and do not retain borrowed character pointers beyond the string’s lifetime.
 
-Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103992) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103977).
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103605) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103726).
 
 <a id="reading-figure-6"></a>
 

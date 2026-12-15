@@ -346,7 +346,7 @@ os\thread\cute_sync\cute_unlock(mutex)
 
 Показаны границы critical section — участка под lock. Одна пара вызовов без работы между ними ничего не меняет; все участники обязаны соблюдать тот же protocol.
 
-Пример и операции: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11042) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11063).
+Пример и операции: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10743) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10755).
 
 <a id="reading-figure-4"></a>
 
@@ -366,7 +366,7 @@ os\thread\cute_sync\cute_atomic_add(counter 1)
 
 Вызов возвращает прежнее значение 7, а counter становится 8. Эта atomic operation неделима, но не объединяет обновление другой переменной в ту же transaction.
 
-Пример и операции: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11031).
+Пример и операции: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10613).
 
 <a id="reading-figure-5"></a>
 
@@ -390,7 +390,7 @@ os\thread\cute_sync\cute_semaphore_post(available)
 
 Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.
 
-Пример и операции: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11049).
+Пример и операции: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10809).
 
 <a id="reading-figure-6"></a>
 

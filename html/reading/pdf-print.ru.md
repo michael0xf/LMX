@@ -662,7 +662,7 @@ document\pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
 
 Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.
 
-Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97784).
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97315).
 
 <a id="reading-figure-4"></a>
 
@@ -682,7 +682,7 @@ document\pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
 
 Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.
 
-Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97779).
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97531).
 
 <a id="reading-figure-5"></a>
 
@@ -706,7 +706,7 @@ document\pdf\pdfgen\pdf_save(pdf filename)
 
 Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией.
 
-Пример и операции: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97794).
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97214).
 
 <a id="reading-figure-6"></a>
 

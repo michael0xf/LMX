@@ -298,6 +298,8 @@ layout:
         canonical :@@, parent_arena :@@, parent :@@, arena :@@, thread :@@, root_token :@@, watchdog :@@
         close_limit :@size_t
         state :@int, close_outcome :@int
+        deadline :@size_t
+        progress :@int, stops :@int, keeps :@int
     ReservationFields:
         result :@@, message :@@, arena :@@, thread :@@, registration :@@, next :@@
     OrphanFields:

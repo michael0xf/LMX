@@ -306,15 +306,16 @@ Thread:
                 if: values[index] = child
                     if: keep() != status\ok
                         return: status\invalid
+                    # the registry goes before the membership changes: a refused unregister leaves the membership as it was
+                    registry :@KernelLmx item_to_ref_lmx\service(parent)
+                    if: registry != 0 && Service\service_target\unregister(registry child) != Service\status\ok
+                        return: status\invalid
                     following :size_t (index + 1U)
                     if: following < length(children)
                         Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
                     children\length := length(children) - 1U
                     values[length(children)] := 0,
                     (fields\parent)@ := 0
-                    registry :@KernelLmx item_to_ref_lmx\service(parent)
-                    if: registry != 0
-                        Service\service_target\unregister(registry child)
                     return: status\ok
                 index += 1U
             return: status\invalid

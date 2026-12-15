@@ -131,14 +131,16 @@ Post:
                 row :@KernelLmx (cast: (@KernelLmx) slots[index])
                 slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
                 donor :@KernelArena (cast: (@KernelArena) (slot\source_arena)@)
-                if: donor != 0
-                    Ownership\arena\release(donor)
+                if: donor != 0 && Ownership\arena\release(donor) != Ownership\status\ok
+                    box_to_int\leave(box)
+                    return: status\refused
                 (slot\target)@ := 0,
                 (slot\source_arena)@ := 0,
                 (fields\inbox_head)@ := (index + 1U) % length(inbox),
                 (fields\inbox_count)@ := (fields\inbox_count)@ - 1U
-            if: private_arena != 0
-                Ownership\arena\release(private_arena)
+            if: private_arena != 0 && Ownership\arena\release(private_arena) != Ownership\status\ok
+                box_to_int\leave(box)
+                return: status\refused
             (fields\inbox)@ := 0,
             (fields\inbox_arena)@ := 0,
             (fields\inbox_head)@ := 0U,

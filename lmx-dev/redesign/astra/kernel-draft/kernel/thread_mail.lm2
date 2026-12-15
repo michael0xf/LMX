@@ -71,7 +71,8 @@ ThreadMail:
         shut:
             fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
             box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
-            Post\arena_box_to_int\shut(arena box),
+            if: Post\arena_box_to_int\shut(arena box) != Post\status\ok
+                return: Post\status\refused
             (fields\mail)@ := 0
             return: Post\status\ok
         close:

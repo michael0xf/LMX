@@ -48,10 +48,17 @@ class GraphTools:
         return result.stdout.strip()
 
     def _scope(self,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
+        return self._selection(scope,tree_root,entry_override,require_entry)[:4]
+
+    def _selection(self,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
+        """The one reading of a scope: its sources, the entry asked for (none where require_entry is False), the profile, the manifests,
+        and `claimed`, the one entry that these manifests name, whether or not the phase asks for an entry; '' where they name none or
+        several. A syntax inventory runs no entry, but the entry that the manifests give it is the key a kept semantic result is
+        compared by; it comes from the same reading as the sources and the profile, never from a second one."""
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
         kernel2=self.root/DRAFT_TREE
         values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == DRAFT_TREE else ['src/','lmx-dev/']))
-        files=set();entries=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
+        files=set();entries=set();named=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
         for value in values:
             lexical=Path(os.path.abspath(self.root/value)) if isinstance(value,str) else self.root
             path=self._path(value)
@@ -73,8 +80,9 @@ class GraphTools:
                 selected=source_set(self.root,candidates[0],entry_override if require_entry else '',
                                     manifest_override=manifest)
                 files.update(Path(p) for p in selected['sources']);model={'data_model':selected['data_model'],'target_os':selected['target_os']};profiles.add((selected['data_model'],selected['target_os']));manifests.append(manifest)
-                if require_entry and selected['entry']:
-                    entries.add(selected['entry'])
+                if selected['entry']:
+                    named.add(selected['entry'])
+                    if require_entry:entries.add(selected['entry'])
             elif path.is_dir():
                 files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1')
                              and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
@@ -96,7 +104,7 @@ class GraphTools:
             if tree.name == DEFAULT_TREE and actual.is_relative_to(kernel2):
                 raise ValueError('Another kernel tree requires its own catalogue')
             names.append(actual.relative_to(self.root).as_posix())
-        return names,entry,model,manifests
+        return names,entry,model,manifests,next(iter(named)) if len(named)==1 else ''
 
     def ingest_export(self,path,request):
         mapping=request.get('sourceMapping',{})
@@ -121,7 +129,7 @@ class GraphTools:
                 del first
             return catalogue.ingest({**export, "files": files}, mapping, hashes, producer, phase, request)
 
-    def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100):
+    def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100,first=None):
         page([],offset,limit)
         config=settings(self.runner)
         run_dir=None
@@ -152,8 +160,14 @@ class GraphTools:
                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
                 membership_changed=False
                 if operation=='catalogue_build' and request.get('scope') is not None:
-                    try:membership_changed=self._scope(request['scope'],request.get('treeRoot',DEFAULT_TREE),
-                                                       request.get('entry',''),request.get('phase')!='syntax')[0]!=sources
+                    # The selection is read again, with the entry the caller gave (not the entry computed from it) and compared with the first
+                    # one as a whole: the same sources, entry, profile and claimed entry. A manifest edited between the two readings, before the
+                    # snapshot above was taken, shows only here.
+                    try:
+                        again=self._selection(request['scope'],request.get('treeRoot',DEFAULT_TREE),
+                                              request.get('entry','') if first is None else first['override'],request.get('phase')!='syntax')
+                        membership_changed=again[0]!=sources or (first is not None and
+                                                                  (again[1],again[2],again[4])!=(first['entry'],first['model'],first['claimed']))
                     except (ValueError,OSError):membership_changed=True
                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
@@ -166,7 +180,7 @@ class GraphTools:
                     else:
                         if operation=='catalogue_build' and payload.get('export'):
                             export=payload.pop('export');write_json(run_dir/'catalogue.json',export)
-                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request)
+                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',{**request,'catalogueResult':payload.get('result')})
                             payload['items']=[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
                                 'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']]
                         result.update(payload)
@@ -181,14 +195,15 @@ class GraphTools:
         if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
         try:
-            sources,manifest_entry,model,manifests=self._scope(scope,tree.name,entry,phase!='syntax')
+            sources,manifest_entry,model,manifests,claimed=self._selection(scope,tree.name,entry,phase!='syntax')
         except ScopeConflict as error:
             return {'result':'notRun','reason':error.reason,'message':str(error),**error.options,
                     'items':[],'truncated':False,'nextOffset':None}
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
         actual_scope=scope or ([tree.name] if tree.name == DRAFT_TREE else ['src/','lmx-dev/'])
-        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit)
+        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry or (claimed if phase=='syntax' else ''),**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit,
+                          first={'override':entry,'entry':manifest_entry,'model':model,'claimed':claimed})
 
     def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):
         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')

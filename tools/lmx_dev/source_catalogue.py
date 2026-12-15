@@ -111,6 +111,11 @@ class SourceCatalogue:
         expected_ledger=(context or {}).get('ledgerHash',_NO_LEDGER_HASH)
         if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
             raise ValueError('Selected module ledger changed before catalogue publication')
+        # A stronger result is kept only for a request that was accepted (the verdict of its own report, given by the caller; an export
+        # that comes without one is judged by the diagnostics of each file) and completed in the phase it asked for. A refusal exports
+        # the syntax facts of a semantic request, and a rejected syntax run is no clean inventory: each replaces what it contradicts and
+        # leaves its diagnostics.
+        accepted=(context or {}).get('catalogueResult','passed')=='passed' and (context or {}).get('phase',phase)==phase
         self.path.parent.mkdir(parents=True,exist_ok=True)
         db=sqlite3.connect(self.path,timeout=30)
         try:
@@ -131,7 +136,7 @@ class SourceCatalogue:
                     previous=db.execute('SELECT id,sha256,producer,phase,closure FROM file WHERE path=?',(name,)).fetchone()
                     closure=json.dumps({'sources':hashes,'entry':(context or {}).get('entry',''),
                                         'data_model':(context or {}).get('data_model'),'target_os':(context or {}).get('target_os')},sort_keys=True,separators=(',',':'))
-                    if previous and previous[1]==expected and previous[2]==producer and previous[4]==closure and PHASES[previous[3]]>PHASES[phase]:
+                    if accepted and not item['diagnostics'] and previous and previous[1]==expected and previous[2]==producer and previous[4]==closure and PHASES[previous[3]]>PHASES[phase]:
                         # A later syntax check must not erase completed lowering.
                         continue
                     if previous:

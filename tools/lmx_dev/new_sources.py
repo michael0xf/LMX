@@ -334,7 +334,8 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                 export = Path(request["catalogue_output"])
                 if export.is_file():
                     from .graph_tools import GraphTools
-                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(export, request)
+                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(
+                        export, dict(request, catalogueResult=result["result"]))
     except Unavailable as error:
         result["message"] = str(error)
     except KeyboardInterrupt:

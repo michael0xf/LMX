@@ -707,7 +707,7 @@ Expression:
             field :int Printer\arena_place\field(arena owner\slot)
             if: field = Printer\field\square
                 return: squared()
-            if: field != Printer\field\frame
+            if: field != Printer\field\frame && field != Printer\field\declaration
                 return: 0
             row :@BindingList (walk\binding\lists + index)
             head :@KernelLmx Names\arena_slot\lookup(arena owner\slot)
@@ -722,7 +722,8 @@ Expression:
                     wanted := 2U
                 if: count != wanted
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
-            if: row\class = Binding\classes\declaring && count > 2U
+            # a declaration is its first field, the NAME or, for a declaration of ONE cell, the head of its TYPE, and one value
+            if: (row\class = Binding\classes\declaring || row\class = Binding\classes\declared) && count > 2U
                 return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             if: row\class = Binding\classes\plain
                 if: Printer\arena_name_word\equals(arena head "length") != 0 && count != 1U

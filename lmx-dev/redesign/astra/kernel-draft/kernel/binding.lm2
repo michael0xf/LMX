@@ -55,6 +55,8 @@ Binding:
         typed :int 3
         modifier :int 4
         args :int 5
+        # the list of a declaration that is ONE cell: its first cell is the head of the TYPE, :T, and the cells after it are the value
+        declared :int 6
     ---
     # what a Frame's head is, by its word
     receivers:
@@ -632,6 +634,10 @@ Binding:
                 walk\refusal\rule := "B6"
                 walk\refusal\slot := slot
                 return: 1
+            # the first cell of a declaration that is ONE cell is the head of its TYPE, :T: it is no word of the program, and the TYPE it names is told as that of a
+            # TYPE Frame is
+            if: top\class = Binding\classes\declared && top\count = 1U
+                return: headed()
             if: kind = Printer\field\atom
                 return: atom()
             if: kind = Printer\field\literal
@@ -639,6 +645,8 @@ Binding:
                 return: 0
             if: kind = Printer\field\record
                 return: record()
+            if: kind = Printer\field\declaration
+                return: cell()
             if: kind = Printer\field\group
                 return: grouped()
             if: kind = Printer\field\square
@@ -975,6 +983,38 @@ Binding:
             arena :@KernelArena walk\arena
             at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
             outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
+            if: outcome != 0
+                return: outcome
+            return: absent()
+        # a field that is a declaration of ONE cell, `y :int (x + 1)`: the cell is named by the variable it declares, its first cell is the head of its TYPE and
+        # the cells after it are the value. The variable is bound where the cell stands, as the declaration of a TYPE is bound where its NAME is read, and the
+        # list of the cell is read after it as the arguments of a TYPE are, class declared; it leaves no value before the next field
+        cell:
+            arena :@KernelArena walk\arena
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
+            if: outcome != 0
+                return: outcome
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\declared 0 Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+        # the head of the TYPE of a declaration of ONE cell, the first field of its list. The TYPE is read by the rule of the head of a TYPE Frame: a head written
+        # as a TYPE is the TYPE (a base TYPE of the language, a pointer series or a prefix before any word, a door, the record an L1 text declares), whatever stands
+        # in it; any other word names a Structure of the program, and is looked up as every word is (B1 where it is declared nowhere, B9 outside the first build).
+        # The squares a head holds are read as any square is, in the list that holds the cell
+        headed:
+            arena :@KernelArena walk\arena
+            declared_name :@KernelLmx 0
+            type_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena top\opener @declared_name)
+            if: type_head = 0
+                return: absent()
+            if: Printer\arena_name\composite(arena type_head) != 0
+                walk\head_squares := type_head
+                walk\head_opener := top\opener
+                return: absent()
+            if: Binding\walk_name_to_int\receiver(walk type_head) = Binding\receivers\declaring
+                return: absent()
+            outcome :int Binding\walk_slot_word_to_int\resolve(walk top\list slot type_head 4 Binding\nouns\name)
             if: outcome != 0
                 return: outcome
             return: absent()
@@ -1574,7 +1614,7 @@ Binding:
             arena :@KernelArena walk\arena
             @@: slots := (cast: (@@) container\storage), place := slots + at
             kind :int Printer\arena_place\field(arena place)
-            if: kind = Printer\field\record
+            if: kind = Printer\field\record || kind = Printer\field\declaration
                 return: 1
             if: kind = Printer\field\atom
                 if: Printer\arena_place\operator(arena place) != 0 || Printer\arena_name\composite(arena Names\arena_slot\lookup(arena place)) != 0
@@ -1678,7 +1718,7 @@ Binding:
             arena :@KernelArena walk\arena
             place :@@ ((cast: (@@) container\storage) + at)
             kind :int Printer\arena_place\field(arena place)
-            if: kind = Printer\field\record || kind = Printer\field\atom
+            if: kind = Printer\field\record || kind = Printer\field\atom || kind = Printer\field\declaration
                 return: Names\arena_slot\lookup(arena place)
             if: Binding\walk_container_at_to_int\typed(walk container at) = 0
                 return: Names\arena_slot\lookup(arena place)
@@ -1718,7 +1758,7 @@ Binding:
                     step := 0
                     i := i + 1U
                     continue
-                value :int (cast: (int) (kind = Printer\field\literal || kind = Printer\field\record || kind = Printer\field\frame))
+                value :int (cast: (int) (kind = Printer\field\literal || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\frame))
                 if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena side) "->") = 0
                     value := 1
                 if: value != 0
@@ -2051,14 +2091,20 @@ Binding:
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\record
                 return: Binding\walk_type_to_int\shape(walk Records\value\type_of((cast: (@byte) slot@)))
-            if: field != Printer\field\frame
+            if: field != Printer\field\frame && field != Printer\field\declaration
                 return: 0
-            # a TYPE written as a path, @Name\Name: x, is no TYPE that its Frame names alone: path reads it
-            if: walk\container != 0
-                at :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container slot)
-                if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
-                    return: Binding\walk_slot_to_int\path(walk slot)
-            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            head :@KernelLmx 0
+            if: field = Printer\field\declaration
+                # the head of the TYPE of a declaration of ONE cell, the colon taken off, by the shared reader
+                declared_name :@KernelLmx 0
+                head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
+            else:
+                # a TYPE written as a path, @Name\Name: x, is no TYPE that its Frame names alone: path reads it
+                if: walk\container != 0
+                    at :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container slot)
+                    if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
+                        return: Binding\walk_slot_to_int\path(walk slot)
+                head := Names\arena_slot\lookup(arena slot)
             if: head = 0 || Printer\arena_name\composite(arena head) != 0
                 return: 0
             ats :size_t Builder\word\ats(head)

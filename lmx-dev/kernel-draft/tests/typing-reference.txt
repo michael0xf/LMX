@@ -9480,3 +9480,62 @@ probe:
         8 Actions\accelerate 3
 list code
   (accelerate 8<int> 3<int>)<double>
+== cell_typed_int 84 118
+probe:
+    a :int 1
+    return: int
+    run:
+        y :int a + 1
+        return: y
+list code
+  y :int a + 1<int>
+  return:<?>
+list frame y
+  :int<?>
+  (+ a<int> 1<int>)<int>
+list frame return
+  y<int>
+== cell_typed_pointer 85 121
+probe:
+    a :int 1
+    return: int
+    run:
+        p :@int 0 + 0
+        return: a
+list code
+  p :@int 0 + 0<@int>
+  return:<?>
+list frame p
+  :@int<?>
+  (+ 0<int> 0<int>)<int>
+list frame return
+  a<int>
+== cell_typed_names_of_operations 156 381
+probe:
+    return: int
+    run:
+        a :int 2 + 2
+        zero :int a + 2
+        length :size_t a + 1
+        m :size_t length + zero
+        return: m
+list code
+  a :int 2 + 2<int>
+  zero :int a + 2<int>
+  length :size_t a + 1<size_t>
+  m :size_t length + zero<size_t>
+  return:<?>
+list frame a
+  :int<?>
+  (+ 2<int> 2<int>)<int>
+list frame zero
+  :int<?>
+  (+ a<int> 2<int>)<int>
+list frame length
+  :size_t<?>
+  (+ a<int> 1<int>)<int>
+list frame m
+  :size_t<?>
+  (+ length<size_t> zero<int>)<size_t>
+list frame return
+  m<size_t>

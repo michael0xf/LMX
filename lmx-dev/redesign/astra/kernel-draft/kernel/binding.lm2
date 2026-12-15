@@ -47,6 +47,16 @@ Binding:
         model :int 5
         signature :int 6
     ---
+    # what the head of the TYPE of a place is, as the contract of a DATA and the row of a declaration tell it (walk_slot_to_int classified): a record of a layout, a Structure of
+    # the program that is a TYPE (a model), a named signature, a language Array, or a system TYPE (a number, a pointer to nothing, lmx); none where Binding tells nothing of it
+    kinds:
+        none :int 0
+        record :int 1
+        model :int 2
+        signature :int 3
+        array :int 4
+        typed :int 5
+    ---
     # what the contract of a DATA answers about its result
     answers:
         present :int 1
@@ -1739,6 +1749,13 @@ Binding:
             walk\declared_head := 0
             made\source := walk\declared_source
             walk\declared_source := 0
+            # a declaration carries the kind of the head of its TYPE: the one classification, made here, where the walk stands in the list that holds the place
+            made\head_kind := Binding\kinds\none
+            if: noun = Binding\nouns\declaration
+                told :int Binding\walk_slot_to_int\classified(walk key)
+                if: told < 0
+                    return: 0
+                made\head_kind := told
             made\data := 0
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
@@ -2476,6 +2493,59 @@ Binding:
             walk\alias := alias
             walk\alias_container := alias_container
             return: 0
+        # whether the TYPE of the variable declared at a slot is a language Array: of a record, its description (the absence taken off) is one with an element TYPE; of any other
+        # place, its head is a head of parts that opens with a plain square, [n]int, [](2)int, [][]int. 1, or 0
+        array:
+            arena :@KernelArena walk\arena
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\record
+                return: Binding\arena_type_to_int\array(arena Records\value\type_of((cast: (@byte) slot@)))
+            head :@KernelLmx 0
+            if: field = Printer\field\atom
+                frame :@KernelLmx Binding\walk_container_to_lmx\group_frame(walk walk\container)
+                if: frame != 0
+                    head := Names\arena_address\lookup(arena frame)
+            if: field = Printer\field\declaration
+                declared_name :@KernelLmx 0
+                head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
+            if: field = Printer\field\frame
+                head := Names\arena_slot\lookup(arena slot)
+            return: Binding\arena_head_to_int\array(arena head)
+        # what the head of the TYPE of the variable declared at a slot is, as Binding kinds numbers it, the one reading of shape (an Array, which shape leaves unknown, told by
+        # array) and its fields left in the walk; -1 where memory is short
+        kinded:
+            if: Binding\walk_slot_to_int\array(walk slot) != 0
+                return: Binding\kinds\array
+            if: Binding\walk_slot_to_int\shape(walk slot) < 0
+                return: -1
+            return: Binding\shape_to_int\kind(walk\shape)
+        # the same, made in the scope walk\container holds (the list the place is a field of) and with the walk left as it was found: what the lookups of the shape wrote into
+        # it (the kind, the place, the slot and the container of a lookup, the shape and its owner, alias and levels) is put back, so that a row being made, or a contract being
+        # scanned, asks it where it stands; -1 where memory is short
+        classified:
+            int: held_kind := walk\kind, held_place := walk\place, held_coded := walk\coded, held_guarded := walk\guarded, held_shape := walk\shape
+            @@: held_slot := walk\slot, held_alias := walk\alias
+            @KernelLmx: held_container := walk\container, held_owner := walk\owner, held_alias_container := walk\alias_container
+            held_pointers :size_t walk\pointers
+            made :int Binding\walk_slot_to_int\kinded(walk slot)
+            walk\kind := held_kind
+            walk\place := held_place
+            walk\coded := held_coded
+            walk\guarded := held_guarded
+            walk\shape := held_shape
+            walk\slot := held_slot
+            walk\alias := held_alias
+            walk\container := held_container
+            walk\owner := held_owner
+            walk\alias_container := held_alias_container
+            walk\pointers := held_pointers
+            return: made
+        # the kind that the row of the declaration bound at a slot tells (Binding kinds), as it was classified where the row was made; none where the slot was bound to anything else
+        head_kind:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk slot)
+            if: result = 0
+                return: Binding\kinds\none
+            return: result\head_kind
         # whether the DATA of the Structure at a slot, called, declares a result: a field return, or one in the branch of an os receiver
         # that the target takes; 1 where its DATA is not found
         returns:
@@ -2777,6 +2847,50 @@ Binding:
             walk\shape := Binding\shapes\link
             walk\owner := (cast: (@KernelLmx) record@)
             return: 0
+    ---
+    shape_to_int:
+        shape :int
+        return: int
+        # what a shape of Binding shapes is, as a kind (Binding kinds): the record of a layout, a Structure of the program that is a TYPE, a named signature, and a number, a
+        # pointer to nothing or lmx, which are the system TYPEs; any other shape tells none (an Array is told by its head or by its record, walk_slot_to_int array)
+        kind:
+            if: shape = Binding\shapes\record
+                return: Binding\kinds\record
+            if: shape = Binding\shapes\model
+                return: Binding\kinds\model
+            if: shape = Binding\shapes\signature
+                return: Binding\kinds\signature
+            if: shape = Binding\shapes\number || shape = Binding\shapes\nothing || shape = Binding\shapes\link
+                return: Binding\kinds\typed
+            return: Binding\kinds\none
+    ---
+    arena_head_to_int:
+        arena :@KernelArena
+        head :@KernelLmx
+        return: int
+        # whether a head is that of a language Array: a head of parts whose first part is a plain square, [n]int, [](2)int, [][]int; 1, or 0
+        array:
+            if: head = 0 || Printer\arena_name\composite(arena head) = 0 || length(head) = 0U
+                return: 0
+            return: (cast: (int) (Builder\arena_slot_to_size_t\type_square(arena (cast: (@@) head\storage)) = 1U))
+    ---
+    arena_type_to_int:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: int
+        # whether the TYPE of a record is a language Array with an element TYPE, the absence of a declaration without a value taken off; 1, or 0
+        array:
+            if: type = 0
+                return: 0
+            base :@KernelLmx type
+            written :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: written\family = Types\arena_to_ref_lmx\absent_size(arena)
+                declared :@@ (cast: (@@) written\target)
+                base := (cast: (@KernelLmx) declared@)
+            if: base = 0
+                return: 0
+            described :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
+            return: (cast: (int) (described\family = Types\arena_to_ref_lmx\characters(arena) && described\target != 0))
     ---
     walk_to_int:
         walk :@BindingWalk
@@ -3366,7 +3480,7 @@ Binding:
         index :size_t
         return: int
         # the facts of the place that the last scan of a level found, the one at walk\slot in walk\container: the number it was asked for, its slot and the name it declares;
-        # then, by what it is, its TYPE and its value as the readers of that kind give them. 0, or 1 where there is no place
+        # then the kind of its head, then, by what it is, its TYPE and its value as the readers of that kind give them. 0, 1 where there is no place, or 2 where memory is short
         fill:
             arena :@KernelArena walk\arena
             place :@@ walk\slot
@@ -3377,6 +3491,14 @@ Binding:
                 return: 1
             at :size_t Binding\arena_list_slot_to_size_t\index(arena container place)
             formal\name := Binding\walk_container_at_to_lmx\declared(walk container at)
+            # the kind of its head, classified here with the container of the DATA that declares the place (the scan left the walk in it, and it is put there again), for an owner
+            # and a target alike
+            walk\slot := place
+            walk\container := container
+            told :int Binding\walk_slot_to_int\classified(walk place)
+            if: told < 0
+                return: 2
+            formal\kind := told
             kind :int Printer\arena_place\field(arena place)
             # a record `x :int 5`: the TYPE its declaration writes (the target of the absence of a declaration without a value), and the record itself as the value where it writes one
             if: kind = Printer\field\record
@@ -3448,7 +3570,10 @@ Binding:
                         made\count := at
                         break
                     row :@BindingFormal (made\formals + at)
-                    Binding\walk_formal_index_to_int\fill(walk row at)
+                    if: Binding\walk_formal_index_to_int\fill(walk row at) = 2
+                        made\known := 0
+                        made\count := at
+                        break
                     at := at + 1U
             walk\slot := kept_slot
             walk\container := kept_container

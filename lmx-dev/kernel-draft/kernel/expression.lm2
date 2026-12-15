@@ -1149,6 +1149,10 @@ Expression:
             return: walk\values[number - 1U]\state
         negative:
             return: walk\values[number - 1U]\negative
+        # what the head of the TYPE of the variable a node names is (Binding kinds), as the typing took it from the declaration: record or model where an owner holds the TYPE,
+        # signature, array, typed; none where the node names no variable or its TYPE was derived from another
+        kind:
+            return: walk\nodes[number - 1U]\kind
         # whether a node is a Frame in a square whose head is a value, with which a slice starts, and which the colon after it and the
         # rest of the square go on from
         starts:

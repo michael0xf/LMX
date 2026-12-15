@@ -626,6 +626,7 @@ Typing:
             made\type := 0
             made\owner := 0
             made\levels := 0U
+            made\kind := Binding\kinds\none
             if: slot = 0
                 return: 0
             field :int Printer\arena_place\field(arena slot)
@@ -635,6 +636,9 @@ Typing:
                 if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                     written := (cast: (@KernelLmx) (fields\target)@)
                 made\type := written
+                made\kind := Binding\kinds\typed
+                if: Binding\arena_type_to_int\array(arena written) != 0
+                    made\kind := Binding\kinds\array
                 return: 0
             head :@KernelLmx 0
             if: field = Printer\field\atom
@@ -662,13 +666,18 @@ Typing:
                 walk\refusal\slot := slot
                 return: -1
             if: made\type != 0
+                made\kind := Binding\kinds\typed
+                if: Binding\arena_head_to_int\array(arena head) != 0
+                    made\kind := Binding\kinds\array
                 return: 0
             binding\container := container
             if: Binding\walk_slot_to_int\shape(binding slot) < 0
                 return: -1
+            # a record and a model both hold their Structure in owner: the kind the one reading of the shapes gave is kept beside it, so that a model never looks like a record
             if: binding\shape = Binding\shapes\record || binding\shape = Binding\shapes\model
                 made\owner := binding\owner
                 made\levels := binding\pointers
+            made\kind := Binding\shape_to_int\kind(binding\shape)
             return: 0
     ---
     walk_number_sign_to_int:
@@ -725,6 +734,7 @@ Typing:
             made\type := other\type
             made\owner := other\owner
             made\levels := other\levels
+            made\kind := other\kind
             return: 0
         # whether two nodes are of one TYPE, known: the same description, or the same Structure with as many pointers
         same:
@@ -753,6 +763,7 @@ Typing:
             if: made\type != 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) made\type\storage)
                 made\type := 0
+                made\kind := Binding\kinds\none
                 if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     made\type := (cast: (@KernelLmx) (fields\target)@)
                 return: 0
@@ -760,11 +771,13 @@ Typing:
                 made\levels := made\levels - 1U
                 return: 0
             made\owner := 0
+            made\kind := Binding\kinds\none
             return: 0
         # the element of what is indexed: the target of a pointer, the element of an Array of one axis, none for any other TYPE
         element:
             if: made\type != 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) made\type\storage)
+                made\kind := Binding\kinds\none
                 if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                     made\type := (cast: (@KernelLmx) (fields\target)@)
                     return: 0
@@ -778,6 +791,7 @@ Typing:
                 made\levels := made\levels - 1U
                 return: 0
             made\owner := 0
+            made\kind := Binding\kinds\none
             return: 0
     ---
     arena_made_size_t_to_int:
@@ -1062,6 +1076,7 @@ Typing:
             made\type := 0
             made\owner := 0
             made\levels := 0U
+            made\kind := Binding\kinds\none
             data :@KernelLmx walk\binding\group
             if: data = 0
                 return: 0

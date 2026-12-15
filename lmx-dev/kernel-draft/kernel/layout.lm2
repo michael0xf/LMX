@@ -548,7 +548,9 @@ layout:
         source :@@
     # the contract of the DATA of a method: whether its places were told (known 0 where a scan failed or an os receiver with no target tells nothing), the places, and the
     # answer about its result (Binding answers): present with the slot of its field return and the head of the TYPE it writes, absent where the DATA proves it gives none
-    # (no field return, or one that writes nothing), unknown where the scan could not prove it (an os receiver with no target, a DATA that was not found)
+    # (no field return, or one that writes nothing), unknown where the scan could not prove it (an os receiver with no target, a DATA that was not found). Where the answer is
+    # present, the kind of that head (Binding kinds), the owner it names and the levels of pointers over it are told too, by the one classification of a head (BindingHead), made
+    # where the field return of the DATA stands, as they are for a place of the DATA: none, none and 0 where the answer is not present
     BindingData:
         known :int
         count :size_t
@@ -556,6 +558,9 @@ layout:
         answer :int
         result_slot :@@
         result_head :@KernelLmx
+        result_kind :int
+        result_owner :@KernelLmx
+        result_levels :size_t
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. The NAME of a declaration group
     # carries the head of the TYPE its group is written with, the name of the Frame of the group (head), and, where it is given a value

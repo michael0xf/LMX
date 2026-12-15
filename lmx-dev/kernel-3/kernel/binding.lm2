@@ -188,7 +188,8 @@ Binding:
             walk\fields := (cast: (@BindingField) Memory\count_size\allocate(walk\field_room sizeof(BindingField)))
             walk\list_room := 16U
             walk\lists := (cast: (@BindingList) Memory\count_size\allocate(walk\list_room sizeof(BindingList)))
-            if: walk\layout = 0 || walk\levels = 0 || walk\frames = 0 || walk\contracts = 0 || walk\fields = 0 || walk\lists = 0
+            walk\head := (cast: (@BindingHead) Memory\count_size\allocate(1U sizeof(BindingHead)))
+            if: walk\layout = 0 || walk\levels = 0 || walk\frames = 0 || walk\contracts = 0 || walk\fields = 0 || walk\lists = 0 || walk\head = 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             # the receivers that read their arguments as they come, the one that takes a branch of the target, the modifier of the first
@@ -1751,11 +1752,15 @@ Binding:
             walk\declared_source := 0
             # a declaration carries the kind of the head of its TYPE: the one classification, made here, where the walk stands in the list that holds the place
             made\head_kind := Binding\kinds\none
+            made\head_owner := 0
+            made\head_levels := 0U
             if: noun = Binding\nouns\declaration
                 told :int Binding\walk_slot_to_int\classified(walk key)
                 if: told < 0
                     return: 0
                 made\head_kind := told
+                made\head_owner := walk\head\owner
+                made\head_levels := walk\head\levels
             made\data := 0
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
@@ -2516,12 +2521,24 @@ Binding:
             return: Binding\shape_to_int\kind(walk\shape)
         # the same, made in the scope walk\container holds (the list the place is a field of) and with the walk left as it was found: what the lookups of the shape wrote into
         # it is put back by the pair walk_to_ref_held keep, walk_held_to_int restore, so that a row being made, or a contract being scanned, asks it where it stands; -1 where memory
-        # is short
+        # is short. What the classification tells besides the kind is taken BEFORE the walk is put back, into walk\head: the levels of pointers over what the head names, and its owner, the
+        # record of a layout or the Structure of the program (lmx, whose record is that of the layout, among them), or the template a named signature describes (walk_slot_to_lmx
+        # template); none for an Array, a head that tells none and a system TYPE that is no record
         classified:
             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
             if: held = 0
                 return: -1
             made :int Binding\walk_slot_to_int\kinded(walk slot)
+            told :@BindingHead walk\head
+            told\kind := made
+            told\levels := 0U
+            told\owner := 0
+            if: made != Binding\kinds\none && made != Binding\kinds\array && made > 0
+                told\levels := walk\pointers
+                if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\model || walk\shape = Binding\shapes\link
+                    told\owner := walk\owner
+                if: walk\shape = Binding\shapes\signature
+                    told\owner := Binding\walk_slot_to_lmx\template(walk walk\alias)
             Binding\walk_held_to_int\restore(walk held)
             return: made
         # the kind that the row of the declaration bound at a slot tells (Binding kinds), as it was classified where the row was made; none where the slot was bound to anything else
@@ -2984,6 +3001,7 @@ Binding:
             Memory\address\free(walk\contracts)
             Memory\address\free(walk\fields)
             Memory\address\free(walk\lists)
+            Memory\address\free(walk\head)
             Memory\address\free(walk)
             return: 0
     ---
@@ -3507,6 +3525,8 @@ Binding:
             if: told < 0
                 return: 2
             formal\kind := told
+            formal\owner := walk\head\owner
+            formal\levels := walk\head\levels
             kind :int Printer\arena_place\field(arena place)
             # a record `x :int 5`: the TYPE its declaration writes (the target of the absence of a declaration without a value), and the record itself as the value where it writes one
             if: kind = Printer\field\record
@@ -3668,6 +3688,24 @@ Binding:
             if: result = 0
                 return: 0
             return: result\head
+        # the owner that the head of the TYPE of a declaration names, as its row says it (the record of a layout, the Structure of the program, the template of a named signature;
+        # BindingHead); 0 where the slot has no declaration row or the head names none
+        head_owner:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk key)
+            if: result = 0
+                return: 0
+            return: result\head_owner
+    ---
+    walk_slot_to_size_t:
+        walk :@BindingWalk
+        key :@@
+        return: size_t
+        # the levels of pointers written over what the head of the TYPE of a declaration names, as its row says it; 0 where the slot has no declaration row
+        head_levels:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk key)
+            if: result = 0
+                return: 0U
+            return: result\head_levels
     ---
     walk_registry:
         walk :@BindingWalk

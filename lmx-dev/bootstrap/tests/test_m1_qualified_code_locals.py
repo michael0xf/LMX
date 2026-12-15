@@ -94,9 +94,9 @@ class QualifiedCodeLocals(unittest.TestCase):
             self.assertEqual(body.count(f'invoke_complete_{backend.name(producer)}('), 1)
             self.assertNotIn('lm_name', body)
             self.assertNotIn('lookup', body)
-            for name in ('first', 'second'):
-                local = re.search(r'\b(local_l_' + name + r'_\w+)\b', body).group(1)
-                self.assertIn('&' + local, body)
+            self.assertIsNot(first, second)
+            self.assertIn(id(first), backend.addressed_code_locals)
+            self.assertIn(id(second), backend.addressed_code_locals)
             if capture:
                 result = backend.graph_result
                 method_id = result.statement_nodes[('p.lm2', 11, 5)]

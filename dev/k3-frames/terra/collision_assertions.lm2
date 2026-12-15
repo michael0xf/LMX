@@ -10,4 +10,7 @@ CollisionAssertions:
         third :int L1EmitFnCheck\run()
         if: third != 0
             return: third + 150
+        fourth :int FrameNameCheck\run()
+        if: fourth != 0
+            return: fourth + 230
         return: 0

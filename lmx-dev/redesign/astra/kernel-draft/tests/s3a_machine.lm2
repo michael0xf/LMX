@@ -3,12 +3,11 @@
 # with one or two declarations in run; the runner parses it the way the expression matches does
 # (Parser + Builder, no thread), binds it, asks the head of every declaration the way typing asks
 # it (the slot of the declaration in the run body names the head) and prints the lines the table
-# pins: the template name and the fields of the counters Structure (mode 0), the internal name of
-# the placed TYPE (mode 1), one type or different types for a pair (mode 2), the answer of
-# Arrays\arena_description_product_unknown\read on the marker axis (mode 3). A placed declaration
-# is a record item of the body, an unplaced one a frame; both are collected. The fields' words are
-# the names of the parts' first slots (one name one descriptor: the fields are the first
-# declaration's, so [](arr)int and [](n)int print the same fields line).
+# pins: for a head with a template (mode 0): its name, the head as it was written and printed as every head is; whether the template is the very head node of the declaration, not a copy of
+# it; how many words of its squares and groups Binding bound in the same walk; and whether its text, written as the head of a Frame, parsed, built, classified and printed again, is the same
+# text (the head is its own description: no counter name, no table of fields). The internal name of the placed TYPE (mode 1); for a pair (mode 2) one type or different types by the
+# descriptor (the address of a descriptor never proves a mismatch of recipes, nor does the same spelling prove one type) and, where both have a head, whether the two recipes are the same text;
+# the answer of Arrays\arena_description_product_unknown\read on the marker axis (mode 3). A placed declaration is a record item of the body, an unplaced one a frame; both are collected.
 S3aMachineCheck:
     return: int
     run:
@@ -100,6 +99,10 @@ S3aMachineCheck:
                 return: 10
             refusal\rule := 0
             bound :int Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+            # the words of the squares and groups of the head that the walk bound, counted before the walk is released
+            bound_rows :size_t 0U
+            if: bound = 0 && (mode = 0 || mode = 4 || mode = 5)
+                bound_rows := S3aMachineCheck\arena_context_code_to_size_t\words(arena context code)
             Binding\walk_to_int\release(context)
             Memory\address\free(refusal\path)
             Memory\address\free(refusal)
@@ -180,28 +183,22 @@ S3aMachineCheck:
                 at := BindingCheck\written_at_lmx\copy(written at named)
                 written[at] := '\n'
                 at := at + 1U
-                fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)
-                holder :@@ (cast: (@@) (fields\template)@)
-                counters :@KernelLmx 0
-                if: holder != 0
-                    counters := (cast: (@KernelLmx) holder@)
-                if: counters = 0
-                    return: 13
-                at := ExpressionCheck\written_used_text\add(written at "fields ")
-                at := Builder\text_number_used_to_size_t\write(written length(counters) at)
-                at := ExpressionCheck\written_used_text\add(written at ": ")
-                fslots :@@ (cast: (@@) counters\storage)
-                f :size_t 0U
-                while: f < length(counters)
-                    if: f != 0U
-                        at := ExpressionCheck\written_used_text\add(written at ", ")
-                    part :@KernelLmx (cast: (@KernelLmx) fslots[f])
-                    pslots :@@ (cast: (@@) part\storage)
-                    word :@KernelLmx Names\arena_slot\lookup(arena pslots)
-                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
-                        return: 14
-                    at := BindingCheck\written_at_lmx\copy(written at word)
-                    f := f + 1U
+                # the template is the head of the declaration itself, not a copy of it
+                if: template = head
+                    at := ExpressionCheck\written_used_text\add(written at "head same 1")
+                else:
+                    at := ExpressionCheck\written_used_text\add(written at "head same 0")
+                written[at] := '\n'
+                at := at + 1U
+                at := ExpressionCheck\written_used_text\add(written at "bound ")
+                at := Builder\text_number_used_to_size_t\write(written bound_rows at)
+                written[at] := '\n'
+                at := at + 1U
+                # the text of the head is a fixed point of print and read
+                if: S3aMachineCheck\text_to_int\reread(named) != 0
+                    at := ExpressionCheck\written_used_text\add(written at "reread 1")
+                else:
+                    at := ExpressionCheck\written_used_text\add(written at "reread 0")
                 written[at] := '\n'
                 at := at + 1U,
                 used@ := at
@@ -266,6 +263,20 @@ S3aMachineCheck:
                     at := ExpressionCheck\written_used_text\add(written at "different types")
                 written[at] := '\n'
                 at := at + 1U,
+                # the recipe of each, the text of its head where it has one: the same text is the same recipe, whatever the descriptors are
+                first_template :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena first_plain)
+                second_template :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena second_plain)
+                if: first_template != 0 && second_template != 0
+                    first_text :@KernelLmx Printer\arena_head\text(arena first_template)
+                    second_text :@KernelLmx Printer\arena_head\text(arena second_template)
+                    if: first_text = 0 || second_text = 0
+                        return: 29
+                    if: length(first_text) = length(second_text) && Memory\left_right_count\compare(first_text\storage second_text\storage length(first_text)) = 0
+                        at := ExpressionCheck\written_used_text\add(written at "same recipe 1")
+                    else:
+                        at := ExpressionCheck\written_used_text\add(written at "same recipe 0")
+                    written[at] := '\n'
+                    at := at + 1U
                 used@ := at
                 return: 0
             # mode 3: the marker axis
@@ -299,4 +310,77 @@ S3aMachineCheck:
             used@ := at
             Arena\arena\release(arena)
             return: 0
+    ---
+    arena_context_code_to_size_t:
+        arena :@KernelArena
+        context :@BindingWalk
+        code :@KernelLmx
+        return: size_t
+        # how many words of the squares and groups of the head of the first declaration of the code the walk bound (a word of an extent, a count or a rank, each with its row as a name),
+        # one for each slot that holds one: the rows are those of the walk before it is released
+        words:
+            body :@@ (cast: (@@) code\storage)
+            i :size_t 0U
+            while: i < length(code) && Printer\arena_place\field(arena body + i) != Printer\field\frame && Printer\arena_place\field(arena body + i) != Printer\field\record
+                i := i + 1U
+            if: i >= length(code)
+                return: 0U
+            head :@KernelLmx Names\arena_slot\lookup(arena body + i)
+            if: head = 0 || Printer\arena_name\composite(arena head) = 0
+                return: 0U
+            parts :@@ (cast: (@@) head\storage)
+            counted :size_t 0U
+            p :size_t 0U
+            while: p < length(head)
+                kind :int Printer\arena_place\field(arena parts + p)
+                if: kind = Printer\field\square || kind = Printer\field\group
+                    holder :@KernelLmx (cast: (@KernelLmx) parts[p])
+                    inside :@@ (cast: (@@) holder\storage)
+                    k :size_t 0U
+                    while: k < length(holder)
+                        row :@BindingResult Binding\walk_slot_to_ref_result\result(context inside + k)
+                        if: row != 0 && row\noun = Binding\nouns\name
+                            counted := counted + 1U
+                        k := k + 1U
+                p := p + 1U
+            return: counted
+    ---
+    text_to_int:
+        text :@KernelLmx
+        return: int
+        # whether the canonical text of a head is a fixed point of print and read: the text, written as the head of a Frame, parsed, built, classified as a template and printed again, is the
+        # same text. 1, or 0
+        reread:
+            if: text = 0
+                return: 0
+            count :size_t (length(text) + 4U)
+            source :@char (cast: (@char) Memory\count_size\allocate(count + 1U 1U))
+            if: source = 0
+                return: 0
+            Memory\destination_source_count\copy(source text\storage length(text))
+            source[length(text)] := ':'
+            source[length(text) + 1U] := ' '
+            source[length(text) + 2U] := 'v'
+            source[length(text) + 3U] := '\n'
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            fixed :int 0
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                document :@P0Document Parser\arena_source_count\parse(arena source count)
+                if: document != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0 && length(document\root) = 1U
+                    slots :@@ (cast: (@@) document\root\storage)
+                    if: Printer\arena_place\field(arena slots) = Printer\field\frame
+                        head :@KernelLmx Names\arena_slot\lookup(arena slots)
+                        status :int 0
+                        made :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
+                        again :@KernelLmx 0
+                        if: made != 0
+                            again := Printer\arena_head\text(arena Types\arena_type_to_ref_lmx\template_name(arena made))
+                        if: again != 0 && length(again) = length(text) && Memory\left_right_count\compare(again\storage text\storage length(text)) = 0
+                            fixed := 1
+                if: document != 0
+                    Parser\document\close(document)
+            if: arena != 0
+                Arena\arena\release(arena)
+            Memory\address\free(source)
+            return: fixed
 end: S3aMachineCheck

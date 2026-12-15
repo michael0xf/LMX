@@ -135,6 +135,13 @@ CallbackCheck:
             if: outer = 0
                 return: 6
             Thread\item\make_current(0)
+            # with the packets alive, neither arena can be released, and a collection keeps both packets
+            if: Ownership\arena\releasable(first) != Ownership\status\refused || Ownership\arena\releasable(second) != Ownership\status\refused
+                return: 11
+            if: Collection\arena_thread\collect(first outer_owner) != 0 || Collection\arena_thread\collect(second inner_owner) != 0
+                return: 12
+            if: Arena\arena_address\held_value(first, (cast: (@byte) outer)) = 0 || Arena\arena_address\held_value(second, (cast: (@byte) inner)) = 0
+                return: 13
             if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != 0
                 return: 7
             if: Callback\packet\release(outer) != 0 || Callback\packet\release(inner) != 0

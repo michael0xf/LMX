@@ -309,3 +309,50 @@ ExecutorCheck:
             Platform\code\exit(139)
         if: Executor\item_to_int\close(launch) != 0
             Platform\code\exit(140)
+        ---
+    # Link this entry with the Linux watchdog_join fixture to inject one join refusal.
+    watchdog:
+        return: int
+        run:
+            limit :size_t 10000U
+            launch :@KernelLmx Executor\chunk_size_turn_limit_close_limit\open(8192U 100000U limit)
+            if: launch = 0
+                return: 1
+            fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
+            token :@KernelLmx (cast: (@KernelLmx) (fields\root_token)@)
+            root :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+            parent :@KernelLmx (cast: (@KernelLmx) (fields\parent)@)
+            arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
+            before :size_t Clock\size_t\now()
+            if: Executor\item_to_int\close(launch) != 1
+                return: 2
+            if: (fields\state)@ != Executor\state\awaiting_watchdog || (fields\close_outcome)@ != 0
+                return: 3
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            if: token = 0 || (roots\opened)@ = 0 || (fields\root_token)@ != token || (roots\execution_roots)@ != token
+                return: 4
+            if: Thread\parent_child\contains(parent root) != 0 || Thread\item_to_size_t\count(root) != 0U
+                return: 5
+            watchdog :@KernelLmx (cast: (@KernelLmx) (fields\watchdog)@)
+            if: watchdog = 0 || watchdog\storage = 0
+                return: 6
+            watch :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) watchdog\storage)
+            if: (watch\armed)@ = 0 || (watch\thread)@ = 0 || (watch\callback)@ = 0 || Memory\flag\acquire(watch\signaled) != 1
+                return: 7
+            deadline :size_t (watch\deadline)@
+            if: deadline = 0U || deadline - before < limit || deadline - Clock\size_t\now() > limit
+                return: 8
+            live :@@ RuntimeRecords\arena_value_to_ref_ref\make(arena root)
+            extra :@KernelLmx ExecutionRoots\arena_value\retain(arena, (cast: (@byte) live))
+            if: live = 0 || extra = 0
+                return: 9
+            if: Executor\item_to_int\close(launch) != 1
+                return: 10
+            if: (fields\state)@ != Executor\state\awaiting_release || (fields\watchdog)@ != 0
+                return: 11
+            if: (roots\opened)@ = 0 || live != root || (roots\execution_roots)@ != extra
+                return: 12
+            if: ExecutionRoots\arena_token\release(arena extra) != 0 || Executor\item_to_int\close(launch) != 0
+                return: 13
+            return: 0
+        ---

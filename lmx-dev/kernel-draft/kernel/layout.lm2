@@ -525,12 +525,14 @@ layout:
     # a place of the DATA of a method as the contract of the DATA tells it: its number among the places, in the order of their declaration, its slot, the name it
     # declares, the head of its TYPE as written (the head of the group of a NAME, of a one-cell declaration or of a Frame; 0 for a record), the TYPE of a record (its
     # description, the wrapper of the absence taken off; 0 for the others) and the slot of the first field of the value it is given (the record itself where it
-    # writes one; 0 where it is given none)
+    # writes one; 0 where it is given none); and the kind of that head (Binding kinds): the record of a layout, a model, a signature, an Array or a system TYPE, classified in the
+    # scope of the DATA that declares the place, by the one reading of the shapes, which a consumer takes as it is where it spells the place (none for a head that tells none)
     BindingFormal:
         index :size_t
         slot :@@
         name :@KernelLmx
         head :@KernelLmx
+        kind :int
         type :@KernelLmx
         source :@@
     # the contract of the DATA of a method: whether its places were told (known 0 where a scan failed or an os receiver with no target tells nothing), the places, and the
@@ -560,6 +562,9 @@ layout:
         container :@KernelLmx
         head :@KernelLmx
         source :@@
+        # what the head of the TYPE a declaration declares is (Binding kinds), classified where the row was made, in the scope of the list that holds the place, by the one reading of
+        # the shapes: every declaration row carries it (a record, a one-cell declaration, the NAME of a group and the Frame of the group alike), none for any other row
+        head_kind :int
         # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
         data :@BindingData
     # a receiver the language reads by its word, and how (Binding receivers)
@@ -681,6 +686,9 @@ layout:
         opens :size_t
         type :@KernelLmx, owner :@KernelLmx
         levels :size_t
+        # what the head of the TYPE of the variable the node names is, as Binding kinds numbers it, where the TYPE was taken from the declaration (record or model where an owner holds
+        # it, signature, array, typed); 0 where the node names no variable or its TYPE was derived from another (a pointer taken, an element, a target)
+        kind :int
         sort :int, done :int
     # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions;
     # a question mark waits open for its colon, which no operation reduces, and holds the number of the operands that stood before it

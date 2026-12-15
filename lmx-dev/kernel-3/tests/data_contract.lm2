@@ -3,6 +3,8 @@ include: "<stddef.h>"
 # The contract of the DATA of a method (Binding walk_to_ref_data own, walk_result_to_ref_data target): the places of the DATA with their index, NAME, TYPE head, TYPE of
 # a record and value, and the answer about the result in three states (present with its TYPE, absent, unknown), for the owner the walk binds and for the target of a call.
 # Each case is a source whose group probe has its method run bound; the facts are read from the walk before it is released.
+# The kind of the head of each place (Binding kinds: record of a layout, model, signature, Array, system TYPE) is told by the contract for the places of a DATA, by the row of each
+# declaration for the locals of the CODE, and kept by Typing in the node of the variable: one of each kind, and a formal of a target whose TYPE only the target sees.
 DataContractCheck:
     return: int
     run:
@@ -21,6 +23,15 @@ DataContractCheck:
         # the target of a call: its places and its result are told on the row of the call
         if: DataContractCheck\source_count_which_to_int\check("callee:\n    int: x\n    return: int\n    go:\n        return: x\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 6) != 0
             return: 5
+        # the kind of each place of a DATA, one of each: a system TYPE, the record of a layout, a model, a signature, a language Array
+        if: DataContractCheck\source_count_which_to_int\check("layout:\n    Rec:\n        int: a\nPair:\n    int: a\n    int: b\n    return: int\nS :: @Pair\nprobe:\n    int: t\n    @Rec: r\n    @Pair: m\n    @S: s\n    [3]int: arr\n    return: int\n    run:\n        return: 1\n" 0U 7) != 0
+            return: 6
+        # the same for the locals of the CODE: a record, a declaration of one cell, and a group of each other kind
+        if: DataContractCheck\source_count_which_to_int\check("layout:\n    Rec:\n        int: a\nPair:\n    int: a\n    int: b\n    return: int\nS :: @Pair\nprobe:\n    return: int\n    run:\n        lt :int 5\n        lq :int lt + 1\n        @Rec: lr\n        @Pair: lm\n        @S: ls\n        [3]int: la\n        return: lt\n" 0U 8) != 0
+            return: 7
+        # a formal of a target whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
+        if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    @Inner: x\n    return: int\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 9) != 0
+            return: 8
         Platform\text\line("kernel data_contract: PASS")
         return: 0
     ---
@@ -92,6 +103,12 @@ DataContractCheck:
         facts:
             if: which = 6
                 return: DataContractCheck\arena_context_to_int\callee(arena context)
+            if: which = 7
+                return: DataContractCheck\arena_context_to_int\formals(arena context)
+            if: which = 8
+                return: DataContractCheck\arena_context_to_int\locals(arena context)
+            if: which = 9
+                return: DataContractCheck\arena_context_to_int\scope(arena context)
             own :@BindingData Binding\walk_to_ref_data\own(context)
             if: own = 0
                 return: 10
@@ -157,3 +174,119 @@ DataContractCheck:
             if: DataContractCheck\arena_name_text_to_int\spelled(arena x\name "x") = 0 || DataContractCheck\arena_name_text_to_int\spelled(arena x\head "int") = 0 || x\source != 0
                 return: 13
             return: 0
+        # the places of the DATA, in the order of their declaration, one of each kind: a system TYPE, the record of a layout, a model, a signature, an Array
+        formals:
+            if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 0U Binding\kinds\typed) != 0
+                return: 10
+            if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 1U Binding\kinds\record) != 0
+                return: 20
+            if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 2U Binding\kinds\model) != 0
+                return: 30
+            if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 3U Binding\kinds\signature) != 0
+                return: 40
+            if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 4U Binding\kinds\array) != 0
+                return: 50
+            return: 0
+        # the locals of the CODE by the row of their declaration: a record (lt), a declaration of one cell (lq), a group of each other kind
+        locals:
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "lt" Binding\kinds\typed) != 0
+                return: 10
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "lq" Binding\kinds\typed) != 0
+                return: 20
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "lr" Binding\kinds\record) != 0
+                return: 30
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "lm" Binding\kinds\model) != 0
+                return: 40
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "ls" Binding\kinds\signature) != 0
+                return: 50
+            if: DataContractCheck\arena_context_name_wanted_to_int\local(arena context "la" Binding\kinds\array) != 0
+                return: 60
+            return: 0
+        # the formal of the target of the call, whose TYPE is a Structure of the target alone: a model, told by the contract made with the container of the target
+        scope:
+            i :size_t 0U
+            row :@BindingResult 0
+            while: i < context\result_count
+                if: context\results[i]\kind = Binding\denotes\method
+                    row := context\results + i
+                i := i + 1U
+            if: row = 0
+                return: 10
+            data :@BindingData Binding\walk_result_to_ref_data\target(context row)
+            if: data = 0 || data\known != 1 || data\count != 1U
+                return: 11
+            x :@BindingFormal data\formals
+            if: DataContractCheck\arena_name_text_to_int\spelled(arena x\name "x") = 0
+                return: 12
+            if: x\kind != Binding\kinds\model
+                return: 13
+            return: 0
+    ---
+    arena_context_slot_to_int:
+        arena :@KernelArena
+        context :@BindingWalk
+        slot :@@
+        return: int
+        # the kind that Typing keeps in the node of the variable declared at a slot (Typing declared, which takes the declaration in the container its row says); -1 where the walk
+        # has no row for the slot or the typing refused
+        node:
+            row :@BindingResult Binding\walk_slot_to_ref_result\result(context slot)
+            if: row = 0
+                return: -1
+            grouping :@ExpressionWalk Expression\binding_to_ref_walk\make(context)
+            if: grouping = 0
+                return: -1
+            made :@ExpressionNode (cast: (@ExpressionNode) Memory\count_size\allocate(1U sizeof(ExpressionNode)))
+            if: made = 0
+                Expression\walk_to_int\release(grouping)
+                return: -1
+            if: Typing\walk_made_slot_container_to_int\declared(grouping made row\target row\container) < 0
+                Memory\address\free(made)
+                Expression\walk_to_int\release(grouping)
+                return: -1
+            told :int made\kind
+            Memory\address\free(made)
+            Expression\walk_to_int\release(grouping)
+            return: told
+    ---
+    arena_context_index_wanted_to_int:
+        arena :@KernelArena
+        context :@BindingWalk
+        index :size_t
+        wanted :int
+        return: int
+        # the place number index of the DATA the walk binds: its kind by the contract, by the row of its declaration (the one classification) and by the node of the typing; 0 where
+        # all three are the wanted one
+        formal:
+            own :@BindingData Binding\walk_to_ref_data\own(context)
+            if: own = 0 || index >= own\count
+                return: 1
+            place :@BindingFormal (own\formals + index)
+            if: place\kind != wanted
+                return: 2
+            if: Binding\walk_slot_to_int\head_kind(context place\slot) != wanted
+                return: 3
+            if: DataContractCheck\arena_context_slot_to_int\node(arena context place\slot) != wanted
+                return: 4
+            return: 0
+    ---
+    arena_context_name_wanted_to_int:
+        arena :@KernelArena
+        context :@BindingWalk
+        name :@char
+        wanted :int
+        return: int
+        # the declaration of the variable of that name: the kind its row tells and the kind in the node of the typing; 0 where both are the wanted one, 1 where there is no
+        # such declaration
+        local:
+            i :size_t 0U
+            while: i < context\result_count
+                row :@BindingResult (context\results + i)
+                if: row\noun = Binding\nouns\declaration && DataContractCheck\arena_name_text_to_int\spelled(arena Names\arena_slot\lookup(arena row\target) name) != 0
+                    if: row\head_kind != wanted
+                        return: 2
+                    if: DataContractCheck\arena_context_slot_to_int\node(arena context row\target) != wanted
+                        return: 3
+                    return: 0
+                i := i + 1U
+            return: 1

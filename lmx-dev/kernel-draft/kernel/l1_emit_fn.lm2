@@ -3,7 +3,7 @@
 # parameters, and the return: declaration is the result), its name, and its body (L1EmitStmt block_text, indented 4). A method
 # that is not exported is named by the path rule of section 7n, l_ + readable + _ + the FNV-1a 64-bit hash of the full path in
 # 16 lowercase hexadecimal digits, and takes the static prefix. An exported method keeps its written name and takes no prefix.
-# The names given in one unit are kept in its record, and two different paths with one name are refused. No header cell or G cell
+# The unit refuses one C name for different paths and a second definition of the same path. No header cell or G cell
 # is read. The names and the stack of a unit live in a record that unit_text creates at its start and releases at its end; the writers take it as a formal.
 L1EmitFn:
     arena :@KernelArena
@@ -38,7 +38,7 @@ L1EmitFn:
     rule:
         return: @char
         c_name_collision:
-            return: "two different paths give one C name (P2-C-BODIES section 7n)"
+            return: "one C name for two paths, or a second definition of one path (P2-C-BODIES section 7n)"
         ---
         unit_group:
             return: "a unit holds a group with no name, or a group whose value is no Structure"
@@ -62,6 +62,51 @@ L1EmitFn:
                 refused_node@ := named
             failed := 1
             return: 1
+    ---
+    # The diagnostic belongs to the arena, so its C text remains valid after the
+    # unit's temporary name table is released. Both paths are shown even when
+    # the second definition has the same path as the first.
+    collision:
+        @char: name first second
+        size_t: name_size first_size second_size
+        node :@KernelLmx
+        buffer :@char
+        at :size_t
+        return: int
+        piece:
+            text :@char
+            size :size_t
+            copy:
+                Memory\destination_source_count\copy(buffer + at text size)
+                at := at + size
+        ---
+        report:
+            if: refused_rule = 0
+                return: refusal\refuse(rule\c_name_collision(), node)
+            @char: lead := "duplicate C name '", middle := "' for paths '", between := "' and '", tail := "' (P2-C-BODIES section 7n)"
+            size_t:
+                lead_size := Memory\text\measure(lead)
+                middle_size := Memory\text\measure(middle)
+                between_size := Memory\text\measure(between)
+                tail_size := Memory\text\measure(tail)
+                fixed := lead_size + middle_size + between_size + tail_size + 1U
+                total := name_size + first_size + second_size + fixed
+            # Unsigned wrap cannot leave enough room for every component in order.
+            if: total < name_size || total - name_size < first_size || total - name_size - first_size < second_size || total - name_size - first_size - second_size < fixed
+                return: refusal\refuse(rule\memory(), node)
+            buffer := (cast: (@char) Arena\arena_count_alignment\allocate(arena total 1U))
+            if: buffer = 0
+                return: refusal\refuse(rule\memory(), node)
+            at := 0U
+            piece\copy(lead lead_size)
+            piece\copy(name name_size)
+            piece\copy(middle middle_size)
+            piece\copy(first first_size)
+            piece\copy(between between_size)
+            piece\copy(second second_size)
+            piece\copy(tail tail_size)
+            buffer[at] := 0
+            return: refusal\refuse(buffer, node)
     ---
     buffer_start:
         return: @char
@@ -124,17 +169,18 @@ L1EmitFn:
                 k := k + 1U
             return: 1
     ---
-    # a C name given for a path in this unit: the same name for the same path is kept, and the same name for another path is
-    # refused (c_name_collision); otherwise the name and the path are kept as copies until the unit's names are cleared
+    # One C name for one path; a prototype may recur, but a path has only one definition per unit.
     remember:
         unit :@L1FnUnitFields
         name :@char
         name_size :size_t
         path :@char
         path_size :size_t
+        definition :int
+        node :@KernelLmx
         return: int
         check:
-            return: record\add\run(unit name name_size path path_size)
+            return: record\add\run(unit name name_size path path_size definition node)
         ---
     ---
     # one CODE method as one C function (section 7n): data is its DATA parent, code its own Structure, and name the name it is
@@ -348,6 +394,19 @@ L1EmitFn:
                         refusal\refuse(rule\unit_member(), fnode)
                         record\release\run(unit)
                         return: 0
+                    export_path :@char L1Path\of(arena := arena, unit_body := unit_body, structure := fnode, refused_rule := refused_rule, refused_node := refused_node)
+                    if: export_path = 0
+                        record\release\run(unit)
+                        return: 0
+                    export_count :size_t Memory\text\measure(export_path)
+                    export_name :@char (cast: (@char) text_name\storage)
+                    if: remember\check(unit := unit, name := export_name, name_size := length(text_name), path := export_path, path_size := export_count, definition := (cast: (int) (prototypes = 0)), node := text_name) != 0
+                        Memory\address\free(export_path)
+                        record\release\run(unit)
+                        Memory\address\free(out)
+                        out := 0
+                        return: 0
+                    Memory\address\free(export_path)
                 else:
                     path :@char L1Path\of(arena := arena, unit_body := unit_body, structure := fnode, refused_rule := refused_rule, refused_node := refused_node)
                     if: path = 0
@@ -365,10 +424,13 @@ L1EmitFn:
                         record\release\run(unit)
                         return: 0
                     c_size :size_t Memory\text\measure(c_text)
-                    if: remember\check(unit := unit, name := c_text, name_size := c_size, path := path, path_size := path_size) != 0
+                    named_node :@KernelLmx in_parent\name(fnode)
+                    if: remember\check(unit := unit, name := c_text, name_size := c_size, path := path, path_size := path_size, definition := (cast: (int) (prototypes = 0)), node := named_node) != 0
                         Memory\address\free(path)
                         Memory\address\free(c_text)
                         record\release\run(unit)
+                        Memory\address\free(out)
+                        out := 0
                         return: 0
                     interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text c_size)
                     Memory\address\free(c_text)
@@ -477,6 +539,8 @@ L1EmitFn:
             name_size :size_t
             path :@char
             path_size :size_t
+            definition :int
+            node :@KernelLmx
             return: int
             run:
                 k :size_t 0U
@@ -484,8 +548,12 @@ L1EmitFn:
                     row :@L1FnName (unit\names + k)
                     if: row\name_size = name_size && bytes_equal\same(row\name name name_size) != 0
                         if: row\path_size = path_size && bytes_equal\same(row\path path path_size) != 0
+                            if: definition != 0 && row\defined != 0
+                                return: collision\report(name := name, first := row\path, second := path, name_size := name_size, first_size := row\path_size, second_size := path_size, node := node)
+                            if: definition != 0
+                                row\defined := 1
                             return: 0
-                        return: refusal\refuse(rule\c_name_collision(), 0)
+                        return: collision\report(name := name, first := row\path, second := path, name_size := name_size, first_size := row\path_size, second_size := path_size, node := node)
                     k := k + 1U
                 if: unit\name_count = unit\name_capacity
                     wider :size_t (2U * unit\name_capacity + 16U)
@@ -502,6 +570,10 @@ L1EmitFn:
                     kept_name := (cast: (@char) Memory\count_size\allocate(name_size + 1U 1U))
                     kept_path := (cast: (@char) Memory\count_size\allocate(path_size + 1U 1U))
                 if: kept_name = 0 || kept_path = 0
+                    if: kept_name != 0
+                        Memory\address\free(kept_name)
+                    if: kept_path != 0
+                        Memory\address\free(kept_path)
                     return: refusal\refuse(rule\memory(), 0)
                 Memory\destination_source_count\copy(kept_name name name_size)
                 Memory\destination_source_count\copy(kept_path path path_size)
@@ -512,6 +584,7 @@ L1EmitFn:
                 fresh\name_size := name_size
                 fresh\path := kept_path
                 fresh\path_size := path_size
+                fresh\defined := definition
                 unit\name_count := unit\name_count + 1U
                 return: 0
             ---

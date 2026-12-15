@@ -456,6 +456,7 @@ layout:
         name_size :size_t
         path :@char
         path_size :size_t
+        defined :int
     # the names given in one unit of the function emission and the stack of its walk (L1EmitFn, section 7n, group record): unit_text
     # creates the record at its start and releases it at its end, and passes it to the writers as a formal
     L1FnUnitFields:

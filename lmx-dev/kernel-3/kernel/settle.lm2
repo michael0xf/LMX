@@ -52,6 +52,12 @@ Settle:
                             return: child_outcome
                         Memory\flag_value\store(child_fields\handoff_ready 1)
                     else:
+                        # the child's own limit bounds this wait, read on every pass of the loop: a lane that has not ended once its limit has
+                        # passed since its stop refuses the level stage with overdue; the close's absolute deadline is not part of this test
+                        child_schedule :@KernelLmx (cast: (@KernelLmx) (child_fields\slot)@)
+                        child_slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(child_schedule)
+                        if: child_slot != 0 && (child_fields\stopped)@ != 0U && (child_slot\limit)@ != 0U && Clock\stamp_now\read((child_fields\stopped)@ Clock\ulong\now()) >= (child_slot\limit)@
+                            return: status\overdue
                         live := 1
                     index += 1U
                 manager :@KernelLmx Thread\item_to_ref_lmx\manager(subject)

@@ -6,7 +6,7 @@ Executor:
         closing :int 3
         awaiting_watchdog :int 4
         awaiting_release :int 5
-        stopped :int 6
+        refused_armed :int 7
     status:
         ok :int 0
         invalid :int 1
@@ -270,9 +270,9 @@ Executor:
                     Memory\flag_value\store(thread_fields\running 0)
                     (fields\stops)@ := (fields\stops)@ + 1
                     (fields\progress)@ := (fields\progress)@ + bit\stop
-                # the per-child pass is resumable (R8). Its wait for R0's children runs in one_level (settle.lm2), which loops until each
-                # child's lane has ended: that wait has no limit of its own (open defect: one_level has no slot.limit gate yet). The
-                # absolute deadline, stored at the first arm and never re-armed, is its only bound: the watchdog aborts when it passes
+                # the per-child pass is resumable (R8). Its wait for R0's children runs in one_level (settle.lm2): each child's lane must end,
+                # and a child whose own limit has passed since its stop refuses this stage with overdue. The absolute deadline, stored at the
+                # first arm and never re-armed, bounds the whole close (the watchdog aborts when it passes), not this wait alone
                 if: ((fields\progress)@ & bit\levels) = 0
                     if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
                         return: 1
@@ -298,7 +298,8 @@ Executor:
             if: fields = 0
                 return: 1
             stage :int (fields\state)@
-            if: stage != state\opened && stage != state\awaiting_watchdog && stage != state\stopped && stage != state\awaiting_release
+            # opened is the first attempt; refused_armed is a retry after a stage refused with the watchdog armed (its arm is kept)
+            if: stage != state\opened && stage != state\refused_armed && stage != state\awaiting_watchdog && stage != state\awaiting_release
                 return: 1
             @KernelArena:
                 arena := (cast: (@KernelArena) (fields\arena)@)
@@ -310,7 +311,7 @@ Executor:
                 # the preflight runs before the arm: a refusal here arms nothing and changes nothing
                 if: Executor\item_to_int\preflight(item) != 0
                     return: 1
-                # the deadline is absolute: it is set once, at the first arm, and every retry arms with the same one
+                # the deadline is absolute: it is set once, at the first arm, and every attempt after it runs under the same one
                 if: (fields\deadline)@ = 0U
                     (fields\deadline)@ := Clock\size_t\now() + (cast: (size_t) (fields\close_limit)@)
                     if: (fields\deadline)@ = 0U
@@ -319,30 +320,22 @@ Executor:
                 if: watchdog = 0
                     return: 1
                 (fields\watchdog)@ := watchdog
+            # the stages run with the watchdog armed, on the first attempt and on every retry. A stage that refuses keeps the arm: the
+            # watchdog fires at the absolute deadline if no later attempt completes the stages (the exit of a close that never ends)
+            if: stage = state\opened || stage = state\refused_armed
                 (fields\state)@ := state\closing
-                (fields\close_outcome)@ := item_deadline\stages(item (fields\deadline)@)
+                outcome :int item_deadline\stages(item (fields\deadline)@)
+                (fields\close_outcome)@ := outcome
+                if: outcome != 0
+                    (fields\state)@ := state\refused_armed
+                    return: outcome
                 (fields\state)@ := state\awaiting_watchdog
-                ---
+            # the watchdog is disarmed only once the stages have completed
             if: (fields\state)@ = state\awaiting_watchdog
                 # a refused join keeps the same watchdog, deadline and arenas for the retry; no stage runs again
                 if: ProcessDeadline\item\disarm((cast: (@KernelLmx) (fields\watchdog)@)) != 0
                     return: 1
                 (fields\watchdog)@ := 0
-                if: (fields\close_outcome)@ != 0
-                    # a refusal after the stop keeps the stopped state: no step runs, and the retry skips the completed stages
-                    if: ((fields\progress)@ & bit\stop) != 0
-                        (fields\state)@ := state\stopped
-                    else:
-                        (fields\state)@ := state\opened
-                    return: 1
-                (fields\state)@ := state\awaiting_release
-                ---
-            if: (fields\state)@ = state\stopped
-                # the watchdog has joined and no watchdog is armed for the remaining stages. Their waits for R0's children run in
-                # parent_parent_arena_child_now (settle.lm2): an overdue child whose thread has not run its packet is refused, and a child
-                # is joined only once its thread has run it. The levels stage (one_level) has no such refusal yet
-                if: item_deadline\stages(item (fields\deadline)@) != 0
-                    return: 1
                 (fields\state)@ := state\awaiting_release
                 ---
             # A caller can retain an arena value between close attempts, even after the watchdog has joined.

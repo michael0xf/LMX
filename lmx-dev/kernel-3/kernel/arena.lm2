@@ -157,14 +157,19 @@ Arena:
     ---
     arena:
         arena :@KernelArena
+        return: int
         release:
             if: arena = 0
-                return
-            # the count goes back to the Thread that created the arena, whoever is current now
+                return: 0
+            # the sync packet of the arena must have run before anything moves: a refusal here changes nothing and the arena stays alive
+            if: attached_ready() = 0
+                return: 1
+            # the count goes back to the Thread that created the arena, whoever is current now (the preflight above holds, so the next call succeeds)
             if: arena\creator != 0
                 Thread\count\adjust\run(arena\creator, -1)
                 arena\creator := 0
-            release_attached()
+            if: release_attached() != 0
+                return: 1
             @KernelChunk: chunk sealed
             chunk := Memory\cell\acquire(@(arena\first))
             sealed := Memory\cell\acquire(@(arena\eternal_first))
@@ -178,11 +183,22 @@ Arena:
             Arena\chunk\release(chunk)
             Arena\chunk\release(sealed)
             Memory\address\free(arena)
+            return: 0
+        attached_ready:
+            # 1 when the sync packet of the arena can be released now: no packet, or its OS thread has run it (Platform callback_release done)
+            if: arena\context = 0
+                return: 1
+            return: Platform\callback_release\done(arena\context\packet)
         release_attached:
+            # refused before any change while the sync packet has not run: the index, the context and the scratch stay as they are
+            if: attached_ready() = 0
+                return: 1
             # the page index, the activation context of the arena's Thread and the scratch of its collections go with it
             unindex()
             if: arena\context != 0
-                Platform\callback_release\release(arena\context\packet)
+                # the preflight above holds, so the release does not refuse; a refusal would keep the context (the status is returned)
+                if: Platform\callback_release\release(arena\context\packet) != 0
+                    return: 1
                 Memory\address\free(arena\context)
                 arena\context := 0
             if: arena\scratch != 0
@@ -192,20 +208,24 @@ Arena:
                 Arena\chunk\release(arena\scratch\eternal_first)
                 Memory\address\free(arena\scratch)
                 arena\scratch := 0
+            return: 0
         ---
         unindex:
             Arena\pages\release(arena\pages)
             arena\pages := 0
+            return: 0
         reindex:
             # chunks came or went: the index, if one was made, names the chunks of the chains again
             if: arena\pages != 0
                 Arena\arena_to_ref_KernelPages\index(arena)
             ---
+            return: 0
         mark:
             # the state a rewind returns this arena to
             arena\mark := arena\last
             arena\mark_used := arena\last\used
             arena\mark_owned := arena\last\owned
+            return: 0
         rewind:
             # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
             # uses, whose root tables did not change since the mark: the scratch of a collection
@@ -218,6 +238,7 @@ Arena:
                 chunk := chunk\next
                 chunk\used := 0U
                 chunk\owned := 0U
+            return: 0
     ---
     chunk:
         chunk :@KernelChunk

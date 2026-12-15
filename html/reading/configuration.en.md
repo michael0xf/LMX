@@ -308,9 +308,9 @@ INI organises named settings into sections while remaining directly editable as 
 
 After parsing, validate ranges, required fields and combinations of settings. “10” might mean seconds, attempts or megabytes. Handle unknown names explicitly, or a typo may silently leave a default in place. An error should identify the file, field and expected meaning, rather than merely announce that the format is invalid.
 
-![Later layers refine earlier ones](images/configuration-2.en.svg)
+![Parsing does not check a setting's rule](images/configuration-3.en.svg)
 
-This is one possible precedence order; each program must document the order it actually uses.
+This example's contract requires at least one attempt. The field and number can parse successfully while 0 fails the range check; the error should identify that field and the expected constraint.
 
 <a id="reading-quote-2"></a>
 
@@ -324,6 +324,10 @@ The format trades structural ambition for straightforward reading and parsing of
 ## Several layers of choice
 
 A common arrangement combines built-in defaults, a shared file, a user file and launch options. Make their precedence visible. Live reload replaces a running program’s settings without restarting it. Validate the complete new set before applying it coherently. Otherwise different parts of the program can use different generations of settings. Secret storage also needs its own decision, regardless of how convenient the format is.
+
+![Later layers refine earlier ones](images/configuration-2.en.svg)
+
+This is one possible precedence order; each program must document the order it actually uses.
 
 <a id="reading-navigation-bottom"></a>
 

@@ -377,6 +377,10 @@ QoS (quality of service) задаёт уровень гарантий доста
 
 Датчик может получать значения через [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), а затем публиковать их через MQTT; у этих участков разные задачи и ограничения.
 
+![Last will хранится до неожиданного разрыва](images/mqtt-3.ru.svg)
+
+Client заранее передаёт Broker сообщение Last will. После неожиданного разрыва, удовлетворяющего правилам протокола, Broker публикует сохранённое сообщение подписчикам; исчезнувший client не отправляет его в момент отказа.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-mqtt) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-mqtt)

@@ -1792,6 +1792,10 @@ Serialization переводит значения и структуру в по�
 
 Получателю нужны границы сообщения и ограничения размеров ещё до выделения больших buffers. Изменяя запись, нельзя бездумно переиспользовать прежний идентификатор поля для другого смысла. Отдельно решают допустимую вложенность, обязательность полей и реакцию на усечённый вход. Эти правила превращают последовательность bytes в надёжный обмен между независимо обновляемыми программами.
 
+![Объявленная длина ещё не полученные данные](images/binary-messages-3.ru.svg)
+
+Заголовок обещает шесть bytes payload, но input закончился после четырёх. Две пустые позиции показывают усечение: запись нельзя считать полной только потому, что её длину уже удалось прочитать.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-binary-messages) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-binary-messages)

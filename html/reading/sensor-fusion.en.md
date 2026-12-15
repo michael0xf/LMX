@@ -285,6 +285,10 @@ Missing observations, outliers and changing arrival rates need explicit handling
 
 An estimated state can feed a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), making estimation error and delay relevant to the response.
 
+![Prediction can continue while uncertainty changes](images/sensor-fusion-3.en.svg)
+
+After three measurements, the line continues under the model. Uncertainty widens without new observations in this illustrative example; a smooth prediction alone does not establish accuracy, and its spread depends on model and error assumptions.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-sensor-fusion) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-sensor-fusion)

@@ -189,6 +189,10 @@ A datum ties a coordinate system to Earth through a reference model of its shape
 
 [Geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) carries coordinates with CRS information, without which map layers may not align.
 
+![More digits do not establish a more accurate position](images/geodesy-3.en.svg)
+
+The numbers on the right contain many digits, while the circle schematically represents measurement uncertainty. Coordinate formatting does not shrink that region by itself; quality indicators and coordinate-system information must accompany the values.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-geodesy) · [How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-connection-geodesy)

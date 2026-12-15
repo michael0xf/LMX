@@ -364,6 +364,10 @@ Buffer — участок памяти с очередной порцией samp
 
 Перед изменением sample rate нужен подходящий [filter](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content), иначе нежелательные частоты могут превратиться в искажение.
 
+![Большая очередь добавляет время ожидания](images/digital-audio-3.ru.svg)
+
+Все нарисованные blocks имеют одинаковую длительность, а новый звук стоит в хвосте очереди. В нижнем примере перед ним больше готовых данных: запас для scheduling вырос вместе с задержкой до воспроизведения.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)

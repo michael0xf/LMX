@@ -282,9 +282,9 @@ SSH provides a protected channel for remote services, including interactive acce
 
 After establishing a protected connection, authentication verifies the user’s identity and authorisation checks permission for particular actions. Permission to connect does not necessarily grant access to every file or command. SSH can carry several channels, separate logical communication streams, over one connection. Cancelling one action and closing the entire transport therefore need not be the same operation.
 
-![SFTP adds file operations](images/ssh-files-2.en.svg)
+![One transport can carry several channels](images/ssh-files-3.en.svg)
 
-The final file’s correctness requires transfer and completion rules above the protected transport.
+Two logical channels share one SSH connection. In this example Channel A has closed while Channel B continues: ending one action need not close the entire transport.
 
 <a id="reading-quote-2"></a>
 
@@ -298,6 +298,10 @@ Replacing plaintext authentication motivates protected transport, while identity
 ## File transfer has its own contract
 
 SFTP defines remote file operations over SSH. It is a distinct protocol, not merely FTP inside encryption. Transfers still involve partial writes, permissions, temporary files and completion rules. A protected channel provides confidentiality and integrity within its protocol, but does not turn a truncated file into a complete one or resolve competing writers automatically.
+
+![SFTP adds file operations](images/ssh-files-2.en.svg)
+
+The final file’s correctness requires transfer and completion rules above the protected transport.
 
 <a id="reading-navigation-bottom"></a>
 

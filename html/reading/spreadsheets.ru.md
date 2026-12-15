@@ -63,6 +63,10 @@ Worksheets, стили, рисунки и связи между частями �
 
 Когда важны выборки и согласованные изменения многих строк, полезно сравнить worksheet с [SQL table](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content).
 
+![Workbook хранит больше, чем значения клеток](images/spreadsheets-3.ru.svg)
+
+Большая рамка объединяет части workbook и связи между ними. CSV в правой рамке передаёт гораздо более простую таблицу значений; при обмене нужно заранее решить, какие формулы, оформление и связанные части следует сохранить.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-connection-spreadsheets) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-spreadsheets)

@@ -399,6 +399,10 @@ Transaction связывает несколько действий; точные
 
 Prepared statement отделяет структуру запроса от передаваемых значений. Это позволяет корректно передавать данные без склеивания текста запроса. WAL (write-ahead logging) записывает изменения в журнал до того, как обновлённые страницы попадут в основные файлы базы. Журнал помогает согласованно восстановить работу после сбоя; конкретные гарантии зависят от настроек. SQLite и PostgreSQL также по-разному встраиваются в программу. Выбор API нужно читать вместе с правилами соединения, transaction и backup.
 
+![Query structure и значение приходят раздельно](images/sql-3.ru.svg)
+
+Слева задана структура условия с условным placeholder ?, справа — отдельное значение с апострофом. Prepared statement связывает их через параметры: знаки внутри значения остаются данными, а не способом достроить query text.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-sql) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-sql) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-sql)

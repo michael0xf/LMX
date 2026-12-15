@@ -1796,6 +1796,10 @@ Portable wire formats must define representation instead of inheriting the sende
 
 The receiver needs message boundaries and size limits before allocating large buffers. Evolving a record should not casually reuse an old field identifier for a new meaning. Nesting limits, field presence and truncated input require rules of their own. These decisions turn a byte sequence into a dependable exchange between programs updated independently.
 
+![A declared length is not received data](images/binary-messages-3.en.svg)
+
+The header declares six payload bytes, but input ended after four. Two empty positions expose truncation: reading the declared length alone does not make the record complete.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-binary-messages) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-binary-messages)

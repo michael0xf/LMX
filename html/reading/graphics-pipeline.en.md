@@ -1986,6 +1986,10 @@ The application prepares data and commands while graphics hardware performs many
 
 [Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) explain the values used to store rendering's final result.
 
+![Preparation can overlap graphics work](images/graphics-pipeline-3.en.svg)
+
+The illustrative timelines overlap: the application prepares B while graphics hardware uses A. Diagonal arrows mark each draw's dependency on ready data; the drawing does not specify durations or promise a particular amount of parallelism.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-graphics-pipeline) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-graphics-pipeline) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-graphics-pipeline)

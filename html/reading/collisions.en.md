@@ -199,6 +199,10 @@ A broad phase earns its speed by cheaply excluding pairs that cannot need a deta
 
 Testing only the current frame can miss an object that crosses a thin wall between updates. Continuous methods consider motion over an interval. After detection, a separate response determines stopping, sliding or bouncing. Consistent units, tolerances and contact conventions help avoid jitter and ambiguous boundary cases.
 
+![Contact can occur between frames](images/collisions-3.en.svg)
+
+The circle overlaps the wall in neither illustrated frame, but its path crosses the wall between them. A continuous motion check can notice that contact; stopping, sliding or bouncing is decided by the separate response.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-collisions) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-collisions)

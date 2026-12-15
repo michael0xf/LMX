@@ -86,9 +86,9 @@ The subject connects observed objects with mathematical and physical explanation
 
 UTC connects calculations with civil time, but some astronomical computations use other time scales. A time scale defines how time’s progression is measured and which reference values are used to count it. They are not interchangeable merely because each is written as a date and time. SOFA and ERFA provide transformation routines; the calling code must still identify the scale represented by each input.
 
-![Predicting position](images/astronomy-2.en.svg)
+![One instant has representations on different time scales](images/astronomy-3.en.svg)
 
-Prediction uses compatible model parameters and a specified time.
+The two schematic clocks refer to one instant but use different time scales. Their hands illustrate different representations, not a numerical offset for a particular pair of scales; a timestamp needs its scale identifier.
 
 <a id="reading-quote-2"></a>
 
@@ -106,6 +106,10 @@ A satellite model uses initial parameters and an epoch: the time they refer to. 
 <a id="reading-connection-differential-equations"></a>
 
 Motion prediction relies on a model, often expressed through [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) and initial conditions.
+
+![Predicting position](images/astronomy-2.en.svg)
+
+Prediction uses compatible model parameters and a specified time.
 
 <a id="reading-navigation-bottom"></a>
 

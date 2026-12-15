@@ -65,6 +65,10 @@ Embedding — числовой vector, представляющий объект
 
 Nearest-neighbour search возвращает похожее по выбранной мере, а не автоматически достоверное или подходящее по всем условиям. Полезны фильтры по свойствам и дополнительная проверка найденного текста. При обновлении модели embeddings обычно пересчитывают согласованно. Для оценки поиска собирают реальные вопросы и ожидаемые полезные документы, а не судят только по красивым группам точек.
 
+![Ближайший документ может не пройти условие](images/embeddings-3.ru.svg)
+
+Условный Candidate A имеет больший similarity score, но относится к 2020 году и не проходит условие запроса. Candidate B проходит фильтр 2026 года, однако его исходный текст всё равно нужно прочитать и проверить.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-embeddings) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-embeddings)

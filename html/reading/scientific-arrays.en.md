@@ -77,6 +77,10 @@ Groups organise related datasets, while attached attributes carry descriptions n
 
 Descriptions of axes, transformations and processing versions help reproduce results later. Parallel I/O lets several participants access data but requires coordinated access rules. Moving between programs calls for checking types, dimension order and missing-value interpretation. A good dataset explains itself to the next researcher rather than only to the script that produced it.
 
+![A missing-value marker is not a measurement](images/scientific-arrays-3.en.svg)
+
+Metadata declares −9999 to be a missing-value marker. The plot leaves a gap there instead of showing an enormous temperature drop; another program needs this convention alongside the numbers.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-scientific-arrays) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-scientific-arrays)

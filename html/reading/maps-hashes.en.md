@@ -1061,6 +1061,10 @@ Related collection contracts vary whether one key has several values and whether
 
 A hash table usually does not promise a useful traversal order. Ordered trees can help when neighbouring keys and ranges matter. Table growth may redistribute many records at once. An iterator represents a current traversal position and lets the program advance to another element. Check whether element addresses and iterators remain valid after insertion or removal. These rules are part of collection behaviour, not merely implementation trivia.
 
+![Key order makes a range visible](images/maps-hashes-3.en.svg)
+
+In this ordered tree, left keys are smaller than their parent and right keys are larger. The selected range yields 20, 30, 40, 50: key neighbourhood has a meaning that an ordinary hash table need not promise.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-maps-hashes) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-maps-hashes)

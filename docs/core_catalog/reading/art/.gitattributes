@@ -1,0 +1,5 @@
+# Preserve the vendored license bytes and hashes, including original CRLF.
+# Original upstream formatting is intentional; the license text stays diffable.
+licenses/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/**/*.png -text
+creatures/*.png -text

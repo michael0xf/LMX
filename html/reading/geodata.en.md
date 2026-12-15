@@ -288,6 +288,10 @@ A shapefile usually consists of related files for geometry, indexing and attribu
 
 A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) speeds map-object queries when its coordinates agree with those of the query.
 
+![Related dataset parts travel together](images/geodata-3.en.svg)
+
+The illustrative set combines geometry, index, attributes and CRS information. These parts describe one dataset; moving only the geometry does not automatically preserve its properties or coordinate meaning.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-geodata) · [How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-connection-geodata) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-geodata)

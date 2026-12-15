@@ -72,6 +72,10 @@ A heater cannot deliver negative power or exceed its maximum. At that limit, the
 
 A [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) connects sensors and actuators, making communication timing part of the control loop.
 
+![Demand above the limit adds no power](images/feedback-control-3.en.svg)
+
+The illustrative heater increases power up to 100%, then the curve stays flat while requested power rises. If the integral keeps accumulating there, the demanded action remains unavailable; anti-windup limits or corrects that contribution.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Observation and control](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-measurements) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-feedback-control) · [How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-connection-feedback-control) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-feedback-control)

@@ -403,6 +403,10 @@ A transaction connects several actions; isolation determines what other particip
 
 A prepared statement separates query structure from supplied values, avoiding the need to construct query text by concatenation. Write-ahead logging (WAL) records changes in a log before updated pages reach the main database files. The log supports coherent recovery after a failure, with exact guarantees depending on configuration. SQLite and PostgreSQL also integrate differently with applications. Read their APIs together with connection, transaction and backup rules rather than treating SQL syntax as the whole system.
 
+![Query structure and value arrive separately](images/sql-3.en.svg)
+
+The left input fixes a condition with an illustrative ? placeholder; the right supplies a separate value containing an apostrophe. A prepared statement binds them through parameters, so punctuation inside the value remains data rather than extending query text.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How spreadsheet files store cells, sheets and their relationships](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-connection-sql) · [How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-connection-sql) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-sql)

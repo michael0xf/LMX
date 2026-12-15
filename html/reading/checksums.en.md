@@ -211,6 +211,10 @@ An ordinary checksum primarily addresses transmission or storage errors. Someone
 
 Protection against deliberate substitution needs another contract: [authentication](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content) connects verification to a secret or trusted key.
 
+![Similar checks do not promise the same property](images/checksums-3.en.svg)
+
+A checksum needs no secret key and does not by itself establish the sender. A MAC is checked relative to a shared key: this is a different property even when both checks are represented by short byte blocks.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-checksums) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-checksums) · [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en#reading-connection-checksums)

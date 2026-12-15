@@ -56,6 +56,10 @@ Bessel functions описывают, например, колебания в з�
 
 Absolute error измеряет само отклонение результата; relative error сравнивает его с величиной правильного ответа. Поэтому возле нулей relative error может быть огромной даже при малой absolute error. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.
 
+![Одна absolute error имеет разный относительный вес](images/special-functions-3.ru.svg)
+
+Обе строки отличаются от верного значения на 0.01. Для значения 100 это 0.01%, а для 0.01 — уже 100%; близость к нулю меняет смысл relative error даже при одинаковой absolute error.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions)

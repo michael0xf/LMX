@@ -381,6 +381,10 @@ A device can disappear while its pending message queue grows. Session settings d
 
 A sensor can obtain values over a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) and publish them over MQTT; the two segments have different roles and constraints.
 
+![A last will is stored before an unexpected disconnect](images/mqtt-3.en.svg)
+
+The client arranges its last-will message with the broker in advance. After an unexpected disconnect that meets the protocol's rules, the broker publishes the stored message to subscribers; the vanished client does not send it at failure time.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-mqtt) · [How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-connection-mqtt)

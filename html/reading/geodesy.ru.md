@@ -185,6 +185,10 @@ Datum задаёт привязку системы координат к Зем�
 
 [Geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) переносит координаты вместе с описанием CRS, без которого слои карты могут не совместиться.
 
+![Много digits не доказывает точное положение](images/geodesy-3.ru.svg)
+
+Числа справа содержат много digits, а круг слева условно показывает неопределённость измерения. Формат координат не уменьшает этот круг сам по себе; вместе с записью нужны quality indicators и сведения о системе координат.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-geodesy) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-geodesy)

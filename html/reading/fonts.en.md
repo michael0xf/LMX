@@ -341,6 +341,10 @@ A font can store outlines rasterized at the required size. Small text is particu
 
 [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) illustrates why font metrics and glyph availability matter for reproducible pages.
 
+![Size belongs in the glyph-cache key](images/fonts-3.en.svg)
+
+One glyph is requested from one font at two sizes. Separate cache entries are needed because the rendered images differ; the key must also account for other parameters that affect rendering.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-fonts) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-fonts)

@@ -58,6 +58,10 @@ Envelope показывает изменение уровня ноты во вр
 
 Scheduler должен помещать события в правильные моменты внутри audio blocks. Если откладывать всё до начала следующего блока, ритм может стать неточным. При остановке воспроизведения нужно завершить активные voices и обработать удержание нот. Число voices и объём набора samples влияют на потребление памяти и работу генератора в реальном времени.
 
+![События попадают внутрь audio block](images/music-synthesis-3.ru.svg)
+
+Note On и Note Off отмечены между границами одного audio block. Voice активен только на соответствующем интервале; scheduler сохраняет эти внутренние моменты, вместо того чтобы переносить все события к началу следующего блока.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-music-synthesis)

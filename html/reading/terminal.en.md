@@ -247,9 +247,9 @@ A shell parses an entered line and launches a program with arguments. Quoting, s
 
 Standard input and output are [library contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), distinct from a particular terminal's capabilities.
 
-![Connecting programs](images/terminal-1.en.svg)
+![Input and display](images/terminal-2.en.svg)
 
-One program’s standard output can become the next program’s input.
+Terminal work alternates command input and displayed responses; some applications update continuously.
 
 <a id="reading-quote-1"></a>
 
@@ -264,9 +264,9 @@ A CLI expresses requests as textual commands; the visible terminal is part of a 
 
 Standard input, output and error streams let programs connect. One emits data, another consumes it, while diagnostics can travel separately. Machine-readable output needs a stable format. Colours and cursor movement may suit an interactive screen but interfere with processing saved text or a pipeline’s output.
 
-![Input and display](images/terminal-2.en.svg)
+![Connecting programs](images/terminal-1.en.svg)
 
-Terminal work alternates command input and displayed responses; some applications update continuously.
+One program’s standard output can become the next program’s input.
 
 <a id="reading-quote-2"></a>
 
@@ -284,6 +284,10 @@ A terminal emulator interprets escape sequences, control instructions embedded i
 <a id="reading-connection-unicode-text"></a>
 
 Correct terminal text handling needs [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) conventions rather than byte counting alone.
+
+![The cursor changes where the next character goes](images/terminal-3.en.svg)
+
+The cursor is already at the first cell of the line. Receiving Z makes the emulator replace that cell while preserving b and c: the visible result depends on current screen state as well as stream bytes.
 
 <a id="reading-navigation-bottom"></a>
 

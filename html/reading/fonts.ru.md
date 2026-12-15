@@ -337,6 +337,10 @@ Font может хранить очертания, которые растери
 
 [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) показывает, почему font metrics и доступность glyphs важны для воспроизводимой страницы.
 
+![Размер входит в ключ glyph cache](images/fonts-3.ru.svg)
+
+Один glyph запрашивается у одного font в двух размерах. Две записи cache нужны потому, что rendered images различаются; вместе с размером ключ должен учитывать остальные параметры, которые влияют на rendering.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Диалог с пользователем](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-interaction) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-fonts) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-fonts)

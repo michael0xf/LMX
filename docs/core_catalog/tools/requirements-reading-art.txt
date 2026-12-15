@@ -1,0 +1,4 @@
+# Deterministic WOFF subsets used by build_reading_pages.py.
+fonttools==4.61.1
+# Pillow 13.0.0 is needed only for reading_art_assets.py --rebuild;
+# ordinary generation reads the checked-in sprite bytes without Pillow.

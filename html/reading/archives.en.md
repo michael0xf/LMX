@@ -222,6 +222,10 @@ An entry listing can expose omissions before extraction. Checksums detect certai
 
 A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) can reveal entry corruption without proving that an archive came from a trusted author.
 
+![Compare archive contents with what must be restored](images/archives-3.en.svg)
+
+Three parts are required, but the archive listing contains only two. This comparison exposes an omission before extraction; a restoration trial then checks whether the stored parts can actually be recovered.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-archives) · [How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-connection-archives) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-archives)

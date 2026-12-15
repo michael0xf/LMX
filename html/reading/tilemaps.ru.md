@@ -62,6 +62,10 @@ Tile map — карта из повторяющихся графических �
 
 Загрузка частей мира требует отдельного решения о [memory lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content): изображение нельзя освободить, пока его использует видимая часть карты.
 
+![Окно видит только часть chunked world](images/tilemaps-3.ru.svg)
+
+Тонкая сетка показывает клетки, толстые границы — chunks, а внутренняя рамка — видимую область. Для большого мира можно обрабатывать нужные chunks, сохраняя отдельный учёт памяти общих tile sets и decoded images.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-tilemaps) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-tilemaps)

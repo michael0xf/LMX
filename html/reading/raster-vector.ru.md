@@ -115,6 +115,10 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) — практический пример документа, в котором vector geometry соседствует с raster images.
 
+![Порядок рисования меняет перекрытие](images/raster-vector-3.ru.svg)
+
+Одинаковые фигуры занимают одинаковые места, но нарисованы в обратном порядке. Здесь непрозрачная последняя фигура закрывает пересечение; у полупрозрачных фигур порядок влияет на смешанный цвет этой области.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-raster-vector) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-raster-vector)

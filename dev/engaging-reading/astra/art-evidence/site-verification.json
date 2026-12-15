@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "files_including_sitemap": 4974,
+  "bytes_including_sitemap": 424594586,
+  "MiB": 404.925,
+  "limit_MiB": 420,
+  "spare_MiB": 15.075,
+  "reading_pages_and_images_byte_equal": true,
+  "reader_files_byte_equal": true,
+  "metadata_refreshed_after_pull": [],
+  "publication": "local staging only; no deployment"
+}

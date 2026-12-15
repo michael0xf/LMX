@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "license_text": {
+    "path": "licenses/CC0-1.0.txt",
+    "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC0-1.0.txt",
+    "canonical_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "collections": [
+    {
+      "id": "monster-builder",
+      "name": "Monster Builder Pack",
+      "author": "Kenney (Kenney Vleugels)",
+      "author_url": "https://kenney.nl/",
+      "source_url": "https://kenney-assets.itch.io/monster-builder-pack",
+      "download_url": "https://opengameart.org/sites/default/files/kenney_monsterbuilderpack.zip",
+      "archive_filename": "kenney_monsterbuilderpack.zip",
+      "archive_sha256": "6e64b7979499c7465f0ce1abfdde91db057875bda50ece61b47aa0c0005dd566",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file": "licenses/monster-builder.txt",
+      "license_archive_member": "License.txt",
+      "license_sha256": "b8c772c6ae1ae3d13fa3e9be9569b35c6b7671845e1d33ff9e2845d3e3ef3080"
+    },
+    {
+      "id": "animal-pack-redux",
+      "name": "Animal Pack Redux",
+      "author": "Kenney (Kenney Vleugels)",
+      "author_url": "https://kenney.nl/",
+      "source_url": "https://opengameart.org/content/animal-pack-redux",
+      "download_url": "https://opengameart.org/sites/default/files/kenney_animalPackRedux.zip",
+      "archive_filename": "kenney_animalPackRedux.zip",
+      "archive_sha256": "03cc5aa8ae80fabd4c711040e7beee34b09f2373a05d9e871dccea00d289b651",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file": "licenses/animal-pack-redux.txt",
+      "license_archive_member": "License.txt",
+      "license_sha256": "7ff9fffea2507fb4eea52bd297fa79c8e408847b9c4039b149baafafce3f7f54"
+    },
+    {
+      "id": "jumper-pack",
+      "name": "Jumper Pack",
+      "author": "Kenney (Kenney Vleugels)",
+      "author_url": "https://kenney.nl/",
+      "source_url": "https://opengameart.org/content/jumper-pack",
+      "download_url": "https://opengameart.org/sites/default/files/JumperPack_Kenney.zip",
+      "archive_filename": "JumperPack_Kenney.zip",
+      "archive_sha256": "eca9d66cd3f31eb186e2e73fb531c0d9ff1283376ca5a5195680d4995ac35bf9",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file": "licenses/jumper-pack.txt",
+      "license_archive_member": "License.txt",
+      "license_sha256": "03b55f6f80f67d4f1ec8e817cab943696a314e269947a282e68f2bcc31a4de0e"
+    }
+  ]
+}

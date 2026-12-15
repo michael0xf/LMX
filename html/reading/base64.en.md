@@ -72,6 +72,10 @@ Standard and URL-safe alphabets use different characters for two values. Padding
 
 Concealment requires [encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content); Base64 only changes how the original bytes are represented.
 
+![Two alphabet positions differ](images/base64-3.en.svg)
+
+For values 62 and 63, standard Base64 uses + and /, while the URL-safe variant uses - and _. Encoder and decoder must agree on these mappings; padding and line-break rules are agreed separately.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-base64) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-base64)

@@ -12,6 +12,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Programs, memory and execution
 
+![Memory: data blocks and spare cells](images/index-systems.svg)
+
 <a id="reading-systems-runtime"></a>
 
 ### Program foundations
@@ -37,6 +39,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 <a id="reading-text"></a>
 
 ## Text, documents and formats
+
+![A page with text, vector graphics and a small image](images/index-text.svg)
 
 <a id="reading-text-characters"></a>
 
@@ -67,6 +71,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Storage, packaging and search
 
+![An archive: files inside a zipped box](images/index-data.svg)
+
 <a id="reading-data-packing"></a>
 
 ### Compression and integrity
@@ -93,6 +99,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 <a id="reading-networks"></a>
 
 ## Networks and secure communication
+
+![MQTT: a sensor sends a message through a broker](images/index-networks.svg)
 
 <a id="reading-networks-transport"></a>
 
@@ -124,6 +132,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Images, interfaces and games
 
+![A tile map: a game island made from reusable cells](images/index-graphics.svg)
+
 <a id="reading-graphics-pictures"></a>
 
 ### Pixels and shapes
@@ -154,6 +164,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Sound, signals and transmission
 
+![Piano keys, a note and sound from a speaker](images/index-signals.svg)
+
 <a id="reading-signals-audio"></a>
 
 ### Digital audio
@@ -178,6 +190,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 <a id="reading-math"></a>
 
 ## Numbers and numerical methods
+
+![A spline: a smooth curve and its control points](images/index-math.svg)
 
 <a id="reading-math-representation"></a>
 
@@ -206,6 +220,8 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 <a id="reading-science"></a>
 
 ## Measurements, space and learning
+
+![A telescope, Earth and the observed star](images/index-science.svg)
 
 <a id="reading-science-earth"></a>
 
@@ -239,5 +255,26 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 <a id="reading-sources"></a>
 
 Sources, translations and rights
+
+The small characters in the illustrations come from three Kenney collections:
+
+- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — friendly fantasy creatures assembled from parts.
+- [Animal Pack Redux](https://opengameart.org/content/animal-pack-redux) — small animals.
+- [Jumper Pack](https://opengameart.org/content/jumper-pack) — bunnies in different poses.
+
+Other free collections kept here for future illustrations:
+
+- [Foliage Pack](https://opengameart.org/content/foliage-pack-100x) — Kenney; trees, shrubs and seasons.
+- [Planets](https://kenney-assets.itch.io/planets) — Kenney; planets and parts for space scenes.
+- [Simple Fruits](https://opengameart.org/content/simple-fruits) — Bluerobin2; simple colourful fruit.
+- [Boardgame Pack](https://opengameart.org/content/boardgame-pack) — Kenney; dice, playing pieces and cards.
+- [Isometric City](https://opengameart.org/content/isometric-city) — Kenney; a city, roads, trees and bus stops.
+- [Open Peeps](https://www.openpeeps.com/) — Pablo Stanley; people: faces, poses and clothes.
+- [Open Doodles](https://www.opendoodles.com/) — Pablo Stanley; people, reading and everyday activities.
+
+All listed collections are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The characters have been reduced; the Monster Builder creatures combine original parts.
+
+Fonts: [Nunito Black (weight 1000)](https://github.com/google/fonts/tree/main/ofl/nunito) — [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/); [DejaVu Sans (symbol subset)](https://dejavu-fonts.github.io/) — [Bitstream Vera / DejaVu](https://dejavu-fonts.github.io/License.html). These licences apply to the font software; each drawing embeds the characters it needs.
+
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

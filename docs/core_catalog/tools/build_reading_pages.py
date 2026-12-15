@@ -19,6 +19,9 @@ import xml.etree.ElementTree as ET
 import reading_links
 import reading_routes as routes
 from reading_illustrations import render_figure
+from reading_art_assets import get_collections
+from reading_art_typography import font_provenance
+from reading_teasers import TEASERS, image_name as teaser_name, render_teaser
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -51,8 +54,8 @@ def validate_content(taxonomy, content):
                          + ', extra=' + str(sorted(set(content)-expected)))
     exact_words = {}
     for ident, topic in content.items():
-        if len(topic.get('sections', ())) != 3 or len(topic.get('figures', ())) < 2:
-            raise ValueError('A topic needs three connected sections and two diagrams: '+ident)
+        if len(topic.get('sections', ())) != 3 or len(topic.get('figures', ())) < 3:
+            raise ValueError('A topic needs three connected sections and three diagrams: '+ident)
         quotes = quotes_for(topic)
         if len(quotes) < 2:
             raise ValueError('A topic needs more than one substantial source passage: '+ident)
@@ -74,7 +77,9 @@ def validate_content(taxonomy, content):
             for lang in ('ru','en'):
                 if not section['heading'][lang].strip() or not section['body'][lang].strip():
                     raise ValueError('Empty reading section: '+ident)
-        for figure in topic['figures']:
+        for number, figure in enumerate(topic['figures']):
+            if figure.get('after_section', min(number, 2)) not in (0, 1, 2):
+                raise ValueError('A diagram must accompany one of the three explanation sections: '+ident)
             for lang in ('ru','en'):
                 ET.fromstring(render_figure(figure,lang))
     for source, excerpts in exact_words.items():
@@ -182,6 +187,36 @@ def page_notice(language):
             'credit this page, link the licence and identify your changes.')
 
 
+def collection_credits(language):
+    """The collection bookmarks and their licences live at the index's end."""
+    ru=language=='ru'
+    names={
+        'monster-builder': ('добрые фантастические существа из готовых деталей', 'friendly fantasy creatures assembled from parts'),
+        'animal-pack-redux': ('маленькие животные', 'small animals'),
+        'jumper-pack': ('кролики в разных позах', 'bunnies in different poses'),
+    }
+    lines=[('Персонажи на рисунках взяты из трёх коллекций Kenney:' if ru else
+            'The small characters in the illustrations come from three Kenney collections:'),'']
+    for row in get_collections():
+        description=names[row['id']][0 if ru else 1]
+        lines += ['- ['+row['name']+']('+row['source_url']+') — '+description+'.']
+    lines += ['', ('Другие бесплатные коллекции, сохранённые для следующих иллюстраций:' if ru else
+                   'Other free collections kept here for future illustrations:'), '']
+    bookmarks=json.loads((ROOT/INPUT/'collection-bookmarks.json').read_bytes())
+    for row in bookmarks['collections']:
+        lines += ['- ['+row['name']+']('+row['url']+') — '+row['author']+'; '+row[language]+'.']
+    lines += ['', ('Все перечисленные коллекции опубликованы по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). '
+                   'Персонажи уменьшены; существа Monster Builder собраны из исходных деталей.' if ru else
+                   'All listed collections are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). '
+                   'The characters have been reduced; the Monster Builder creatures combine original parts.'), '',
+              ('Шрифты: ' if ru else 'Fonts: ')+'; '.join(
+                  '['+row['name']+']('+row['source']+') — ['+row['license']+']('+row['license_url']+')'
+                  for row in font_provenance())+'. '+
+              ('Эти лицензии относятся к самим шрифтам; рисунки содержат необходимые наборы символов.' if ru else
+               'These licences apply to the font software; each drawing embeds the characters it needs.'), '']
+    return '\n'.join(lines)
+
+
 def related_material_label(row):
     labels=[label.replace('Адаптер LMX:', 'LMX adapter:', 1)
             if label.startswith('Адаптер LMX:') else label for label in row['labels']]
@@ -259,7 +294,12 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
     def figure(number):
         spec=figures[number]
         name=f'{ident}-{number+1}.{language}.svg'
-        outputs['html/reading/images/'+name]=render_figure(spec,language).encode()
+        # Three figures per topic distribute counts 2..7 evenly. Both language
+        # editions use the same seed and the same creatures.
+        leaf_number=next(index for index,row in enumerate(taxonomy['leaves']) if row['id']==ident)
+        outputs['html/reading/images/'+name]=render_figure(
+            spec,language,seed=f'{ident}:{number+1}',
+            creature_count=2+(leaf_number*3+number)%6).encode()
         return ['!['+md_text(spec['title'][language])+'](images/'+name+')','',
                 spec['caption'][language].strip(),'']
 
@@ -268,13 +308,12 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
         for connection in topic_connections(leaf,language,taxonomy,connections):
             if connection['after_section']==index:
                 lines += ['<a id="'+connection['anchor']+'"></a>','',connection['markdown'],'']
-        if index < len(figures):
-            lines += figure(index)
+        for number,spec in enumerate(figures):
+            if spec.get('after_section',min(number,2))==index:
+                lines += figure(number)
         for quote_index,quote in enumerate(quotes):
             if quote.get('after_section',min(quote_index,2))==index:
                 lines += [quote_block(quote,quote_index+1,language),'']
-    for number in range(3,len(figures)):
-        lines += figure(number)
     lines += [routes.BOTTOM_ANCHOR,'',nav,'',source_footer(ident,topic,context,language)]
     markdown='\n'.join(lines)
     routes.validate_parent_links(markdown,parents,origins,from_document=document,language=language)
@@ -302,6 +341,9 @@ def render_index(taxonomy, language):
     for category in taxonomy['categories']:
         lines += ['<a id="reading-'+category['id']+'"></a>','',
                   '## '+category['title_'+language],'']
+        teaser=TEASERS.get(category['id'])
+        if teaser and teaser['topic'] in taxonomy['_leaves']:
+            lines += ['!['+md_text(teaser[language])+'](images/'+teaser_name(category['id'])+')','']
         for sub in taxonomy['subcategories']:
             leaves=[leaf for leaf in taxonomy['leaves']
                     if leaf['category']==category['id'] and leaf['subcategory']==sub['id']]
@@ -315,6 +357,7 @@ def render_index(taxonomy, language):
             lines.append('')
     lines += [routes.BOTTOM_ANCHOR,'',nav,'',routes.SOURCES_ANCHOR,'',
               'Источники, переводы и права' if language=='ru' else 'Sources, translations and rights','',
+              collection_credits(language),'',
               page_notice(language),'']
     result='\n'.join(lines)
     routes.validate_parent_links(result,parents,docs,from_document=document,language=language)
@@ -383,6 +426,9 @@ def prepared_outputs(root):
         root,records=records,taxonomy=taxonomy).items()}
     outputs=dict(replacements)
     outputs[CONTEXT.as_posix()]=gzip.compress(json_bytes(context),mtime=0)
+    for category in taxonomy['categories']:
+        if category['id'] in TEASERS:
+            outputs['html/reading/images/'+teaser_name(category['id'])]=render_teaser(category['id']).encode()
     for language in ('ru','en'):
         for leaf in taxonomy['leaves']:
             outputs.update(render_topic(leaf,content[leaf['id']],context['leaves'][leaf['id']],
@@ -390,20 +436,33 @@ def prepared_outputs(root):
         outputs['html/reading/index.'+language+'.md']=render_index(taxonomy,language)
         outputs.update(entry_pages(root,language))
     from reading_metadata import prepare_reading_metadata
+    art_inputs=sorted(path.relative_to(root) for path in
+                      (root/'docs/core_catalog/tools').glob('reading_art_*.py'))
+    art_inputs += [Path('docs/core_catalog/tools/reading_teasers.py'),
+                   Path('docs/core_catalog/tools/requirements-reading-art.txt')]
+    art_inputs += [INPUT/'collection-bookmarks.json']
+    for directory in (INPUT/'art',Path('docs/core_catalog/tools/reading_art_fonts')):
+        art_inputs += sorted(path.relative_to(root) for path in (root/directory).rglob('*')
+                             if path.is_file() and path.suffix!='.pyc')
     outputs.update(prepare_reading_metadata(root,replacements,additional_inputs=(
         'docs/core_catalog/tools/build_reading_pages.py',
         'docs/core_catalog/tools/reading_illustrations.py',
         'docs/core_catalog/reading/content_a.json',
         'docs/core_catalog/reading/content_b.json',
-        'docs/core_catalog/reading/connections.json')))
+        'docs/core_catalog/reading/connections.json',
+        *(name.as_posix() for name in art_inputs))))
     inputs=[INPUT/name for name in ('topics.json','content_a.json','content_b.json','connections.json')]
     inputs += [Path('docs/core_catalog/tools')/name for name in
                ('build_reading_pages.py','reading_links.py','reading_routes.py',
                 'reading_illustrations.py','reading_metadata.py')]
+    inputs += art_inputs
     report={'format':'lmx.reading-pages.v1','base_revision':taxonomy['base_revision'],
             'status':'COMPLETE_SHARED_READING_LEAVES','counts':context['counts'],
             'topics':len(content),'languages':['en','ru'],
             'diagrams':sum(len(topic['figures']) for topic in content.values())*2,
+            'index_teasers':len([row for row in taxonomy['categories'] if row['id'] in TEASERS]),
+            'creatures_per_diagram':[2,3,4,5,6,7],
+            'creature_collections':len(get_collections()),
             'source_passages':sum(len(quotes_for(topic)) for topic in content.values()),
             'reciprocal_connections':len(connections),
             'reading_parent_link_sets_per_page':2,'documentation_parent_link_sets_per_page':1,

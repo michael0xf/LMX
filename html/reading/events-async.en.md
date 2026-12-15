@@ -224,9 +224,9 @@ If a handler runs in another [thread](../read.html?doc=html/reading/threads-lock
 
 In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), short handlers keep input responsive while longer operations finish separately.
 
-![The answer arrives after waiting begins](images/events-async-2.en.svg)
+![Readiness does not mean a complete message](images/events-async-3.en.svg)
 
-The window may change or close between request and response; the result needs a relevance check.
+The upper row holds the first three message bytes. Another event supplies two more while the retained state still records three missing bytes: readiness to read does not say that the whole message has arrived.
 
 <a id="reading-quote-2"></a>
 
@@ -248,6 +248,10 @@ Cancelling a task alone does not establish when its [memory](../read.html?doc=ht
 <a id="reading-connection-mqtt"></a>
 
 [MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) adds an independent event source: a publication may arrive between the program's own steps.
+
+![The answer arrives after waiting begins](images/events-async-2.en.svg)
+
+The window may change or close between request and response; the result needs a relevance check.
 
 <a id="reading-navigation-bottom"></a>
 

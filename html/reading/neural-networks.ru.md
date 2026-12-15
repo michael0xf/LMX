@@ -1600,6 +1600,10 @@ Convolution применяет один набор весов к разным л
 
 [Optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) объясняет, как gradients используются для последовательного изменения параметров модели.
 
+![Один набор weights применяется к соседним окнам](images/neural-networks-3.ru.svg)
+
+Одинаковые weights 1, 2, 1 применяются сначала к 2, 3, 5, затем к 3, 5, 4. Взвешенные суммы равны 13 и 17; пример показывает локальные окна и повторное использование параметров, лежащие в основе convolution.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Машинное обучение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-learning) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-neural-networks) · [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-connection-neural-networks)

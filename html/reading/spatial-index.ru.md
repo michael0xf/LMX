@@ -323,6 +323,10 @@ R-tree хранит ограничивающие прямоугольники о
 
 [Geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) связывает геометрические объекты с CRS и описательными атрибутами, которые возвращает запрос.
 
+![Cell даёт кандидатов, radius задаёт точный отбор](images/spatial-index-3.ru.svg)
+
+Выделены cells, которые пересекают область запроса. Точка вне окружности всё ещё попадает в одну из них, поэтому остаётся кандидатом до проверки точного расстояния; другая точка проходит эту проверку.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-spatial-index) · [Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-connection-spatial-index) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-spatial-index)

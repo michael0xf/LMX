@@ -295,6 +295,10 @@ A syntactically valid JSON [configuration](../read.html?doc=html/reading/configu
 
 The same records can travel as [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content); compactness does not remove schema and version agreements.
 
+![JSON digits and receiver precision](images/json-3.en.svg)
+
+In this numeric example, a receiver with insufficient precision rounds 9007199254740993 to 9007199254740992. JSON preserved the written digits, but successful parsing does not guarantee that the receiver's numeric type preserves their value.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-json) · [How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en#reading-connection-json) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-json) · [How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-connection-json)

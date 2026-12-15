@@ -859,6 +859,10 @@ Encoding хранит текст, а font и правила отображени
 
 Ширина текста в [terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) зависит не только от числа code points: combining marks и широкие glyphs меняют размещение.
 
+![Разные записи могут прийти к одной форме](images/unicode-text-3.ru.svg)
+
+Слева буква и accent занимают два code points, справа тот же пример записан одним. Normalization в показанную составленную форму приводит обе эквивалентные записи к U+00E9; одно только внешнее сходство других букв такого равенства не даёт.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-connection-unicode-text) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-unicode-text) · [Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-connection-unicode-text)

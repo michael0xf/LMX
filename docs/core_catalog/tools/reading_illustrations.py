@@ -1,134 +1,15 @@
-"""Small, deterministic teaching diagrams; all artwork is original.
+"""Portable teaching diagrams in the approved cartoon reading style.
 
-Shapes encode the mechanism described by the accompanying caption.  They are
-deliberately bold and simple, not decorative stock images.  Keep SVG text as
-text, provide an accessible description, and never fetch remote artwork.
+Geometry remains code-native and semantically precise.  The shared layout
+engine measures fixed-size Nunito Black letters, expands the canvas to the
+content, and places separately licensed CC0 creatures in safe whitespace.
 """
 from __future__ import annotations
 
-from html import escape
 import math
-import re
-import textwrap
 
-
-INK = "#172a43"
-PAPER = "#8da9c2"
-BLANK = "#c4d4df"
-COLORS = ("#59b4ca", "#d8b365", "#8cb27b", "#ac94ca", "#d17c82")
-# Filled blocks are softly coloured; thin traces need stronger contrast on the
-# matte blue canvas. A red/blue curve and its legend use the same mapping.
-STROKES = dict(zip(COLORS, ("#1f5e84", "#805518", "#316036", "#613e83", "#a23547")))
-
-
-class Drawing:
-    def __init__(self, title, description, kind=''):
-        self.kind = kind
-        self.text_measures = []
-        self.axis_count = 0
-        self.circle_count = 0
-        self.parts = [
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" '
-            'role="img" aria-labelledby="title description">',
-            '<title id="title">' + escape(title) + '</title>',
-            '<desc id="description">' + escape(description) + '</desc>',
-            '<metadata>Original illustration for LMX documentation. '
-            'CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ '
-            'Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>',
-            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" '
-            'markerWidth="3" markerHeight="3" orient="auto-start-reverse">'
-            '<path d="M 0 0 L 10 5 L 0 10 z" fill="' + INK + '"/></marker></defs>',
-            '<rect width="920" height="500" rx="28" fill="' + PAPER + '"/>',
-            '<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" '
-            'fill="' + INK + '" stroke-linecap="round" stroke-linejoin="round">',
-        ]
-        self.text(460, 39, title, width=830, size=29, max_lines=2)
-
-    def text(self, x, y, value, *, width=200, size=23, max_lines=3, color=INK,
-             middle=False, height=None):
-        value = str(value)
-        # At this size a wide Latin or Cyrillic glyph averages about 0.61 em.
-        # Shrink a long label instead of clipping or dropping any of its words.
-        while True:
-            limit=max(4,int(width/(size*.61)))
-            lines = textwrap.wrap(value, limit, break_long_words=False, break_on_hyphens=False) or [""]
-            fits_words=all(len(word) <= limit for word in value.split())
-            if (fits_words and len(lines) <= max_lines and (height is None or len(lines)*size*1.2 <= height)) or size <= 12:
-                break
-            size -= 1
-        line_height = size * 1.2
-        self.text_measures.append((value, size))
-        if middle:
-            y += size*.33 - (len(lines)-1)*line_height/2
-        self.parts.append(f'<text x="{x:g}" y="{y:g}" text-anchor="middle" '
-                          f'font-size="{size:g}" fill="{color}">')
-        for index, line in enumerate(lines):
-            self.parts.append(f'<tspan x="{x:g}" dy="{0 if not index else line_height:g}">'
-                              + escape(line) + '</tspan>')
-        self.parts.append('</text>')
-
-    def line(self, x1, y1, x2, y2, *, arrow=False, color=INK, width=6, dash=False):
-        color = STROKES.get(color, color)
-        self.parts.append(f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
-                          f'stroke="{color}" stroke-width="{width:g}"'
-                          + (' marker-end="url(#arrow)"' if arrow else '')
-                          + (' stroke-dasharray="9 12"' if dash else '') + '/>')
-
-    def rect(self, x, y, w, h, fill, *, radius=15, stroke=INK, width=5):
-        self.parts.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" '
-                          f'rx="{radius:g}" fill="{fill}" stroke="{stroke}" '
-                          f'stroke-width="{width:g}"/>')
-
-    def circle(self, x, y, radius, fill, *, width=5):
-        self.circle_count += 1
-        self.parts.append(f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" '
-                          f'fill="{fill}" stroke="{INK}" stroke-width="{width:g}"/>')
-
-    def path(self, points, *, color=INK, width=6, fill="none", close=False):
-        color = STROKES.get(color, color)
-        data = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in points)
-        if close:
-            data += " Z"
-        self.parts.append(f'<path d="{data}" fill="{fill}" stroke="{color}" '
-                          f'stroke-width="{width:g}"/>')
-
-    def label_box(self, x, y, w, h, label, fill):
-        self.rect(x, y, w, h, fill)
-        self.text(x + w / 2, y + h / 2, label, width=w - 24, size=24,
-                  middle=True, height=h-15)
-
-    def intrinsic_size(self):
-        """Fit the information, while keeping lettering readable at native size.
-
-        A short diagram starts at half the old width and height. Every extra
-        label and three extra words add one information unit; dense tables and
-        longer explanations move through 10% steps up to the original size.
-        Pipeline step numbers are decorative; other numeric labels count as
-        information. Coordinate plots and many plotted points need more room.
-        The final floor keeps body lettering at 12 px and titles at 13.5 px.
-        Geometry and the 920×500 viewBox are never stretched or rewritten.
-        """
-        labels = [(text, size) for text, size in self.text_measures[1:]
-                  if not (self.kind == 'pipeline' and re.fullmatch(r'\d+', text))]
-        words = sum(len(re.findall(r'\w+', text)) for text, _ in labels)
-        units = len(labels) + max(0, words - len(labels)) / 3
-        scale = (.5 if units <= 6 else .6 if units <= 10 else .7 if units <= 14
-                 else .8 if units <= 18 else .9 if units <= 24 else 1.)
-        if self.axis_count or self.kind in {'plot', 'wave'} or self.circle_count >= 9:
-            scale = max(scale, .6)
-        if self.circle_count >= 32:
-            scale = max(scale, .7)
-        if self.text_measures[1:]:
-            scale = max(scale, max(12 / size for _, size in self.text_measures[1:]))
-        scale = max(scale, 13.5 / self.text_measures[0][1])
-        scale = min(1., math.ceil(scale * 10 - 1e-9) / 10)
-        return round(920 * scale), round(500 * scale)
-
-    def finish(self):
-        width, height = self.intrinsic_size()
-        self.parts[0] = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-                         'viewBox="0 0 920 500" role="img" aria-labelledby="title description">')
-        return "\n".join(self.parts + ['</g>', '</svg>', ''])
+from reading_art_layout import Drawing, INK, PAPER, BLANK, COLORS, STROKES
+from reading_art_typography import BODY_SIZE, LINE_HEIGHT, measure_text, wrap_text
 
 
 def _labels(figure, language):
@@ -138,36 +19,112 @@ def _labels(figure, language):
     return labels
 
 
+def _card_size(label, preferred=190, minimum=130):
+    """Allocate a rounded card around the physical 28 px letters."""
+    longest = max(measure_text(word, BODY_SIZE) for word in label.split())
+    width = math.ceil(max(minimum, longest+32,
+                          min(preferred, measure_text(label, BODY_SIZE)+32)))
+    lines = wrap_text(label, width-28, BODY_SIZE)
+    height = math.ceil(max(56, len(lines)*BODY_SIZE*LINE_HEIGHT+22))
+    return width, height
+
+
 def _pipeline(d, labels):
-    count = min(len(labels), 4)
-    w = 210 if count <= 3 else 175
-    centers = [132,350,568,786] if count == 4 else [145,460,775][:count]
-    if count == 2:
-        centers = [235, 685]
-    for index, (x, label) in enumerate(zip(centers, labels)):
-        if index:
-            d.line(centers[index-1]+w/2+12, 255, x-w/2-16, 255, arrow=True)
-        d.label_box(x-w/2, 180, w, 150, label, COLORS[index % len(COLORS)])
-        d.text(x, 390, str(index+1), size=26)
+    d.minimum_scale = 1
+    sizes = [_card_size(label) for label in labels]
+    count = len(labels)
+    if count <= 3 and sum(w for w, _ in sizes)+44*(count-1) <= 650:
+        height = max(h for _, h in sizes)
+        x = 0
+        for index, (label, (width, _)) in enumerate(zip(labels, sizes)):
+            if index:
+                d.line(x-36, height/2, x-9, height/2, arrow=True, width=5)
+            d.label_box(x, 0, width, height, label, COLORS[index % len(COLORS)])
+            d.text(x+width/2, height+38, str(index+1), width=60)
+            x += width+44
+        return
+    if count <= 3:
+        # A long unbroken technical word increases the card, not every gap.
+        width = max(w for w, _ in sizes)
+        y = 0
+        for index, (label, (_, height)) in enumerate(zip(labels, sizes)):
+            if index:
+                d.line(width/2, y-40, width/2, y-9, arrow=True, width=5)
+            d.label_box(0, y, width, height, label, COLORS[index % len(COLORS)])
+            d.text(-30, y+height/2, str(index+1), width=50, middle=True)
+            y += height+50
+        return
+    # A four-step chain continues on a second row; explicit return arrows
+    # retain its order while keeping long labels within a reading column.
+    width = max(w for w, _ in sizes)
+    height = max(h for _, h in sizes)
+    positions = []
+    for index in range(count):
+        row, col = divmod(index, 2)
+        col = col if row % 2 == 0 else 1-col
+        positions.append((col*(width+58), row*(height+95)))
+    for index, ((x, y), (xx, yy)) in enumerate(zip(positions, positions[1:])):
+        if y == yy:
+            if xx > x:
+                d.line(x+width+8, y+height/2, xx-9, yy+height/2, arrow=True, width=5)
+            else:
+                d.line(x-8, y+height/2, xx+width+9, yy+height/2, arrow=True, width=5)
+        else:
+            right = x > 0
+            outside = x+width+34 if right else x-34
+            edge = x+width+8 if right else x-8
+            target = xx+width+9 if right else xx-9
+            d.path([(edge, y+height/2), (outside, y+height/2),
+                    (outside, yy+height/2)], width=5)
+            d.line(outside, yy+height/2, target, yy+height/2, arrow=True, width=5)
+    for index, ((x, y), label) in enumerate(zip(positions, labels)):
+        d.label_box(x, y, width, height, label, COLORS[index % len(COLORS)])
+        d.text(x+width/2, y+height+37, str(index+1), width=60)
 
 
 def _sequence(d, labels):
-    d.label_box(65, 115, 285, 65, labels[0], COLORS[0])
-    d.label_box(570, 115, 285, 65, labels[1], COLORS[2])
-    d.line(207, 185, 207, 433, dash=True, width=4)
-    d.line(712, 185, 712, 433, dash=True, width=4)
-    d.line(215, 258, 704, 258, arrow=True)
-    d.text(460, 230, labels[2] if len(labels) > 2 else 'request', width=430, size=25)
-    d.line(704, 370, 215, 370, arrow=True)
-    d.text(460, 340, labels[3] if len(labels) > 3 else 'reply', width=430, size=25)
+    d.minimum_scale = 1
+    left_w, left_h = _card_size(labels[0], 210)
+    right_w, right_h = _card_size(labels[1], 210)
+    head_h = max(left_h, right_h)
+    messages = [labels[2] if len(labels) > 2 else 'request',
+                labels[3] if len(labels) > 3 else 'reply']
+    span = max(310, min(420, max(measure_text(t, BODY_SIZE) for t in messages)+32))
+    left, right = left_w/2, left_w/2+span
+    message_heights = [len(wrap_text(t, span-30, BODY_SIZE))*BODY_SIZE*LINE_HEIGHT
+                       for t in messages]
+    first = head_h+message_heights[0]+52
+    second = first+message_heights[1]+62
+    d.label_box(left-left_w/2, 0, left_w, head_h, labels[0], COLORS[0])
+    d.label_box(right-right_w/2, 0, right_w, head_h, labels[1], COLORS[2])
+    for center in (left, right):
+        d.line(center, head_h+8, center, second+37, dash=True, width=3)
+    for i, (y, label) in enumerate(zip((first, second), messages)):
+        d.text((left+right)/2, y-message_heights[i]/2-15, label,
+               width=span-30, middle=True)
+        d.line(left+9 if not i else right-9, y,
+               right-9 if not i else left+9, y, arrow=True, width=5)
 
 
 def _tree(d, labels):
-    positions = [(460, 145), (180, 345), (460, 345), (740, 345)]
-    for x, y in positions[1:len(labels)]:
-        d.line(460, 185, x, y-47, arrow=True)
-    for index, ((x, y), label) in enumerate(zip(positions, labels)):
-        d.label_box(x-115, y-40, 230, 90, label, COLORS[index])
+    d.minimum_scale = 1
+    children = labels[1:]
+    sizes = [_card_size(label, 192, 142) for label in children]
+    child_h = max(h for _, h in sizes)
+    total = sum(w for w, _ in sizes)+28*(len(sizes)-1)
+    root_w, root_h = _card_size(labels[0], 240, 175)
+    total = max(total, root_w)
+    root_x = total/2
+    child_y = root_h+82
+    positions = []
+    x = (total-sum(w for w, _ in sizes)-28*(len(sizes)-1))/2
+    for width, _ in sizes:
+        positions.append((x, width))
+        d.line(root_x, root_h+5, x+width/2, child_y-9, arrow=True, width=5)
+        x += width+28
+    d.label_box(root_x-root_w/2, 0, root_w, root_h, labels[0], COLORS[0])
+    for index, ((x, width), label) in enumerate(zip(positions, children)):
+        d.label_box(x, child_y, width, child_h, label, COLORS[(index+1) % len(COLORS)])
 
 
 def _graph(d, labels):
@@ -177,15 +134,7 @@ def _graph(d, labels):
     else:
         positions = [(155, 175), (460, 175), (765, 175),
                      (765, 365), (460, 365), (155, 365)][:count]
-    for i, (x, y) in enumerate(positions):
-        xx, yy = positions[(i+1) % count]
-        dx,dy=xx-x,yy-y
-        scale=max(abs(dx)/110,abs(dy)/48)
-        clipped=1/scale
-        d.line(x+dx*clipped,y+dy*clipped,xx-dx*clipped*1.12,
-               yy-dy*clipped*1.12,arrow=True)
-    for index, ((x, y), label) in enumerate(zip(positions, labels)):
-        d.label_box(x-106, y-44, 212, 88, label, COLORS[index % 5])
+    _relationships(d, labels, positions, [(i, (i+1) % count) for i in range(count)])
 
 
 def _memory(d, labels, variant):
@@ -219,9 +168,9 @@ def _grid(d, labels, variant):
                 if (row, col) in {(1,1),(2,2),(3,1),(4,4)}:
                     color = COLORS[1]
             elif pixel:
-                color = COLORS[(col+row) % 5] if row == 2 or col == 3 else BLANK
+                color = COLORS[(col+row) % len(COLORS)] if row == 2 or col == 3 else BLANK
             else:
-                color = COLORS[row % 5] if col in {1,4} else BLANK
+                color = COLORS[row % len(COLORS)] if col in {1,4} else BLANK
             d.rect(x0+col*s, y0+row*s, s-3, s-3, color, radius=5, width=3)
     d.text(285, 440, labels[1] if tile or pixel else labels[0], width=390, size=24)
     if tile:
@@ -229,7 +178,7 @@ def _grid(d, labels, variant):
             d.rect(600+index*70, 186, 60, 60, color, radius=7)
         d.text(705, 300, labels[0], width=290, size=24)
     elif pixel:
-        for x, color, letter in [(600,'#d96771','R'),(680,'#8cb27b','G'),(760,'#59b4ca','B')]:
+        for x, color, letter in [(600,COLORS[1],'R'),(680,COLORS[2],'G'),(760,COLORS[0],'B')]:
             d.rect(x, 180, 62, 95, color)
             d.text(x+31, 238, letter, size=28)
         d.text(710, 330, labels[0], width=280, size=24)
@@ -262,7 +211,7 @@ def _wave(d, labels, variant):
             if filtered:
                 y-=20*math.sin(phase*9)
             points.append((x,y))
-        d.path(points, color=COLORS[4] if filtered else INK, width=5)
+        d.path(points, color=COLORS[3] if filtered else INK, width=5)
         if filtered:
             d.path([(100+i*3,260-85*math.sin(i/240*4*math.pi)) for i in range(241)],
                    color='#225f95', width=7)
@@ -272,7 +221,7 @@ def _wave(d, labels, variant):
                 d.line(x,260,x,y,color=COLORS[3],width=3)
                 d.circle(x,y,8,COLORS[1],width=3)
         if filtered:
-            d.line(110,415,175,415,color=COLORS[4],width=7)
+            d.line(110,415,175,415,color=COLORS[3],width=7)
             d.text(325,415,labels[0],width=270,size=24,middle=True)
             d.line(500,415,565,415,color='#225f95',width=7)
             d.text(720,415,labels[1],width=275,size=24,middle=True)
@@ -298,7 +247,7 @@ def _plot(d, labels, variant):
         ts=[.04,.17,.3,.41,.48]
         for i,t in enumerate(ts):
             x,y=120+650*t,fn(t)
-            d.circle(x,y,9,COLORS[4] if i<4 else COLORS[2],width=3)
+            d.circle(x,y,9,COLORS[3] if i<4 else COLORS[2],width=3)
             if i:
                 prev=ts[i-1]
                 px,py=120+650*prev,fn(prev)
@@ -316,12 +265,10 @@ def _plot(d, labels, variant):
 def _geometry(d, labels, variant):
     if any(s in variant for s in ('earth','globe','geodes','ellipsoid','longitude','celestial')):
         d.circle(350,270,138,COLORS[0])
-        d.parts.append('<ellipse cx="350" cy="270" rx="61" ry="138" fill="none" '
-                       f'stroke="{INK}" stroke-width="4"/>')
-        d.parts.append('<ellipse cx="350" cy="270" rx="138" ry="45" fill="none" '
-                       f'stroke="{INK}" stroke-width="4"/>')
+        d.ellipse(350, 270, 61, 138)
+        d.ellipse(350, 270, 138, 45)
         d.line(350,270,440,178,arrow=True)
-        d.circle(440,178,10,COLORS[4],width=3)
+        d.circle(440,178,10,COLORS[3],width=3)
         d.text(700,230,labels[0],width=280,size=24)
         d.text(700,335,labels[1],width=280,size=24)
     elif any(s in variant for s in ('spline','bezier','curve')):
@@ -335,7 +282,7 @@ def _geometry(d, labels, variant):
         d.path(points,color='#225f95',width=7)
         for i,(x,y) in enumerate(control):
             d.circle(x,y,10,COLORS[i],width=3)
-        d.text(460,454,' · '.join(labels),width=800,size=23,max_lines=2)
+        d.text(460,490,' · '.join(labels),width=800,size=23,max_lines=2)
     else:
         for cx in (255,665):
             d.line(cx-120,325,cx+130,325,arrow=True,width=3)
@@ -379,7 +326,7 @@ def _bytes(d, labels, variant):
         for row in range(2):
             for i,width in enumerate((150,300,210)):
                 x=(90,255,570)[i]
-                d.rect(x,145+155*row,width,90,COLORS[(i+row)%5])
+                d.rect(x,145+155*row,width,90,COLORS[(i+row)%len(COLORS)])
                 d.text(x+width/2,198+155*row,labels[i % len(labels)],width=width-20,size=22)
         d.line(825,190,825,340,arrow=True,width=5)
 
@@ -411,7 +358,7 @@ def _neural(d, labels):
         for x,y in nodes:
             d.circle(x,y,23,COLORS[i],width=4)
     for x,label in zip((140,440,755),(labels[0],labels[1],labels[-1])):
-        d.text(x,475,label,width=270,size=21,max_lines=1)
+        d.text(x,520,label,width=270,size=21,max_lines=1)
     if len(labels)>3:
         d.text(620,120,labels[2],width=230,size=21,max_lines=1)
 
@@ -444,7 +391,7 @@ def _clusters(d, labels):
     for x,y in nearest:
         d.line(*query,x,y,color='#4e705f',width=2,dash=True)
         d.circle(x,y,11,COLORS[2],width=4)
-    d.circle(*query,13,COLORS[4],width=4)
+    d.circle(*query,13,COLORS[3],width=4)
     d.text(230,135,labels[0],width=240,size=22)
     d.text(520,155,labels[1],width=220,size=22)
     d.text(540,325,labels[2],width=270,size=22)
@@ -453,15 +400,40 @@ def _clusters(d, labels):
 
 def _relationships(d, labels, positions, edges):
     """Explicit dependencies, never an arbitrary decorative cycle."""
+    d.minimum_scale = 1
+    sizes = [_card_size(label, 180, 132) for label in labels]
+    columns = sorted({x for x, _ in positions})
+    column_widths = {x: max(size[0] for size, position in zip(sizes, positions)
+                           if position[0] == x) for x in columns}
+    centers = {}
+    cursor = 0
+    for x in columns:
+        centers[x] = cursor+column_widths[x]/2
+        cursor += column_widths[x]+46
+    # Preserve the authored vertical order and relative branch positions.
+    # Only occupied nodes in the same column determine the required spacing.
+    vertical = .62
+    for i, ((x, y), (_, h)) in enumerate(zip(positions, sizes)):
+        for (xx, yy), (_, hh) in zip(positions[i+1:], sizes[i+1:]):
+            if x == xx and y != yy:
+                vertical = max(vertical, ((h+hh)/2+35)/abs(yy-y))
+    top = min(y for _, y in positions)
+    positions = [(centers[x], (y-top)*vertical) for x, y in positions]
     for first, second in edges:
         x,y=positions[first]
         xx,yy=positions[second]
         dx,dy=xx-x,yy-y
-        scale=max(abs(dx)/106,abs(dy)/43)
-        a=1/scale
-        d.line(x+dx*a,y+dy*a,xx-dx*a*1.13,yy-dy*a*1.13,arrow=True,width=4)
-    for i,((x,y),label) in enumerate(zip(positions,labels)):
-        d.label_box(x-102,y-42,204,84,label,COLORS[i%5])
+        distance = math.hypot(dx, dy)
+        def boundary(index):
+            width, height = sizes[index]
+            return min(width/2/abs(dx) if dx else math.inf,
+                       height/2/abs(dy) if dy else math.inf)
+        a, b = boundary(first), boundary(second)
+        d.line(x+dx*(a+8/distance), y+dy*(a+8/distance),
+               xx-dx*(b+11/distance), yy-dy*(b+11/distance), arrow=True, width=4.5)
+    for i,((x,y),label,(width,height)) in enumerate(zip(positions,labels,sizes)):
+        d.label_box(x-width/2,y-height/2,width,height,label,COLORS[i%len(COLORS)])
+    return positions, sizes
 
 
 def _shared_bus(d, labels):
@@ -484,7 +456,7 @@ def _lost_update(d, labels):
     d.line(560,190,695,227,arrow=True,width=4)
     d.line(225,313,370,355,arrow=True,width=4)
     d.line(695,313,550,355,arrow=True,width=4)
-    d.label_box(360,350,200,65,'value = 6',COLORS[4])
+    d.label_box(360,350,200,65,'value = 6',COLORS[3])
     d.text(460,470,labels[2]+' · '+labels[3],width=800,size=23)
 
 
@@ -532,7 +504,7 @@ def _table(d, labels, variant):
 def _chunks(d, labels):
     for row in range(4):
         for col in range(8):
-            color=COLORS[((row//2)*4+col//2)%5]
+            color=COLORS[((row//2)*4+col//2)%len(COLORS)]
             d.rect(160+col*65,145+row*55,60,50,color,radius=4,width=2)
     for row in (0,2):
         for col in (0,2,4,6):
@@ -549,7 +521,7 @@ def _pdf(d, labels):
     d.path([(300,365),(340,265),(390,365)],color='#225f95',width=7)
     for row in range(4):
         for col in range(4):
-            d.rect(430+col*32,265+row*32,30,30,COLORS[(row+col)%5],radius=1,width=1)
+            d.rect(430+col*32,265+row*32,30,30,COLORS[(row+col)%len(COLORS)],radius=1,width=1)
     d.text(115,165,labels[0],width=200,size=24)
     d.line(190,163,255,163,arrow=True,width=3)
     d.text(120,315,labels[1],width=210,size=24)
@@ -572,15 +544,22 @@ def _stream(d, labels):
 
 
 def _checksum(d, labels):
+    d.minimum_scale = 1
+    cell_width, step, cell_height = 46, 52, 56
+    bit_width = step*5+cell_width
+    result_x, result_width = bit_width+66, 150
     for row,bits in enumerate(('010010','010110')):
+        y = row*150
         for i,bit in enumerate(bits):
-            d.label_box(75+i*50,155+row*140,45,60,bit,COLORS[4] if row and i==3 else COLORS[0])
-        d.line(400,185+row*140,590,185+row*140,arrow=True,width=5)
-        d.label_box(625,155+row*140,220,60,'101101' if row==0 else '011010',COLORS[1+row])
-    d.text(225,125,labels[0],width=380,size=24)
-    d.text(225,410,labels[1],width=380,size=24)
-    d.text(735,410,labels[-1],width=290,size=24)
-    d.text(460,475,'illustrative checksum values',width=750,size=18)
+            d.label_box(i*step,y,cell_width,cell_height,bit,
+                        COLORS[3] if row and i==3 else COLORS[0])
+        d.line(bit_width+9,y+cell_height/2,result_x-10,y+cell_height/2,arrow=True,width=5)
+        d.label_box(result_x,y,result_width,cell_height,
+                    '101101' if row==0 else '011010',COLORS[1+row])
+    d.text(bit_width/2,-30,labels[0],width=bit_width)
+    d.text(bit_width/2,250,labels[1],width=bit_width)
+    d.text(result_x+result_width/2,250,labels[-1],width=205)
+    d.text((result_x+result_width)/2,340,'illustrative checksum values',width=600)
 
 
 def _raster_coverage(d, labels):
@@ -596,11 +575,14 @@ def _raster_coverage(d, labels):
 
 
 def _depth_overlap(d, labels):
-    d.rect(250,135,350,220,COLORS[0],radius=8)
-    d.path([(440,220),(780,220),(610,410)],fill=COLORS[1],close=True)
-    d.text(395,188,labels[1],width=250,size=24)
-    d.text(600,270,labels[0],width=230,size=24)
-    d.circle(115,345,24,COLORS[4])
+    d.minimum_scale = .8
+    d.rect(250,95,350,260,COLORS[0],radius=12)
+    d.path([(420,210),(800,210),(610,520)],fill=COLORS[1],close=True)
+    # The rear label stays above the overlap; the front label has an ample
+    # band inside the widening triangle.  Both use fixed-size two-line text.
+    d.text(395,150,labels[1],width=250,middle=True)
+    d.text(610,264,labels[0],width=260,middle=True)
+    d.circle(115,345,24,COLORS[3])
     d.line(145,345,420,290,arrow=True,width=3,dash=True)
     d.text(120,415,labels[2],width=200,size=24)
 
@@ -647,7 +629,7 @@ def _envelope(d, labels):
 def _fourier(d, labels, spectrum=False):
     if spectrum:
         _axes(d)
-        for frequency,amplitude,color in ((1,34,COLORS[0]),(3,14,COLORS[4])):
+        for frequency,amplitude,color in ((1,34,COLORS[0]),(3,14,COLORS[3])):
             x=95+200*frequency
             height=6*amplitude
             d.rect(x-27.5,385-height,55,height,color,radius=4)
@@ -655,7 +637,7 @@ def _fourier(d, labels, spectrum=False):
         d.text(695,423,'3 f₀',width=120,size=25)
         d.text(460,475,' · '.join(labels),width=760,size=22,max_lines=1)
         return
-    for row,(frequency,amplitude,color) in enumerate(((1,34,COLORS[0]),(3,14,COLORS[4]),(0,1,COLORS[3]))):
+    for row,(frequency,amplitude,color) in enumerate(((1,34,COLORS[0]),(3,14,COLORS[3]),(0,1,COLORS[3]))):
         center=155+row*120
         d.line(230,center,830,center,width=2,color='#536f88')
         points=[]
@@ -711,11 +693,16 @@ def _trig(d, labels):
     angle=math.pi/3
     x,y=cx+r*math.cos(angle),cy-r*math.sin(angle)
     d.line(cx,cy,x,y,width=6,color='#225f95')
-    d.line(cx,cy,x,cy,width=7,color=COLORS[4])
+    d.line(cx,cy,x,cy,width=7,color=COLORS[3])
     d.line(x,cy,x,y,width=7,color=COLORS[2])
-    d.text(cx+45,cy-25,labels[0],width=130,size=19)
-    d.text(cx+38,cy+48,labels[1],width=200,size=23)
-    d.text(x+110,(y+cy)/2,labels[2],width=200,size=23)
+    # A full 28 px word does not fit inside this small angle.  Show the exact
+    # arc and its matching legend below the circle, leaving the radius clear.
+    d.path([(cx+42*math.cos(angle*i/24), cy-42*math.sin(angle*i/24))
+            for i in range(25)], color=COLORS[1], width=4)
+    for index, (label, color) in enumerate(zip(labels, (COLORS[1], COLORS[3], COLORS[2]))):
+        legend_y=cy+r+100+index*62
+        d.line(cx-115,legend_y,cx-70,legend_y,color=color,width=4)
+        d.text(cx+20,legend_y,label,width=200,middle=True)
     d.circle(x,y,8,COLORS[1],width=3)
 
 
@@ -774,8 +761,8 @@ def _geodesic(d, labels):
     d.path([(430+145*math.cos(-2.5+2.1*i/80),270+145*math.sin(-2.5+2.1*i/80))
             for i in range(81)],color='#a23547',width=8)
     for x,y in (first,last): d.circle(x,y,9,COLORS[1],width=3)
-    d.text(205,210,labels[0],width=200,size=24)
-    d.text(675,220,labels[1],width=200,size=24)
+    d.text(175,205,labels[0],width=200,size=24)
+    d.text(710,220,labels[1],width=200,size=24)
     d.text(450,455,labels[2],width=750,size=24)
 
 
@@ -787,7 +774,7 @@ def _sky(d, labels):
     d.text(340,425,labels[0],width=220,size=24)
     d.text(705,417,labels[1],width=220,size=24)
     d.text(725,110,labels[2],width=250,size=24)
-    d.path([(430+0,365),(426,340),(415,316)],color=COLORS[4],width=5)
+    d.path([(430+0,365),(426,340),(415,316)],color=COLORS[3],width=5)
 
 
 def _spatial(d, labels):
@@ -801,13 +788,15 @@ def _spatial(d, labels):
 
 
 def _fields(d, labels):
-    sizes=(150,280,310)
-    x=80
-    for i,width in enumerate(sizes):
-        d.label_box(x,185,width-8,155,labels[i],COLORS[i])
-        x+=width
-    d.line(90,405,815,405,arrow=True,width=4)
-    d.text(460,455,'record',width=600,size=24)
+    d.minimum_scale = 1
+    sizes = [_card_size(label, 195, 115) for label in labels]
+    height = max(h for _, h in sizes)+16
+    x=0
+    for i,(width,_) in enumerate(sizes):
+        d.label_box(x,0,width,height,labels[i],COLORS[i % len(COLORS)])
+        x+=width+9
+    d.line(2,height+46,x-11,height+46,arrow=True,width=4)
+    d.text((x-9)/2,height+91,'record',width=x-9)
 
 
 def _sprite_atlas(d, labels):
@@ -860,19 +849,75 @@ def _media_timeline(d, labels):
 def _prng(d, labels):
     positions=[(150,165),(440,165),(770,300),(440,425),(440,300)]
     edges=[(0,1),(1,4),(4,2),(4,3)]
-    _relationships(d,labels+['step'],positions,edges)
-    d.path([(330,425),(270,425),(270,165),(325,165)],width=3)
-    d.line(305,165,325,165,arrow=True,width=3)
+    positions,sizes=_relationships(d,labels+['step'],positions,edges)
+    sx,sy=positions[3]
+    tx,ty=positions[1]
+    start=sx-sizes[3][0]/2-8
+    end=tx-sizes[1][0]/2-11
+    outside=min(start,end)-28
+    d.path([(start,sy),(outside,sy),(outside,ty)],width=3)
+    d.line(outside,ty,end,ty,arrow=True,width=3)
 
 
-def render_figure(figure, language):
+def _scene(d, labels, scene):
+    """Render authored semantic primitives with the shared measured style.
+
+    Reference coordinates make the relationships reviewable in the source;
+    they do not impose an output canvas or a text scaling factor.  Language
+    content stays in the figure's bilingual labels array.
+    """
+    def fill(value):
+        if isinstance(value, int) and 0 <= value < len(COLORS):
+            return COLORS[value]
+        if value in {'blank', 'none', 'ink'}:
+            return {'blank': BLANK, 'none': 'none', 'ink': INK}[value]
+        raise ValueError('Unsupported scene palette colour: ' + repr(value))
+
+    for item in scene['elements']:
+        op = item.get('op', item.get('type'))
+        if op in {'box', 'text'}:
+            if 'label' in item:
+                value = labels[item['label']]
+            else:
+                value = str(item['value'])
+            if op == 'box':
+                d.label_box(item['x'], item['y'], item['w'], item['h'],
+                            value, fill(item.get('fill', 0)))
+            else:
+                d.text(item['x'], item['y'], value, width=item.get('width', 200),
+                       size=item.get('size', BODY_SIZE),
+                       max_lines=item.get('max_lines', 3),
+                       middle=item.get('middle', False))
+        elif op in {'line', 'arrow'}:
+            d.line(item['x1'], item['y1'], item['x2'], item['y2'],
+                   arrow=op == 'arrow' or item.get('arrow', False),
+                   color=fill(item.get('color', 'ink')),
+                   width=item.get('width', 5), dash=item.get('dash', False))
+        elif op == 'rect':
+            d.rect(item['x'], item['y'], item['w'], item['h'],
+                   fill(item.get('fill', 'blank')),
+                   radius=item.get('radius', 12), width=item.get('width', 4),
+                   stroke=fill(item.get('color', 'ink')))
+        elif op == 'circle':
+            d.circle(item['x'], item['y'], item['r'],
+                     fill(item.get('fill', 0)), width=item.get('width', 4))
+        elif op == 'path':
+            d.path(item['points'], color=fill(item.get('color', 'ink')),
+                   width=item.get('width', 5), fill=fill(item.get('fill', 'none')),
+                   close=item.get('close', False))
+        else:
+            raise ValueError('Unknown reading scene operation: ' + str(op))
+
+
+def _draw_figure(figure, language, *, seed=None, creature_count=None):
     """Return a portable SVG for one authored figure specification."""
     if language not in {'ru','en'}:
         raise ValueError('Expected ru or en')
     labels=_labels(figure,language)
     variant=figure.get('variant','')
     kind=figure['kind']
-    d=Drawing(figure['title'][language],figure['caption'][language],kind)
+    d=Drawing(figure['title'][language],figure['caption'][language],kind,
+              seed=seed or variant, creature_count=creature_count)
     relationships={
         'hash_collision': ([(140,170),(140,360),(460,265),(770,170),(770,360)],[(0,2),(1,2),(2,3),(2,4)]),
         'threads_lock_order': ([(150,155),(465,265),(770,265),(150,375)],[(0,1),(3,1),(1,2)]),
@@ -890,7 +935,9 @@ def render_figure(figure, language):
         'checksum_compare': ([(150,265),(460,150),(460,380),(770,265)],[(0,1),(0,2),(1,3),(2,3)]),
         'authenticated_encryption': ([(150,150),(150,380),(460,265),(770,265)],[(0,2),(1,2),(2,3)]),
     }
-    if variant in relationships:
+    if kind == 'scene':
+        _scene(d, labels, figure['scene'])
+    elif variant in relationships:
         _relationships(d,labels,*relationships[variant])
     elif variant=='threads_lost_update': _lost_update(d,labels)
     elif variant=='fieldbus_shared_line': _shared_bus(d,labels)
@@ -942,4 +989,17 @@ def render_figure(figure, language):
     elif kind=='bytes': _bytes(d,labels,variant)
     elif kind=='matrix': _matrix(d,labels,variant)
     else: raise ValueError('Unknown illustration kind: '+kind)
-    return d.finish()
+    return d
+
+
+def render_figure(figure, language, *, seed=None, creature_count=None):
+    """Return one self-contained SVG at its measured, unscaled text size."""
+    return _draw_figure(figure, language, seed=seed,
+                        creature_count=creature_count).finish()
+
+
+def render_figure_with_report(figure, language, *, seed=None, creature_count=None):
+    """Return (SVG, bounds report) for page generation and layout verification."""
+    drawing = _draw_figure(figure, language, seed=seed, creature_count=creature_count)
+    svg = drawing.finish()
+    return svg, drawing.report

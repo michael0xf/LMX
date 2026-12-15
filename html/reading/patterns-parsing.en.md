@@ -116,6 +116,10 @@ A class describes a set of possible characters rather than one fixed spelling.
 
 Some engines use backtracking: when a match fails, they return to an earlier choice and try another alternative. An unsuccessful pattern on a long input can require unexpectedly many steps. Limit input where appropriate, choose an engine suited to the task, and examine negative examples. For parse errors, preserve the location and expected construct: a useful failure position tells the reader more than a generic “not recognised”.
 
+![A useful error points to a position](images/patterns-parsing-3.en.svg)
+
+In this illustrative arithmetic expression, a value is required after + but a closing parenthesis appears. Marking the particular token and naming the expected construct makes the input easier to fix than a generic failure message.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-connection-patterns-parsing) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-patterns-parsing) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-patterns-parsing)

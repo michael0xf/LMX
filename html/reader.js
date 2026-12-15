@@ -64,7 +64,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v52</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v53</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -808,7 +808,14 @@
       await Promise.all([loadSourceLinks(), loadMarkdownDetails()]);
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
-      for (const image of section.querySelectorAll("img")) image.src = new URL(image.getAttribute("src"), source);
+      for (const image of section.querySelectorAll("img")) {
+        const url = new URL(image.getAttribute("src"), source);
+        image.src = url;
+        if (/\/reading\/images\/[^/]+\.svg$/.test(url.pathname)) {
+          image.classList.add("reading-illustration");
+          image.closest("p")?.classList.add("reading-figure");
+        }
+      }
       for (const heading of section.querySelectorAll("h1,h2,h3,h4,h5,h6")) {
         const slug = heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s+/g, "-");
         let id = "md-" + slug;

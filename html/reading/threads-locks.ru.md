@@ -312,6 +312,10 @@ Condition variable позволяет thread приостановить рабо
 
 Часть ожиданий можно выразить через [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), но он не отменяет синхронизацию данных, разделяемых с другими threads.
 
+![Пробуждение возвращает к проверке](images/threads-locks-3.ru.svg)
+
+Notification пробуждает ожидающего участника, но не заменяет проверку условия. Если после пробуждения условие всё ещё ложно, участник снова ждёт; работа продолжается только по ветви, где условие выполнено.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Программа, память и исполнение / Параллельное исполнение](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-execution) · [Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-connection-threads-locks) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-threads-locks)

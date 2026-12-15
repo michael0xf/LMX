@@ -616,9 +616,9 @@ A PDF preserves a page description and its resources rather than relying on the 
 
 What looks like a paragraph may internally consist of many separately positioned fragments. Copying text therefore does not always recover a natural reading order. Structural tags, bookmarks and image descriptions help accessibility and navigation. An attractive page does not by itself guarantee a document suitable for searching, reading aloud or further processing.
 
-![One layout, two viewing contexts](images/pdf-print-2.en.svg)
+![Page position does not determine reading order](images/pdf-print-3.en.svg)
 
-Reproducing the layout requires attention to fonts, scale and final resolution.
+The four numbers mark text fragments: the left column is read before the right. Geometrically adjacent pieces can belong to different parts of the text; structural reading order must be preserved separately from their positions.
 
 <a id="reading-quote-2"></a>
 
@@ -632,6 +632,10 @@ Logical tagging adds reading structure that cannot always be recovered from page
 ## From file to paper
 
 Printing introduces page size, margins, image resolution and scaling choices. The same drawing can remain vector geometry or be rasterised in advance; the latter limits enlargement. When producing a document, check more than page presence: inspect clipped text, small caption readability and actual reading order. A valid file can still present an inconvenient page.
+
+![One layout, two viewing contexts](images/pdf-print-2.en.svg)
+
+Reproducing the layout requires attention to fonts, scale and final resolution.
 
 <a id="reading-navigation-bottom"></a>
 

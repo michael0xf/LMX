@@ -12,6 +12,8 @@ the leaves into eight categories and 24 subcategories.
 | `topics.json` | Stable topic IDs, bilingual titles, hierarchy, and mappings from source concepts and libraries. |
 | `content_a.json`, `content_b.json` | Explanations, checked source passages and meaningful figure specifications. Both files have the same schema. |
 | `connections.json` | Reciprocal connections, with an explanation and a section position for each direction. |
+| `collection-bookmarks.json` | Additional free illustration collections linked at the end of the reading index. |
+| `art/` | Original CC0 character parts, derived sprites, original licence files and checksummed provenance. |
 | `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources. Retained source URLs and labels remain inputs on later runs. |
 
 Technical terms retain their English spelling in Russian prose. In both Russian
@@ -33,6 +35,8 @@ list. Do not invent a permalink,
 silently turn a paraphrase into a quotation, or copy an unrelated image merely
 because it looks attractive.
 
+Each topic has three meaningful diagrams. Figure `after_section` values place
+them beside the explanation they illustrate, independently of their file number.
 The SVG drawings are generated from original shapes in
 `../tools/reading_illustrations.py`. Their arrows and positions express the
 specific relationship in the caption. Independent inputs must converge on the
@@ -40,15 +44,30 @@ operation that uses them; they must not be drawn as stages that produce each
 other. Numeric examples, sample positions and frequency ratios should agree
 between related figures. Text must not be clipped or split inside a word.
 
-Each SVG declares its own display width and height. The renderer chooses a size
-from the amount of visible information: labels and words, numeric entries,
-axes and points, with a lower bound for readable lettering. Simple diagrams
-start at 460×250, half the previous dimensions; dense diagrams can retain up to
-920×500. The viewBox and the relationships drawn inside it stay unchanged.
-The muted blue canvas, dark outlines and coloured shapes should sit comfortably
-against the site's dark page. Preserve meaningful colour distinctions such as
-signal traces and black/white barcode modules. A preview must use intrinsic
-image dimensions with a responsive maximum, not stretch every image to full width.
+Each SVG declares its own display width and height. The lettering has a fixed
+physical size: Nunito Black at weight 1000, 28 px for labels and 36 px for titles. Boxes,
+spacing and canvas size adapt to the measured text; the renderer never shrinks
+the letters to fit a predetermined picture. The font is embedded locally as
+a small WOFF subset, with a separately licensed DejaVu symbol fallback.
+Large glyph specimens in typography, Unicode and arithmetic diagrams keep
+their fixed teaching sizes; they are the objects being explained, not labels.
+The canvas (`#7ca5ca`) and teal, gold, sage and lavender panels are sampled from
+the approved mockup. Text uses a dark colour chosen for its background.
+Preserve meaningful distinctions such as signal traces and barcode modules.
+The reader and standalone preview use intrinsic image dimensions. If a diagram
+is wider than the available line, its own row scrolls horizontally; the browser
+does not shrink every label. Printing may scale a diagram to the paper width.
+
+Each illustration has two to seven very small friendly characters, mixed from
+at least two collections, in unused space. Three or more characters cover all
+three collections. Stable seeds keep both language editions consistent and
+prevent regeneration from randomly rearranging the cast. Across the topic
+figures each count occurs equally often. Characters do not encode data values
+and must not obstruct labels, arrows or meaningful shapes.
+
+`../tools/reading_teasers.py` draws eight small, recognisable scenes for the
+index. They have accessible descriptions but no visible captions. They use
+the same palette and character bank without adding a competing diagram legend.
 
 ## Navigation
 
@@ -81,6 +100,7 @@ in audio or allocation in a tile map.
 From the repository root:
 
 ```bash
+python3 docs/core_catalog/tools/reading_art_assets.py --verify
 python3 docs/core_catalog/tools/build_reading_pages.py --write
 python3 docs/core_catalog/tools/build_reading_pages.py --check
 python3 docs/core_catalog/tools/validate_reading_pages.py --root .
@@ -119,6 +139,12 @@ For a single-file reading copy, run:
 python3 docs/core_catalog/tools/build_reading_preview.py --output reading-preview.html
 ```
 
+Generation requires Python `fonttools` for deterministic local font subsets;
+`../tools/requirements-reading-art.txt` pins the tested version.
+Normal generation does not need network access or Pillow. Pillow is needed only
+to rebuild the derived CC0 sprites from their bundled original parts (tested
+with Pillow 13.0.0).
+
 The preview embeds the SVG drawings and retains local links between topics.
 It puts all topic bodies first, then all source lists, then article attribution
 and one final page notice. A short `перевод` link stays next to each Russian
@@ -131,7 +157,13 @@ New reading explanations, translations, organisation and illustrations are
 available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Wikipedia passages retain attribution to the article contributors and links to
 their revision history. Changes and translations are identified in each footer.
-The diagrams are original; no Wikipedia or other third-party image was copied.
+The teaching shapes and index scenes are original. The small characters come
+from Kenney's Monster Builder Pack, Animal Pack Redux and Jumper Pack under
+CC0. Original licences and source hashes are in `art/`; collection links and
+the additional free-art bookmarks appear only in the reading index's final
+source-and-rights section. Nunito remains under SIL OFL 1.1, and the
+DejaVu symbol font retains its own Bitstream Vera / DejaVu licence. Font
+notices accompany the embedded subsets inside the standalone SVG files.
 
 External manuals, DevDocs entries, repository source code and the rest of LMX
 retain their own licences. A related link does not relicense the linked work.

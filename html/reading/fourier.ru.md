@@ -2493,6 +2493,10 @@ Spectrum — представление сигнала через частотн
 
 [Modems](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-content) используют различимые формы колебаний для передачи данных; spectrum помогает оценить их частотное размещение.
 
+![Последовательные окна сохраняют порядок во времени](images/fourier-3.ru.svg)
+
+В условном time-frequency рисунке каждая колонка соответствует следующему окну. Низкий tone встречается раньше, высокий — позже; один spectrum всего фрагмента сам по себе не сохраняет этот порядок событий.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Звук, сигналы и передача / Обработка сигналов](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-processing) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-fourier) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-fourier) · [Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru#reading-connection-fourier)

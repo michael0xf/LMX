@@ -291,6 +291,10 @@ Parsing проверяет кавычки, разделители и струк�
 
 Те же записи можно передавать как [binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content); компактность не отменяет согласование схемы и версий.
 
+![Цифры в JSON и точность получателя](images/json-3.ru.svg)
+
+В числовом примере получатель с недостаточной точностью округляет 9007199254740993 до 9007199254740992. JSON сохранил написанные цифры, но успешный parsing ещё не гарантирует, что числовой тип получателя сохранит их значение.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-connection-json) · [Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru#reading-connection-json) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-json) · [Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-connection-json)

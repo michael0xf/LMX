@@ -86,6 +86,249 @@
             "ru": "Сумма свободных bytes и размер крупнейшего непрерывного участка — разные величины.",
             "en": "Total free bytes and the largest contiguous free region are different quantities."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "memory_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "После переезда старый адрес не следует за данными",
+            "en": "An old address does not follow moved data"
+          },
+          "labels": {
+            "ru": [
+              "Старый участок",
+              "Новый участок",
+              "Сохранённый pointer",
+              "Копирование",
+              "Запас capacity",
+              "Адрес остался прежним"
+            ],
+            "en": [
+              "Old region",
+              "New region",
+              "Saved pointer",
+              "Copy",
+              "Spare capacity",
+              "The address stays unchanged"
+            ]
+          },
+          "caption": {
+            "ru": "При показанном переезде три значения копируются в более вместительный участок. Сохранённый pointer по-прежнему указывает на старый адрес: после освобождения старого участка использовать его нельзя.",
+            "en": "In this relocation, three values are copied into a larger region. A saved pointer still contains the old address; once the old region is released, that pointer cannot be used."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 230,
+                "y": 135,
+                "label": 0,
+                "width": 320
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 135,
+                "label": 1,
+                "width": 330
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 190,
+                "label": 3,
+                "width": 260
+              },
+              {
+                "op": "rect",
+                "x": 105,
+                "y": 220,
+                "w": 76,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 143,
+                "y": 260,
+                "value": "10",
+                "width": 70
+              },
+              {
+                "op": "rect",
+                "x": 187,
+                "y": 220,
+                "w": 76,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 225,
+                "y": 260,
+                "value": "20",
+                "width": 70
+              },
+              {
+                "op": "rect",
+                "x": 269,
+                "y": 220,
+                "w": 76,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 307,
+                "y": 260,
+                "value": "30",
+                "width": 70
+              },
+              {
+                "op": "rect",
+                "x": 555,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 576,
+                "y": 260,
+                "value": "10",
+                "width": 45
+              },
+              {
+                "op": "rect",
+                "x": 602,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 623,
+                "y": 260,
+                "value": "20",
+                "width": 45
+              },
+              {
+                "op": "rect",
+                "x": 649,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 670,
+                "y": 260,
+                "value": "30",
+                "width": 45
+              },
+              {
+                "op": "rect",
+                "x": 696,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 743,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 790,
+                "y": 220,
+                "w": 42,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "arrow",
+                "x1": 375,
+                "y1": 252,
+                "x2": 525,
+                "y2": 252,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 100,
+                "y": 350,
+                "w": 280,
+                "h": 95,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 240,
+                "y1": 340,
+                "x2": 240,
+                "y2": 298,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 225,
+                "y1": 308,
+                "x2": 255,
+                "y2": 338,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 225,
+                "y1": 338,
+                "x2": 255,
+                "y2": 308,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 335,
+                "label": 4,
+                "width": 300
+              },
+              {
+                "op": "line",
+                "x1": 700,
+                "y1": 300,
+                "x2": 830,
+                "y2": 300,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 600,
+                "y": 465,
+                "label": 5,
+                "width": 450
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -201,6 +444,212 @@
           "caption": {
             "ru": "Знание формы вызова и наличие исполняемой реализации проверяются на разных этапах.",
             "en": "Knowing the call shape and having an executable implementation are checked at different stages."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "portable_c_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "У похожих вызовов могут быть разные источники",
+            "en": "Similar calls can come from different contracts"
+          },
+          "labels": {
+            "ru": [
+              "C standard library",
+              "POSIX",
+              "OS libraries",
+              "Числа, strings, memory",
+              "Files и processes",
+              "Зависит от платформы"
+            ],
+            "en": [
+              "C standard library",
+              "POSIX",
+              "OS libraries",
+              "Numbers, strings, memory",
+              "Files and processes",
+              "OS facilities"
+            ]
+          },
+          "caption": {
+            "ru": "Каждый набор обещает свои операции: C standard library задаёт общий словарь, POSIX — дополнительные интерфейсы операционной системы, а платформенные libraries — собственные возможности. Наличие нужного интерфейса проверяют для целевой среды.",
+            "en": "Each contract promises its own facilities: the C standard library supplies a common vocabulary, POSIX adds operating-system interfaces, and platform libraries provide their own facilities. Availability must be checked for the target environment."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "rect",
+                "x": 65,
+                "y": 160,
+                "w": 220,
+                "h": 255,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 205,
+                "label": 0,
+                "width": 200
+              },
+              {
+                "op": "line",
+                "x1": 90,
+                "y1": 245,
+                "x2": 260,
+                "y2": 245,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 300,
+                "label": 3,
+                "width": 180
+              },
+              {
+                "op": "rect",
+                "x": 105,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 153,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 201,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 350,
+                "y": 160,
+                "w": 220,
+                "h": 255,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 205,
+                "label": 1,
+                "width": 200
+              },
+              {
+                "op": "line",
+                "x1": 375,
+                "y1": 245,
+                "x2": 545,
+                "y2": 245,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 300,
+                "label": 4,
+                "width": 180
+              },
+              {
+                "op": "rect",
+                "x": 390,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 438,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 486,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 635,
+                "y": 160,
+                "w": 220,
+                "h": 255,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 745,
+                "y": 205,
+                "label": 2,
+                "width": 200
+              },
+              {
+                "op": "line",
+                "x1": 660,
+                "y1": 245,
+                "x2": 830,
+                "y2": 245,
+                "color": 2,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 745,
+                "y": 300,
+                "label": 5,
+                "width": 180
+              },
+              {
+                "op": "rect",
+                "x": 675,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 723,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 771,
+                "y": 365,
+                "w": 32,
+                "h": 25,
+                "fill": "blank"
+              }
+            ]
           }
         }
       ],
@@ -318,6 +767,174 @@
             "ru": "Обе стороны обязаны одинаково понимать размещение аргументов и результата.",
             "en": "Both sides must agree on how arguments and results are represented and transferred."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "jit_executables_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Память кода должна пережить каждый вызов",
+            "en": "Code storage must cover every call"
+          },
+          "labels": {
+            "ru": [
+              "Память кода",
+              "Генерация",
+              "Вызовы",
+              "Последний возврат",
+              "Освободить",
+              "Время"
+            ],
+            "en": [
+              "Code storage",
+              "Generation",
+              "Calls",
+              "Last return",
+              "Release",
+              "Time"
+            ]
+          },
+          "caption": {
+            "ru": "Полоса lifetime начинается до исполнения и заканчивается после последнего показанного вызова. Освобождение памяти раньше этого момента оставило бы исполняемый код без действующего хранилища; разрешения памяти также должны соответствовать стадии работы.",
+            "en": "The lifetime bar starts before execution and ends after the last illustrated call. Releasing the region earlier would remove storage still needed by executing code; memory permissions must also match the current stage."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 120,
+                "label": 0,
+                "width": 600
+              },
+              {
+                "op": "rect",
+                "x": 100,
+                "y": 150,
+                "w": 650,
+                "h": 55,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 170,
+                "y": 260,
+                "label": 1,
+                "width": 230
+              },
+              {
+                "op": "text",
+                "x": 485,
+                "y": 260,
+                "label": 2,
+                "width": 400
+              },
+              {
+                "op": "rect",
+                "x": 110,
+                "y": 290,
+                "w": 130,
+                "h": 50,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 300,
+                "y": 290,
+                "w": 95,
+                "h": 50,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 435,
+                "y": 290,
+                "w": 130,
+                "h": 50,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 605,
+                "y": 290,
+                "w": 90,
+                "h": 50,
+                "fill": 2
+              },
+              {
+                "op": "line",
+                "x1": 705,
+                "y1": 220,
+                "x2": 705,
+                "y2": 380,
+                "color": 2,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 620,
+                "y": 407,
+                "label": 3,
+                "width": 285
+              },
+              {
+                "op": "line",
+                "x1": 765,
+                "y1": 130,
+                "x2": 765,
+                "y2": 375,
+                "color": 3,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 750,
+                "y1": 163,
+                "x2": 780,
+                "y2": 193,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 750,
+                "y1": 193,
+                "x2": 780,
+                "y2": 163,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 755,
+                "y": 480,
+                "label": 4,
+                "width": 270
+              },
+              {
+                "op": "arrow",
+                "x1": 100,
+                "y1": 375,
+                "x2": 840,
+                "y2": 375,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 160,
+                "y": 440,
+                "label": 5,
+                "width": 150
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -429,6 +1046,256 @@
           "caption": {
             "ru": "Tree хранит отношения; путь к узлу определяется переходами, а не одним index.",
             "en": "A tree stores relationships; reaching a node follows links rather than a single array index."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "arrays_lists_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Sorting собирает диапазон рядом",
+            "en": "Sorting brings a range together"
+          },
+          "labels": {
+            "ru": [
+              "До sorting",
+              "После sorting",
+              "Диапазон 2…6",
+              "Перестановка элементов"
+            ],
+            "en": [
+              "Before sorting",
+              "After sorting",
+              "Range 2…6",
+              "Elements move"
+            ]
+          },
+          "caption": {
+            "ru": "В верхнем array значения выбранного диапазона разбросаны; в отсортированном они стоят рядом. Такая перестановка требует работы сейчас, зато может упростить последующие поиски и обход диапазонов.",
+            "en": "The selected range is scattered in the upper array and contiguous in the sorted one. Rearranging values costs work now but can simplify later searches and range traversal."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 120,
+                "label": 0,
+                "width": 600
+              },
+              {
+                "op": "rect",
+                "x": 175,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 217,
+                "y": 197,
+                "value": "8",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 270,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 312,
+                "y": 197,
+                "value": "2",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 365,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 407,
+                "y": 197,
+                "value": "5",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 502,
+                "y": 197,
+                "value": "1",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 555,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 597,
+                "y": 197,
+                "value": "9",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 650,
+                "y": 155,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 692,
+                "y": 197,
+                "value": "6",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 175,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 217,
+                "y": 382,
+                "value": "1",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 270,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 312,
+                "y": 382,
+                "value": "2",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 365,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 407,
+                "y": 382,
+                "value": "5",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 502,
+                "y": 382,
+                "value": "6",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 555,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 597,
+                "y": 382,
+                "value": "8",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 650,
+                "y": 340,
+                "w": 85,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 692,
+                "y": 382,
+                "value": "9",
+                "width": 80
+              },
+              {
+                "op": "arrow",
+                "x1": 90,
+                "y1": 210,
+                "x2": 90,
+                "y2": 345,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 255,
+                "y": 285,
+                "label": 3,
+                "width": 310
+              },
+              {
+                "op": "text",
+                "x": 620,
+                "y": 285,
+                "label": 2,
+                "width": 300
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 445,
+                "label": 1,
+                "width": 600
+              }
+            ]
           }
         }
       ],
@@ -548,6 +1415,303 @@
             "ru": "Collision требует различить записи внутри выбранного места; она не должна терять одно из values.",
             "en": "A collision requires distinguishing entries at the selected location; it must not lose one of their values."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "maps_hashes_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Порядок ключей делает диапазон видимым",
+            "en": "Key order makes a range visible"
+          },
+          "labels": {
+            "ru": [
+              "Ordered tree",
+              "Диапазон 20…50",
+              "Порядок обхода"
+            ],
+            "en": [
+              "Ordered tree",
+              "Range 20…50",
+              "Traversal order"
+            ]
+          },
+          "caption": {
+            "ru": "В этом ordered tree ключи слева меньше родительского, а справа больше. Выбранный диапазон даёт последовательность 20, 30, 40, 50: соседство по ключу имеет смысл, которого обычный hash table не обязан обещать.",
+            "en": "In this ordered tree, left keys are smaller than their parent and right keys are larger. The selected range yields 20, 30, 40, 50: key neighbourhood has a meaning that an ordinary hash table need not promise."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "line",
+                "x1": 460,
+                "y1": 170,
+                "x2": 250,
+                "y2": 220,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 460,
+                "y1": 170,
+                "x2": 670,
+                "y2": 220,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 250,
+                "y1": 265,
+                "x2": 130,
+                "y2": 310,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 250,
+                "y1": 265,
+                "x2": 360,
+                "y2": 310,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 670,
+                "y1": 265,
+                "x2": 560,
+                "y2": 310,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 670,
+                "y1": 265,
+                "x2": 790,
+                "y2": 310,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 460,
+                "y": 150,
+                "r": 32,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 158,
+                "value": "40",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 250,
+                "y": 245,
+                "r": 32,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 250,
+                "y": 253,
+                "value": "20",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 670,
+                "y": 245,
+                "r": 32,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 670,
+                "y": 253,
+                "value": "60",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 130,
+                "y": 335,
+                "r": 32,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 130,
+                "y": 343,
+                "value": "10",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 360,
+                "y": 335,
+                "r": 32,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 360,
+                "y": 343,
+                "value": "30",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 560,
+                "y": 335,
+                "r": 32,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 560,
+                "y": 343,
+                "value": "50",
+                "width": 60
+              },
+              {
+                "op": "circle",
+                "x": 790,
+                "y": 335,
+                "r": 32,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 790,
+                "y": 343,
+                "value": "70",
+                "width": 60
+              },
+              {
+                "op": "text",
+                "x": 145,
+                "y": 125,
+                "label": 0,
+                "width": 210
+              },
+              {
+                "op": "text",
+                "x": 765,
+                "y": 125,
+                "label": 1,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 190,
+                "y": 445,
+                "label": 2,
+                "width": 260
+              },
+              {
+                "op": "rect",
+                "x": 375,
+                "y": 405,
+                "w": 75,
+                "h": 55,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 412,
+                "y": 440,
+                "value": "20",
+                "width": 70
+              },
+              {
+                "op": "rect",
+                "x": 490,
+                "y": 405,
+                "w": 75,
+                "h": 55,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 527,
+                "y": 440,
+                "value": "30",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 458,
+                "y1": 432,
+                "x2": 484,
+                "y2": 432,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "rect",
+                "x": 605,
+                "y": 405,
+                "w": 75,
+                "h": 55,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 642,
+                "y": 440,
+                "value": "40",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 573,
+                "y1": 432,
+                "x2": 599,
+                "y2": 432,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "rect",
+                "x": 720,
+                "y": 405,
+                "w": 75,
+                "h": 55,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 757,
+                "y": 440,
+                "value": "50",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 688,
+                "y1": 432,
+                "x2": 714,
+                "y2": 432,
+                "color": 0,
+                "dash": false
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -663,6 +1827,158 @@
           "caption": {
             "ru": "Если все берут lock 1 перед lock 2, именно такой цикл взаимного ожидания не возникает.",
             "en": "If every worker takes lock 1 before lock 2, this particular circular wait cannot arise."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "threads_locks_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Пробуждение возвращает к проверке",
+            "en": "A wake-up returns to the condition check"
+          },
+          "labels": {
+            "ru": [
+              "Проверить условие",
+              "Работа",
+              "Ожидание",
+              "Notification",
+              "Да",
+              "Нет",
+              "После пробуждения"
+            ],
+            "en": [
+              "Check condition",
+              "Proceed",
+              "Wait",
+              "Notification",
+              "Yes",
+              "No",
+              "After waking"
+            ]
+          },
+          "caption": {
+            "ru": "Notification пробуждает ожидающего участника, но не заменяет проверку условия. Если после пробуждения условие всё ещё ложно, участник снова ждёт; работа продолжается только по ветви, где условие выполнено.",
+            "en": "A notification wakes the waiting participant but does not replace the condition check. If the condition is still false after waking, the participant waits again; work proceeds only along the true branch."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 365,
+                "y": 125,
+                "w": 230,
+                "h": 110,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 700,
+                "y": 125,
+                "w": 160,
+                "h": 90,
+                "label": 1,
+                "fill": 2
+              },
+              {
+                "op": "box",
+                "x": 365,
+                "y": 345,
+                "w": 230,
+                "h": 80,
+                "label": 2,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 65,
+                "y": 345,
+                "w": 220,
+                "h": 80,
+                "label": 3,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 610,
+                "y1": 170,
+                "x2": 680,
+                "y2": 170,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 645,
+                "y": 130,
+                "label": 4,
+                "width": 100
+              },
+              {
+                "op": "arrow",
+                "x1": 480,
+                "y1": 250,
+                "x2": 480,
+                "y2": 330,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 550,
+                "y": 285,
+                "label": 5,
+                "width": 110
+              },
+              {
+                "op": "arrow",
+                "x1": 300,
+                "y1": 385,
+                "x2": 350,
+                "y2": 385,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 365,
+                "y1": 390,
+                "x2": 325,
+                "y2": 390,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 325,
+                "y1": 390,
+                "x2": 325,
+                "y2": 175,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 325,
+                "y1": 175,
+                "x2": 350,
+                "y2": 175,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 245,
+                "label": 6,
+                "width": 230
+              }
+            ]
           }
         }
       ],
@@ -781,6 +2097,235 @@
           "caption": {
             "ru": "Между запросом и ответом окно может измениться или закрыться; результат требует проверки актуальности.",
             "en": "The window may change or close between request and response; the result needs a relevance check."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "events_async_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Readiness не означает полное сообщение",
+            "en": "Readiness does not mean a complete message"
+          },
+          "labels": {
+            "ru": [
+              "Ожидается 8 bytes",
+              "Получено 3",
+              "Ещё 2 bytes",
+              "Осталось 3",
+              "Readiness"
+            ],
+            "en": [
+              "Expecting 8 bytes",
+              "Received 3",
+              "2 more bytes",
+              "3 still missing",
+              "Readiness"
+            ]
+          },
+          "caption": {
+            "ru": "Верхняя строка хранит первые три bytes сообщения. После нового события читаются ещё два, а состояние сохраняет недостающие три: готовность к чтению не сообщает, что всё сообщение уже получено.",
+            "en": "The upper row holds the first three message bytes. Another event supplies two more while the retained state still records three missing bytes: readiness to read does not say that the whole message has arrived."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 120,
+                "label": 0,
+                "width": 650
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 175,
+                "label": 1,
+                "width": 220
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 340,
+                "label": 2,
+                "width": 220
+              },
+              {
+                "op": "rect",
+                "x": 305,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 366,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 427,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 488,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 549,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 610,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 671,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 732,
+                "y": 150,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 305,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 366,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 427,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 488,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 549,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 610,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 671,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 732,
+                "y": 315,
+                "w": 55,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "box",
+                "x": 340,
+                "y": 235,
+                "w": 240,
+                "h": 60,
+                "label": 4,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 220,
+                "x2": 460,
+                "y2": 230,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 298,
+                "x2": 460,
+                "y2": 310,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 615,
+                "y1": 400,
+                "x2": 785,
+                "y2": 400,
+                "color": 3,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 445,
+                "label": 3,
+                "width": 270
+              }
+            ]
           }
         }
       ],
@@ -895,6 +2440,127 @@
           "caption": {
             "ru": "Буква и комбинируемый акцент могут образовать один воспринимаемый знак, оставаясь двумя code points.",
             "en": "A letter and a combining accent can form one perceived character while remaining two code points."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "unicode_text_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Разные записи могут прийти к одной форме",
+            "en": "Different representations can reach one form"
+          },
+          "labels": {
+            "ru": [
+              "e + ◌́",
+              "U+0065 + U+0301",
+              "é",
+              "U+00E9",
+              "Normalization",
+              "Выбранная форма"
+            ],
+            "en": [
+              "e + ◌́",
+              "U+0065 + U+0301",
+              "é",
+              "U+00E9",
+              "Normalization",
+              "Chosen form"
+            ]
+          },
+          "caption": {
+            "ru": "Слева буква и accent занимают два code points, справа тот же пример записан одним. Normalization в показанную составленную форму приводит обе эквивалентные записи к U+00E9; одно только внешнее сходство других букв такого равенства не даёт.",
+            "en": "The left spelling uses a letter and accent as two code points; the right uses one. Normalization to the illustrated composed form maps these equivalent representations to U+00E9; visual similarity alone does not make other letters equivalent."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 90,
+                "y": 130,
+                "w": 300,
+                "h": 85,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 240,
+                "y": 260,
+                "label": 1,
+                "width": 310
+              },
+              {
+                "op": "box",
+                "x": 530,
+                "y": 130,
+                "w": 300,
+                "h": 85,
+                "label": 2,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 680,
+                "y": 260,
+                "label": 3,
+                "width": 250
+              },
+              {
+                "op": "arrow",
+                "x1": 255,
+                "y1": 280,
+                "x2": 390,
+                "y2": 325,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 665,
+                "y1": 280,
+                "x2": 530,
+                "y2": 325,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 340,
+                "y": 320,
+                "w": 240,
+                "h": 70,
+                "label": 4,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 395,
+                "x2": 460,
+                "y2": 420,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 355,
+                "y": 425,
+                "w": 210,
+                "h": 55,
+                "label": 3,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 455,
+                "label": 5,
+                "width": 230
+              }
+            ]
           }
         }
       ],
@@ -1012,6 +2678,156 @@
             "ru": "В дереве явно видны части выражения и их вложенность; плоский список tokens этого не показывает.",
             "en": "A tree makes expression parts and nesting explicit; a flat token list does not."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "patterns_parsing_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Полезная ошибка показывает точное место",
+            "en": "A useful error points to a position"
+          },
+          "labels": {
+            "ru": [
+              "Токены",
+              "Ошибка здесь",
+              "Ожидалось значение",
+              "Получено закрытие",
+              ")",
+              "+"
+            ],
+            "en": [
+              "Tokens",
+              "Error here",
+              "Expected a value",
+              "Found a closing mark",
+              ")",
+              "+"
+            ]
+          },
+          "caption": {
+            "ru": "В условном арифметическом выражении после + требуется значение, а встречается закрывающая скобка. Отметка у конкретного token вместе с ожидаемой конструкцией помогает исправить ввод лучше, чем общее сообщение о неудаче.",
+            "en": "In this illustrative arithmetic expression, a value is required after + but a closing parenthesis appears. Marking the particular token and naming the expected construct makes the input easier to fix than a generic failure message."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 125,
+                "label": 0,
+                "width": 500
+              },
+              {
+                "op": "rect",
+                "x": 255,
+                "y": 175,
+                "w": 115,
+                "h": 90,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 400,
+                "y": 175,
+                "w": 115,
+                "h": 90,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 545,
+                "y": 175,
+                "w": 115,
+                "h": 90,
+                "fill": 3
+              },
+              {
+                "op": "text",
+                "x": 312,
+                "y": 232,
+                "value": "3",
+                "width": 100
+              },
+              {
+                "op": "text",
+                "x": 457,
+                "y": 232,
+                "label": 5,
+                "width": 100
+              },
+              {
+                "op": "text",
+                "x": 602,
+                "y": 232,
+                "label": 4,
+                "width": 100
+              },
+              {
+                "op": "arrow",
+                "x1": 602,
+                "y1": 340,
+                "x2": 602,
+                "y2": 280,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 605,
+                "y": 385,
+                "label": 1,
+                "width": 230
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 330,
+                "w": 300,
+                "h": 90,
+                "label": 2,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 615,
+                "y": 450,
+                "label": 3,
+                "width": 310
+              },
+              {
+                "op": "line",
+                "x1": 395,
+                "y1": 375,
+                "x2": 455,
+                "y2": 375,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 455,
+                "y1": 375,
+                "x2": 455,
+                "y2": 300,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 455,
+                "y1": 300,
+                "x2": 510,
+                "y2": 270,
+                "color": 1,
+                "dash": false
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -1128,6 +2944,116 @@
             "ru": "Корректные скобки не гарантируют пригодные для приложения значения.",
             "en": "Correct brackets do not guarantee values suitable for the application."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "json_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Цифры в JSON и точность получателя",
+            "en": "JSON digits and receiver precision"
+          },
+          "labels": {
+            "ru": [
+              "Исходный integer",
+              "Ограниченная точность",
+              "Полученное число",
+              "Согласовать представление"
+            ],
+            "en": [
+              "Original integer",
+              "Limited precision",
+              "Received number",
+              "Agree on representation"
+            ]
+          },
+          "caption": {
+            "ru": "В числовом примере получатель с недостаточной точностью округляет 9007199254740993 до 9007199254740992. JSON сохранил написанные цифры, но успешный parsing ещё не гарантирует, что числовой тип получателя сохранит их значение.",
+            "en": "In this numeric example, a receiver with insufficient precision rounds 9007199254740993 to 9007199254740992. JSON preserved the written digits, but successful parsing does not guarantee that the receiver's numeric type preserves their value."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 120,
+                "label": 0,
+                "width": 650
+              },
+              {
+                "op": "rect",
+                "x": 145,
+                "y": 150,
+                "w": 630,
+                "h": 70,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 195,
+                "value": "9007199254740993",
+                "width": 590
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 230,
+                "x2": 460,
+                "y2": 300,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 270,
+                "label": 1,
+                "width": 280
+              },
+              {
+                "op": "rect",
+                "x": 145,
+                "y": 310,
+                "w": 630,
+                "h": 70,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 355,
+                "value": "9007199254740992",
+                "width": 590
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 420,
+                "label": 2,
+                "width": 650
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 465,
+                "label": 3,
+                "width": 700
+              },
+              {
+                "op": "line",
+                "x1": 665,
+                "y1": 370,
+                "x2": 735,
+                "y2": 370,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -1241,6 +3167,185 @@
           "caption": {
             "ru": "Это условная размеченная запись: точные метки и длины зависят от выбранного формата.",
             "en": "This is a schematic tagged record; exact tags and lengths depend on the chosen format."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "binary_messages_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Объявленная длина ещё не полученные данные",
+            "en": "A declared length is not received data"
+          },
+          "labels": {
+            "ru": [
+              "Length = 6",
+              "Получено 4 bytes",
+              "Не хватает 2",
+              "Граница сообщения",
+              "Неполная запись"
+            ],
+            "en": [
+              "Length = 6",
+              "4 bytes received",
+              "2 bytes missing",
+              "Message boundary",
+              "Incomplete record"
+            ]
+          },
+          "caption": {
+            "ru": "Заголовок обещает шесть bytes payload, но input закончился после четырёх. Две пустые позиции показывают усечение: запись нельзя считать полной только потому, что её длину уже удалось прочитать.",
+            "en": "The header declares six payload bytes, but input ended after four. Two empty positions expose truncation: reading the declared length alone does not make the record complete."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 65,
+                "y": 180,
+                "w": 230,
+                "h": 85,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 555,
+                "y": 125,
+                "label": 1,
+                "width": 500
+              },
+              {
+                "op": "rect",
+                "x": 345,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 378,
+                "y": 232,
+                "value": "1",
+                "width": 60
+              },
+              {
+                "op": "rect",
+                "x": 421,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 454,
+                "y": 232,
+                "value": "2",
+                "width": 60
+              },
+              {
+                "op": "rect",
+                "x": 497,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 530,
+                "y": 232,
+                "value": "3",
+                "width": 60
+              },
+              {
+                "op": "rect",
+                "x": 573,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 606,
+                "y": 232,
+                "value": "4",
+                "width": 60
+              },
+              {
+                "op": "rect",
+                "x": 649,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 725,
+                "y": 185,
+                "w": 66,
+                "h": 75,
+                "fill": "blank"
+              },
+              {
+                "op": "arrow",
+                "x1": 295,
+                "y1": 223,
+                "x2": 330,
+                "y2": 223,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 335,
+                "y1": 285,
+                "x2": 800,
+                "y2": 285,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 800,
+                "y1": 175,
+                "x2": 800,
+                "y2": 300,
+                "color": 3,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 345,
+                "label": 2,
+                "width": 270
+              },
+              {
+                "op": "text",
+                "x": 540,
+                "y": 410,
+                "label": 3,
+                "width": 450
+              },
+              {
+                "op": "box",
+                "x": 65,
+                "y": 365,
+                "w": 250,
+                "h": 80,
+                "label": 4,
+                "fill": 3
+              }
+            ]
           }
         }
       ],
@@ -1357,6 +3462,134 @@
           "caption": {
             "ru": "Показан возможный порядок перекрытия; конкретная программа должна документировать свой.",
             "en": "This is one possible precedence order; each program must document the order it actually uses."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "configuration_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Parsing не проверяет правило настройки",
+            "en": "Parsing does not check a setting's rule"
+          },
+          "labels": {
+            "ru": [
+              "Поле attempts",
+              "Значение 0",
+              "Правило ≥ 1",
+              "Проверка",
+              "Ошибка в поле"
+            ],
+            "en": [
+              "Field attempts",
+              "Value 0",
+              "Rule ≥ 1",
+              "Validation",
+              "Field error"
+            ]
+          },
+          "caption": {
+            "ru": "Для этого примера договор требует хотя бы одну попытку. Имя поля и число можно успешно прочитать, но значение 0 не проходит проверку диапазона; сообщение должно указывать именно это поле и ожидаемое ограничение.",
+            "en": "This example's contract requires at least one attempt. The field and number can parse successfully while 0 fails the range check; the error should identify that field and the expected constraint."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 85,
+                "y": 125,
+                "w": 260,
+                "h": 95,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 85,
+                "y": 240,
+                "w": 260,
+                "h": 75,
+                "label": 1,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 575,
+                "y": 190,
+                "w": 260,
+                "h": 90,
+                "label": 2,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 355,
+                "y1": 277,
+                "x2": 410,
+                "y2": 355,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 680,
+                "y1": 295,
+                "x2": 535,
+                "y2": 355,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 350,
+                "y": 350,
+                "w": 220,
+                "h": 70,
+                "label": 3,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 590,
+                "y1": 385,
+                "x2": 640,
+                "y2": 385,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 660,
+                "y": 350,
+                "w": 210,
+                "h": 95,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "line",
+                "x1": 608,
+                "y1": 373,
+                "x2": 632,
+                "y2": 397,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 608,
+                "y1": 397,
+                "x2": 632,
+                "y2": 373,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              }
+            ]
           }
         }
       ],
@@ -1473,6 +3706,202 @@
           "caption": {
             "ru": "Успешный разбор и соответствие выбранной schema — две разные проверки.",
             "en": "Successful parsing and conformance to a selected schema are separate checks."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "xml_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Один XML, два способа держать структуру",
+            "en": "One XML document, two ways to keep structure"
+          },
+          "labels": {
+            "ru": [
+              "XML",
+              "Дерево",
+              "События",
+              "book",
+              "chapter",
+              "start",
+              "end"
+            ],
+            "en": [
+              "XML",
+              "Tree",
+              "Events",
+              "book",
+              "chapter",
+              "start",
+              "end"
+            ]
+          },
+          "caption": {
+            "ru": "Слева parser сохраняет связь book → chapter как дерево. Справа те же элементы проходят как последовательность start и end; обработчик может считать записи по мере чтения, не сохраняя целый документ для дальнейшей навигации.",
+            "en": "On the left, a parser retains the book → chapter relation as a tree. On the right, the same elements arrive as start and end events; a handler can count records as they arrive without retaining the whole document for later navigation."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 355,
+                "y": 105,
+                "w": 210,
+                "h": 60,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 345,
+                "y1": 145,
+                "x2": 240,
+                "y2": 210,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 575,
+                "y1": 145,
+                "x2": 665,
+                "y2": 210,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 210,
+                "y": 235,
+                "label": 1,
+                "width": 260
+              },
+              {
+                "op": "box",
+                "x": 95,
+                "y": 260,
+                "w": 230,
+                "h": 65,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 210,
+                "y1": 335,
+                "x2": 210,
+                "y2": 365,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 95,
+                "y": 380,
+                "w": 230,
+                "h": 65,
+                "label": 4,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 665,
+                "y": 235,
+                "label": 2,
+                "width": 260
+              },
+              {
+                "op": "rect",
+                "x": 515,
+                "y": 255,
+                "w": 300,
+                "h": 47,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 580,
+                "y": 286,
+                "label": 5,
+                "width": 120
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 286,
+                "label": 3,
+                "width": 160
+              },
+              {
+                "op": "rect",
+                "x": 515,
+                "y": 308,
+                "w": 300,
+                "h": 47,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 580,
+                "y": 339,
+                "label": 5,
+                "width": 120
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 339,
+                "label": 4,
+                "width": 160
+              },
+              {
+                "op": "rect",
+                "x": 515,
+                "y": 361,
+                "w": 300,
+                "h": 47,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 580,
+                "y": 392,
+                "label": 6,
+                "width": 120
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 392,
+                "label": 4,
+                "width": 160
+              },
+              {
+                "op": "rect",
+                "x": 515,
+                "y": 414,
+                "w": 300,
+                "h": 47,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 580,
+                "y": 445,
+                "label": 6,
+                "width": 120
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 445,
+                "label": 3,
+                "width": 160
+              }
+            ]
           }
         }
       ],
@@ -1590,6 +4019,132 @@
             "ru": "Изменение структуры или доступной ширины способно изменить расположение, не меняя смысл документа.",
             "en": "Changing structure or available width can alter layout without changing the document’s meaning."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "html_dom_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Event может подняться от button к предкам",
+            "en": "An event can travel from a button to its ancestors"
+          },
+          "labels": {
+            "ru": [
+              "Document",
+              "Panel",
+              "Button",
+              "Event target",
+              "К предкам"
+            ],
+            "en": [
+              "Document",
+              "Panel",
+              "Button",
+              "Event target",
+              "To ancestors"
+            ]
+          },
+          "caption": {
+            "ru": "Вложенные рамки показывают Document, Panel и Button. Event начинается на Button и может пройти через предков; поэтому handler на окружающем узле может реагировать на действие внутри него.",
+            "en": "The nested frames show Document, Panel and Button. An event targets the button and can travel through its ancestors, allowing a handler on a containing node to react to an action inside it."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "rect",
+                "x": 100,
+                "y": 115,
+                "w": 720,
+                "h": 340,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 150,
+                "label": 0,
+                "width": 430
+              },
+              {
+                "op": "rect",
+                "x": 175,
+                "y": 190,
+                "w": 570,
+                "h": 205,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 225,
+                "label": 1,
+                "width": 400
+              },
+              {
+                "op": "box",
+                "x": 315,
+                "y": 280,
+                "w": 275,
+                "h": 70,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 455,
+                "y": 385,
+                "label": 3,
+                "width": 340
+              },
+              {
+                "op": "line",
+                "x1": 600,
+                "y1": 315,
+                "x2": 680,
+                "y2": 315,
+                "color": 3,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 680,
+                "y1": 315,
+                "x2": 680,
+                "y2": 245,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 745,
+                "y1": 285,
+                "x2": 785,
+                "y2": 285,
+                "color": 3,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 785,
+                "y1": 285,
+                "x2": 785,
+                "y2": 170,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 100,
+                "y": 335,
+                "label": 4,
+                "width": 150
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -1705,6 +4260,219 @@
           "caption": {
             "ru": "Общая статья не требует копирования текста; явные обратные ссылки сохраняют контекст читателя.",
             "en": "A shared article avoids copying the explanation; explicit return links preserve the reader’s context."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "markdown_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Один source может выглядеть по-разному",
+            "en": "One source can render differently"
+          },
+          "labels": {
+            "ru": [
+              "Один source",
+              "Processor A",
+              "Processor B",
+              "Таблица",
+              "Обычный текст",
+              "1 | 2",
+              "--- | ---",
+              "3 | 4"
+            ],
+            "en": [
+              "One source",
+              "Processor A",
+              "Processor B",
+              "Table",
+              "Plain text",
+              "1 | 2",
+              "--- | ---",
+              "3 | 4"
+            ]
+          },
+          "caption": {
+            "ru": "Условный processor A поддерживает table extension, а processor B оставляет эту запись обычным текстом. Проверка публикации нужна с тем processor, который действительно собирает сайт: одинаковый source не гарантирует одинакового набора расширений.",
+            "en": "Illustrative processor A supports the table extension, while processor B leaves the notation as plain text. Check publication with the processor that actually builds the site: identical source does not guarantee identical extension support."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 115,
+                "label": 0,
+                "width": 500
+              },
+              {
+                "op": "rect",
+                "x": 330,
+                "y": 140,
+                "w": 260,
+                "h": 130,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 165,
+                "label": 5,
+                "width": 230
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 210,
+                "label": 6,
+                "width": 230
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 255,
+                "label": 7,
+                "width": 230
+              },
+              {
+                "op": "arrow",
+                "x1": 320,
+                "y1": 220,
+                "x2": 210,
+                "y2": 295,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 600,
+                "y1": 220,
+                "x2": 710,
+                "y2": 295,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 200,
+                "y": 310,
+                "label": 1,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 310,
+                "label": 2,
+                "width": 240
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 335,
+                "w": 100,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 140,
+                "y": 367,
+                "value": "1",
+                "width": 90
+              },
+              {
+                "op": "rect",
+                "x": 200,
+                "y": 335,
+                "w": 100,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 250,
+                "y": 367,
+                "value": "2",
+                "width": 90
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 385,
+                "w": 100,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 140,
+                "y": 417,
+                "value": "3",
+                "width": 90
+              },
+              {
+                "op": "rect",
+                "x": 200,
+                "y": 385,
+                "w": 100,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 250,
+                "y": 417,
+                "value": "4",
+                "width": 90
+              },
+              {
+                "op": "rect",
+                "x": 575,
+                "y": 335,
+                "w": 270,
+                "h": 130,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 365,
+                "label": 5,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 410,
+                "label": 6,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 455,
+                "label": 7,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 200,
+                "y": 510,
+                "label": 3,
+                "width": 250
+              },
+              {
+                "op": "text",
+                "x": 710,
+                "y": 510,
+                "label": 4,
+                "width": 300
+              }
+            ]
           }
         }
       ],
@@ -1817,6 +4585,299 @@
           "caption": {
             "ru": "Воспроизведение layout требует учитывать fonts, масштаб и конечное разрешение.",
             "en": "Reproducing the layout requires attention to fonts, scale and final resolution."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "pdf_print_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Место на странице не задаёт порядок чтения",
+            "en": "Page position does not determine reading order"
+          },
+          "labels": {
+            "ru": [
+              "Страница",
+              "Порядок чтения",
+              "Tags задают структуру"
+            ],
+            "en": [
+              "Page",
+              "Reading order",
+              "Tags supply structure"
+            ]
+          },
+          "caption": {
+            "ru": "Четыре номера обозначают фрагменты: сначала читается левая колонка, затем правая. Геометрически соседние кусочки могут принадлежать разным частям текста; структурный порядок нужно сохранить отдельно от их координат.",
+            "en": "The four numbers mark text fragments: the left column is read before the right. Geometrically adjacent pieces can belong to different parts of the text; structural reading order must be preserved separately from their positions."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 230,
+                "y": 125,
+                "label": 0,
+                "width": 300
+              },
+              {
+                "op": "rect",
+                "x": 65,
+                "y": 155,
+                "w": 330,
+                "h": 275,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 110,
+                "y": 190,
+                "w": 85,
+                "h": 75,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 152,
+                "y": 235,
+                "value": "1",
+                "width": 80
+              },
+              {
+                "op": "line",
+                "x1": 122,
+                "y1": 210,
+                "x2": 183,
+                "y2": 210,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "line",
+                "x1": 122,
+                "y1": 245,
+                "x2": 183,
+                "y2": 245,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "rect",
+                "x": 110,
+                "y": 305,
+                "w": 85,
+                "h": 75,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 152,
+                "y": 350,
+                "value": "2",
+                "width": 80
+              },
+              {
+                "op": "line",
+                "x1": 122,
+                "y1": 325,
+                "x2": 183,
+                "y2": 325,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "line",
+                "x1": 122,
+                "y1": 360,
+                "x2": 183,
+                "y2": 360,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "rect",
+                "x": 265,
+                "y": 190,
+                "w": 85,
+                "h": 75,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 307,
+                "y": 235,
+                "value": "3",
+                "width": 80
+              },
+              {
+                "op": "line",
+                "x1": 277,
+                "y1": 210,
+                "x2": 338,
+                "y2": 210,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "line",
+                "x1": 277,
+                "y1": 245,
+                "x2": 338,
+                "y2": 245,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "rect",
+                "x": 265,
+                "y": 305,
+                "w": 85,
+                "h": 75,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 307,
+                "y": 350,
+                "value": "4",
+                "width": 80
+              },
+              {
+                "op": "line",
+                "x1": 277,
+                "y1": 325,
+                "x2": 338,
+                "y2": 325,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "line",
+                "x1": 277,
+                "y1": 360,
+                "x2": 338,
+                "y2": 360,
+                "color": 1,
+                "dash": false,
+                "width": 2
+              },
+              {
+                "op": "text",
+                "x": 660,
+                "y": 125,
+                "label": 1,
+                "width": 400
+              },
+              {
+                "op": "circle",
+                "x": 475,
+                "y": 255,
+                "r": 30,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 475,
+                "y": 263,
+                "value": "1",
+                "width": 50
+              },
+              {
+                "op": "circle",
+                "x": 575,
+                "y": 255,
+                "r": 30,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 575,
+                "y": 263,
+                "value": "2",
+                "width": 50
+              },
+              {
+                "op": "arrow",
+                "x1": 511,
+                "y1": 255,
+                "x2": 537,
+                "y2": 255,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 675,
+                "y": 255,
+                "r": 30,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 675,
+                "y": 263,
+                "value": "3",
+                "width": 50
+              },
+              {
+                "op": "arrow",
+                "x1": 611,
+                "y1": 255,
+                "x2": 637,
+                "y2": 255,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 775,
+                "y": 255,
+                "r": 30,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 775,
+                "y": 263,
+                "value": "4",
+                "width": 50
+              },
+              {
+                "op": "arrow",
+                "x1": 711,
+                "y1": 255,
+                "x2": 737,
+                "y2": 255,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 410,
+                "y1": 290,
+                "x2": 450,
+                "y2": 290,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 650,
+                "y": 390,
+                "label": 2,
+                "width": 400
+              }
+            ]
           }
         }
       ],
@@ -1932,6 +4993,230 @@
             "ru": "Изменение исходных данных требует пересчитать зависящие от них formula.",
             "en": "Changing input cells requires recalculating formulas that depend on them."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "spreadsheets_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Workbook хранит больше, чем значения клеток",
+            "en": "A workbook stores more than cell values"
+          },
+          "labels": {
+            "ru": [
+              "XLSX",
+              "Worksheets",
+              "Styles",
+              "Drawings",
+              "Relationships",
+              "CSV",
+              "Значения"
+            ],
+            "en": [
+              "XLSX",
+              "Worksheets",
+              "Styles",
+              "Drawings",
+              "Relationships",
+              "CSV",
+              "Values"
+            ]
+          },
+          "caption": {
+            "ru": "Большая рамка объединяет части workbook и связи между ними. CSV в правой рамке передаёт гораздо более простую таблицу значений; при обмене нужно заранее решить, какие формулы, оформление и связанные части следует сохранить.",
+            "en": "The large frame contains workbook parts and their relationships. CSV on the right conveys a much simpler value table; an exchange must decide in advance which formulas, presentation and related parts need preserving."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "rect",
+                "x": 50,
+                "y": 140,
+                "w": 550,
+                "h": 305,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 312,
+                "y": 180,
+                "label": 0,
+                "width": 450
+              },
+              {
+                "op": "box",
+                "x": 70,
+                "y": 220,
+                "w": 245,
+                "h": 70,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 335,
+                "y": 220,
+                "w": 245,
+                "h": 70,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "box",
+                "x": 70,
+                "y": 335,
+                "w": 245,
+                "h": 70,
+                "label": 3,
+                "fill": 3
+              },
+              {
+                "op": "box",
+                "x": 335,
+                "y": 335,
+                "w": 245,
+                "h": 70,
+                "label": 4,
+                "fill": 1
+              },
+              {
+                "op": "line",
+                "x1": 320,
+                "y1": 255,
+                "x2": 330,
+                "y2": 255,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 457,
+                "y1": 300,
+                "x2": 457,
+                "y2": 325,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 320,
+                "y1": 370,
+                "x2": 330,
+                "y2": 370,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 750,
+                "y": 180,
+                "label": 5,
+                "width": 230
+              },
+              {
+                "op": "rect",
+                "x": 640,
+                "y": 220,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 685,
+                "y": 253,
+                "value": "2",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 740,
+                "y": 220,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 785,
+                "y": 253,
+                "value": "3",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 640,
+                "y": 278,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 685,
+                "y": 311,
+                "value": "4",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 740,
+                "y": 278,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 785,
+                "y": 311,
+                "value": "6",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 640,
+                "y": 336,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 685,
+                "y": 369,
+                "value": "6",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 740,
+                "y": 336,
+                "w": 90,
+                "h": 50,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 785,
+                "y": 369,
+                "value": "9",
+                "width": 80
+              },
+              {
+                "op": "text",
+                "x": 735,
+                "y": 445,
+                "label": 6,
+                "width": 290
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -2045,6 +5330,220 @@
           "caption": {
             "ru": "После полного цикла восстанавливается исходное содержимое, хотя промежуточная запись выглядит иначе.",
             "en": "The full round trip restores the original content even though the intermediate representation looks different."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "compression_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Размер распаковки тоже требует лимита",
+            "en": "Decompressed size needs a limit too"
+          },
+          "labels": {
+            "ru": [
+              "Сжатый input",
+              "Decoder",
+              "Output",
+              "Лимит размера",
+              "Остановить рост"
+            ],
+            "en": [
+              "Compressed input",
+              "Decoder",
+              "Output",
+              "Size limit",
+              "Stop growth"
+            ]
+          },
+          "caption": {
+            "ru": "Маленький сжатый input может породить большой output. Вертикальная отметка ограничивает суммарный результат, а не размер очередного входного куска; блоки справа от неё показывают данные, которые уже не должны безусловно увеличивать buffer.",
+            "en": "A small compressed input can produce a large output. The vertical mark limits the total result, not just the next input chunk; blocks beyond it represent output that must not grow the buffer without a bound."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 70,
+                "y": 130,
+                "w": 220,
+                "h": 95,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 350,
+                "y": 140,
+                "w": 220,
+                "h": 75,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 300,
+                "y1": 177,
+                "x2": 335,
+                "y2": 177,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 230,
+                "x2": 460,
+                "y2": 285,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 170,
+                "y": 285,
+                "label": 2,
+                "width": 220
+              },
+              {
+                "op": "rect",
+                "x": 95,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 175,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 255,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 335,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 415,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 495,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 575,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 655,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 735,
+                "y": 320,
+                "w": 70,
+                "h": 70,
+                "fill": "blank"
+              },
+              {
+                "op": "line",
+                "x1": 570,
+                "y1": 290,
+                "x2": 570,
+                "y2": 415,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 645,
+                "y": 265,
+                "label": 3,
+                "width": 310
+              },
+              {
+                "op": "text",
+                "x": 660,
+                "y": 460,
+                "label": 4,
+                "width": 340
+              },
+              {
+                "op": "line",
+                "x1": 670,
+                "y1": 335,
+                "x2": 710,
+                "y2": 375,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 670,
+                "y1": 375,
+                "x2": 710,
+                "y2": 335,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 750,
+                "y1": 335,
+                "x2": 790,
+                "y2": 375,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 750,
+                "y1": 375,
+                "x2": 790,
+                "y2": 335,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              }
+            ]
           }
         }
       ],
@@ -2162,6 +5661,157 @@
             "ru": "Содержимое archive не должно само выбирать произвольное место записи на машине получателя.",
             "en": "Archive contents must not choose arbitrary write locations on the recipient’s machine."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "archives_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Состав архива сравнивают с нужным набором",
+            "en": "Compare archive contents with what must be restored"
+          },
+          "labels": {
+            "ru": [
+              "Нужно восстановить",
+              "В архиве",
+              "Данные",
+              "Настройки",
+              "Изображения",
+              "Запись отсутствует"
+            ],
+            "en": [
+              "Required restore set",
+              "In the archive",
+              "Data",
+              "Settings",
+              "Images",
+              "Entry missing"
+            ]
+          },
+          "caption": {
+            "ru": "В нужном наборе три части, а в listing архива видны только две. Такое сравнение обнаруживает пропуск ещё до извлечения; затем пробное восстановление проверяет, что сохранённые части действительно удаётся вернуть.",
+            "en": "Three parts are required, but the archive listing contains only two. This comparison exposes an omission before extraction; a restoration trial then checks whether the stored parts can actually be recovered."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 240,
+                "y": 125,
+                "label": 0,
+                "width": 350
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 125,
+                "label": 1,
+                "width": 330
+              },
+              {
+                "op": "box",
+                "x": 90,
+                "y": 165,
+                "w": 300,
+                "h": 70,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 550,
+                "y": 165,
+                "w": 300,
+                "h": 70,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "line",
+                "x1": 410,
+                "y1": 200,
+                "x2": 530,
+                "y2": 200,
+                "color": 0,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "box",
+                "x": 90,
+                "y": 260,
+                "w": 300,
+                "h": 70,
+                "label": 3,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 550,
+                "y": 260,
+                "w": 300,
+                "h": 70,
+                "label": 3,
+                "fill": 1
+              },
+              {
+                "op": "line",
+                "x1": 410,
+                "y1": 295,
+                "x2": 530,
+                "y2": 295,
+                "color": 1,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "box",
+                "x": 90,
+                "y": 355,
+                "w": 300,
+                "h": 70,
+                "label": 4,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 550,
+                "y": 355,
+                "w": 300,
+                "h": 70,
+                "fill": "blank"
+              },
+              {
+                "op": "line",
+                "x1": 680,
+                "y1": 370,
+                "x2": 720,
+                "y2": 410,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 680,
+                "y1": 410,
+                "x2": 720,
+                "y2": 370,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 470,
+                "label": 5,
+                "width": 380
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -2275,6 +5925,115 @@
           "caption": {
             "ru": "Показан обнаруживаемый пример повреждения, а не обещание различить любые два сообщения.",
             "en": "This illustrates detectable corruption, not a promise to distinguish every pair of messages."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "checksums_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Похожая проверка не означает одинаковую гарантию",
+            "en": "Similar checks do not promise the same property"
+          },
+          "labels": {
+            "ru": [
+              "Checksum",
+              "MAC",
+              "Secret key",
+              "Подлинность",
+              "Не нужен",
+              "Нужен",
+              "Нет",
+              "По shared key"
+            ],
+            "en": [
+              "Checksum",
+              "MAC",
+              "Secret key",
+              "Authenticity",
+              "Not required",
+              "Required",
+              "No",
+              "Relative to shared key"
+            ]
+          },
+          "caption": {
+            "ru": "Checksum не требует secret key и сам по себе не устанавливает отправителя. MAC проверяется относительно shared key: это другое требование, даже если обе проверки представлены короткими блоками bytes.",
+            "en": "A checksum needs no secret key and does not by itself establish the sender. A MAC is checked relative to a shared key: this is a different property even when both checks are represented by short byte blocks."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 285,
+                "y": 130,
+                "w": 250,
+                "h": 70,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 570,
+                "y": 130,
+                "w": 290,
+                "h": 70,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 145,
+                "y": 270,
+                "label": 2,
+                "width": 230
+              },
+              {
+                "op": "text",
+                "x": 145,
+                "y": 385,
+                "label": 3,
+                "width": 230
+              },
+              {
+                "op": "box",
+                "x": 285,
+                "y": 225,
+                "w": 250,
+                "h": 75,
+                "label": 4,
+                "fill": "blank"
+              },
+              {
+                "op": "box",
+                "x": 570,
+                "y": 225,
+                "w": 290,
+                "h": 75,
+                "label": 5,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 285,
+                "y": 340,
+                "w": 250,
+                "h": 95,
+                "label": 6,
+                "fill": "blank"
+              },
+              {
+                "op": "box",
+                "x": 570,
+                "y": 340,
+                "w": 290,
+                "h": 95,
+                "label": 7,
+                "fill": 2
+              }
+            ]
           }
         }
       ],
@@ -2392,6 +6151,138 @@
             "ru": "Попадание в промежуточный слой не всегда равнозначно устойчивому сохранению на носителе.",
             "en": "Reaching an intermediate layer is not necessarily the same as durable storage."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "files_paths_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Имя переключается между целыми версиями",
+            "en": "The name switches between complete versions"
+          },
+          "labels": {
+            "ru": [
+              "До замены",
+              "После замены",
+              "Имя файла",
+              "Старые данные",
+              "Новые данные",
+              "Temporary file"
+            ],
+            "en": [
+              "Before replacement",
+              "After replacement",
+              "File name",
+              "Old contents",
+              "New contents",
+              "Temporary file"
+            ]
+          },
+          "caption": {
+            "ru": "Пример показывает atomic name replacement, если целевая система её гарантирует: имя указывает сначала на целые старые данные, затем на целые новые. Подготовка temporary file происходит до переключения; durability после сбоя проверяется отдельно.",
+            "en": "This illustrates atomic name replacement when the target system guarantees it: the name refers first to complete old contents, then to complete new contents. The temporary file is prepared before the switch; durability after a failure is a separate guarantee."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 235,
+                "y": 120,
+                "label": 0,
+                "width": 340
+              },
+              {
+                "op": "text",
+                "x": 705,
+                "y": 120,
+                "label": 1,
+                "width": 340
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 165,
+                "w": 310,
+                "h": 65,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 550,
+                "y": 165,
+                "w": 310,
+                "h": 65,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 235,
+                "y1": 240,
+                "x2": 235,
+                "y2": 280,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 705,
+                "y1": 240,
+                "x2": 705,
+                "y2": 280,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 295,
+                "w": 310,
+                "h": 75,
+                "label": 3,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 550,
+                "y": 295,
+                "w": 310,
+                "h": 75,
+                "label": 4,
+                "fill": 2
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 405,
+                "w": 310,
+                "h": 65,
+                "label": 5,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 410,
+                "y1": 437,
+                "x2": 525,
+                "y2": 345,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 415,
+                "y1": 195,
+                "x2": 525,
+                "y2": 195,
+                "color": 3,
+                "dash": false
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -2503,6 +6394,120 @@
           "caption": {
             "ru": "Transaction связывает несколько действий; точные правила наблюдения задаёт isolation.",
             "en": "A transaction connects several actions; isolation determines what other participants can observe."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "sql_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Query structure и значение приходят раздельно",
+            "en": "Query structure and value arrive separately"
+          },
+          "labels": {
+            "ru": [
+              "Query structure",
+              "Значение",
+              "Prepared statement",
+              "Результат",
+              "name = ?",
+              "O'Reilly"
+            ],
+            "en": [
+              "Query structure",
+              "Value",
+              "Prepared statement",
+              "Result",
+              "name = ?",
+              "O'Reilly"
+            ]
+          },
+          "caption": {
+            "ru": "Слева задана структура условия с условным placeholder ?, справа — отдельное значение с апострофом. Prepared statement связывает их через параметры: знаки внутри значения остаются данными, а не способом достроить query text.",
+            "en": "The left input fixes a condition with an illustrative ? placeholder; the right supplies a separate value containing an apostrophe. A prepared statement binds them through parameters, so punctuation inside the value remains data rather than extending query text."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 230,
+                "y": 125,
+                "label": 0,
+                "width": 350
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 125,
+                "label": 1,
+                "width": 350
+              },
+              {
+                "op": "box",
+                "x": 75,
+                "y": 155,
+                "w": 310,
+                "h": 90,
+                "label": 4,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 535,
+                "y": 155,
+                "w": 310,
+                "h": 90,
+                "label": 5,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 250,
+                "y1": 260,
+                "x2": 395,
+                "y2": 315,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 670,
+                "y1": 260,
+                "x2": 525,
+                "y2": 315,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 315,
+                "y": 315,
+                "w": 290,
+                "h": 80,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 460,
+                "y1": 410,
+                "x2": 460,
+                "y2": 435,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 330,
+                "y": 440,
+                "w": 260,
+                "h": 50,
+                "label": 3,
+                "fill": 2
+              }
+            ]
           }
         }
       ],
@@ -2617,6 +6622,190 @@
           "caption": {
             "ru": "Условное обновление позволяет обнаружить изменение, произошедшее после чтения.",
             "en": "A conditional update can detect a change that happened after the read."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "key_value_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Индекс по дате ведёт к основным записям",
+            "en": "A date index leads to the primary records"
+          },
+          "labels": {
+            "ru": [
+              "Индекс по дате",
+              "Основные записи",
+              "Дата",
+              "Ticket",
+              "Обновлять согласованно"
+            ],
+            "en": [
+              "Date index",
+              "Primary records",
+              "Date",
+              "Ticket",
+              "Keep updates consistent"
+            ]
+          },
+          "caption": {
+            "ru": "Одна дата в дополнительном индексе указывает на tickets 42 и 81. Основные записи сохраняют свои идентификаторы и дату; при изменении этих данных индекс должен оставаться согласованным с ними.",
+            "en": "One date in the secondary index points to tickets 42 and 81. The primary records retain their identifiers and date; changes to those values must keep the index consistent with them."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 230,
+                "y": 125,
+                "label": 0,
+                "width": 370
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 125,
+                "label": 1,
+                "width": 370
+              },
+              {
+                "op": "rect",
+                "x": 65,
+                "y": 175,
+                "w": 330,
+                "h": 240,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 230,
+                "y": 215,
+                "label": 2,
+                "width": 250
+              },
+              {
+                "op": "text",
+                "x": 230,
+                "y": 265,
+                "value": "2026-12-15",
+                "width": 300
+              },
+              {
+                "op": "rect",
+                "x": 105,
+                "y": 320,
+                "w": 90,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 150,
+                "y": 361,
+                "value": "42",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 255,
+                "y": 320,
+                "w": 90,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 300,
+                "y": 361,
+                "value": "81",
+                "width": 80
+              },
+              {
+                "op": "rect",
+                "x": 550,
+                "y": 160,
+                "w": 305,
+                "h": 115,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 610,
+                "y": 200,
+                "label": 3,
+                "width": 110
+              },
+              {
+                "op": "text",
+                "x": 785,
+                "y": 200,
+                "value": "42",
+                "width": 90
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 250,
+                "value": "2026-12-15",
+                "width": 280
+              },
+              {
+                "op": "rect",
+                "x": 550,
+                "y": 315,
+                "w": 305,
+                "h": 115,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 610,
+                "y": 355,
+                "label": 3,
+                "width": 110
+              },
+              {
+                "op": "text",
+                "x": 785,
+                "y": 355,
+                "value": "81",
+                "width": 90
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 405,
+                "value": "2026-12-15",
+                "width": 280
+              },
+              {
+                "op": "arrow",
+                "x1": 205,
+                "y1": 345,
+                "x2": 530,
+                "y2": 220,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 350,
+                "y1": 355,
+                "x2": 530,
+                "y2": 370,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 465,
+                "y": 470,
+                "label": 4,
+                "width": 700
+              }
+            ]
           }
         }
       ],
@@ -2734,6 +6923,157 @@
             "ru": "Ссылки уменьшают повторение общих сведений, добавляя обращения и правила согласованного обновления.",
             "en": "References reduce repeated shared information while adding accesses and coordinated update rules."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "document_database_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Копировать набор и разделить набор — разные задачи",
+            "en": "Copying a dataset and splitting it are different jobs"
+          },
+          "labels": {
+            "ru": [
+              "Replication",
+              "Sharding",
+              "Одинаковые записи",
+              "Разные части"
+            ],
+            "en": [
+              "Replication",
+              "Sharding",
+              "Same records",
+              "Different portions"
+            ]
+          },
+          "caption": {
+            "ru": "В верхнем ряду каждый участник хранит записи 1, 2, 3. В нижнем эти записи распределены между участниками: replication создаёт копии, sharding делит набор; обе схемы могут сочетаться, но не являются одной и той же операцией.",
+            "en": "Every participant in the upper row holds records 1, 2, 3. The lower row distributes them between participants: replication creates copies while sharding splits the dataset. The two arrangements can be combined, but they are not the same operation."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 175,
+                "y": 140,
+                "label": 0,
+                "width": 240
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 320,
+                "label": 1,
+                "width": 240
+              },
+              {
+                "op": "rect",
+                "x": 335,
+                "y": 100,
+                "w": 150,
+                "h": 110,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 410,
+                "y": 165,
+                "value": "1 2 3",
+                "width": 135
+              },
+              {
+                "op": "rect",
+                "x": 335,
+                "y": 280,
+                "w": 150,
+                "h": 110,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 410,
+                "y": 345,
+                "value": "1",
+                "width": 130
+              },
+              {
+                "op": "rect",
+                "x": 520,
+                "y": 100,
+                "w": 150,
+                "h": 110,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 595,
+                "y": 165,
+                "value": "1 2 3",
+                "width": 135
+              },
+              {
+                "op": "rect",
+                "x": 520,
+                "y": 280,
+                "w": 150,
+                "h": 110,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 595,
+                "y": 345,
+                "value": "2",
+                "width": 130
+              },
+              {
+                "op": "rect",
+                "x": 705,
+                "y": 100,
+                "w": 150,
+                "h": 110,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 780,
+                "y": 165,
+                "value": "1 2 3",
+                "width": 135
+              },
+              {
+                "op": "rect",
+                "x": 705,
+                "y": 280,
+                "w": 150,
+                "h": 110,
+                "fill": 3
+              },
+              {
+                "op": "text",
+                "x": 780,
+                "y": 345,
+                "value": "3",
+                "width": 130
+              },
+              {
+                "op": "text",
+                "x": 600,
+                "y": 245,
+                "label": 2,
+                "width": 560
+              },
+              {
+                "op": "text",
+                "x": 600,
+                "y": 440,
+                "label": 3,
+                "width": 560
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -2845,6 +7185,185 @@
           "caption": {
             "ru": "Размер и форма блоков влияют на объём лишних данных при частичном чтении.",
             "en": "Chunk size and shape affect how much unrelated data a partial read must process."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "scientific_arrays_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Missing value не становится измерением",
+            "en": "A missing-value marker is not a measurement"
+          },
+          "labels": {
+            "ru": [
+              "Значения",
+              "Missing = −9999",
+              "Пропуск",
+              "°C"
+            ],
+            "en": [
+              "Stored values",
+              "Missing = −9999",
+              "Gap",
+              "°C"
+            ]
+          },
+          "caption": {
+            "ru": "Метаданные объявляют −9999 маркером missing value. На графике ему соответствует пропуск, а не огромное падение температуры; другой программе нужна эта договорённость вместе с числами.",
+            "en": "Metadata declares −9999 to be a missing-value marker. The plot leaves a gap there instead of showing an enormous temperature drop; another program needs this convention alongside the numbers."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 115,
+                "label": 0,
+                "width": 600
+              },
+              {
+                "op": "rect",
+                "x": 170,
+                "y": 145,
+                "w": 140,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 240,
+                "y": 187,
+                "value": "12",
+                "width": 130
+              },
+              {
+                "op": "rect",
+                "x": 325,
+                "y": 145,
+                "w": 140,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 395,
+                "y": 187,
+                "value": "14",
+                "width": 130
+              },
+              {
+                "op": "rect",
+                "x": 480,
+                "y": 145,
+                "w": 140,
+                "h": 65,
+                "fill": 3
+              },
+              {
+                "op": "text",
+                "x": 550,
+                "y": 187,
+                "value": "-9999",
+                "width": 130
+              },
+              {
+                "op": "rect",
+                "x": 635,
+                "y": 145,
+                "w": 140,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 705,
+                "y": 187,
+                "value": "15",
+                "width": 130
+              },
+              {
+                "op": "text",
+                "x": 550,
+                "y": 265,
+                "label": 1,
+                "width": 320
+              },
+              {
+                "op": "arrow",
+                "x1": 550,
+                "y1": 240,
+                "x2": 550,
+                "y2": 220,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 110,
+                "y1": 435,
+                "x2": 850,
+                "y2": 435,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 110,
+                "y1": 435,
+                "x2": 110,
+                "y2": 300,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 65,
+                "y": 300,
+                "label": 3,
+                "width": 100
+              },
+              {
+                "op": "circle",
+                "x": 240,
+                "y": 385,
+                "r": 9,
+                "fill": 0
+              },
+              {
+                "op": "circle",
+                "x": 395,
+                "y": 355,
+                "r": 9,
+                "fill": 0
+              },
+              {
+                "op": "line",
+                "x1": 240,
+                "y1": 385,
+                "x2": 395,
+                "y2": 355,
+                "color": 0,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 705,
+                "y": 340,
+                "r": 9,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 550,
+                "y": 385,
+                "label": 2,
+                "width": 210
+              }
+            ]
           }
         }
       ],
@@ -2959,6 +7478,262 @@
           "caption": {
             "ru": "Один read может вернуть часть сообщения или части нескольких; framing восстанавливает прикладные границы.",
             "en": "One read can return part of a message or parts of several; framing recovers application boundaries."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "sockets_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Полный buffer заставляет отправителя ждать",
+            "en": "A full buffer can make the sender wait"
+          },
+          "labels": {
+            "ru": [
+              "Запись",
+              "Buffer",
+              "Чтение",
+              "Свободные места",
+              "Ожидание readiness"
+            ],
+            "en": [
+              "Write",
+              "Buffer",
+              "Read",
+              "Free slots",
+              "Waiting for readiness"
+            ]
+          },
+          "caption": {
+            "ru": "Верхний buffer почти заполнен; в нижнем свободных мест уже нет. Если выбранный API сообщает ожидание готовности, отправитель сохраняет остаток данных и продолжает позже: медленное чтение ограничивает продвижение записи.",
+            "en": "The upper buffer is almost full; the lower one has no free slots. When the selected API reports that readiness must be awaited, the sender retains the remaining data and resumes later: slow reading limits write progress."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 50,
+                "y": 140,
+                "w": 180,
+                "h": 80,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 490,
+                "y": 120,
+                "label": 1,
+                "width": 300
+              },
+              {
+                "op": "box",
+                "x": 710,
+                "y": 140,
+                "w": 170,
+                "h": 80,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 280,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 328,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 376,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 424,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 472,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 520,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 568,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 616,
+                "y": 145,
+                "w": 42,
+                "h": 65,
+                "fill": "blank"
+              },
+              {
+                "op": "rect",
+                "x": 280,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 328,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 376,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 424,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 472,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 520,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 568,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 616,
+                "y": 320,
+                "w": 42,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 235,
+                "y1": 180,
+                "x2": 270,
+                "y2": 180,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 670,
+                "y1": 180,
+                "x2": 700,
+                "y2": 180,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 610,
+                "y": 265,
+                "label": 3,
+                "width": 300
+              },
+              {
+                "op": "box",
+                "x": 50,
+                "y": 310,
+                "w": 205,
+                "h": 105,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "line",
+                "x1": 245,
+                "y1": 355,
+                "x2": 270,
+                "y2": 355,
+                "color": 3,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 670,
+                "y1": 355,
+                "x2": 725,
+                "y2": 355,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "rect",
+                "x": 745,
+                "y": 325,
+                "w": 95,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 792,
+                "y": 365,
+                "value": "1",
+                "width": 80
+              }
+            ]
           }
         }
       ],
@@ -3076,6 +7851,147 @@
             "ru": "TTL ограничивает повторное использование ответа; успешный DNS lookup не гарантирует доступность сервера.",
             "en": "A TTL limits answer reuse; a successful DNS lookup does not guarantee server reachability."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "names_addresses_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "mDNS спрашивает соседей в локальной сети",
+            "en": "mDNS asks neighbours on the local network"
+          },
+          "labels": {
+            "ru": [
+              "Вопрос mDNS",
+              "Локальная сеть",
+              "Принтер",
+              "Динамик",
+              "Камера",
+              "Ответ"
+            ],
+            "en": [
+              "mDNS question",
+              "Local network",
+              "Printer",
+              "Speaker",
+              "Camera",
+              "Answer"
+            ]
+          },
+          "caption": {
+            "ru": "Вопрос адресован группе соседних устройств внутри локальной сети. Показан один ответ подходящего устройства; это иной маршрут, чем запрос обычному DNS resolver, и сам ответ ещё не доказывает личность участника.",
+            "en": "The question is addressed to a group of neighbouring devices on the local network. One relevant device replies in this example; this differs from asking an ordinary DNS resolver, and the reply alone does not establish the peer's identity."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "rect",
+                "x": 45,
+                "y": 130,
+                "w": 830,
+                "h": 320,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 165,
+                "label": 1,
+                "width": 700
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 245,
+                "w": 240,
+                "h": 105,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 530,
+                "y": 175,
+                "w": 200,
+                "h": 65,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 335,
+                "y1": 300,
+                "x2": 510,
+                "y2": 205,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 530,
+                "y": 280,
+                "w": 200,
+                "h": 65,
+                "label": 3,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 335,
+                "y1": 300,
+                "x2": 510,
+                "y2": 310,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 530,
+                "y": 375,
+                "w": 200,
+                "h": 65,
+                "label": 4,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 335,
+                "y1": 300,
+                "x2": 510,
+                "y2": 405,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "line",
+                "x1": 530,
+                "y1": 205,
+                "x2": 405,
+                "y2": 205,
+                "color": 2,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "arrow",
+                "x1": 405,
+                "y1": 205,
+                "x2": 290,
+                "y2": 250,
+                "color": 2,
+                "dash": true
+              },
+              {
+                "op": "text",
+                "x": 420,
+                "y": 235,
+                "label": 5,
+                "width": 140
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -3189,6 +8105,210 @@
           "caption": {
             "ru": "Правила HTTP определяют, когда сохранённый ответ разрешено использовать снова.",
             "en": "HTTP rules determine when a stored response may be reused."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "http_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Одинаковый повтор может менять эффект",
+            "en": "Repeating a request can change its effect"
+          },
+          "labels": {
+            "ru": [
+              "Установить 3",
+              "Добавить 1",
+              "Первый запрос",
+              "Повтор",
+              "Состояние"
+            ],
+            "en": [
+              "Set to 3",
+              "Add 1",
+              "First request",
+              "Retry",
+              "State"
+            ]
+          },
+          "caption": {
+            "ru": "В верхней строке повтор установки значения 3 оставляет тот же итог. В нижней повтор прибавления единицы даёт ещё одно изменение. Эти условные действия показывают, почему retry должен соответствовать обещанной idempotency операции.",
+            "en": "Repeating the assignment to 3 leaves the same final state in the upper row. Repeating an increment changes the state again in the lower row. These illustrative actions show why a retry must respect an operation's promised idempotency."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 475,
+                "y": 100,
+                "label": 2,
+                "width": 280
+              },
+              {
+                "op": "text",
+                "x": 735,
+                "y": 100,
+                "label": 3,
+                "width": 200
+              },
+              {
+                "op": "text",
+                "x": 205,
+                "y": 100,
+                "label": 4,
+                "width": 230
+              },
+              {
+                "op": "circle",
+                "x": 245,
+                "y": 195,
+                "r": 40,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 245,
+                "y": 205,
+                "value": "0",
+                "width": 70
+              },
+              {
+                "op": "circle",
+                "x": 500,
+                "y": 195,
+                "r": 40,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 500,
+                "y": 205,
+                "value": "3",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 300,
+                "y1": 195,
+                "x2": 445,
+                "y2": 195,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 755,
+                "y": 195,
+                "r": 40,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 755,
+                "y": 205,
+                "value": "3",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 555,
+                "y1": 195,
+                "x2": 700,
+                "y2": 195,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 385,
+                "y": 150,
+                "label": 0,
+                "width": 200
+              },
+              {
+                "op": "text",
+                "x": 640,
+                "y": 150,
+                "label": 0,
+                "width": 200
+              },
+              {
+                "op": "circle",
+                "x": 245,
+                "y": 375,
+                "r": 40,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 245,
+                "y": 385,
+                "value": "0",
+                "width": 70
+              },
+              {
+                "op": "circle",
+                "x": 500,
+                "y": 375,
+                "r": 40,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 500,
+                "y": 385,
+                "value": "1",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 300,
+                "y1": 375,
+                "x2": 445,
+                "y2": 375,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 755,
+                "y": 375,
+                "r": 40,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 755,
+                "y": 385,
+                "value": "2",
+                "width": 70
+              },
+              {
+                "op": "arrow",
+                "x1": 555,
+                "y1": 375,
+                "x2": 700,
+                "y2": 375,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 385,
+                "y": 330,
+                "label": 1,
+                "width": 200
+              },
+              {
+                "op": "text",
+                "x": 640,
+                "y": 330,
+                "label": 1,
+                "width": 200
+              }
+            ]
           }
         }
       ],
@@ -3305,6 +8425,156 @@
           "caption": {
             "ru": "Надёжность итогового файла требует правил передачи и завершения поверх защищённого transport.",
             "en": "The final file’s correctness requires transfer and completion rules above the protected transport."
+          },
+          "after_section": 2
+        },
+        {
+          "kind": "scene",
+          "variant": "ssh_files_detail",
+          "after_section": 1,
+          "title": {
+            "ru": "Один transport может нести несколько channels",
+            "en": "One transport can carry several channels"
+          },
+          "labels": {
+            "ru": [
+              "SSH connection",
+              "Channel A",
+              "Channel B",
+              "Закрыт",
+              "Продолжается",
+              "Client",
+              "Server"
+            ],
+            "en": [
+              "SSH connection",
+              "Channel A",
+              "Channel B",
+              "Closed",
+              "Still active",
+              "Client",
+              "Server"
+            ]
+          },
+          "caption": {
+            "ru": "Два логических channel проходят через один SSH connection. В показанном случае Channel A закрыт, а Channel B продолжает работу: завершение отдельного действия не обязано завершать весь transport.",
+            "en": "Two logical channels share one SSH connection. In this example Channel A has closed while Channel B continues: ending one action need not close the entire transport."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 50,
+                "y": 215,
+                "w": 160,
+                "h": 150,
+                "label": 5,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 710,
+                "y": 215,
+                "w": 160,
+                "h": 150,
+                "label": 6,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 240,
+                "y": 165,
+                "w": 440,
+                "h": 235,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 145,
+                "label": 0,
+                "width": 520
+              },
+              {
+                "op": "line",
+                "x1": 210,
+                "y1": 245,
+                "x2": 410,
+                "y2": 245,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 505,
+                "y1": 245,
+                "x2": 710,
+                "y2": 245,
+                "color": 1,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 436,
+                "y1": 221,
+                "x2": 484,
+                "y2": 269,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 436,
+                "y1": 269,
+                "x2": 484,
+                "y2": 221,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 330,
+                "y": 215,
+                "label": 1,
+                "width": 190
+              },
+              {
+                "op": "text",
+                "x": 585,
+                "y": 215,
+                "label": 3,
+                "width": 170
+              },
+              {
+                "op": "arrow",
+                "x1": 210,
+                "y1": 345,
+                "x2": 710,
+                "y2": 345,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 330,
+                "y": 315,
+                "label": 2,
+                "width": 190
+              },
+              {
+                "op": "text",
+                "x": 585,
+                "y": 315,
+                "label": 4,
+                "width": 230
+              }
+            ]
           }
         }
       ],
@@ -3424,6 +8694,147 @@
             "ru": "Иерархия имён помогает группировать сообщения; payload и права доступа задаются отдельно.",
             "en": "A naming hierarchy groups messages; payload meaning and access permissions are defined separately."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "mqtt_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Last will хранится до неожиданного разрыва",
+            "en": "A last will is stored before an unexpected disconnect"
+          },
+          "labels": {
+            "ru": [
+              "Client",
+              "Broker",
+              "Last will",
+              "Разрыв связи",
+              "Subscribers"
+            ],
+            "en": [
+              "Client",
+              "Broker",
+              "Last will",
+              "Connection lost",
+              "Subscribers"
+            ]
+          },
+          "caption": {
+            "ru": "Client заранее передаёт Broker сообщение Last will. После неожиданного разрыва, удовлетворяющего правилам протокола, Broker публикует сохранённое сообщение подписчикам; исчезнувший client не отправляет его в момент отказа.",
+            "en": "The client arranges its last-will message with the broker in advance. After an unexpected disconnect that meets the protocol's rules, the broker publishes the stored message to subscribers; the vanished client does not send it at failure time."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 45,
+                "y": 235,
+                "w": 200,
+                "h": 85,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 355,
+                "y": 165,
+                "w": 255,
+                "h": 255,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 482,
+                "y": 210,
+                "label": 1,
+                "width": 220
+              },
+              {
+                "op": "box",
+                "x": 375,
+                "y": 275,
+                "w": 215,
+                "h": 90,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "line",
+                "x1": 245,
+                "y1": 275,
+                "x2": 340,
+                "y2": 275,
+                "color": 0,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 268,
+                "y1": 251,
+                "x2": 316,
+                "y2": 299,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "line",
+                "x1": 268,
+                "y1": 299,
+                "x2": 316,
+                "y2": 251,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 200,
+                "y": 395,
+                "label": 3,
+                "width": 290
+              },
+              {
+                "op": "box",
+                "x": 675,
+                "y": 165,
+                "w": 215,
+                "h": 80,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 625,
+                "y1": 280,
+                "x2": 660,
+                "y2": 205,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 675,
+                "y": 350,
+                "w": 215,
+                "h": 80,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 625,
+                "y1": 280,
+                "x2": 660,
+                "y2": 390,
+                "color": 2,
+                "dash": false
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -3538,6 +8949,193 @@
             "ru": "Условный frame показывает адресацию или приоритет, данные и защиту от ошибок; точная структура зависит от protocol.",
             "en": "This schematic frame separates identification or priority, data and error detection; exact structure depends on the protocol."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "fieldbus_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Heartbeat помогает заметить молчание",
+            "en": "Heartbeats help expose a silent device"
+          },
+          "labels": {
+            "ru": [
+              "Heartbeat",
+              "Время",
+              "Последнее сообщение",
+              "Время без Heartbeat",
+              "Timeout",
+              "Нет новых сообщений"
+            ],
+            "en": [
+              "Heartbeat",
+              "Time",
+              "Last message",
+              "Time since heartbeat",
+              "Timeout",
+              "No new messages"
+            ]
+          },
+          "caption": {
+            "ru": "После последнего Heartbeat отсчёт времени продолжается. Когда выбранный Timeout пройден, контроллер может отметить отсутствие ожидаемых подтверждений работы узла; свежесть самого измерения требует собственного timestamp.",
+            "en": "Time keeps passing after the last heartbeat. When the chosen timeout is crossed, the controller can flag missing expected signs of node activity; measurement freshness requires its own timestamp."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 250,
+                "y": 125,
+                "label": 0,
+                "width": 340
+              },
+              {
+                "op": "arrow",
+                "x1": 95,
+                "y1": 330,
+                "x2": 845,
+                "y2": 330,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 140,
+                "y": 330,
+                "r": 12,
+                "fill": 0
+              },
+              {
+                "op": "circle",
+                "x": 250,
+                "y": 330,
+                "r": 12,
+                "fill": 0
+              },
+              {
+                "op": "circle",
+                "x": 360,
+                "y": 330,
+                "r": 12,
+                "fill": 0
+              },
+              {
+                "op": "circle",
+                "x": 470,
+                "y": 330,
+                "r": 12,
+                "fill": "none"
+              },
+              {
+                "op": "circle",
+                "x": 580,
+                "y": 330,
+                "r": 12,
+                "fill": "none"
+              },
+              {
+                "op": "circle",
+                "x": 690,
+                "y": 330,
+                "r": 12,
+                "fill": "none"
+              },
+              {
+                "op": "circle",
+                "x": 800,
+                "y": 330,
+                "r": 12,
+                "fill": "none"
+              },
+              {
+                "op": "line",
+                "x1": 360,
+                "y1": 235,
+                "x2": 360,
+                "y2": 360,
+                "color": 0,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 285,
+                "y": 205,
+                "label": 2,
+                "width": 300
+              },
+              {
+                "op": "line",
+                "x1": 590,
+                "y1": 245,
+                "x2": 590,
+                "y2": 385,
+                "color": 3,
+                "dash": false,
+                "width": 6
+              },
+              {
+                "op": "text",
+                "x": 590,
+                "y": 225,
+                "label": 4,
+                "width": 240
+              },
+              {
+                "op": "line",
+                "x1": 360,
+                "y1": 410,
+                "x2": 800,
+                "y2": 410,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 360,
+                "y1": 400,
+                "x2": 360,
+                "y2": 420,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 800,
+                "y1": 400,
+                "x2": 800,
+                "y2": 420,
+                "color": 1,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "text",
+                "x": 585,
+                "y": 460,
+                "label": 3,
+                "width": 450
+              },
+              {
+                "op": "text",
+                "x": 700,
+                "y": 155,
+                "label": 5,
+                "width": 310
+              },
+              {
+                "op": "text",
+                "x": 135,
+                "y": 465,
+                "label": 1,
+                "width": 170
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -3651,6 +9249,160 @@
           "caption": {
             "ru": "Associated data может быть открытым, но включённым в authentication; это не то же самое, что encryption.",
             "en": "Associated data can remain public while participating in authentication; that is different from encryption."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "encryption_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Plaintext используют после успешной проверки",
+            "en": "Use plaintext only after successful verification"
+          },
+          "labels": {
+            "ru": [
+              "Ciphertext + tag",
+              "Key + nonce",
+              "Associated data",
+              "Verify",
+              "Успех",
+              "Plaintext",
+              "Ошибка",
+              "Не использовать"
+            ],
+            "en": [
+              "Ciphertext + tag",
+              "Key + nonce",
+              "Associated data",
+              "Verify",
+              "Success",
+              "Plaintext",
+              "Failure",
+              "Do not use"
+            ]
+          },
+          "caption": {
+            "ru": "Ciphertext, tag, key, nonce и associated data участвуют в проверке. Ветвь успеха разрешает использовать plaintext, а ветвь ошибки заканчивается отказом; associated data проверяется, хотя сама остаётся видимой.",
+            "en": "Ciphertext, tag, key, nonce and associated data participate in verification. The successful branch permits use of plaintext, while the failure branch ends in rejection; associated data is verified even though it remains visible."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 45,
+                "y": 125,
+                "w": 270,
+                "h": 100,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 180.0,
+                "y1": 240,
+                "x2": 460,
+                "y2": 270,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 365,
+                "y": 125,
+                "w": 190,
+                "h": 100,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 460.0,
+                "y1": 240,
+                "x2": 460,
+                "y2": 270,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 605,
+                "y": 125,
+                "w": 270,
+                "h": 100,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 740.0,
+                "y1": 240,
+                "x2": 460,
+                "y2": 270,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 350,
+                "y": 280,
+                "w": 220,
+                "h": 70,
+                "label": 3,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 400,
+                "y1": 365,
+                "x2": 240,
+                "y2": 410,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 520,
+                "y1": 365,
+                "x2": 710,
+                "y2": 410,
+                "color": 3,
+                "dash": false
+              },
+              {
+                "op": "text",
+                "x": 220,
+                "y": 370,
+                "label": 4,
+                "width": 180
+              },
+              {
+                "op": "text",
+                "x": 720,
+                "y": 370,
+                "label": 6,
+                "width": 180
+              },
+              {
+                "op": "box",
+                "x": 85,
+                "y": 420,
+                "w": 290,
+                "h": 65,
+                "label": 5,
+                "fill": 2
+              },
+              {
+                "op": "box",
+                "x": 565,
+                "y": 420,
+                "w": 310,
+                "h": 65,
+                "label": 7,
+                "fill": 3
+              }
+            ]
           }
         }
       ],
@@ -3768,6 +9520,203 @@
             "ru": "Проверка signature связывает сообщение с ключом, но не скрывает содержание и не устанавливает владельца ключа сама по себе.",
             "en": "Signature verification connects a message to a key; it neither hides the content nor establishes the key owner by itself."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "public_key_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Длина key не определяет его назначение",
+            "en": "Key length does not determine its purpose"
+          },
+          "labels": {
+            "ru": [
+              "Agreement key",
+              "Signature key",
+              "Key agreement",
+              "Signature",
+              "Одинаковая длина",
+              "Разный контракт"
+            ],
+            "en": [
+              "Agreement key",
+              "Signature key",
+              "Key agreement",
+              "Signature",
+              "Same byte count",
+              "Different contracts"
+            ]
+          },
+          "caption": {
+            "ru": "Два блока одинаковой длины снабжены разными назначениями и передаются соответствующим операциям. Совпадение числа bytes не делает ключи взаимозаменяемыми: encoding, параметры и проверки задаются каждым API.",
+            "en": "Two equal-length blocks have different purposes and feed their corresponding operations. Equal byte counts do not make keys interchangeable: each API defines its encoding, parameters and validation."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 235,
+                "y": 130,
+                "label": 0,
+                "width": 330
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 139,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 188,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 237,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 286,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 335,
+                "y": 150,
+                "w": 44,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 400,
+                "y1": 182,
+                "x2": 520,
+                "y2": 182,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 545,
+                "y": 142,
+                "w": 300,
+                "h": 85,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "text",
+                "x": 235,
+                "y": 315,
+                "label": 1,
+                "width": 330
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 139,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 188,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 237,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 286,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 335,
+                "y": 335,
+                "w": 44,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 400,
+                "y1": 367,
+                "x2": 520,
+                "y2": 367,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 545,
+                "y": 327,
+                "w": 300,
+                "h": 85,
+                "label": 3,
+                "fill": 1
+              },
+              {
+                "op": "text",
+                "x": 230,
+                "y": 460,
+                "label": 4,
+                "width": 340
+              },
+              {
+                "op": "text",
+                "x": 690,
+                "y": 460,
+                "label": 5,
+                "width": 360
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -3881,6 +9830,286 @@
           "caption": {
             "ru": "Создание и проверка tag требуют общего secret key; это отдельное свойство от публичного fingerprint.",
             "en": "Creating and verifying the tag require a shared secret key; this differs from a public fingerprint."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "hash_authentication_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Password KDF требует работы на каждую попытку",
+            "en": "A password KDF costs work for every attempt"
+          },
+          "labels": {
+            "ru": [
+              "Попытка 1",
+              "Попытка 2",
+              "Попытка 3",
+              "Password KDF",
+              "Работа на попытку",
+              "Проверка"
+            ],
+            "en": [
+              "Attempt 1",
+              "Attempt 2",
+              "Attempt 3",
+              "Password KDF",
+              "Work per attempt",
+              "Check"
+            ]
+          },
+          "caption": {
+            "ru": "Каждая строка проходит собственное вычисление password KDF прежде, чем можно сравнить результат. Малые блоки условно показывают затраты работы, а не внутренние шаги конкретного алгоритма: стоимость повторяется для каждой попытки.",
+            "en": "Each row performs its own password-KDF computation before the result can be checked. The small blocks illustrate work cost rather than the internal steps of a particular algorithm: the cost repeats for every attempt."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 485,
+                "y": 120,
+                "label": 3,
+                "width": 350
+              },
+              {
+                "op": "text",
+                "x": 790,
+                "y": 120,
+                "label": 5,
+                "width": 190
+              },
+              {
+                "op": "box",
+                "x": 55,
+                "y": 155,
+                "w": 220,
+                "h": 65,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 340,
+                "y": 155,
+                "w": 45,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 395,
+                "y": 155,
+                "w": 45,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 450,
+                "y": 155,
+                "w": 45,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 505,
+                "y": 155,
+                "w": 45,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 560,
+                "y": 155,
+                "w": 45,
+                "h": 65,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 285,
+                "y1": 187,
+                "x2": 325,
+                "y2": 187,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 620,
+                "y1": 187,
+                "x2": 720,
+                "y2": 187,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 790,
+                "y": 187,
+                "r": 27,
+                "fill": "blank"
+              },
+              {
+                "op": "box",
+                "x": 55,
+                "y": 250,
+                "w": 220,
+                "h": 65,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 340,
+                "y": 250,
+                "w": 45,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 395,
+                "y": 250,
+                "w": 45,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 450,
+                "y": 250,
+                "w": 45,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 505,
+                "y": 250,
+                "w": 45,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 560,
+                "y": 250,
+                "w": 45,
+                "h": 65,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 285,
+                "y1": 282,
+                "x2": 325,
+                "y2": 282,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 620,
+                "y1": 282,
+                "x2": 720,
+                "y2": 282,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 790,
+                "y": 282,
+                "r": 27,
+                "fill": "blank"
+              },
+              {
+                "op": "box",
+                "x": 55,
+                "y": 345,
+                "w": 220,
+                "h": 65,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 340,
+                "y": 345,
+                "w": 45,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 395,
+                "y": 345,
+                "w": 45,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 450,
+                "y": 345,
+                "w": 45,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 505,
+                "y": 345,
+                "w": 45,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 560,
+                "y": 345,
+                "w": 45,
+                "h": 65,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 285,
+                "y1": 377,
+                "x2": 325,
+                "y2": 377,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "arrow",
+                "x1": 620,
+                "y1": 377,
+                "x2": 720,
+                "y2": 377,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "circle",
+                "x": 790,
+                "y": 377,
+                "r": 27,
+                "fill": "blank"
+              },
+              {
+                "op": "text",
+                "x": 480,
+                "y": 470,
+                "label": 4,
+                "width": 650
+              }
+            ]
           }
         }
       ],
@@ -3996,6 +10225,220 @@
             "ru": "Context separation в KDF не позволяет случайно считать ключи разных назначений одним и тем же ключом.",
             "en": "KDF context separation avoids treating keys for different purposes as the same key."
           }
+        },
+        {
+          "kind": "scene",
+          "variant": "keys_randomness_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Похожие blocks, разные требования",
+            "en": "Similar blocks, different requirements"
+          },
+          "labels": {
+            "ru": [
+              "Key",
+              "Nonce",
+              "Salt",
+              "Unpredictability",
+              "Правило схемы",
+              "Разделяет записи"
+            ],
+            "en": [
+              "Key",
+              "Nonce",
+              "Salt",
+              "Unpredictability",
+              "Scheme-specific rule",
+              "Separates records"
+            ]
+          },
+          "caption": {
+            "ru": "Key требует подходящей непредсказуемости, требования к nonce определяет выбранная схема, а salt разделяет записи с одинаковыми passwords. Это карта разных назначений, а не разрешение применять одно правило генерации ко всем блокам bytes.",
+            "en": "A key requires suitable unpredictability, nonce rules come from the selected scheme, and a salt separates records with identical passwords. These are different roles, not permission to apply one generation rule to every byte block."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "box",
+                "x": 65,
+                "y": 145,
+                "w": 210,
+                "h": 75,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 325,
+                "y": 160,
+                "w": 35,
+                "h": 45,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 370,
+                "y": 160,
+                "w": 35,
+                "h": 45,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 415,
+                "y": 160,
+                "w": 35,
+                "h": 45,
+                "fill": 0
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 160,
+                "w": 35,
+                "h": 45,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 520,
+                "y1": 182,
+                "x2": 550,
+                "y2": 182,
+                "color": 0,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 565,
+                "y": 135,
+                "w": 310,
+                "h": 95,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 65,
+                "y": 255,
+                "w": 210,
+                "h": 75,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 325,
+                "y": 270,
+                "w": 35,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 370,
+                "y": 270,
+                "w": 35,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 415,
+                "y": 270,
+                "w": 35,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 270,
+                "w": 35,
+                "h": 45,
+                "fill": 1
+              },
+              {
+                "op": "arrow",
+                "x1": 520,
+                "y1": 292,
+                "x2": 550,
+                "y2": 292,
+                "color": 1,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 565,
+                "y": 245,
+                "w": 310,
+                "h": 95,
+                "label": 4,
+                "fill": 1
+              },
+              {
+                "op": "box",
+                "x": 65,
+                "y": 365,
+                "w": 210,
+                "h": 75,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 325,
+                "y": 380,
+                "w": 35,
+                "h": 45,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 370,
+                "y": 380,
+                "w": 35,
+                "h": 45,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 415,
+                "y": 380,
+                "w": 35,
+                "h": 45,
+                "fill": 2
+              },
+              {
+                "op": "rect",
+                "x": 460,
+                "y": 380,
+                "w": 35,
+                "h": 45,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 520,
+                "y1": 402,
+                "x2": 550,
+                "y2": 402,
+                "color": 2,
+                "dash": false
+              },
+              {
+                "op": "box",
+                "x": 565,
+                "y": 355,
+                "w": 310,
+                "h": 95,
+                "label": 5,
+                "fill": 2
+              }
+            ]
+          }
         }
       ],
       "quotes": [
@@ -4109,6 +10552,174 @@
           "caption": {
             "ru": "Encoding обеспечивает переносимость представления, а не секретность содержимого.",
             "en": "Encoding makes the representation transportable; it does not make the contents secret."
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "base64_detail",
+          "after_section": 2,
+          "title": {
+            "ru": "Две позиции алфавита различаются",
+            "en": "Two alphabet positions differ"
+          },
+          "labels": {
+            "ru": [
+              "Standard",
+              "URL-safe",
+              "+",
+              "/",
+              "-",
+              "_",
+              "Значение"
+            ],
+            "en": [
+              "Standard",
+              "URL-safe",
+              "+",
+              "/",
+              "-",
+              "_",
+              "Value"
+            ]
+          },
+          "caption": {
+            "ru": "Для значений 62 и 63 standard Base64 использует + и /, а URL-safe вариант — - и _. Эти два соответствия должны совпадать у encoder и decoder; padding и переносы строк согласуются отдельно.",
+            "en": "For values 62 and 63, standard Base64 uses + and /, while the URL-safe variant uses - and _. Encoder and decoder must agree on these mappings; padding and line-break rules are agreed separately."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 175,
+                "y": 145,
+                "label": 6,
+                "width": 200
+              },
+              {
+                "op": "box",
+                "x": 300,
+                "y": 105,
+                "w": 235,
+                "h": 75,
+                "label": 0,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 595,
+                "y": 105,
+                "w": 235,
+                "h": 75,
+                "label": 1,
+                "fill": 1
+              },
+              {
+                "op": "circle",
+                "x": 175,
+                "y": 265,
+                "r": 38,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 275,
+                "value": "62",
+                "width": 70
+              },
+              {
+                "op": "box",
+                "x": 300,
+                "y": 230,
+                "w": 235,
+                "h": 75,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 595,
+                "y": 230,
+                "w": 235,
+                "h": 75,
+                "label": 4,
+                "fill": 1
+              },
+              {
+                "op": "line",
+                "x1": 235,
+                "y1": 265,
+                "x2": 280,
+                "y2": 265,
+                "color": 2,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 545,
+                "y1": 265,
+                "x2": 575,
+                "y2": 265,
+                "color": 2,
+                "dash": true,
+                "width": 4
+              },
+              {
+                "op": "circle",
+                "x": 175,
+                "y": 385,
+                "r": 38,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 175,
+                "y": 395,
+                "value": "63",
+                "width": 70
+              },
+              {
+                "op": "box",
+                "x": 300,
+                "y": 350,
+                "w": 235,
+                "h": 75,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 595,
+                "y": 350,
+                "w": 235,
+                "h": 75,
+                "label": 5,
+                "fill": 1
+              },
+              {
+                "op": "line",
+                "x1": 235,
+                "y1": 385,
+                "x2": 280,
+                "y2": 385,
+                "color": 2,
+                "dash": false,
+                "width": 4
+              },
+              {
+                "op": "line",
+                "x1": 545,
+                "y1": 385,
+                "x2": 575,
+                "y2": 385,
+                "color": 2,
+                "dash": true,
+                "width": 4
+              }
+            ]
           }
         }
       ],

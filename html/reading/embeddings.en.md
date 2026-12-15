@@ -69,6 +69,10 @@ Different modelling approaches can produce embeddings, so their coordinates depe
 
 Nearest-neighbour search returns similarity under a metric, not automatic truth or satisfaction of every requirement. Attribute filters and further inspection of retrieved text are useful. Model changes usually require consistent re-embedding. Evaluate real queries and useful expected documents instead of judging quality from attractive clusters in a plot.
 
+![The nearest document can fail a requirement](images/embeddings-3.en.svg)
+
+Illustrative candidate A has a higher similarity score but belongs to 2020 and fails the query requirement. Candidate B passes the 2026 filter, but its original text still needs to be read and checked.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-embeddings) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-embeddings)

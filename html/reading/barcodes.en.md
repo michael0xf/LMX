@@ -363,6 +363,10 @@ A recovered payload has an application-level meaning beyond the light and dark p
 
 Error correction adds redundancy that can recover some damaged content. Recovery is limited and depends on damage structure. Tiny printing, motion blur or a hidden locator pattern may make a symbol unreadable. Test decorated codes at their actual size and under the conditions in which people will scan them.
 
+![Redundancy helps only up to its limit](images/barcodes-3.en.svg)
+
+This teaching example repeats a bit three times and takes the majority: 101 recovers 1, while 001 yields an incorrect 0. QR and Data Matrix use other error-correction rules, but their recovery capacity is finite too.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-barcodes)

@@ -63,9 +63,9 @@ A parser can build an in-memory tree that is convenient to navigate and modify. 
 
 A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) recovers nesting; schema validation adds a different check.
 
-![Structure first, vocabulary rules second](images/xml-2.en.svg)
+![One XML document, two ways to keep structure](images/xml-3.en.svg)
 
-Successful parsing and conformance to a selected schema are separate checks.
+On the left, a parser retains the book → chapter relation as a tree. On the right, the same elements arrive as start and end events; a handler can count records as they arrive without retaining the whole document for later navigation.
 
 <a id="reading-quote-2"></a>
 
@@ -79,6 +79,10 @@ The document structure and a schema add distinct layers: labelled content and ru
 ## Well-formed and valid are different checks
 
 Matching opening and closing tags establish structural well-formedness. Schema validation then checks whether that structure conforms to the chosen document format. External entities and references need an explicit loading policy: parsing a local file should not unexpectedly mean reading arbitrary resources. Size, nesting depth and content expansion also deserve limits appropriate to the application.
+
+![Structure first, vocabulary rules second](images/xml-2.en.svg)
+
+Successful parsing and conformance to a selected schema are separate checks.
 
 <a id="reading-navigation-bottom"></a>
 

@@ -201,6 +201,10 @@ Delegation distributes naming responsibility instead of putting every authoritat
 
 mDNS (multicast DNS) discovers names on a local network by sending a question to a group of neighbouring devices instead of querying an ordinary DNS resolver. Service discovery adds “what is available here?” to “where is this host?” A resolved address does not establish the peer’s identity; secure communication needs additional checks. Naming, reachability and trust cannot be collapsed into one successful lookup.
 
+![mDNS asks neighbours on the local network](images/names-addresses-3.en.svg)
+
+The question is addressed to a group of neighbouring devices on the local network. One relevant device replies in this example; this differs from asking an ordinary DNS resolver, and the reply alone does not establish the peer's identity.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-names-addresses)

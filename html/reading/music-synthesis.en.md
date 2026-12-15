@@ -62,6 +62,10 @@ Performance gestures become events; a separate sound-producing device interprets
 
 A scheduler places events at the correct instants within audio blocks. Deferring every event to the next block boundary can disturb timing. Stopping playback must handle active voices and sustained notes. Voice count and sample-bank size affect memory use and whether synthesis can keep up with real-time playback.
 
+![Events belong inside an audio block](images/music-synthesis-3.en.svg)
+
+Note On and Note Off fall between the boundaries of one audio block. The voice is active only over the corresponding interval; the scheduler preserves those internal times instead of shifting every event to the next block's start.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-music-synthesis)

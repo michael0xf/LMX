@@ -816,9 +816,9 @@ An IIR (infinite impulse response) filter also uses previous outputs. This produ
 
 [Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) offers a frequency-based view of filtering alongside time-domain samples.
 
-![Preparing a new sample rate](images/filters-2.en.svg)
+![Previous output becomes filter memory](images/filters-3.en.svg)
 
-Changing the time grid includes filtering and calculation of output values.
+An IIR filter combines current input with the previous step's stored output. The new output is saved for the next step: that delay distinguishes stateful feedback from an instantaneous circular calculation.
 
 <a id="reading-quote-2"></a>
 
@@ -836,6 +836,10 @@ Resampling changes the time grid. Before reducing sample rate, remove frequencie
 <a id="reading-connection-sensor-fusion"></a>
 
 [Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) combines filtering with a model and multiple observation sources.
+
+![Preparing a new sample rate](images/filters-2.en.svg)
+
+Changing the time grid includes filtering and calculation of output values.
 
 <a id="reading-navigation-bottom"></a>
 

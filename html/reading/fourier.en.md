@@ -2497,6 +2497,10 @@ A brief click and a sustained tone call for different questions. Successive wind
 
 [Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) use distinguishable waveforms to carry data, and spectra help describe their frequency placement.
 
+![Successive windows retain temporal order](images/fourier-3.en.svg)
+
+In this schematic time-frequency view, each column represents the next window. A low tone occurs earlier and a high tone later; a single spectrum of the whole segment does not by itself retain that event order.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Sound, signals and transmission / Signal processing](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-processing) · [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-connection-fourier) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-fourier) · [How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en#reading-connection-fourier)

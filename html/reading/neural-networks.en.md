@@ -1604,6 +1604,10 @@ Convolution applies one set of weights to different local regions; pooling summa
 
 [Optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content) explains how gradients guide successive model-parameter updates.
 
+![One weight set is reused across neighbouring windows](images/neural-networks-3.en.svg)
+
+The same weights 1, 2, 1 apply first to 2, 3, 5 and then to 3, 5, 4. The weighted sums are 13 and 17; this illustrates the local windows and parameter reuse behind convolution.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Machine learning](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-learning) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-neural-networks) · [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-connection-neural-networks)

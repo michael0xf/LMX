@@ -519,6 +519,10 @@ Decimal arithmetic удобно отражает десятичные велич
 
 Когда нужна точность целого результата, [big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) предлагают другую модель: число частей растёт вместо округления значащих цифр.
 
+![Fixed-point задаёт постоянный шаг](images/floating-point-3.ru.svg)
+
+При fixed-point со scale 100 integer 1234 означает 12.34. Прибавление единицы к хранимому integer всегда меняет значение на 0.01; постоянный шаг не отменяет ограничения диапазона и правил преобразования.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-floating-point) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-floating-point)

@@ -1,0 +1,1282 @@
+{
+  "schema_version": 1,
+  "description": "Offline CC0 creature bank. Complete original PNGs are resized; Monster Builder creatures are assembled only from original parts. No generated imitation artwork.",
+  "rendering": {
+    "height": 60,
+    "palette_colors": 64,
+    "resampling": "LANCZOS",
+    "palette_method": "FASTOCTREE",
+    "dither": "NONE",
+    "pillow_version": "13.0.0"
+  },
+  "sources": [
+    {
+      "id": "animal-pack-redux/frog",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/frog.png",
+      "archive_member": "PNG/Round (outline)/frog.png",
+      "sha256": "c31e89fddae08a07df84b37cd07294ce5ed031616b9d5ed0409524ab3f4846e7",
+      "bytes": 3644,
+      "width": 138,
+      "height": 152
+    },
+    {
+      "id": "animal-pack-redux/owl",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/owl.png",
+      "archive_member": "PNG/Round (outline)/owl.png",
+      "sha256": "04d831bbedf6e7f31a50f66b416c66eee044a32a7adb2d5bae4adcba894ed464",
+      "bytes": 4625,
+      "width": 136,
+      "height": 136
+    },
+    {
+      "id": "animal-pack-redux/panda",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/panda.png",
+      "archive_member": "PNG/Round (outline)/panda.png",
+      "sha256": "8234ee9b045a11bdda8aeaf20eb494ffbc7434173e038e319508d1d233a9c473",
+      "bytes": 4491,
+      "width": 182,
+      "height": 136
+    },
+    {
+      "id": "animal-pack-redux/rabbit",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/rabbit.png",
+      "archive_member": "PNG/Round (outline)/rabbit.png",
+      "sha256": "b9a5be1df00b532df434c3b25c0f539af42ba39cc6cd173f72d5354f5056ef6d",
+      "bytes": 4740,
+      "width": 137,
+      "height": 184
+    },
+    {
+      "id": "animal-pack-redux/sloth",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/sloth.png",
+      "archive_member": "PNG/Round (outline)/sloth.png",
+      "sha256": "4661f6ff61e19e04f9af93e77fa6af1a6c7c396b7b29961a0af99914d3b86a0e",
+      "bytes": 3979,
+      "width": 137,
+      "height": 136
+    },
+    {
+      "id": "animal-pack-redux/penguin",
+      "collection": "animal-pack-redux",
+      "path": "sources/animal-pack-redux/penguin.png",
+      "archive_member": "PNG/Round (outline)/penguin.png",
+      "sha256": "05dc720a6390fe749a1009df01793e675db0ae651a8a7b4bb9285b26adcf6728",
+      "bytes": 3850,
+      "width": 148,
+      "height": 136
+    },
+    {
+      "id": "jumper-pack/bunny1_stand",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny1_stand.png",
+      "archive_member": "PNG/Players/bunny1_stand.png",
+      "sha256": "f185c653d3816f17aa54fdd4d2523c256e8e46d3992d2c20785c66692f69e737",
+      "bytes": 4667,
+      "width": 120,
+      "height": 201
+    },
+    {
+      "id": "jumper-pack/bunny1_walk1",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny1_walk1.png",
+      "archive_member": "PNG/Players/bunny1_walk1.png",
+      "sha256": "edb712a79e08caeb99ba0334b9615e0d1600db02678cdf2f213c43d03c8d3cde",
+      "bytes": 4796,
+      "width": 120,
+      "height": 201
+    },
+    {
+      "id": "jumper-pack/bunny1_jump",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny1_jump.png",
+      "archive_member": "PNG/Players/bunny1_jump.png",
+      "sha256": "7dc12cc6af012d4ec6f9a725ee67108242bf04c70bd1a104c8df72cb24fd8d86",
+      "bytes": 4928,
+      "width": 150,
+      "height": 181
+    },
+    {
+      "id": "jumper-pack/bunny2_stand",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny2_stand.png",
+      "archive_member": "PNG/Players/bunny2_stand.png",
+      "sha256": "009a1de1d2cadfa141f3c029b4a31090cb1c422c4ef8414672d9e70153be0dcf",
+      "bytes": 5101,
+      "width": 121,
+      "height": 201
+    },
+    {
+      "id": "jumper-pack/bunny2_walk1",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny2_walk1.png",
+      "archive_member": "PNG/Players/bunny2_walk1.png",
+      "sha256": "3ce05de491f2b56fcb582cbe613a59d0155b0f28e758816a5685ae5994de9588",
+      "bytes": 5152,
+      "width": 121,
+      "height": 201
+    },
+    {
+      "id": "jumper-pack/bunny2_jump",
+      "collection": "jumper-pack",
+      "path": "sources/jumper-pack/bunny2_jump.png",
+      "archive_member": "PNG/Players/bunny2_jump.png",
+      "sha256": "73901284f18de9191f9be2a12ff30392aae946002bf83d6f5c23ea5412949d3f",
+      "bytes": 5265,
+      "width": 150,
+      "height": 181
+    },
+    {
+      "id": "monster-builder/body_blueB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_blueB.png",
+      "archive_member": "PNG/Default/body_blueB.png",
+      "sha256": "0827ad9e5bf6a225e37060c7ddc30fae360f9e858ae7bec3d280d7432336dfc3",
+      "bytes": 1983,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "id": "monster-builder/arm_blueB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_blueB.png",
+      "archive_member": "PNG/Default/arm_blueB.png",
+      "sha256": "808062c0a29172a32d1c92788ce8add936af6c1ee0b3c03154231a13c6a7fee9",
+      "bytes": 1191,
+      "width": 51,
+      "height": 161
+    },
+    {
+      "id": "monster-builder/leg_blueD",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_blueD.png",
+      "archive_member": "PNG/Default/leg_blueD.png",
+      "sha256": "278a717f1548b3543deaf7a50f8a7ab719055668304fbfb6a11bd82107016737",
+      "bytes": 1059,
+      "width": 71,
+      "height": 122
+    },
+    {
+      "id": "monster-builder/detail_blue_antenna_small",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_blue_antenna_small.png",
+      "archive_member": "PNG/Default/detail_blue_antenna_small.png",
+      "sha256": "b8ad1f792e88310c41008d3c0f70f3f205f87c2b438da0a3a272efcf45863495",
+      "bytes": 509,
+      "width": 26,
+      "height": 42
+    },
+    {
+      "id": "monster-builder/eye_cute_light",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/eye_cute_light.png",
+      "archive_member": "PNG/Default/eye_cute_light.png",
+      "sha256": "3c9759205847ce1d3ec73237059c0f3b44ee129264e18bc82da8b074c30ec4a9",
+      "bytes": 1367,
+      "width": 64,
+      "height": 69
+    },
+    {
+      "id": "monster-builder/mouth_closed_happy",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/mouth_closed_happy.png",
+      "archive_member": "PNG/Default/mouth_closed_happy.png",
+      "sha256": "1dc253434849a774dff9d3747d066a33fd9749351ba9d253dd5a351cb2fefdc9",
+      "bytes": 456,
+      "width": 80,
+      "height": 24
+    },
+    {
+      "id": "monster-builder/body_greenD",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_greenD.png",
+      "archive_member": "PNG/Default/body_greenD.png",
+      "sha256": "c29dc5127a619159ff1853cca7096c48688132f55b1fd0c48f7c242acd806728",
+      "bytes": 1918,
+      "width": 174,
+      "height": 182
+    },
+    {
+      "id": "monster-builder/arm_greenA",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_greenA.png",
+      "archive_member": "PNG/Default/arm_greenA.png",
+      "sha256": "5800f5266a7bbe0a1efd26720363aabcaf4b0972c70698ceb413446f15ca1baa",
+      "bytes": 1495,
+      "width": 82,
+      "height": 176
+    },
+    {
+      "id": "monster-builder/leg_greenC",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_greenC.png",
+      "archive_member": "PNG/Default/leg_greenC.png",
+      "sha256": "0b0f7e4bdcba7441050912121da719a9733e5346bcc36ee64f9cfb000ddac964",
+      "bytes": 1159,
+      "width": 79,
+      "height": 124
+    },
+    {
+      "id": "monster-builder/detail_green_ear_round",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_green_ear_round.png",
+      "archive_member": "PNG/Default/detail_green_ear_round.png",
+      "sha256": "17e3b4d2cedcfbae744638bfd7d6c183673b82b124eac0f41f07d98369862812",
+      "bytes": 854,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "id": "monster-builder/eye_closed_happy",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/eye_closed_happy.png",
+      "archive_member": "PNG/Default/eye_closed_happy.png",
+      "sha256": "038d83536152af28a92cd023ac59da0eca7e5117bb86730ed145f240cc4f96db",
+      "bytes": 327,
+      "width": 42,
+      "height": 18
+    },
+    {
+      "id": "monster-builder/body_redC",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_redC.png",
+      "archive_member": "PNG/Default/body_redC.png",
+      "sha256": "a435c3063b5dcd207a1a8cf2c4cff9c3bb1dbfcf191cc6eb278d6bbd7e99352f",
+      "bytes": 1828,
+      "width": 141,
+      "height": 194
+    },
+    {
+      "id": "monster-builder/arm_redB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_redB.png",
+      "archive_member": "PNG/Default/arm_redB.png",
+      "sha256": "db5afcc509ee5b66af139419a85e5ec3972553b8709291299653a631beeaf422",
+      "bytes": 1191,
+      "width": 51,
+      "height": 161
+    },
+    {
+      "id": "monster-builder/leg_redD",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_redD.png",
+      "archive_member": "PNG/Default/leg_redD.png",
+      "sha256": "c020a3d6b0ea6c914d855c04f6c09b109412d5127444de0066ad59891c13eb28",
+      "bytes": 1059,
+      "width": 71,
+      "height": 122
+    },
+    {
+      "id": "monster-builder/detail_red_ear",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_red_ear.png",
+      "archive_member": "PNG/Default/detail_red_ear.png",
+      "sha256": "b1e880b7c5d4b62873e70204cad1ebedb1f56fac1f3f935969a45c313175d3cf",
+      "bytes": 725,
+      "width": 38,
+      "height": 44
+    },
+    {
+      "id": "monster-builder/body_yellowA",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_yellowA.png",
+      "archive_member": "PNG/Default/body_yellowA.png",
+      "sha256": "38f75f4470613bd9c5146778535228148ce475493b694e2cfcd17571bef39160",
+      "bytes": 982,
+      "width": 165,
+      "height": 165
+    },
+    {
+      "id": "monster-builder/arm_yellowA",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_yellowA.png",
+      "archive_member": "PNG/Default/arm_yellowA.png",
+      "sha256": "079aceca57eb96d8a7b30ca4a19f043890812ee283a80a671650cd95ae124325",
+      "bytes": 1494,
+      "width": 82,
+      "height": 176
+    },
+    {
+      "id": "monster-builder/leg_yellowB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_yellowB.png",
+      "archive_member": "PNG/Default/leg_yellowB.png",
+      "sha256": "7369771eba8e663ab15050f3ea694d048ec51e879a1d442abe491f3478a6c983",
+      "bytes": 1072,
+      "width": 55,
+      "height": 149
+    },
+    {
+      "id": "monster-builder/detail_yellow_ear_round",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_yellow_ear_round.png",
+      "archive_member": "PNG/Default/detail_yellow_ear_round.png",
+      "sha256": "4f1ef2042add2ab8af3a988f0047bbd87f0524925916c47cc1726fb1297356b2",
+      "bytes": 859,
+      "width": 54,
+      "height": 54
+    },
+    {
+      "id": "monster-builder/body_whiteF",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_whiteF.png",
+      "archive_member": "PNG/Default/body_whiteF.png",
+      "sha256": "2adfb314c275eaf2ae0dafe87498b6bc3170b41f8d16d5c4a4955fd3aeb7bc17",
+      "bytes": 1957,
+      "width": 170,
+      "height": 236
+    },
+    {
+      "id": "monster-builder/arm_whiteB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_whiteB.png",
+      "archive_member": "PNG/Default/arm_whiteB.png",
+      "sha256": "6a524ece6171d94a63b792a492741e3f07769898e7ba39f5f03be2409ca904f3",
+      "bytes": 1191,
+      "width": 51,
+      "height": 161
+    },
+    {
+      "id": "monster-builder/leg_whiteD",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_whiteD.png",
+      "archive_member": "PNG/Default/leg_whiteD.png",
+      "sha256": "06c8dd1b845816fad910f347726b8a82a7404b2ebe376a5753f047467c25b4c1",
+      "bytes": 1059,
+      "width": 71,
+      "height": 122
+    },
+    {
+      "id": "monster-builder/detail_white_antenna_small",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_white_antenna_small.png",
+      "archive_member": "PNG/Default/detail_white_antenna_small.png",
+      "sha256": "b58971221ef2129f80502166287c680bc9f11a3243cb0964ab89bd2be55cbf58",
+      "bytes": 549,
+      "width": 26,
+      "height": 42
+    },
+    {
+      "id": "monster-builder/body_darkE",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/body_darkE.png",
+      "archive_member": "PNG/Default/body_darkE.png",
+      "sha256": "2ac766caf5c6a37e057c33e943c6559f475e08f50b9c0060e493f155bb4a71c0",
+      "bytes": 1821,
+      "width": 132,
+      "height": 250
+    },
+    {
+      "id": "monster-builder/arm_darkB",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/arm_darkB.png",
+      "archive_member": "PNG/Default/arm_darkB.png",
+      "sha256": "eda9a30db426605abd1513b02fec1bb7eda7033d0703e0bb101b385044acde6e",
+      "bytes": 1175,
+      "width": 51,
+      "height": 161
+    },
+    {
+      "id": "monster-builder/leg_darkD",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/leg_darkD.png",
+      "archive_member": "PNG/Default/leg_darkD.png",
+      "sha256": "dadcd20718a02dc8abcce2378f5d37aaf60bb6967f949534f7c52889c1930f77",
+      "bytes": 1039,
+      "width": 71,
+      "height": 122
+    },
+    {
+      "id": "monster-builder/detail_dark_ear_round",
+      "collection": "monster-builder",
+      "path": "sources/monster-builder/detail_dark_ear_round.png",
+      "archive_member": "PNG/Default/detail_dark_ear_round.png",
+      "sha256": "967b1460d8be49584bf865a7d8861b8a58e64a2a5c43a9757336536455f6830d",
+      "bytes": 844,
+      "width": 54,
+      "height": 54
+    }
+  ],
+  "creatures": [
+    {
+      "id": "animal-frog",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined frog, resized.",
+      "path": "creatures/animal-frog.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/frog"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/frog"
+      },
+      "width": 54,
+      "height": 60,
+      "bytes": 1269,
+      "sha256": "97fcf131fa8ab4efa2cad1563ee1ed22ba4878a214a754ff20e9c7e2a23a1272"
+    },
+    {
+      "id": "animal-owl",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined owl, resized.",
+      "path": "creatures/animal-owl.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/owl"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/owl"
+      },
+      "width": 60,
+      "height": 60,
+      "bytes": 1617,
+      "sha256": "77261285c80a7b9265289c3dad1d4895e0b9d045d0669bfd40fddaae8c5ea308"
+    },
+    {
+      "id": "animal-panda",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined panda, resized.",
+      "path": "creatures/animal-panda.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/panda"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/panda"
+      },
+      "width": 80,
+      "height": 60,
+      "bytes": 1608,
+      "sha256": "3ca8f4b4e5ce6a997d7e5f8438bc8fb0591e1ff62815da912890f93321cc8071"
+    },
+    {
+      "id": "animal-rabbit",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined rabbit, resized.",
+      "path": "creatures/animal-rabbit.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/rabbit"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/rabbit"
+      },
+      "width": 45,
+      "height": 60,
+      "bytes": 1227,
+      "sha256": "e81301b102f083376cf0dcf9cb699cb87112d414861fd5faac5623fc0b5711d3"
+    },
+    {
+      "id": "animal-sloth",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined sloth, resized.",
+      "path": "creatures/animal-sloth.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/sloth"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/sloth"
+      },
+      "width": 60,
+      "height": 60,
+      "bytes": 1518,
+      "sha256": "7a33e40f9f6c62a9206c6285f98bcb8b62a75b62d33dbe1dc2b5193680772e50"
+    },
+    {
+      "id": "animal-penguin",
+      "collection": "animal-pack-redux",
+      "description": "Original round outlined penguin, resized.",
+      "path": "creatures/animal-penguin.png",
+      "mime_type": "image/png",
+      "sources": [
+        "animal-pack-redux/penguin"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "animal-pack-redux/penguin"
+      },
+      "width": 65,
+      "height": 60,
+      "bytes": 1534,
+      "sha256": "f8d022d42b270d9b4cff67d030727280d9dd214cc0b113669d6cfec123d63614"
+    },
+    {
+      "id": "bunny-1-stand",
+      "collection": "jumper-pack",
+      "description": "Original tan bunny, stand pose, resized.",
+      "path": "creatures/bunny-1-stand.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny1_stand"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny1_stand"
+      },
+      "width": 36,
+      "height": 60,
+      "bytes": 1063,
+      "sha256": "1000c60936d6eb4c431092e637e790d0e0c61ae5c605db7afd4edcac5df2ef3e"
+    },
+    {
+      "id": "bunny-1-walk1",
+      "collection": "jumper-pack",
+      "description": "Original tan bunny, walk1 pose, resized.",
+      "path": "creatures/bunny-1-walk1.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny1_walk1"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny1_walk1"
+      },
+      "width": 36,
+      "height": 60,
+      "bytes": 1100,
+      "sha256": "84fc6118065b35a21f1c3e5a94e1c3a9da2ad7fd1b6219171a3af7b0db58ac32"
+    },
+    {
+      "id": "bunny-1-jump",
+      "collection": "jumper-pack",
+      "description": "Original tan bunny, jump pose, resized.",
+      "path": "creatures/bunny-1-jump.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny1_jump"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny1_jump"
+      },
+      "width": 50,
+      "height": 60,
+      "bytes": 1176,
+      "sha256": "5b6570854c0b3140c0fadad1e4b8035e1d919a1315f822cdc85f4bc748b6467c"
+    },
+    {
+      "id": "bunny-2-stand",
+      "collection": "jumper-pack",
+      "description": "Original lavender bunny, stand pose, resized.",
+      "path": "creatures/bunny-2-stand.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny2_stand"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny2_stand"
+      },
+      "width": 36,
+      "height": 60,
+      "bytes": 1190,
+      "sha256": "0b71ffb9e9b675a4072084efcac1940b824173fb6943ca827405d13052f3fda5"
+    },
+    {
+      "id": "bunny-2-walk1",
+      "collection": "jumper-pack",
+      "description": "Original lavender bunny, walk1 pose, resized.",
+      "path": "creatures/bunny-2-walk1.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny2_walk1"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny2_walk1"
+      },
+      "width": 36,
+      "height": 60,
+      "bytes": 1199,
+      "sha256": "c3eb8242d0bc7e9a5562de3e064a7fc7e85d71d5222d76431cac7858e80b19a2"
+    },
+    {
+      "id": "bunny-2-jump",
+      "collection": "jumper-pack",
+      "description": "Original lavender bunny, jump pose, resized.",
+      "path": "creatures/bunny-2-jump.png",
+      "mime_type": "image/png",
+      "sources": [
+        "jumper-pack/bunny2_jump"
+      ],
+      "recipe": {
+        "type": "image",
+        "source": "jumper-pack/bunny2_jump"
+      },
+      "width": 50,
+      "height": 60,
+      "bytes": 1347,
+      "sha256": "94c014c1918bec248e2cb3828dbcc8ae942c63bbb6dd43675e11d5ef57a37b5d"
+    },
+    {
+      "id": "monster-blue-round",
+      "collection": "monster-builder",
+      "description": "Smiling blue round creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-blue-round.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_blueB",
+        "monster-builder/body_blueB",
+        "monster-builder/detail_blue_antenna_small",
+        "monster-builder/eye_cute_light",
+        "monster-builder/leg_blueD",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_blueD",
+            "xy": [
+              115,
+              228
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_blueD",
+            "xy": [
+              203,
+              228
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_blueB",
+            "xy": [
+              72,
+              131
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_blueB",
+            "xy": [
+              257,
+              131
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_blue_antenna_small",
+            "xy": [
+              129,
+              41
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_blue_antenna_small",
+            "xy": [
+              213,
+              41
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_blueB",
+            "xy": [
+              84,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              124,
+              119
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              204,
+              119
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              183
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 50,
+      "height": 60,
+      "bytes": 1245,
+      "sha256": "88b0772997c5edb0f44782b44c25a94958a7e768c89032f47842a63a6cd731a9"
+    },
+    {
+      "id": "monster-green-pear",
+      "collection": "monster-builder",
+      "description": "Smiling green pear creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-green-pear.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_greenA",
+        "monster-builder/body_greenD",
+        "monster-builder/detail_green_ear_round",
+        "monster-builder/eye_closed_happy",
+        "monster-builder/leg_greenC",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_greenC",
+            "xy": [
+              117,
+              218
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_greenC",
+            "xy": [
+              197,
+              218
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_greenA",
+            "xy": [
+              63,
+              127
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_greenA",
+            "xy": [
+              248,
+              127
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_green_ear_round",
+            "xy": [
+              87,
+              49
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_green_ear_round",
+            "xy": [
+              235,
+              49
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_greenD",
+            "xy": [
+              93,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_closed_happy",
+            "xy": [
+              128,
+              127
+            ],
+            "scale": 0.72
+          },
+          {
+            "source": "monster-builder/eye_closed_happy",
+            "xy": [
+              202,
+              127
+            ],
+            "scale": 0.72
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              176
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 58,
+      "height": 60,
+      "bytes": 1461,
+      "sha256": "ae1a45fb371f4e533c94a589c16da8c7ca3d968503384e8d51565f096ca5ee6f"
+    },
+    {
+      "id": "monster-red-oval",
+      "collection": "monster-builder",
+      "description": "Smiling red oval creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-red-oval.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_redB",
+        "monster-builder/body_redC",
+        "monster-builder/detail_red_ear",
+        "monster-builder/eye_cute_light",
+        "monster-builder/leg_redD",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_redD",
+            "xy": [
+              127,
+              230
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_redD",
+            "xy": [
+              191,
+              230
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_redB",
+            "xy": [
+              98,
+              132
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_redB",
+            "xy": [
+              232,
+              132
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_red_ear",
+            "xy": [
+              104,
+              53
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_red_ear",
+            "xy": [
+              230,
+              53
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_redC",
+            "xy": [
+              110,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              134,
+              120
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              194,
+              120
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              184
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 40,
+      "height": 60,
+      "bytes": 1240,
+      "sha256": "a4a68ca59bf841b1ee33c1dc12b3d4a54b93d9d5f6de0811ac34c98c3aaadfad"
+    },
+    {
+      "id": "monster-yellow-square",
+      "collection": "monster-builder",
+      "description": "Smiling yellow square creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-yellow-square.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_yellowA",
+        "monster-builder/body_yellowA",
+        "monster-builder/detail_yellow_ear_round",
+        "monster-builder/eye_closed_happy",
+        "monster-builder/leg_yellowB",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_yellowB",
+            "xy": [
+              126,
+              201
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_yellowB",
+            "xy": [
+              202,
+              201
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_yellowA",
+            "xy": [
+              68,
+              121
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_yellowA",
+            "xy": [
+              244,
+              121
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_yellow_ear_round",
+            "xy": [
+              92,
+              49
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_yellow_ear_round",
+            "xy": [
+              231,
+              49
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_yellowA",
+            "xy": [
+              98,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_closed_happy",
+            "xy": [
+              130,
+              120
+            ],
+            "scale": 0.72
+          },
+          {
+            "source": "monster-builder/eye_closed_happy",
+            "xy": [
+              200,
+              120
+            ],
+            "scale": 0.72
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              166
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 56,
+      "height": 60,
+      "bytes": 1164,
+      "sha256": "7299fc0875af641ee9d3a9b738ea8427e9da7a9d3324363710ce63da4ce2314a"
+    },
+    {
+      "id": "monster-white-fuzzy",
+      "collection": "monster-builder",
+      "description": "Smiling white fuzzy creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-white-fuzzy.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_whiteB",
+        "monster-builder/body_whiteF",
+        "monster-builder/detail_white_antenna_small",
+        "monster-builder/eye_cute_light",
+        "monster-builder/leg_whiteD",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_whiteD",
+            "xy": [
+              120,
+              272
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_whiteD",
+            "xy": [
+              198,
+              272
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_whiteB",
+            "xy": [
+              83,
+              147
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_whiteB",
+            "xy": [
+              246,
+              147
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_white_antenna_small",
+            "xy": [
+              134,
+              41
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_white_antenna_small",
+            "xy": [
+              208,
+              41
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_whiteF",
+            "xy": [
+              95,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              128,
+              136
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              200,
+              136
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              211
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 38,
+      "height": 60,
+      "bytes": 1058,
+      "sha256": "787efec362dfdeefd399e1bfc57ee18fedab9c9189276f75713c793124ae99ae"
+    },
+    {
+      "id": "monster-dark-bean",
+      "collection": "monster-builder",
+      "description": "Smiling dark bean creature assembled from original Monster Builder parts; no redrawn parts.",
+      "path": "creatures/monster-dark-bean.png",
+      "mime_type": "image/png",
+      "sources": [
+        "monster-builder/arm_darkB",
+        "monster-builder/body_darkE",
+        "monster-builder/detail_dark_ear_round",
+        "monster-builder/eye_cute_light",
+        "monster-builder/leg_darkD",
+        "monster-builder/mouth_closed_happy"
+      ],
+      "recipe": {
+        "type": "parts",
+        "canvas": [
+          360,
+          400
+        ],
+        "layers": [
+          {
+            "source": "monster-builder/leg_darkD",
+            "xy": [
+              129,
+              286
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/leg_darkD",
+            "xy": [
+              189,
+              286
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/arm_darkB",
+            "xy": [
+              102,
+              152
+            ],
+            "scale": 0.6,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/arm_darkB",
+            "xy": [
+              227,
+              152
+            ],
+            "scale": 0.6
+          },
+          {
+            "source": "monster-builder/detail_dark_ear_round",
+            "xy": [
+              108,
+              49
+            ],
+            "scale": 0.7,
+            "mirror": true
+          },
+          {
+            "source": "monster-builder/detail_dark_ear_round",
+            "xy": [
+              214,
+              49
+            ],
+            "scale": 0.7
+          },
+          {
+            "source": "monster-builder/body_darkE",
+            "xy": [
+              114,
+              60
+            ]
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              136,
+              142
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/eye_cute_light",
+            "xy": [
+              192,
+              142
+            ],
+            "scale": 0.52
+          },
+          {
+            "source": "monster-builder/mouth_closed_happy",
+            "xy": [
+              155,
+              220
+            ],
+            "scale": 0.63
+          }
+        ]
+      },
+      "width": 30,
+      "height": 60,
+      "bytes": 991,
+      "sha256": "61ad9163ffd0240eed27dfb779e085cb3ccecf0026b7cb5fb433e6d45caa86ab"
+    }
+  ]
+}

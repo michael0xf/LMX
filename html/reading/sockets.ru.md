@@ -573,6 +573,10 @@ Buffers конечны. Когда получатель не успевает, �
 
 Защищённый обмен добавляет к передаче bytes проверки из [SSH](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content): шифрование канала и установление личности другой стороны.
 
+![Полный buffer заставляет отправителя ждать](images/sockets-3.ru.svg)
+
+Верхний buffer почти заполнен; в нижнем свободных мест уже нет. Если выбранный API сообщает ожидание готовности, отправитель сохраняет остаток данных и продолжает позже: медленное чтение ограничивает продвижение записи.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-connection-sockets) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-sockets) · [Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-connection-sockets) · [Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-connection-sockets)

@@ -796,6 +796,10 @@ A button event targets a particular node but can travel through its ancestors. A
 
 The document tree relates to [GUI state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content): a state change may require updating nodes and layout.
 
+![An event can travel from a button to its ancestors](images/html-dom-3.en.svg)
+
+The nested frames show Document, Panel and Button. An event targets the button and can travel through its ancestors, allowing a handler on a containing node to react to an action inside it.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Structured documents](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-structured) · [How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en#reading-connection-html-dom) · [How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en#reading-connection-html-dom) · [How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en#reading-connection-html-dom) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-html-dom)

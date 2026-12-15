@@ -648,9 +648,9 @@ A uniform distribution spreads probability evenly over its domain. A normal dist
 
 [Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) gives sampling a concrete goal: estimating a function's accumulated contribution over a region.
 
-![Different ways to cover a region](images/random-sampling-2.en.svg)
+![A distribution describes frequencies, not the look of numbers](images/random-sampling-3.en.svg)
 
-The comparison is illustrative: random samples may cluster, while low-discrepancy sequences aim at even coverage.
+Illustrative equal intervals show equal chance on the left and more frequent central values on the right. These explain distribution shapes rather than a measured sample: one finite experiment need not reproduce these exact heights.
 
 <a id="reading-quote-2"></a>
 
@@ -668,6 +668,10 @@ Low-discrepancy sequences such as Sobol deliberately cover a region more evenly 
 <a id="reading-connection-keys-randomness"></a>
 
 Simulation needs useful sampling properties; [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content) additionally requires adversarial unpredictability.
+
+![Different ways to cover a region](images/random-sampling-2.en.svg)
+
+The comparison is illustrative: random samples may cluster, while low-discrepancy sequences aim at even coverage.
 
 <a id="reading-navigation-bottom"></a>
 

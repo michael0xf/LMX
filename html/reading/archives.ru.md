@@ -218,6 +218,10 @@ Archive объединяет записи с именами и дополнит�
 
 [Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) помогает заметить повреждение записи, но не доказывает, что archive прислал доверенный автор.
 
+![Состав архива сравнивают с нужным набором](images/archives-3.ru.svg)
+
+В нужном наборе три части, а в listing архива видны только две. Такое сравнение обнаруживает пропуск ещё до извлечения; затем пробное восстановление проверяет, что сохранённые части действительно удаётся вернуть.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-archives) · [Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-connection-archives) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-archives)

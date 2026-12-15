@@ -1759,6 +1759,7 @@ Binding:
             made\head_kind := Binding\kinds\none
             made\head_owner := 0
             made\head_levels := 0U
+            made\head_alias := 0
             if: noun = Binding\nouns\declaration
                 told :int Binding\walk_slot_to_int\classified(walk key)
                 if: told < 0
@@ -1766,6 +1767,7 @@ Binding:
                 made\head_kind := told
                 made\head_owner := walk\head\owner
                 made\head_levels := walk\head\levels
+                made\head_alias := walk\head\alias
             made\data := 0
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
@@ -2675,12 +2677,14 @@ Binding:
             into\kind := made
             into\levels := 0U
             into\owner := 0
+            into\alias := 0
             if: made != Binding\kinds\none && made != Binding\kinds\array && made > 0
                 into\levels := walk\pointers
                 if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\model || walk\shape = Binding\shapes\link
                     into\owner := walk\owner
                 if: walk\shape = Binding\shapes\signature
                     into\owner := Binding\walk_slot_to_lmx\template(walk walk\alias)
+                    into\alias := walk\alias
             return: made
     ---
     walk_slot_base_to_int:
@@ -3130,6 +3134,13 @@ Binding:
             if: result = 0
                 return: 0
             return: result\source
+        # the alias that the head of the TYPE of a declaration names, as its row says it: the declaration of a named signature, the slot of the `S :: @Pair` that the head spells
+        # (two aliases of one template are different aliases); 0 where the slot has no declaration row or its head names no signature
+        head_alias:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk slot)
+            if: result = 0
+                return: 0
+            return: result\head_alias
         # the slot where a refusal at slot is told: a square of a head is no field of any list, so the refusal stands at the field of the
         # Frame whose head holds the square, the outermost where a head stands in a square; the slot itself where it is in none
         anchored:
@@ -3623,6 +3634,7 @@ Binding:
             formal\kind := told
             formal\owner := walk\head\owner
             formal\levels := walk\head\levels
+            formal\alias := walk\head\alias
             kind :int Printer\arena_place\field(arena place)
             # a record `x :int 5`: the TYPE its declaration writes (the target of the absence of a declaration without a value), and the record itself as the value where it writes one
             if: kind = Printer\field\record
@@ -3740,6 +3752,7 @@ Binding:
                     made\result_kind := told
                     made\result_owner := walk\head\owner
                     made\result_levels := walk\head\levels
+                    made\result_alias := walk\head\alias
                 return: made
             if: unproved = 0 && total != (cast: (size_t) -1) && guarded = 0
                 made\answer := Binding\answers\absent

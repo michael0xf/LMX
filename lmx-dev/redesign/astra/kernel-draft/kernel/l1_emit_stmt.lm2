@@ -98,15 +98,18 @@ L1EmitStmt:
             failed := 1
             return: 1
     ---
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            refusal\refuse(rule\memory(), 0)
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     grow:
         extra :size_t
@@ -870,7 +873,7 @@ L1EmitStmt:
         if: list = 0 || last < first
             refusal\refuse(rule\head_shape(), 0)
             return: 0
-        if: begin() = 0
+        if: buffer_start\begin() = 0
             return: 0
         failed := 0
         depth := 0U

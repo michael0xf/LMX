@@ -177,14 +177,17 @@ L1Text:
         out :@char 0
         size_t: used := 0U, room := 0U
         return: @char
-        begin:
-            used := 0U
-            room := 256U
-            out := (cast: (@char) Memory\count_size\allocate(room 1U))
-            if: out = 0
-                return: 0
-            out[0] := 0
-            return: out
+        buffer_start:
+            return: @char
+            begin:
+                used := 0U
+                room := 256U
+                out := (cast: (@char) Memory\count_size\allocate(room 1U))
+                if: out = 0
+                    return: 0
+                out[0] := 0
+                return: out
+            ---
         ---
         grow:
             extra :size_t
@@ -287,14 +290,14 @@ L1Text:
         ---
         # the whole text of one identifier job (0 when the name is refused or the buffer cannot be made)
         ident_job:
-            if: begin() = 0
+            if: buffer_start\begin() = 0
                 return: 0
             if: ident\write(data count) != 0
                 return: 0
             return: out
         # the whole text of one C99 string job
         c99_job:
-            if: begin() = 0
+            if: buffer_start\begin() = 0
                 return: 0
             if: c99\write(data count) != 0
                 return: 0

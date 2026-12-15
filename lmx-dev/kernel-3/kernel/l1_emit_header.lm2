@@ -21,7 +21,7 @@ L1EmitHeader:
     return: @char
     # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
     write:
-        if: begin() = 0
+        if: buffer_start\begin() = 0
             return: 0
         state := L1State\job\create(arena)
         if: state = 0
@@ -32,14 +32,17 @@ L1EmitHeader:
         return: out
     ---
     # the empty buffer of the unit: 0 when it cannot be made
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     # a refusal: its rule and the graph name of the node it refuses, written into the caller's records while they are empty;
     # the result is 1, the failure of the part

@@ -113,15 +113,18 @@ L1EmitExpr:
             return: 1
     ---
     # the empty buffer of the text: 0 when it cannot be made
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            refusal\refuse(rule\memory(), 0)
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     # room for extra bytes and the closing zero, the buffer grown by doubling
     grow:
@@ -203,20 +206,23 @@ L1EmitExpr:
             return: 0
     ---
     # the stream on top ends: its closing bracket is written, and what it made is an operand of the job below it
-    close:
-        top :size_t (count - 1U)
-        job :@L1ExprJob (jobs + top)
-        int: kind := job\kind, wait := job\deref_wait
-        count := top
-        if: kind = 1 || kind = 3 || kind = 5
-            word\add(")")
-        if: kind = 2
-            word\add("]")
-        last_kind := 0
-        deref_state := 0
-        if: kind = 1 && wait != 0
-            deref_state := 2
-        return: 0
+    frame_close:
+        return: @char
+        close:
+            top :size_t (count - 1U)
+            job :@L1ExprJob (jobs + top)
+            int: kind := job\kind, wait := job\deref_wait
+            count := top
+            if: kind = 1 || kind = 3 || kind = 5
+                word\add(")")
+            if: kind = 2
+                word\add("]")
+            last_kind := 0
+            deref_state := 0
+            if: kind = 1 && wait != 0
+                deref_state := 2
+            return: 0
+        ---
     ---
     # an operand is written: it counts in the job on top, and it is the last token
     operand_done:
@@ -585,7 +591,7 @@ L1EmitExpr:
     ---
     # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller
     literal_text:
-        if: begin() = 0 || digits\write(literal_value) != 0
+        if: buffer_start\begin() = 0 || digits\write(literal_value) != 0
             return: 0
         return: out
     ---
@@ -1036,42 +1042,45 @@ L1EmitExpr:
             return: operand_done\mark(was_deref)
     ---
     # the walk: the job on top takes its next cell, until the stack is empty or a form is refused
-    run:
-        while: count != 0U && failed = 0
-            top :size_t (count - 1U)
-            job :@L1ExprJob (jobs + top)
-            if: job\at >= L1Graph\slots\count(job\list) || (top = 0U && take != 0U && job\at >= take)
-                close()
-            else:
-                cell :@@ L1Graph\slot_at\address(job\list job\at)
-                job\at := job\at + 1U
-                if: L1Graph\disabled\named(arena cell) = 0
-                    start :size_t (job\at - 1U)
-                    # a sys form (section 7r) is written at its call, and the cells before the call are skipped
-                    form_at :size_t sys_form\of(job\list start)
-                    if: form_at != 0U
-                        job\at := form_at + 1U
-                        if: sys_write\write(job\list start form_at) != 0
-                            failed := 1
-                    else:
-                        # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
-                        call_at :size_t path_call\of(list := job\list, start := start)
-                        if: call_at != 0U
-                            job\at := call_at + 1U
-                            call_cell :@@ L1Graph\slot_at\address(job\list call_at)
-                            one\step(call_cell)
+    frame_run:
+        return: @char
+        run:
+            while: count != 0U && failed = 0
+                top :size_t (count - 1U)
+                job :@L1ExprJob (jobs + top)
+                if: job\at >= L1Graph\slots\count(job\list) || (top = 0U && take != 0U && job\at >= take)
+                    frame_close\close()
+                else:
+                    cell :@@ L1Graph\slot_at\address(job\list job\at)
+                    job\at := job\at + 1U
+                    if: L1Graph\disabled\named(arena cell) = 0
+                        start :size_t (job\at - 1U)
+                        # a sys form (section 7r) is written at its call, and the cells before the call are skipped
+                        form_at :size_t sys_form\of(job\list start)
+                        if: form_at != 0U
+                            job\at := form_at + 1U
+                            if: sys_write\write(job\list start form_at) != 0
+                                failed := 1
                         else:
-                            # an @ path of the unit that ends in a method that is not called is the address of its function (H10)
-                            address_at :size_t path_address\of(list := job\list, start := start)
-                            if: address_at != 0U
-                                job\at := address_at + 1U
-                                address_cell :@@ L1Graph\slot_at\address(job\list address_at)
-                                if: path_address\write(last := address_cell) != 0
-                                    failed := 1
+                            # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
+                            call_at :size_t path_call\of(list := job\list, start := start)
+                            if: call_at != 0U
+                                job\at := call_at + 1U
+                                call_cell :@@ L1Graph\slot_at\address(job\list call_at)
+                                one\step(call_cell)
                             else:
-                                one\step(cell)
+                                # an @ path of the unit that ends in a method that is not called is the address of its function (H10)
+                                address_at :size_t path_address\of(list := job\list, start := start)
+                                if: address_at != 0U
+                                    job\at := address_at + 1U
+                                    address_cell :@@ L1Graph\slot_at\address(job\list address_at)
+                                    if: path_address\write(last := address_cell) != 0
+                                        failed := 1
+                                else:
+                                    one\step(cell)
+            ---
+            return: 0
         ---
-        return: 0
     ---
     # the index of the call bound to a method at the end of the path that starts at start in list, or 0 where there is none. The path
     # is a plain word, then steps and plain words, then the call (section 7q); a Structure cell that is no bound method ends the scan
@@ -1185,7 +1194,7 @@ L1EmitExpr:
         if: body = 0
             refusal\refuse(rule\empty(), 0)
             return: 0
-        if: begin() = 0
+        if: buffer_start\begin() = 0
             return: 0
         count := 0U
         capacity := 0U
@@ -1197,7 +1206,7 @@ L1EmitExpr:
         if: push\body(0 body 0) = 0
             root :@L1ExprJob jobs
             root\at := from
-            run()
+            frame_run\run()
         if: jobs != 0
             Memory\address\free(jobs)
         jobs := 0
@@ -1217,7 +1226,7 @@ L1EmitExpr:
         if: body = 0
             refusal\refuse(rule\empty(), 0)
             return: 0
-        if: begin() = 0
+        if: buffer_start\begin() = 0
             return: 0
         count := 0U
         capacity := 0U
@@ -1228,7 +1237,7 @@ L1EmitExpr:
         failed := 0
         word\add("(")
         if: push\body(3 body 0) = 0
-            run()
+            frame_run\run()
         if: jobs != 0
             Memory\address\free(jobs)
         jobs := 0

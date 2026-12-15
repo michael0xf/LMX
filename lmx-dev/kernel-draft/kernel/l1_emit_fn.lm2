@@ -67,15 +67,18 @@ L1EmitFn:
             failed := 1
             return: 1
     ---
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            refusal\refuse(rule\memory(), 0)
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     grow:
         extra :size_t
@@ -171,25 +174,31 @@ L1EmitFn:
             return: 0
     ---
     # the names of a unit end: their copies are freed, and the next unit starts with no name given and no failure
+    unit_reset:
+        return: @char
+        run:
+            k :size_t 0U
+            while: k < name_count
+                row :@L1FnName (names + k)
+                Memory\address\free(row\name)
+                Memory\address\free(row\path)
+                k := k + 1U
+            if: names != 0
+                Memory\address\free(names)
+            names := 0
+            name_count := 0U
+            name_capacity := 0U
+            failed := 0
+            if: stack != 0
+                Memory\address\free(stack)
+            stack := 0
+            stack_count := 0U
+            stack_room := 0U
+            return: 0
+        ---
+    ---
     unit_begin:
-        k :size_t 0U
-        while: k < name_count
-            row :@L1FnName (names + k)
-            Memory\address\free(row\name)
-            Memory\address\free(row\path)
-            k := k + 1U
-        if: names != 0
-            Memory\address\free(names)
-        names := 0
-        name_count := 0U
-        name_capacity := 0U
-        failed := 0
-        if: stack != 0
-            Memory\address\free(stack)
-        stack := 0
-        stack_count := 0U
-        stack_room := 0U
-        return: 0
+        return: unit_reset\run()
     ---
     # one CODE method as one C function (section 7n): data is its DATA parent, code its own Structure, and name the name it is
     # printed with (its written name when exported, else its path name). An exported method takes no static prefix; the text is
@@ -210,7 +219,7 @@ L1EmitFn:
                 if: body = 0
                     Memory\address\free(signature)
                     return: 0
-            if: begin() = 0
+            if: buffer_start\begin() = 0
                 Memory\address\free(signature)
                 return: 0
             if: exported = 0 && word\add("static ") != 0
@@ -375,7 +384,7 @@ L1EmitFn:
     # L1CName), refused on a collision; an exported one keeps its written name and takes no static prefix. A nested text is made in
     # its own buffer, so the unit's buffer is held while it is made. The text is 0 when a part is refused
     unit_text:
-        if: begin() = 0
+        if: buffer_start\begin() = 0
             return: 0
         stack_count := 0U
         size_t: top := L1Graph\slots\count(unit_body), t := top
@@ -385,11 +394,11 @@ L1EmitFn:
             @KernelLmx: top_value := top_cell@, top_name := L1Graph\cell_name\lookup(arena top_cell)
             if: top_name = 0 || top_value = 0 || Records\value\type_of((cast: (@byte) top_value)) != Types\arena_to_ref_lmx\structure(arena)
                 refusal\refuse(rule\unit_group(), top_name)
-                unit_begin()
+                unit_reset\run()
                 return: 0
             if: L1Headers\heads\same(arena top_name "prototype" 9U) = 0
                 if: stacked\push(top_value) != 0
-                    unit_begin()
+                    unit_reset\run()
                     return: 0
         while: stack_count != 0U
             stack_count := stack_count - 1U
@@ -401,12 +410,12 @@ L1EmitFn:
                     text_name := in_parent\name(fnode)
                     if: text_name = 0
                         refusal\refuse(rule\unit_member(), fnode)
-                        unit_begin()
+                        unit_reset\run()
                         return: 0
                 else:
                     path :@char L1Path\of(arena := arena, unit_body := unit_body, structure := fnode, refused_rule := refused_rule, refused_node := refused_node)
                     if: path = 0
-                        unit_begin()
+                        unit_reset\run()
                         return: 0
                     path_size :size_t Memory\text\measure(path)
                     held_out :@char out
@@ -417,19 +426,19 @@ L1EmitFn:
                     room := held_room
                     if: c_text = 0
                         Memory\address\free(path)
-                        unit_begin()
+                        unit_reset\run()
                         return: 0
                     c_size :size_t Memory\text\measure(c_text)
                     if: remember\check(name := c_text, name_size := c_size, path := path, path_size := path_size) != 0
                         Memory\address\free(path)
                         Memory\address\free(c_text)
-                        unit_begin()
+                        unit_reset\run()
                         return: 0
                     interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text c_size)
                     Memory\address\free(c_text)
                     Memory\address\free(path)
                     if: interned = 0
-                        unit_begin()
+                        unit_reset\run()
                         return: 0
                     text_name := interned
                 held_out_again :@char out
@@ -445,18 +454,18 @@ L1EmitFn:
                 if: piece = 0
                     # a refusal that names no node of its own (a literal, which is a record and no Structure) is named by the function it stands in
                     refusal\refuse(0, text_name)
-                    unit_begin()
+                    unit_reset\run()
                     return: 0
                 if: word\add(piece) != 0
                     Memory\address\free(piece)
-                    unit_begin()
+                    unit_reset\run()
                     return: 0
                 Memory\address\free(piece)
             else:
                 if: pushing\children(fnode) != 0
-                    unit_begin()
+                    unit_reset\run()
                     return: 0
-        unit_begin()
+        unit_reset\run()
         return: out
     ---
 ---

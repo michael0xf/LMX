@@ -10,14 +10,17 @@ L1CName:
     path_count :size_t 0U
     return: @char
     # the empty buffer of a name
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     # room for extra bytes and the closing zero, growing the buffer by doubling
     grow:
@@ -119,7 +122,7 @@ L1CName:
     # the C name of the method whose full path is path (path_count bytes), as a new text: a flat entry, since callers in other
     # modules reach it with named actuals and the buffer is the root's (section 7q)
     name:
-        if: begin() = 0 || word\add("l_") != 0 || readable\write(path path_count) != 0 || bytes\add("_" 1U) != 0 || hex16\write(fnv\hash(path path_count)) != 0
+        if: buffer_start\begin() = 0 || word\add("l_") != 0 || readable\write(path path_count) != 0 || bytes\add("_" 1U) != 0 || hex16\write(fnv\hash(path path_count)) != 0
             return: 0
         return: out
     ---

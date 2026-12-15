@@ -96,15 +96,18 @@ L1EmitDecl:
             return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
     ---
     # the empty buffer of one job: 0 when it cannot be made
-    begin:
-        used := 0U
-        room := 256U
-        out := (cast: (@char) Memory\count_size\allocate(room 1U))
-        if: out = 0
-            refusal\refuse(rule\memory(), 0)
-            return: 0
-        out[0] := 0
-        return: out
+    buffer_start:
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                refusal\refuse(rule\memory(), 0)
+                return: 0
+            out[0] := 0
+            return: out
+        ---
     ---
     # room for extra bytes and the closing zero, growing the buffer by doubling
     grow:
@@ -640,14 +643,14 @@ L1EmitDecl:
     ---
     # the signature of a CODE method as text, without its body and without its semicolon
     signature_text:
-        if: begin() = 0 || signature\write(arena body signature_name) != 0
+        if: buffer_start\begin() = 0 || signature\write(arena body signature_name) != 0
             return: 0
         return: out
     ---
     # the declaration of a CODE local, TYPE name, without its initializer (section 7n): declared_cell is its cell, a typed record
     # or a Structure named by a TYPE
     declaration_text:
-        if: begin() = 0 || declaration\write(arena declared_cell) != 0
+        if: buffer_start\begin() = 0 || declaration\write(arena declared_cell) != 0
             return: 0
         return: out
     ---
@@ -726,32 +729,32 @@ L1EmitDecl:
     # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused). The
     # refusal is written into refused_rule and refused_node when the caller passes them, and nothing otherwise
     struct_def_text:
-        if: begin() = 0 || struct_def\write(arena body) != 0
+        if: buffer_start\begin() = 0 || struct_def\write(arena body) != 0
             return: 0
         return: out
     ---
     struct_forward_text:
-        if: begin() = 0 || struct_forward\write(arena L1Headers\frame\name\of(arena body)) != 0
+        if: buffer_start\begin() = 0 || struct_forward\write(arena L1Headers\frame\name\of(arena body)) != 0
             return: 0
         return: out
     ---
     fnptr_def_text:
-        if: begin() = 0 || fnptr_def\write(arena body) != 0
+        if: buffer_start\begin() = 0 || fnptr_def\write(arena body) != 0
             return: 0
         return: out
     ---
     type_alias_text:
-        if: begin() = 0 || type_alias\write(arena body) != 0
+        if: buffer_start\begin() = 0 || type_alias\write(arena body) != 0
             return: 0
         return: out
     ---
     enum_def_text:
-        if: begin() = 0 || enum_def\write(arena body) != 0
+        if: buffer_start\begin() = 0 || enum_def\write(arena body) != 0
             return: 0
         return: out
     ---
     prototype_text:
-        if: begin() = 0 || prototypes\write(arena body) != 0
+        if: buffer_start\begin() = 0 || prototypes\write(arena body) != 0
             return: 0
         return: out
     ---

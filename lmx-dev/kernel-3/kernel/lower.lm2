@@ -264,7 +264,29 @@ Lower:
             LowerOut\text_to_int\release(made)
             return: spelled
     ---
-    # the text of the value a record was written with, as toLmx writes the record `TYPE: name value`: what follows the name; nothing written
+    # where the parts of the text of a record stand in it, as toLmx writes the record by itself, `name :TYPE value`: the name from the start of the text, its
+    # TYPE after the colon that follows the first space, its value after the second space; the size of the text where a part is not written
+    arena_text_to_size_t:
+        spelled :@KernelLmx
+        return: size_t
+        type_start:
+            bytes :@char (cast: (@char) spelled\storage)
+            at :size_t 0U
+            while: at < length(spelled) && bytes[at] != ' '
+                at := at + 1U
+            if: at + 2U > length(spelled)
+                return: length(spelled)
+            return: at + 2U
+        value_start:
+            bytes :@char (cast: (@char) spelled\storage)
+            at :size_t Lower\arena_text_to_size_t\type_start(spelled)
+            while: at < length(spelled) && bytes[at] != ' '
+                at := at + 1U
+            if: at >= length(spelled)
+                return: length(spelled)
+            return: at + 1U
+    ---
+    # the text of the value a record was written with, as toLmx writes the record `name :TYPE value`: what follows the TYPE; nothing written
     # where the record has no value; 0 written, 1 where memory is short
     arena_slot_to_int:
         arena :@KernelArena
@@ -319,13 +341,7 @@ Lower:
             if: spelled = 0
                 return: 1
             bytes :@char (cast: (@char) spelled\storage)
-            size_t: stop := length(spelled), i := 0U
-            while: i < stop && bytes[i] != ':'
-                i := i + 1U
-            i := i + 2U
-            while: i < stop && bytes[i] != ' '
-                i := i + 1U
-            i := i + 1U
+            size_t: stop := length(spelled), i := Lower\arena_text_to_size_t\value_start(spelled)
             while: stop > i && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
                 stop := stop - 1U
             if: i >= stop
@@ -1252,17 +1268,13 @@ Lower:
                 spelled :@KernelLmx Lower\arena_slot_to_lmx\item(arena slot)
                 if: spelled = 0
                     return: 2
-                # a text as the value: the record keeps the address of its characters and no length, so the line is written with the cast that takes the text
+                # a text as the value: the record keeps the address of its characters and no length, so the line is written with the cast that takes the text,
+                # `name :TYPE cast: (TYPE) "text"`
                 lit_bytes :@char (cast: (@char) spelled\storage)
-                lit_colon :size_t 0U
-                while: lit_colon < length(spelled) && lit_bytes[lit_colon] != ':'
-                    lit_colon := lit_colon + 1U
-                lit_value :size_t (lit_colon + 2U)
-                while: lit_value < length(spelled) && lit_bytes[lit_value] != ' '
-                    lit_value := lit_value + 1U
-                lit_value := lit_value + 1U
+                lit_type :size_t Lower\arena_text_to_size_t\type_start(spelled)
+                lit_value :size_t Lower\arena_text_to_size_t\value_start(spelled)
                 if: lit_value + 1U < length(spelled) && lit_bytes[lit_value] = '\"'
-                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes lit_value) != 0 || LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes lit_colon) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes + lit_value length(spelled) - lit_value) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes lit_value) != 0 || LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes + lit_type lit_value - 1U - lit_type) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerOut\text_bytes_count_to_int\add(out lit_bytes + lit_value length(spelled) - lit_value) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
                         return: 2
                     return: 0
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0

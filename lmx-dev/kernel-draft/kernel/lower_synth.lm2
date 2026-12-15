@@ -195,24 +195,18 @@ LowerSynth:
                 return: 2
             text :@char (cast: (@char) spelled\storage)
             size :size_t length(spelled)
-            # the name after the first colon and its space, then the list of elements in square brackets
-            at :size_t 0U
-            while: at < size && text[at] != ':'
-                at := at + 1U
-            if: at + 2U >= size
+            # the record as toLmx writes it by itself, `name :TYPE [elements]`: the name from the start of the text, then the list of elements in square brackets
+            name_start :size_t 0U
+            at :size_t Lower\arena_text_to_size_t\type_start(spelled)
+            name_bytes :size_t (at - 2U)
+            if: at < 2U || name_bytes = 0U || at >= size
                 LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
-            at := at + 2U
-            name_start :size_t at
-            while: at < size && text[at] != ' '
-                at := at + 1U
-            name_bytes :size_t (at - name_start)
-            if: at + 3U < size && text[at + 1U] = ':' && text[at + 2U] = '=' && text[at + 3U] = ' '
-                at += 3U
-            if: name_bytes = 0U || at + 1U >= size || text[at + 1U] != '['
+            at := Lower\arena_text_to_size_t\value_start(spelled)
+            if: at + 1U >= size || text[at] != '['
                 LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
-            at := at + 2U
+            at := at + 1U
             first :size_t at
             # the elements: a quoted text (a string or a character) to its closing quote, any other literal to the next space or the closing bracket
             size_t: elements := 0U, scan := first

@@ -2691,4 +2691,33 @@ probe:
     return: int
     run:
         return: probe\[1]field
-member_name_clash
+member_name_clash== rec_number 67 50 79
+probe:
+    return: int
+    run:
+        x :int 5
+        return: x
+include: "<string.h>"
+struct: Ctx
+    cells :@@ 0
+probe:
+    e :@Ctx
+    return: int
+    run:
+        x :int 5
+        return: x
+== rec_text 73 50 99
+probe:
+    return: int
+    run:
+        t :@char "abc"
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    cells :@@ 0
+probe:
+    e :@Ctx
+    return: int
+    run:
+        t :@char cast: (@char) "abc"
+        return: 0

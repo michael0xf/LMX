@@ -77,6 +77,16 @@ LowerCheck:
             if: TranslationCheck\run() != 0
                 Platform\text\line("failed to lower the selected call tree")
                 return: 3
+            return: LowerCheck\arena_prefix_to_int\matched(arena "")
+    ---
+    # the cases of the reference whose name begins with prefix, all of them where it is empty
+    arena_prefix_to_int:
+        arena :@KernelArena
+        prefix :@char
+        return: int
+        # 1 where the root is not named, 2 where the reference is not read, 3 where a case differs from its texts, 4 where too few cases were found, 0 where each
+        # case lowers to the texts expected
+        matched:
             root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
             if: root = 0
                 return: 1
@@ -88,6 +98,7 @@ LowerCheck:
                 at := 0U
                 found := 0U
                 failed := 0U
+                chosen := Memory\text\measure(prefix)
             while: at < count
                 # == name source-bytes declarations-bytes methods-bytes
                 space :size_t (at + 3U)
@@ -106,18 +117,21 @@ LowerCheck:
                 refusing :int (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "refuse_" 7U) = 0))
                 # a case named text_ is compared as text and not printed: the printers of P2 do not print the form yet (the request to Haiku)
                 printing :int (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "text_" 5U) != 0))
-                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes, refusing, printing) = 0
-                    reference[space] := 0
-                    Platform\text\line("failed case:")
-                    Platform\text\line(reference + at + 3U)
-                    failed := failed + 1U
+                if: chosen = 0U || Memory\left_right_count\compare(reference + at + 3U prefix chosen) = 0
+                    if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes, refusing, printing) = 0
+                        reference[space] := 0
+                        Platform\text\line("failed case:")
+                        Platform\text\line(reference + at + 3U)
+                        failed := failed + 1U
+                    found := found + 1U
                 at := next + source_bytes + declarations_bytes + methods_bytes
-                found := found + 1U
             Memory\address\free(reference)
             if: failed != 0U
                 Platform\text_code\line("failed cases:" (cast: (int) failed))
                 return: 3
-            if: found < 5U
+            if: found < 5U && chosen = 0U
+                return: 4
+            if: found = 0U
                 return: 4
             Platform\text\line("kernel lower: PASS")
             return: 0

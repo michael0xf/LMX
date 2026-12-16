@@ -624,3 +624,98 @@ Holder:
     return: @@
     make:
         return: 0
+== group_two_names_with_values 21 95
+probe:
+    return: int
+    run:
+        int: one := 1, two := 2
+        return: one + two * 10
+== group_names_then_assigned 20 101
+probe:
+    return: int
+    run:
+        int: a b
+        a := 4
+        b := 5
+        return: a * b
+== group_item_uses_the_earlier_one 6 99
+probe:
+    return: int
+    run:
+        int: base := 3, twice := base + base
+        return: twice
+== group_with_a_call_value 7 164
+probe:
+    return: int
+    run:
+        int: first := Holder\make(), second := 2
+        return: first + second
+Holder:
+    return: int
+    make:
+        return: 5
+== group_multiline 6 105
+probe:
+    return: int
+    run:
+        int:
+            x := 2
+            y := 3
+        return: x * y
+== group_of_record_pointers 5 230
+probe:
+    return: int
+    run:
+        @Box: left right
+        left := 0
+        right := 0
+        if: left = 0 && right = 0
+            return: 5
+        return: 6
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== group_item_address 1 115
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2
+        step :@ @second
+        return: first
+== indexed_input_pointer 121 145
+probe:
+    return: int
+    run:
+        return: Holder\second("xyz")
+Holder:
+    text :@char
+    return: int
+    second:
+        return: text[1]
+== indexed_input_written_through 9 160
+probe:
+    return: int
+    run:
+        cell :int 3
+        Holder\store(@cell)
+        return: cell
+Holder:
+    target :@int
+    store:
+        target[0] := 9
+== group_first_item_address 1 115
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2
+        step :@ @first
+        return: second
+== group_single_item_address 4 98
+probe:
+    return: int
+    run:
+        int: only := 4
+        step :@ @only
+        return: only

@@ -1,0 +1,2459 @@
+# Archive of the worktree codex-terra-k2-region-propagation (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-region-propagation/LMX
+# HEAD at removal: 599aab3c5fe59bf2083ea85aa7d97f8b34564db1 Guard dependent consumers of pending effects
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 10 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From be770dcf6cab8e4b6276d7ec725acfbe8e7a1045 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:16:32 -0300
+Subject: [PATCH 01/10] WIP isolate direct-call frame preparation
+
+---
+ lmx-dev/bootstrap/compiler.py                 |  75 ++++++++--
+ lmx-dev/bootstrap/flow.py                     |  69 +++++++--
+ .../tests/test_direct_frame_ownership.py      | 135 ++++++++++++++++++
+ .../tests/test_m1_data_default_demand.py      |   1 +
+ 4 files changed, 257 insertions(+), 23 deletions(-)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+
+diff --git a/lmx-dev/bootstrap/compiler.py b/lmx-dev/bootstrap/compiler.py
+index 785141a63..b49af2b78 100644
+--- a/lmx-dev/bootstrap/compiler.py
++++ b/lmx-dev/bootstrap/compiler.py
+@@ -87,6 +87,7 @@ class Receiver:
+     and a place an assignment inside an actual writes (semantics 6.1.3) is held in variables of the call's own."""
+     type: Type
+     field: Field | None = None
++    frame: str | None = None  # private direct-call frame, not yet the active owner
+     call: str | None = None   # the C variable of the entry; with no field and no entry nothing can receive
+     position: int = 0
+     at: tuple[int, int] | None = None   # the line and indent where the call declares its variables
+@@ -600,15 +601,20 @@ class Backend:
+             if scope not in self.initialized_frames:
+                 continue
+             owner = self.name(scope)
+-            lines.extend([f"static void lm_init_{owner}(Frame_{owner} *frame) {{",
++            lines.extend([f"static void lm_init_from_{owner}(Frame_{owner} *frame, Frame_{owner} *source) {{",
+                           "    memset(frame, 0, sizeof *frame);",
+-                          f"    frame->base.owner = {self.scope_ref(scope)};"])
++                          f"    frame->base.owner = {self.scope_ref(scope)};",
++                          "    frame->source = source;"])
+             for field in scope.fields.values():
+                 if field.init is not None and self.terminal(field):
+                     name = self.field_name(field)
+-                    lines.extend([f"    frame->{name} = *{self.graph_place(field)};",
+-                                  f"    frame->ready_{name} = 1;"])
++                    lines.extend(["    if (!source) {",
++                                  f"        frame->{name} = *{self.graph_place(field)};",
++                                  f"        frame->ready_{name} = 1;",
++                                  "    }"])
+             lines.append("}")
++            lines.extend([f"static void lm_init_{owner}(Frame_{owner} *frame) {{",
++                          f"    lm_init_from_{owner}(frame, NULL);", "}"])
+             if scope in called:
+                 cell = self.cell(scope)
+                 lines.extend([f"static LmActivation *lm_open_{owner}(LmContext *e, void *storage) {{",
+@@ -692,7 +698,7 @@ class Backend:
+         lines = []
+         for scope in self.groups:
+             name = self.name(scope)
+-            lines.append(f"typedef struct Frame_{name} {{ LmActivation base;")
++            lines.append(f"typedef struct Frame_{name} {{ LmActivation base; struct Frame_{name} *source;")
+             for field in scope.fields.values():
+                 fname = self.field_name(field)
+                 lines.append(f"    {self.ctype(field.type)} {fname}; unsigned char ready_{fname};")
+@@ -700,9 +706,8 @@ class Backend:
+         for scope in self.groups:
+             name, owners = self.name(scope), self.chain(scope)
+             for field in scope.fields.values():
+-                if self.defaulted(field):
+-                    lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
+-                                 f"(LmContext *e{self.chain_parameters(owners)});")
++                lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
++                             f"(LmContext *e{self.chain_parameters(owners)});")
+             if scope in self.record_models:
+                 lines.append(f"static Lmx *instance_{name}(LmContext *e, Lmx *parent{self.chain_parameters(owners)});")
+         for method in self.program.methods:
+@@ -819,13 +824,33 @@ class Backend:
+         for scope in self.groups:
+             name, owners = self.name(scope), self.chain(scope)
+             for field in scope.fields.values():
+-                if not self.defaulted(field):
+-                    continue
+                 fname = self.field_name(field)
+                 emitter = Body(self, scope)
+                 emitter.frames = {owner: (f"c{depth}", depth == 0) for depth, owner in enumerate(owners)}
+                 emitter.line(f"static {self.ctype(field.type)} *fill_{name}_{fname}(LmContext *e{self.chain_parameters(owners)}) {{")
+                 emitter.indent += 1
++                emitter.line("if (c0->source) {")
++                emitter.indent += 1
++                source_arguments = ", ".join(["e", "c0->source", *(f"c{depth}" for depth in range(1, len(owners)))])
++                emitter.line(f"{self.ctype(field.type)} *source = c0->source->ready_{fname} ? "
++                             f"&c0->source->{fname} : fill_{name}_{fname}({source_arguments});")
++                if field.type.kind == "array":
++                    copied = emitter.array_from_value(field.type, Value("*source", field.type),
++                                                      self.scope_ref(scope), field.node.tokens[0])
++                    emitter.line(f"c0->{fname} = {copied.code};")
++                else:
++                    emitter.line(f"c0->{fname} = *source;")
++                emitter.line(f"c0->ready_{fname} = 1;")
++                emitter.line(f"return &c0->{fname};")
++                emitter.indent -= 1
++                emitter.line("}")
++                if not self.defaulted(field):
++                    emitter.line(f"lm_fail({quote('read of uninitialized place ' + field.name)});")
++                    emitter.line(f"return &c0->{fname};")
++                    emitter.indent -= 1
++                    emitter.line("}")
++                    output.extend(emitter.lines)
++                    continue
+                 if self.terminal(field) and field.init is not None:
+                     value = Value(f"*{self.graph_place(field)}", field.type)
+                 elif field.type.kind == "array":
+@@ -1467,6 +1492,11 @@ class Body:
+         if self.b.defaulted(field):
+             # a default not yet filled is filled where the field is read
+             code = f"(*({frame}->ready_{fname} ? &{frame}->{fname} : {self.fill_call(field, frame)}))"
++        else:
++            # A direct invocation may inherit a value even when the written
++            # declaration has no initializer. The place remains its own.
++            code = (f"(*({frame}->source && !{frame}->ready_{fname} ? "
++                    f"{self.fill_call(field, frame)} : &{frame}->{fname}))")
+         return Value(code, field.type, f"&{frame}->{fname}", field, ready=f"{frame}->ready_{fname}")
+ 
+     def resolve_value(self, expr: Expr) -> Value:
+@@ -1528,6 +1558,9 @@ class Body:
+                 # A lazy own initializer must establish the selected place first.
+                 if value.ready is not None and value.field.init is not None:
+                     self.line(f"(void)({value.code});")
++                elif value.ready is not None:
++                    frame = self.data(value.field.scope)
++                    self.line(f"if ({frame}->source) (void)({value.code});")
+                 return Value(value.place, Type("pointer", "", value.type))
+             if expr.value == "\\":
+                 if value.type.target.kind in ("record", "array"):
+@@ -1824,8 +1857,19 @@ class Body:
+             and self.b.method_result(candidate) == result_type]
+         restore = None
+         if method is not None:
+-            restore = self.b.acquire(self, method.parent)
+-            receivers = {field.name: Receiver(field.type, field=field, at=at) for field in fields}
++            owner = method.parent
++            name, cell = self.b.name(owner), self.b.cell(owner)
++            self.b.initialized_frames.add(owner)
++            self.line(f"Frame_{name} local;")
++            self.line(f"LmActivation *saved = {cell};")
++            if owner in self.frames:
++                lexical = self.frame(owner)
++                source = f"((LmActivation *){lexical} == saved ? {lexical} : NULL)"
++            else:
++                source = "NULL"
++            self.line(f"lm_init_from_{name}(&local, {source});")
++            restore = f"{cell} = saved;"
++            receivers = {field.name: Receiver(field.type, field=field, frame="(&local)", at=at) for field in fields}
+         else:
+             # one hash access finds the referenced method's entry, which opens its frame and receives into it
+             shape = self.b.shapes.index((tuple(field.type for field in fields), result_type))
+@@ -1864,6 +1908,8 @@ class Body:
+         for field in fields:
+             arguments.extend(self.actual_argument(receivers[field.name]))
+         invocation = (f"{call}->entry" if method is None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
++        if method is not None:
++            self.line(f"{self.b.cell(method.parent)} = &local.base;")
+         self.line((f"{result} = " if result is not None else "") + invocation + ";")
+         if restore is not None:
+             self.line(restore)
+@@ -1884,7 +1930,7 @@ class Body:
+             current = receiver.supplied
+         elif receiver.field is not None:
+             field = receiver.field
+-            frame = f"((Frame_{self.b.name(field.scope)} *){self.b.cell(field.scope)})"
++            frame = receiver.frame or f"((Frame_{self.b.name(field.scope)} *){self.b.cell(field.scope)})"
+             self.obtain(field, frame)
+             current = f"{frame}->{self.b.field_name(field)}"
+         else:
+@@ -1922,6 +1968,9 @@ class Body:
+         """A computed or constructed field obtains its initial value before it is read as a receiving place."""
+         if self.b.defaulted(field):
+             self.line(f"if (!{frame}->ready_{self.b.field_name(field)}) (void){self.fill_call(field, frame)};")
++        else:
++            self.line(f"if ({frame}->source && !{frame}->ready_{self.b.field_name(field)}) "
++                      f"(void){self.fill_call(field, frame)};")
+ 
+     def deliver(self, receiver: Receiver, value: Value, token: Token):
+         """An assignment inside an actual writes the receiving place, which the call takes when it binds."""
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index ad8d7e7b2..7b02be090 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -49,6 +49,7 @@ class Cell:
+     origin: Scope | None = None
+     value: Value = field(default_factory=Value)
+     bindings: dict[Scope, tuple[str, int]] | None = None
++    source: Place | None = None
+ 
+ 
+ @dataclass
+@@ -195,7 +196,8 @@ def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
+     if cell.bindings is not None:
+         bindings = frozenset((owner, (space, _sym_number(number, table, serial0, serial_end)))
+                              for owner, (space, number) in cell.bindings.items())
+-    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings)
++    source = None if cell.source is None else _sym_place(cell.source, table, serial0, serial_end)
++    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings, source)
+ 
+ 
+ def _has_new(symbol) -> bool:
+@@ -247,12 +249,13 @@ def _concrete_value(symbol, state: State, context: Context, base) -> Value:
+ 
+ 
+ def _concrete_cell(symbol, state: State, context: Context, base) -> Cell:
+-    ready, pending, origin, value, bindings = symbol
++    ready, pending, origin, value, bindings, source = symbol
+     concrete_bindings = None
+     if bindings is not None:
+         concrete_bindings = {owner: (space, _concrete_number(number, state, context, base))
+                              for owner, (space, number) in bindings}
+-    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings)
++    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings,
++                None if source is None else _concrete_place(source, state, context, base))
+ 
+ 
+ def _unwrap(expr: Expr) -> Expr:
+@@ -308,6 +311,7 @@ class _Analysis:
+         self.calls: list[tuple] = []
+         self.call_positions: dict[tuple, list[int]] = {}
+         self.contexts: list[Context] = []
++        self.pending_receivers: list[set[Place]] = []
+         self.initializing: set[Place] = set()
+         self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
+         self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
+@@ -840,6 +844,8 @@ class _Analysis:
+                  or place.space == "data" and state.active.get(place.field.scope) == place.activation
+                  or place.space == "local" and place.activation in invocations
+                  or (place.field.scope, place.space, place.activation) in bindings]
++        for places in self.pending_receivers:
++            roots.extend(places)
+         if isinstance(returned.target, Place):
+             roots.append(returned.target)
+         live = set()
+@@ -853,6 +859,8 @@ class _Analysis:
+             cell = state.cells.get(place)
+             if cell is None:
+                 continue
++            if cell.source is not None:
++                roots.append(cell.source)
+             if isinstance(cell.value.target, Place):
+                 roots.append(cell.value.target)
+             for owner, (space, activation) in (cell.bindings or {}).items():
+@@ -921,6 +929,13 @@ class _Analysis:
+ 
+     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
+         cell = self.cell(place, state)
++        if not cell.ready and cell.source is not None:
++            source_context = replace(context, scope=cell.source.field.scope,
++                                     bindings=cell.bindings or context.bindings)
++            source = self.read(cell.source, source_context, state, expr)
++            target = place if place.field.type.kind == "array" else source.target
++            cell = Cell(True, origin=cell.origin, value=Value(target, place.field.type))
++            state.cells[place] = cell
+         if not cell.ready and cell.pending is not None:
+             if place in self.initializing:
+                 raise BootstrapError("cyclic demanded initializer in the bootstrap closure", expr.token)
+@@ -1035,7 +1050,7 @@ class _Analysis:
+             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
+         target = destination if destination.field.type.kind == "array" else value.target
+         state.cells[destination] = replace(cell, ready=True, pending=None,
+-                                           value=Value(target, destination.field.type), bindings=None)
++                                           value=Value(target, destination.field.type), bindings=None, source=None)
+ 
+     def stored(self, expr: Expr):
+         """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
+@@ -1134,7 +1149,7 @@ class _Analysis:
+             return Value()
+         where = self.location(expr.args[0], context, state)
+         if callee.kind == "method":
+-            return self.call(callee.scope, analysis.actuals, context, state)
++            return self.call(callee.scope, analysis.actuals, context, state, direct=True)
+         value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
+                  else self.expression(expr.args[0], context, state))
+         if isinstance(value.target, Scope):
+@@ -1207,7 +1222,8 @@ class _Analysis:
+         parameters = method_parameters(target)
+         return [(None if index is None else parameters[index], value) for index, value, _ in pairs]
+ 
+-    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
++    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None,
++             *, direct: bool = False) -> Value:
+         if self.diagnostics:
+             self.call_count += 1
+             self.max_cells = max(self.max_cells, len(state.cells))
+@@ -1219,17 +1235,35 @@ class _Analysis:
+         cached = False
+         created_places: set[Place] = set()
+         created: list[Scope] = []
++        private_owner = target.parent if direct else None
++        previous = state.active.get(private_owner) if private_owner is not None else None
++        private = None
+         for owner in ([target.parent] if target.parent is not None else []):
+             self._touch_owner(owner, state)
+-            if owner not in state.active:
++            if direct:
++                # The receiver exists for assignment inside actuals but is not
++                # published as the running DATA until those actuals are ready.
++                private = self.fresh()
++                source = previous if caller.bindings.get(owner) == ("data", previous) else None
++                for item in owner.fields.values():
++                    place = Place("data", item, private)
++                    created_places.add(place)
++                    if source is not None:
++                        state.cells[place] = Cell(bindings=dict(caller.bindings),
++                                                  source=Place("data", item, source))
++                    else:
++                        self.cell(place, state)
++            elif owner not in state.active:
+                 state.active[owner] = self.fresh()
+                 created.append(owner)
+                 for item in owner.fields.values():
+                     place = Place("data", item, state.active[owner])
+                     created_places.add(place)
+                     self.cell(place, state)
++        if direct:
++            self.pending_receivers.append(created_places)
+         try:
+-            places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
++            places = {parameter.name: Place("data", parameter, private if direct else state.active[parameter.scope])
+                       for parameter in method_parameters(target)}
+             bound = []
+             for index, (parameter, expression) in enumerate(mapping):
+@@ -1242,6 +1276,9 @@ class _Analysis:
+                     raise BootstrapError(message, expression.token)
+                 bound.append((parameter, value, expression))
+             # the places take their values only after every actual is evaluated
++            if private_owner is not None:
++                self._touch_owner(private_owner, state)
++                state.active[private_owner] = private
+             for parameter, value, expression in bound:
+                 self._touch_owner(parameter.scope, state)
+                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
+@@ -1325,6 +1362,14 @@ class _Analysis:
+                     self._close_region()
+             return returned
+         finally:
++            if direct:
++                self.pending_receivers.pop()
++            if private_owner is not None:
++                self._touch_owner(private_owner, state)
++                if previous is None:
++                    state.active.pop(private_owner, None)
++                else:
++                    state.active[private_owner] = previous
+             for owner in created:
+                 self._touch_owner(owner, state)
+                 state.active.pop(owner, None)
+@@ -1431,8 +1476,12 @@ class _Analysis:
+             if any(not cell.ready and cell.pending is None for cell in cells):
+                 pending = None
+             value = cells[0].value if all(cell.value == cells[0].value for cell in cells) else Value(type=key.field.type)
+-            origin_cell = next((cell for cell in cells if not cell.ready and cell.pending is not None), cells[0])
+-            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings)
++            origin_cell = next((cell for cell in cells if not cell.ready and
++                                (cell.pending is not None or cell.source is not None)), cells[0])
++            sources = {cell.source for cell in cells if not cell.ready}
++            source = next(iter(sources)) if len(sources) == 1 else None
++            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings,
++                                     None if ready else source)
+         return result
+ 
+     @staticmethod
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+new file mode 100644
+index 000000000..82083cfdb
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+@@ -0,0 +1,135 @@
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++import re
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from flow import Cell, Context, Place, State, Value, _Analysis
++from compiler import Backend
++from model import analyze, resolve
++from numeric import NumericABI
++from test_m1_data_default_demand import function_body
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = """P:
++    D:
++        int: x := 1
++        return: int
++        change:
++            x := 2
++            return: x
++        observe:
++            return: x
++        run:
++            change()
++            return: observe()
++    Entry:
++        return: int
++        run:
++            return: D\\run()
++"""
++
++
++class DirectFrameOwnership(unittest.TestCase):
++    def test_sibling_write_uses_a_separate_invocation_place(self):
++        program = analyze([("frame.lm2", SOURCE)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        writes = []
++        original = analysis.write
++
++        def observe(destination, value, state, expr):
++            if (getattr(destination, "field", None) is owner.fields["x"]
++                    and analysis.contexts[-1].scope.name == "change"):
++                caller = next(ctx for ctx in reversed(analysis.contexts[:-1]) if ctx.scope.name == "run"
++                              and ctx.scope.parent is owner)
++                writes.append((destination.activation, caller.bindings[owner][1]))
++            return original(destination, value, state, expr)
++
++        with patch.object(analysis, "write", side_effect=observe):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertEqual(len(writes), 1)
++        self.assertNotEqual(*writes[0], "callee x must not alias its active caller x")
++
++    def test_omitted_value_uses_own_place_and_retains_source(self):
++        program = analyze([("frame.lm2", SOURCE)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        field = owner.fields["x"]
++        source = Place("data", field, 100)
++        target = Place("data", field, 101)
++        state = State({owner: 101}, {
++            source: Cell(True, value=Value(type=field.type)),
++            target: Cell(source=source),
++        })
++        analysis = _Analysis(program)
++        analysis.read(target, Context(entry), state, field.init)
++        self.assertTrue(state.cells[source].ready)
++        self.assertTrue(state.cells[target].ready)
++        self.assertNotEqual(source, target)
++        self.assertIsNone(state.cells[target].source)
++
++    def test_recursive_actual_has_its_own_activation(self):
++        source = """P:
++    D:
++        int: n
++        return: int
++        recur:
++            if: n <= 1
++                return: 1
++            return: n * recur(n - 1)
++    Entry:
++        return: int
++        run:
++            return: D\\recur(5)
++"""
++        program = analyze([("recursive.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        pairs = []
++        original = analysis.write
++
++        def observe(destination, value, state, expr):
++            if getattr(destination, "field", None) is owner.fields["n"]:
++                callers = [ctx for ctx in analysis.contexts if ctx.scope.name == "recur"]
++                if callers:
++                    pairs.append((destination.activation, callers[-1].bindings[owner][1]))
++            return original(destination, value, state, expr)
++
++        with patch.object(analysis, "write", side_effect=observe):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertTrue(pairs)
++        self.assertTrue(all(child != caller for child, caller in pairs))
++
++    def test_caller_read_in_actual_precedes_receiver_publication(self):
++        source = """P:
++    D:
++        int: first := 9, second := 0
++        return: int
++        f:
++            return: first * 10 + second
++        run:
++            return: f(first := 3, second := first)
++"""
++        program = analyze([("actuals.lm2", source)], abi=ABI,
++                          entry="P\\D\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\D\\run", program)
++        backend = Backend(program, ABI)
++        body = function_body(backend.compile(entry, []), "body_" + backend.name(entry))
++        lexical = "lexical_" + backend.name(entry.parent)
++        first = backend.field_name(entry.parent.fields["first"])
++        call = "call_" + backend.name(resolve(program.roots[0], "P\\D\\f", program))
++        self.assertRegex(body, r"(?s)int\s+v_\d+\s*=\s*3;.*?" + re.escape(lexical + "->" + first)
++                         + r".*?e->cells\[\d+\]\s*=\s*&local\.base;.*?" + re.escape(call) + r"\(")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py b/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
+index f61240ccf..0ab5bccc1 100644
+--- a/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
++++ b/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
+@@ -85,6 +85,7 @@ class M1DataDefaultDemand(unittest.TestCase):
+         self.assertEqual(calls, [("0", "1"), ("0", "1"), ("1", "1"), ("1", "1")])
+         # Both supplied calls pass a real zero value with the presence bit set.
+         self.assertEqual(len(re.findall(r"int\s+(v_\d+)\s*=\s*0;\s*int\s+v_\d+\s*=\s*[01];"
++                                       r"\s*e->cells\[\d+\]\s*=\s*&local\.base;"
+                                        r"\s*v_\d+\s*=\s*" + worker_call
+                                        + r"\(e,\s*1,\s*\1,\s*1,", body)), 2)
+ 
+-- 
+2.37.0.windows.1
+
+
+From 6930cd179e55f0a4cced7353561578817a67e053 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:18:02 -0300
+Subject: [PATCH 02/10] Guard demanded unproved callable sources
+
+---
+ lmx-dev/bootstrap/flow.py                     |  7 +++
+ .../tests/test_direct_frame_ownership.py      | 52 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index 7b02be090..8318a1e77 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -930,6 +930,13 @@ class _Analysis:
+     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
+         cell = self.cell(place, state)
+         if not cell.ready and cell.source is not None:
++            # A callable source can change the reached closure. Do not follow
++            # an unproved chain or enumerate possible targets: a demanded
++            # direct-call input needs an already known source identity here.
++            if self.signature(place.field.type) is not None:
++                source_cell = self.cell(cell.source, state)
++                if not source_cell.ready or not isinstance(source_cell.value.target, Scope):
++                    raise BootstrapError("a required inherited callable source is not proved", expr.token)
+             source_context = replace(context, scope=cell.source.field.scope,
+                                      bindings=cell.bindings or context.bindings)
+             source = self.read(cell.source, source_context, state, expr)
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+index 82083cfdb..46cbdd1ea 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+@@ -9,6 +9,7 @@ from flow import Cell, Context, Place, State, Value, _Analysis
+ from compiler import Backend
+ from model import analyze, resolve
+ from numeric import NumericABI
++from syntax import BootstrapError
+ from test_m1_data_default_demand import function_body
+ 
+ ABI = NumericABI.for_model("lp64")
+@@ -30,8 +31,59 @@ SOURCE = """P:
+             return: D\\run()
+ """
+ 
++CALLABLE = """P:
++    Shape:
++        return: int
++    S :: @Shape
++    Target:
++        return: int
++        f:
++            return: 1
++    D:
++        @S: fn := @Target\\f
++        return: int
++        run:
++            return: 0
++"""
++
+ 
+ class DirectFrameOwnership(unittest.TestCase):
++    def callable_case(self):
++        program = analyze([("callable.lm2", CALLABLE)], abi=ABI,
++                          entry="P\\D\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        method = resolve(program.roots[0], "P\\D\\run", program)
++        target_method = resolve(program.roots[0], "P\\Target\\f", program)
++        return program, owner, method, target_method
++
++    def test_demanded_inherited_callable_requires_a_proved_source(self):
++        program, owner, method, target_method = self.callable_case()
++        field = owner.fields["fn"]
++        outer, own = Place("data", field, 100), Place("data", field, 101)
++        analysis = _Analysis(program)
++        context = Context(method, bindings={owner: ("data", 101)})
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            for source_cell in (Cell(), Cell(True, value=Value(type=field.type))):
++                state = State({owner: 101}, {outer: source_cell, own: Cell(source=outer)})
++                with self.assertRaisesRegex(BootstrapError, "required inherited callable source is not proved"):
++                    analysis.read(own, context, state, field.init)
++            state = State({owner: 101}, {
++                outer: Cell(True, value=Value(target_method, field.type)), own: Cell(source=outer),
++            })
++            self.assertIs(analysis.read(own, context, state, field.init).target, target_method)
++            self.assertTrue(state.cells[own].ready)
++            self.assertNotEqual(own, outer)
++
++    def test_unread_inherited_callable_does_not_expand_or_refuse(self):
++        program, owner, method, _ = self.callable_case()
++        analysis = _Analysis(program)
++        field = owner.fields["fn"]
++        state = State({owner: 100}, {Place("data", field, 100): Cell()})
++        caller = Context(method, bindings={owner: ("data", 100)})
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            analysis.call(method, [], caller, state, direct=True)
++        self.assertEqual(state.active[owner], 100)
++
+     def test_sibling_write_uses_a_separate_invocation_place(self):
+         program = analyze([("frame.lm2", SOURCE)], abi=ABI,
+                           entry="P\\Entry\\run", target_os="linux")
+-- 
+2.37.0.windows.1
+
+
+From 5ba45efb978bfbc17c807fd486a15c7ebcd0b5af Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:21:44 -0300
+Subject: [PATCH 03/10] Record pending direct-frame alias demand cases
+
+---
+ .../test_direct_frame_address_pending.py      | 95 +++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+new file mode 100644
+index 000000000..1b233c199
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+@@ -0,0 +1,95 @@
++"""Pending alias-demand checks; no compiler or native execution.
++
++These cases intentionally expose the current eager fill and are expected
++failures until tracked alias VALUE/PLACE provenance is implemented.
++"""
++from pathlib import Path
++import sys
++import unittest
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++from compiler import Backend
++from flow import validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from test_m1_data_default_demand import function_body
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = r"""P:
++    Seen:
++        int: calls := 0
++    Action:
++        return: int
++        f:
++            Seen\calls := Seen\calls + 1
++            return: 7
++    D:
++        int: x := Action\f()
++        return: int
++        address:
++            @int: p := @x
++            if: p != @x
++                return: -1
++            return: Seen\calls
++        store:
++            @int: p := @x
++            \p := 5
++            return: x
++        read:
++            @int: p := @x
++            return: \p
++        rmw:
++            @int: p := @x
++            \p += 1
++            return: x
++"""
++
++
++def lower(method):
++    entry = "P\\D\\" + method
++    program = analyze([("address.lm2", SOURCE)], abi=ABI, entry=entry, target_os="linux")
++    scope = resolve(program.roots[0], entry, program)
++    validate_entry(program, scope)
++    backend = Backend(program, ABI)
++    body = function_body(backend.compile(scope, []), "body_" + backend.name(scope))
++    field = scope.parent.fields["x"]
++    fill = "fill_" + backend.name(scope.parent) + "_" + backend.field_name(field) + "("
++    return body, fill
++
++
++class DirectAddressDemandPending(unittest.TestCase):
++    @unittest.expectedFailure
++    def test_address_and_comparison_do_not_demand_default(self):
++        body, fill = lower("address")
++        self.assertNotIn(fill, body)
++
++    @unittest.expectedFailure
++    def test_full_alias_store_does_not_demand_default(self):
++        body, fill = lower("store")
++        store = body.index("*(v_")
++        self.assertNotIn(fill, body[:store])
++
++    @unittest.expectedFailure
++    def test_full_alias_store_marks_the_original_place_ready(self):
++        body, _ = lower("store")
++        store = body.index("*(v_")
++        self.assertRegex(body[store:], r"->ready_l_x_[a-f0-9]+\s*=\s*1\s*;")
++
++    @unittest.expectedFailure
++    def test_alias_read_demands_after_address(self):
++        body, fill = lower("read")
++        address = body.index("local_l_p_")
++        self.assertNotIn(fill, body[:address])
++        self.assertIn(fill, body[address:])
++
++    @unittest.expectedFailure
++    def test_alias_rmw_demands_after_address(self):
++        body, fill = lower("rmw")
++        address = body.index("local_l_p_")
++        self.assertNotIn(fill, body[:address])
++        self.assertIn(fill, body[address:])
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 60e62bab436675e663f6492442c9ae4b3daa3c25 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:23:41 -0300
+Subject: [PATCH 04/10] Record recursive alias effect witness
+
+---
+ ...t_direct_frame_recursive_effect_pending.py | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+new file mode 100644
+index 000000000..835b35c29
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+@@ -0,0 +1,82 @@
++"""Historical direct-recursion alias witness and pending bounded refusal.
++
++This source-only test does not execute native code. The first case records the
++known 6930 abstraction collision; remove/update that historical assertion once
++an effect-aware pending representation replaces it. The second is an explicit
++expected failure until a required unresolved recursive alias effect is reported
++as such, rather than mistaken for an uninitialized declaration.
++"""
++from pathlib import Path
++import sys
++import unittest
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++from flow import Cell, Place, State, Value, _Analysis, validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError
++from test_direct_frame_ownership import CALLABLE
++
++ABI = NumericABI.for_model("lp64")
++
++
++class RecursiveAliasWitness(unittest.TestCase):
++    def test_historical_abstract_keys_hide_distinct_alias_destinations(self):
++        source = CALLABLE.replace("    D:\n", "    D:\n        int: x\n        @int: p\n")
++        program = analyze([("alias.lm2", source)], abi=ABI, entry="P\\D\\run", target_os="linux")
++        root = program.roots[0]
++        owner = resolve(root, "P\\D", program)
++        method = resolve(root, "P\\D\\run", program)
++        callback = resolve(root, "P\\Target\\f", program)
++        x, ptr, fn = owner.fields["x"], owner.fields["p"], owner.fields["fn"]
++        x90, x91, x92 = (Place("data", x, i) for i in (90, 91, 92))
++        p91, p92 = (Place("data", ptr, i) for i in (91, 92))
++        fn91, fn92 = (Place("data", fn, i) for i in (91, 92))
++        left = State({owner: 91}, {x90: Cell(), x91: Cell(),
++            p91: Cell(True, value=Value(x90, ptr.type)),
++            fn91: Cell(True, value=Value(callback, fn.type))})
++        right = State({owner: 92}, {x91: Cell(), x92: Cell(),
++            p92: Cell(True, value=Value(x91, ptr.type)),
++            fn92: Cell(True, value=Value(callback, fn.type))})
++        analysis = _Analysis(program)
++        # This equality is evidence of the old unproved cut, not an approved
++        # reuse rule. Both callable inputs are already overwritten and unused.
++        self.assertEqual(analysis.call_state(method, left), analysis.call_state(method, right))
++        analysis.write(left.cells[p91].value.target, Value(type=x.type), left, fn.init)
++        analysis.write(right.cells[p92].value.target, Value(type=x.type), right, fn.init)
++        self.assertTrue(left.cells[x90].ready)
++        self.assertFalse(left.cells[x91].ready)
++        self.assertTrue(right.cells[x91].ready)
++        self.assertFalse(right.cells[x92].ready)
++
++    @unittest.expectedFailure
++    def test_required_recursive_alias_effect_has_precise_pending_refusal(self):
++        source = r"""P:
++    D:
++        int: x
++        @int: p
++        int: n
++        return: int
++        recurse:
++            if: n = 0
++                \p := 5
++                return: 0
++            int: ignored := recurse(p := @x, n := n - 1)
++            \p := x
++            return: x
++    Entry:
++        return: int
++        run:
++            int: z := 0
++            return: D\recurse(p := @z, n := 2)
++"""
++        program = analyze([("alias_rec.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        with self.assertRaisesRegex(BootstrapError, "required recursive alias effect is not proved"):
++            validate_entry(program, entry)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 051d40fa15e64c5abfcbfe4da89820505bae1c01 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:26:51 -0300
+Subject: [PATCH 05/10] Record recursive graph effect pending witness
+
+---
+ .../test_direct_frame_graph_effect_pending.py | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_graph_effect_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_graph_effect_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_graph_effect_pending.py
+new file mode 100644
+index 000000000..9ca2fa90f
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_graph_effect_pending.py
+@@ -0,0 +1,81 @@
++"""Historical graph-side effect witness for direct recursive cuts.
++
++No native code is executed. The witness records the 60e source-only behavior;
++the XFAIL expresses the still-missing required-effect dependency, not a pass.
++"""
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++from flow import Context, Place, State, _Analysis
++from model import analyze, resolve
++from numeric import NumericABI
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = r"""P:
++    V:
++        int: b := 2
++    Seen:
++        @int: p := 0
++    D:
++        int: n
++        return: int
++        recurse:
++            if: n = 0
++                Seen\p := @V\b
++                return: 0
++            int: ignored := recurse(n - 1)
++            return: 0
++    Entry:
++        return: int
++        run:
++            int: ignored := D\recurse(2)
++            return: \(Seen\p)
++"""
++
++
++def inspect():
++    program = analyze([("graph_effect.lm2", SOURCE)], abi=ABI,
++                      entry="P\\Entry\\run", target_os="linux")
++    entry = resolve(program.roots[0], "P\\Entry\\run", program)
++    analysis = _Analysis(program)
++    analysis.memo_enabled = False
++    original_read, original_write = analysis.read, analysis.write
++    observed = []
++
++    def read(place, context, state, expr):
++        if place.field.name == "p" and place.space == "graph":
++            observed.append(("required-read", analysis.recursions,
++                             place in getattr(state, "pending_effects", set())))
++        return original_read(place, context, state, expr)
++
++    def write(place, value, state, expr):
++        if isinstance(place, Place) and place.field.name == "p" and place.space == "graph":
++            observed.append(("graph-write", analysis.recursions, value.target is not None))
++        return original_write(place, value, state, expr)
++
++    with patch.object(analysis, "read", side_effect=read), patch.object(analysis, "write", side_effect=write):
++        analysis.call(entry, [], Context(entry), State())
++    return observed, analysis.recursions
++
++
++class RecursiveGraphEffectPending(unittest.TestCase):
++    def test_historical_cut_and_graph_write_are_distinct_facts(self):
++        observed, cuts = inspect()
++        self.assertGreater(cuts, 0)
++        self.assertTrue(any(kind == "graph-write" and has_target for kind, _, has_target in observed))
++        self.assertTrue(any(kind == "required-read" for kind, _, _ in observed))
++
++    @unittest.expectedFailure
++    def test_required_graph_read_keeps_unproved_effect_dependency(self):
++        observed, _ = inspect()
++        reads = [pending for kind, _, pending in observed if kind == "required-read"]
++        self.assertTrue(reads)
++        self.assertTrue(all(reads), "recursive graph effect must be pending at its required read")
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From ab4ed79de06a8348d46058e2fe05dfb051e12deb Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:30:47 -0300
+Subject: [PATCH 06/10] Record pending recursive graph-effect controls
+
+---
+ .../tests/test_direct_frame_region_pending.py | 104 ++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+new file mode 100644
+index 000000000..8228837bc
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+@@ -0,0 +1,104 @@
++"""Pending direct recursive effect contract; source-only, no native execution.
++
++The required tests are expected failures until the one-pass region/seal
++scheduler is connected. An expected failure is not an acceptance result.
++"""
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from flow import MEMO_REPORT, validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError
++
++ABI = NumericABI.for_model("lp64")
++ROOT = r"""P:
++    V:
++        int: b := 2
++    Seen:
++        @int: p := 0
++        int: other := 2
++    D:
++        int: n
++        return: int
++        recurse:
++"""
++BEFORE = r"""            if: n = 0
++                Seen\p := @V\b
++                return: 0
++            int: ignored := recurse(n - 1)
++            return: 0
++"""
++AFTER = r"""            if: n != 0
++                int: ignored := recurse(n - 1)
++                return: 0
++            Seen\p := @V\b
++            return: 0
++"""
++LATE_READ = r"""            if: n != 0
++                int: ignored := recurse(n - 1)
++                return: \(Seen\p)
++            Seen\p := @V\b
++            return: 0
++"""
++ENTRY = r"""    Entry:
++        int: flag := 0
++        return: int
++        run:
++            int: ignored := D\recurse(2)
++"""
++MODES = (("0", "0"), ("1", "0"), ("1", "1"))
++
++
++def validate(source):
++    program = analyze([("region.lm2", source)], abi=ABI,
++                      entry="P\\Entry\\run", target_os="linux")
++    entry = resolve(program.roots[0], "P\\Entry\\run", program)
++    validate_entry(program, entry)
++
++
++class RecursiveRegionPending(unittest.TestCase):
++    def assert_modes(self, body, tail, refusal):
++        for memo, verify in MODES:
++            with self.subTest(memo=memo, verify=verify), patch.dict(
++                    "os.environ", {"LMX_BOOTSTRAP_FLOW_MEMO": memo,
++                                   "LMX_BOOTSTRAP_FLOW_MEMO_VERIFY": verify}):
++                text = ROOT + body + ENTRY + tail
++                if refusal:
++                    with self.assertRaisesRegex(BootstrapError, "required recursive .* effect is not proved"):
++                        validate(text)
++                else:
++                    validate(text)
++                if verify == "1":
++                    self.assertEqual(MEMO_REPORT["mismatches"], 0, MEMO_REPORT["mismatchLog"])
++
++    @unittest.expectedFailure
++    def test_write_before_cut_required(self):
++        self.assert_modes(BEFORE, "            return: \\(Seen\\p)\n", True)
++
++    @unittest.expectedFailure
++    def test_write_after_cut_required(self):
++        self.assert_modes(AFTER, "            return: \\(Seen\\p)\n", True)
++
++    @unittest.expectedFailure
++    def test_read_before_later_discovered_write(self):
++        self.assert_modes(LATE_READ, "            return: 0\n", True)
++
++    @unittest.expectedFailure
++    def test_conditional_store_does_not_mask_other_branch(self):
++        self.assert_modes(AFTER, "            if: flag != 0\n                Seen\\p := @V\\b\n"
++                          "            return: \\(Seen\\p)\n", True)
++
++    def test_unconditional_full_store_masks_earlier_pending(self):
++        self.assert_modes(AFTER, "            Seen\\p := @V\\b\n            return: \\(Seen\\p)\n", False)
++
++    def test_dormant_effect_and_unrelated_read_do_not_refuse(self):
++        for tail in ("            return: 0\n", "            return: Seen\\other\n"):
++            self.assert_modes(AFTER, tail, False)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From d748b5b0a5f7a41654fec191c2415475d9377ba3 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:32:44 -0300
+Subject: [PATCH 07/10] Record stale callable target after recursive cut
+
+---
+ .../tests/test_direct_frame_region_pending.py | 55 ++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 1 deletion(-)
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+index 8228837bc..8e2b8b2f5 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+@@ -9,7 +9,7 @@ import unittest
+ from unittest.mock import patch
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from flow import MEMO_REPORT, validate_entry
++from flow import Context, MEMO_REPORT, State, _Analysis, validate_entry
+ from model import analyze, resolve
+ from numeric import NumericABI
+ from syntax import BootstrapError
+@@ -99,6 +99,59 @@ class RecursiveRegionPending(unittest.TestCase):
+         for tail in ("            return: 0\n", "            return: Seen\\other\n"):
+             self.assert_modes(AFTER, tail, False)
+ 
++    @unittest.expectedFailure
++    def test_callable_target_is_not_selected_from_stale_graph_after_cut(self):
++        source = r"""P:
++    Shape:
++        return: int
++    S :: @Shape
++    A:
++        return: int
++        f:
++            return: 1
++    B:
++        return: int
++        g:
++            return: 2
++    Seen:
++        @S: fn := @A\f
++    D:
++        int: n
++        return: int
++        recurse:
++            if: n = 0
++                Seen\fn := @B\g
++                return: 0
++            int: ignored := recurse(n - 1)
++            return: 0
++    Entry:
++        return: int
++        run:
++            int: ignored := D\recurse(2)
++            return: Seen\fn()
++"""
++        program = analyze([("call_graph.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        original_call = analysis.call
++        called = []
++
++        def call(target, *args, **kwargs):
++            called.append(target.path)
++            return original_call(target, *args, **kwargs)
++
++        with patch.object(analysis, "call", side_effect=call), patch.object(
++                analysis, "signature_targets", side_effect=AssertionError("dynamic target enumeration")):
++            try:
++                analysis.call(entry, [], Context(entry), State())
++            except BootstrapError as error:
++                self.assertRegex(str(error), "required recursive .* effect is not proved")
++            else:
++                self.assertIn(("P", "B", "g"), called)
++                self.assertNotIn(("P", "A", "f"), called)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 988a75aa69da5a8484414103108e49dc5d51c04a Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:37:38 -0300
+Subject: [PATCH 08/10] WIP track direct recursive graph effects
+
+---
+ lmx-dev/bootstrap/flow.py                     | 252 +++++++++++++++---
+ .../tests/test_direct_frame_region_pending.py |  73 ++++-
+ 2 files changed, 282 insertions(+), 43 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index 8318a1e77..fc4112420 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -40,6 +40,22 @@ class Place:
+ class Value:
+     target: Scope | Place | None = None
+     type: Type | None = None
++    effect_pending: bool = False
++
++
++@dataclass(eq=False)
++class _EffectRegion:
++    target: Scope
++    occurrence: object = None
++    effects: dict[Place, list[tuple[object, object]]] = field(default_factory=dict)
++    closed: bool = False
++
++
++@dataclass(frozen=True)
++class _EffectDemand:
++    place: Place
++    token: object
++    regions: tuple[_EffectRegion, ...]
+ 
+ 
+ @dataclass(frozen=True)
+@@ -50,15 +66,20 @@ class Cell:
+     value: Value = field(default_factory=Value)
+     bindings: dict[Scope, tuple[str, int]] | None = None
+     source: Place | None = None
++    graph_seed: Place | None = None
+ 
+ 
+ @dataclass
+ class State:
+     active: dict[Scope, int] = field(default_factory=dict)
+     cells: dict[Place, Cell] = field(default_factory=dict)
++    effect_barriers: dict[_EffectRegion, int] = field(default_factory=dict)
++    effect_writes: dict[Place, int] = field(default_factory=dict)
++    region_writes: dict[_EffectRegion, dict[Place, tuple[object, ...]]] = field(default_factory=dict)
+ 
+     def fork(self) -> State:
+-        return State(dict(self.active), dict(self.cells))
++        return State(dict(self.active), dict(self.cells), dict(self.effect_barriers), dict(self.effect_writes),
++                     dict(self.region_writes))
+ 
+ 
+ @dataclass
+@@ -79,6 +100,22 @@ class Exit:
+     kind: str
+     state: State
+     value: Value = field(default_factory=Value)
++    token: object = None
++
++
++def _merge_written(left: dict[Place, tuple[object, ...]],
++                   right: dict[Place, tuple[object, ...]]) -> dict[Place, tuple[object, ...]]:
++    """Keep each original write occurrence; repeated visits do not duplicate it."""
++    result = dict(left)
++    for place, incoming in right.items():
++        previous = result.get(place, ())
++        known = {id(token) for token in previous}
++        for token in incoming:
++            if id(token) not in known:
++                previous += (token,)
++                known.add(id(token))
++        result[place] = previous
++    return result
+ 
+ 
+ class _NoMatch(Exception):
+@@ -133,6 +170,7 @@ class _Recorder:
+     active_snapshot: dict = field(default_factory=dict)
+     recursions: int = 0  # the recursive calls counted when it began
+     shape: tuple = ()    # the lexical bindings of its context, owner and kind
++    effect_cuts: int = 0
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -188,7 +226,7 @@ def _sym_value(value: Value, table: dict, serial0=None, serial_end=None) -> tupl
+         symbol = ("S", target)
+     else:
+         symbol = _sym_place(target, table, serial0, serial_end)
+-    return (symbol, value.type)
++    return (symbol, value.type, value.effect_pending)
+ 
+ 
+ def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
+@@ -197,7 +235,9 @@ def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
+         bindings = frozenset((owner, (space, _sym_number(number, table, serial0, serial_end)))
+                              for owner, (space, number) in cell.bindings.items())
+     source = None if cell.source is None else _sym_place(cell.source, table, serial0, serial_end)
+-    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings, source)
++    seed = None if cell.graph_seed is None else _sym_place(cell.graph_seed, table, serial0, serial_end)
++    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings,
++            source, seed)
+ 
+ 
+ def _has_new(symbol) -> bool:
+@@ -238,24 +278,25 @@ def _concrete_place(symbol, state: State, context: Context, base) -> Place:
+ 
+ 
+ def _concrete_value(symbol, state: State, context: Context, base) -> Value:
+-    target, typ = symbol
++    target, typ, effect_pending = symbol
+     if target is None:
+         concrete = None
+     elif target[0] == "S":
+         concrete = target[1]
+     else:
+         concrete = _concrete_place(target, state, context, base)
+-    return Value(concrete, typ)
++    return Value(concrete, typ, effect_pending)
+ 
+ 
+ def _concrete_cell(symbol, state: State, context: Context, base) -> Cell:
+-    ready, pending, origin, value, bindings, source = symbol
++    ready, pending, origin, value, bindings, source, seed = symbol
+     concrete_bindings = None
+     if bindings is not None:
+         concrete_bindings = {owner: (space, _concrete_number(number, state, context, base))
+                              for owner, (space, number) in bindings}
+     return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings,
+-                None if source is None else _concrete_place(source, state, context, base))
++                None if source is None else _concrete_place(source, state, context, base),
++                None if seed is None else _concrete_place(seed, state, context, base))
+ 
+ 
+ def _unwrap(expr: Expr) -> Expr:
+@@ -312,6 +353,11 @@ class _Analysis:
+         self.call_positions: dict[tuple, list[int]] = {}
+         self.contexts: list[Context] = []
+         self.pending_receivers: list[set[Place]] = []
++        self.effect_regions: dict[int, _EffectRegion] = {}
++        self.effect_demands: list[_EffectDemand] = []
++        self.effect_uses: list[object] = []
++        self.effect_epoch = 0
++        self.effect_cut_generation = 0
+         self.initializing: set[Place] = set()
+         self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
+         self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
+@@ -372,10 +418,19 @@ class _Analysis:
+         self.backedges += 1
+         self.recursions += 1
+ 
+-    def _stack_query(self, key: tuple) -> bool:
++    def _active_positions(self, key: tuple, *, verified: bool = False):
++        positions = self.call_positions.get(key)
++        if verified and positions:
++            at = positions[-1]
++            if (at < 0 or at >= len(self.calls) or at >= len(self.contexts)
++                    or self.calls[at] != key or self.contexts[at].scope is not key[0]):
++                return None
++        return positions
++
++    def _stack_query(self, key: tuple, *, verified: bool = False) -> bool:
+         """Whether a call state is on the call stack. Each enclosing region records the dependency this query has on the
+         stack outside itself, so a recorded region can be replayed only where the same call states are on the stack."""
+-        positions = self.call_positions.get(key)
++        positions = self._active_positions(key, verified=verified)
+         for recorder in self.recorders:
+             if positions and positions[0] >= recorder.depth:
+                 continue
+@@ -388,10 +443,29 @@ class _Analysis:
+         if not positions:
+             del self.call_positions[key]
+ 
++    def _required_effect(self, place: Place, state: State, token) -> bool:
++        """Keep the original required read until every relevant region seals."""
++        if not state.effect_barriers:
++            return False
++        last = state.effect_writes.get(place, 0)
++        regions = tuple(region for region, cut in state.effect_barriers.items()
++                        if last <= cut and (not region.closed or place in region.effects))
++        if not regions:
++            return False
++        self.effect_demands.append(_EffectDemand(place, token, regions))
++        return True
++
++    def _seal_effect_demands(self) -> None:
++        for demand in self.effect_demands:
++            if any(not region.closed or demand.place in region.effects for region in demand.regions):
++                raise BootstrapError("a required recursive graph effect is not proved", demand.token)
++        if self.effect_uses:
++            raise BootstrapError("a required pending pointer operation is not proved", self.effect_uses[0])
++
+     def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
+         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
+                          key=key, depth=len(self.calls), snapshot=dict(state.cells), active_snapshot=dict(state.active),
+-                         recursions=self.recursions, shape=self._shape(context))
++                         recursions=self.recursions, shape=self._shape(context), effect_cuts=self.effect_cut_generation)
+ 
+     def _target_bit(self, target: Scope) -> int:
+         bit = self.target_bits.get(target)
+@@ -411,7 +485,8 @@ class _Analysis:
+         for memo in entries:
+             if self.stack_targets & memo.off:
+                 continue
+-            if any(bool(self.call_positions.get(key)) != on_stack for key, on_stack in memo.deps):
++            if any(bool(self._active_positions(key, verified=len(key) > 2 and key[2] == "effect-direct")) != on_stack
++                   for key, on_stack in memo.deps):
+                 continue
+             if self._memo_matches(memo, state, context, table, resolved):
+                 return memo
+@@ -526,10 +601,13 @@ class _Analysis:
+         if memo.recursive:
+             self.recursions += 1
+             for key, _ in memo.deps:
+-                self._stack_query(key)
++                self._stack_query(key, verified=len(key) > 2 and key[2] == "effect-direct")
+ 
+     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
+         self.memo_stats["regions"] += 1
++        if recorder.effect_cuts != self.effect_cut_generation or state.effect_barriers or returned.effect_pending:
++            self.memo_stats["refused"] += 1
++            return
+         if recorder.callbacks != self.callback_touches:
+             self.memo_stats["invalid"] += 1
+             return
+@@ -587,8 +665,8 @@ class _Analysis:
+     def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
+                      state: State, returned: Value, had_exits: bool) -> None:
+         self.memo_stats["verified"] += 1
+-        left = State(dict(state.active), dict(state.cells))
+-        right = State(dict(shadow.active), dict(shadow.cells))
++        left = state.fork()
++        right = shadow.fork()
+         self.retire(left, returned, touch=False)
+         self.retire(right, shadow_returned, touch=False)
+         parts = {
+@@ -596,6 +674,9 @@ class _Analysis:
+             "returned": returned == shadow_returned,
+             "active": left.active == right.active,
+             "cells": left.cells == right.cells,
++            "effect_barriers": left.effect_barriers == right.effect_barriers,
++            "effect_writes": left.effect_writes == right.effect_writes,
++            "region_writes": left.region_writes == right.region_writes,
+         }
+         if all(parts.values()):
+             return
+@@ -861,6 +942,8 @@ class _Analysis:
+                 continue
+             if cell.source is not None:
+                 roots.append(cell.source)
++            if cell.graph_seed is not None:
++                roots.append(cell.graph_seed)
+             if isinstance(cell.value.target, Place):
+                 roots.append(cell.value.target)
+             for owner, (space, activation) in (cell.bindings or {}).items():
+@@ -894,7 +977,7 @@ class _Analysis:
+         if source is not None and source.ready and item.type.kind in {"scalar", "pointer", "record"}:
+             # A new activation sees a terminal source value as it exists now.
+             # The early return above preserves an already-active DATA place.
+-            cell = Cell(True, value=Value(source.value.target, item.type))
++            cell = Cell(True, value=Value(source.value.target, item.type, source.value.effect_pending))
+         elif item.type.kind == "array":
+             # An Array place owns its descriptor; an Array actual copies into
+             # it. An explicit pointer to Array separately transports an alias.
+@@ -924,11 +1007,25 @@ class _Analysis:
+                 cell = Cell()
+         else:
+             cell = Cell()
++        if place.space in {"data", "fallback"} and state.effect_barriers:
++            # This activation's source may have been changed by a pending
++            # recursive effect. Keep the exact Field as a lazy dependency;
++            # do not evaluate its default during frame preparation.
++            cell = replace(cell, graph_seed=source_place)
+         state.cells[place] = cell
+         return cell
+ 
+     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
++        if place.space == "graph" and self._required_effect(place, state, expr.token):
++            # No default, alias target or user expression is evaluated while
++            # the recursive effect on this written place is still pending.
++            return Value(type=place.field.type, effect_pending=True)
+         cell = self.cell(place, state)
++        if cell.graph_seed is not None:
++            if self._required_effect(cell.graph_seed, state, expr.token):
++                return Value(type=place.field.type, effect_pending=True)
++            cell = replace(cell, graph_seed=None)
++            state.cells[place] = cell
+         if not cell.ready and cell.source is not None:
+             # A callable source can change the reached closure. Do not follow
+             # an unproved chain or enumerate possible targets: a demanded
+@@ -941,7 +1038,7 @@ class _Analysis:
+                                      bindings=cell.bindings or context.bindings)
+             source = self.read(cell.source, source_context, state, expr)
+             target = place if place.field.type.kind == "array" else source.target
+-            cell = Cell(True, origin=cell.origin, value=Value(target, place.field.type))
++            cell = Cell(True, origin=cell.origin, value=Value(target, place.field.type, source.effect_pending))
+             state.cells[place] = cell
+         if not cell.ready and cell.pending is not None:
+             if place in self.initializing:
+@@ -952,7 +1049,7 @@ class _Analysis:
+                 value = self.expression(cell.pending, origin, state)
+             finally:
+                 self.initializing.remove(place)
+-            cell = Cell(True, origin=cell.origin, value=Value(value.target, place.field.type))
++            cell = Cell(True, origin=cell.origin, value=Value(value.target, place.field.type, value.effect_pending))
+             state.cells[place] = cell
+         if not cell.ready:
+             raise BootstrapError(f"read of uninitialized place {place.field.name!r}", expr.token)
+@@ -1022,6 +1119,9 @@ class _Analysis:
+                 value = self.read(base, context, state, expr.args[0])
+             else:
+                 value = self.expression(expr.args[0], context, state)
++            if value.effect_pending:
++                self.effect_uses.append(expr.token)
++                return None
+             if isinstance(value.target, Scope):
+                 member = _member(value.target, str(expr.value))
+                 if member is None:
+@@ -1041,6 +1141,9 @@ class _Analysis:
+             return Place("member", item, parent=value.target) if isinstance(value.target, Place) else None
+         if expr.kind == "unary" and expr.value == "\\":
+             value = self.expression(expr.args[0], context, state)
++            if value.effect_pending:
++                self.effect_uses.append(expr.token)
++                return None
+             return value.target if isinstance(value.target, Place) else None
+         if expr.kind == "index":
+             self.expression(expr.args[0], context, state)
+@@ -1055,9 +1158,18 @@ class _Analysis:
+         cell = self.cell(destination, state)
+         if destination.space in {"graph", "member"} and not cell.ready:
+             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
++        if state.effect_barriers and not value.effect_pending:
++            self.effect_epoch += 1
++            state.effect_writes[destination] = self.effect_epoch
++        if destination.space == "graph" and self.contexts:
++            region = self.effect_regions.get(self.contexts[-1].invocation)
++            if region is not None:
++                state.region_writes[region] = _merge_written(state.region_writes.get(region, {}),
++                                                              {destination: (expr.token,)})
+         target = destination if destination.field.type.kind == "array" else value.target
+         state.cells[destination] = replace(cell, ready=True, pending=None,
+-                                           value=Value(target, destination.field.type), bindings=None, source=None)
++                                           value=Value(target, destination.field.type, value.effect_pending),
++                                           bindings=None, source=None, graph_seed=None)
+ 
+     def stored(self, expr: Expr):
+         """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
+@@ -1102,8 +1214,8 @@ class _Analysis:
+                 value = self.read(where, context, state, expr) if isinstance(where, Place) else Value()
+                 self.write(where, value, state, expr)
+                 return value
+-            self.expression(expr.args[0], context, state)
+-            return Value()
++            value = self.expression(expr.args[0], context, state)
++            return Value(effect_pending=value.effect_pending)
+         if expr.kind == "postfix":
+             where = self.location(expr.args[0], context, state)
+             value = self.read(where, context, state, expr) if isinstance(where, Place) else Value()
+@@ -1117,24 +1229,24 @@ class _Analysis:
+                 value = self.expression(expr.args[1], context, state)
+                 self.write(where, value, state, expr)
+                 return value
+-            self.expression(expr.args[0], context, state)
++            left = self.expression(expr.args[0], context, state)
+             if expr.value in LOGICAL:
+                 branch = state.fork()
+-                self.expression(expr.args[1], context, branch)
++                right = self.expression(expr.args[1], context, branch)
+                 self.overwrite(state, self.meet([state, branch]))
+             else:
+-                self.expression(expr.args[1], context, state)
+-            return Value()
++                right = self.expression(expr.args[1], context, state)
++            return Value(effect_pending=left.effect_pending or right.effect_pending)
+         if expr.kind == "conditional":
+             self.expression(expr.args[0], context, state)
+             yes, no = state.fork(), state.fork()
+             y = self.expression(expr.args[1], context, yes)
+             n = self.expression(expr.args[2], context, no)
+             self.overwrite(state, self.meet([yes, no]))
+-            return y if y == n else Value()
++            return y if y == n else Value(effect_pending=y.effect_pending or n.effect_pending)
+         if expr.kind == "cast":
+             value = self.expression(expr.args[0], context, state)
+-            return Value(value.target, parse_type(expr.value, context.scope, self.program))
++            return Value(value.target, parse_type(expr.value, context.scope, self.program), value.effect_pending)
+         if expr.kind == "array":
+             for item in expr.args:
+                 self.expression(item, context, state)
+@@ -1156,9 +1268,14 @@ class _Analysis:
+             return Value()
+         where = self.location(expr.args[0], context, state)
+         if callee.kind == "method":
+-            return self.call(callee.scope, analysis.actuals, context, state, direct=True)
++            return self.call(callee.scope, analysis.actuals, context, state, direct=True, occurrence=expr.token)
+         value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
+                  else self.expression(expr.args[0], context, state))
++        if value.effect_pending:
++            # The continuation is not yet implemented; never enumerate or
++            # select a dynamic target from a provisional graph value.
++            self.effect_uses.append(expr.token)
++            return Value(type=callee.result(), effect_pending=True)
+         if isinstance(value.target, Scope):
+             return self.call(value.target, analysis.actuals, context, state)
+         candidates = self.signature_targets(callee.scope, expr.token)
+@@ -1230,7 +1347,7 @@ class _Analysis:
+         return [(None if index is None else parameters[index], value) for index, value, _ in pairs]
+ 
+     def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None,
+-             *, direct: bool = False) -> Value:
++             *, direct: bool = False, occurrence=None) -> Value:
+         if self.diagnostics:
+             self.call_count += 1
+             self.max_cells = max(self.max_cells, len(state.cells))
+@@ -1297,7 +1414,8 @@ class _Analysis:
+             if leaf_inputs is not None:
+                 for owner in self.leaf_owners[target]:
+                     self._touch_owner(owner, state)
+-                cacheable = (not self.leaf_owners[target].intersection(state.active)
++                cacheable = (not state.effect_barriers and not self.effect_demands
++                             and not self.leaf_owners[target].intersection(state.active)
+                              and self.leaf_ready(leaf_inputs | set(method_parameters(target)), context, state,
+                                                  created_places))
+             if cacheable and target in self.leaf_summaries:
+@@ -1307,10 +1425,21 @@ class _Analysis:
+                 cached = True
+                 return returned
+             call_state = self.call_state(target, state)
+-            if self._stack_query(call_state):
++            if direct:
++                call_state += ("effect-direct",)
++            if self._stack_query(call_state, verified=direct):
++                if direct:
++                    at = self._active_positions(call_state, verified=True)[-1]
++                    region = self.effect_regions.get(self.contexts[at].invocation)
++                    if region is None:
++                        raise BootstrapError("recursive direct effect region is not proved", occurrence)
++                    self.effect_epoch += 1
++                    state.effect_barriers[region] = self.effect_epoch
++                    self.effect_cut_generation += 1
+                 self._mark_backedge()
+-                return Value()
+-            recording = self.memo_enabled and not self.initializing
++                return Value(effect_pending=direct)
++            recording = (self.memo_enabled and not self.initializing and not state.effect_barriers
++                         and not self.effect_demands and not self.effect_regions)
+             shadow = None
+             if recording:
+                 match = self._free_find(target, context, state)
+@@ -1325,7 +1454,7 @@ class _Analysis:
+                         if had_exits and cacheable and returned.target is None:
+                             self.leaf_summaries[target] = returned
+                         return returned
+-                    shadow_state = State(dict(state.active), dict(state.cells))
++                    shadow_state = state.fork()
+                     shadow_returned, shadow_exits = self._memo_apply(match, context, shadow_state, advance=False)
+                     shadow = (shadow_state, shadow_returned, shadow_exits)
+             recorder = self._memo_begin(target, context, state, call_state) if recording else None
+@@ -1333,10 +1462,15 @@ class _Analysis:
+                 self.recorders.append(recorder)
+             outer = self.collected, self.kept_off
+             self.collected, self.kept_off = bit, 0
++            parent_region = (self.effect_regions.get(self.contexts[-1].invocation)
++                             if self.contexts else None)
++            region = _EffectRegion(target, occurrence) if direct else None
+             try:
+                 self.calls.append(call_state)
+                 self.call_positions.setdefault(call_state, []).append(len(self.calls) - 1)
+                 self.contexts.append(context)
++                if region is not None:
++                    self.effect_regions[context.invocation] = region
+                 self.stack_counts[target] = self.stack_counts.get(target, 0) + 1
+                 self.stack_targets |= bit
+                 try:
+@@ -1346,16 +1480,33 @@ class _Analysis:
+                     if not self.stack_counts[target]:
+                         self.stack_targets &= ~bit
+                     self.contexts.pop()
++                    if region is not None:
++                        self.effect_regions.pop(context.invocation, None)
+                     self._pop_position(call_state)
+                     self.calls.pop()
+                 if any(out.kind in {"break", "continue"} for out in exits):
+                     raise BootstrapError("loop control outside a loop", target.node.tokens[0])
++                if region is not None:
++                    for out in exits:
++                        if out.kind in {"return", "normal"}:
++                            for place, writes in out.state.region_writes.get(region, {}).items():
++                                for write_token in writes:
++                                    region.effects.setdefault(place, []).append((write_token, out.token))
++                    region.closed = True
++                    for out in exits:
++                        out.state.region_writes.pop(region, None)
++                        if parent_region is not None and region.effects:
++                            facts = {place: tuple(write for write, _ in rows)
++                                     for place, rows in region.effects.items()}
++                            out.state.region_writes[parent_region] = _merge_written(
++                                out.state.region_writes.get(parent_region, {}), facts)
+                 if not exits:
+                     returned = Value()
+                 else:
+                     self.overwrite(state, self.meet([out.state for out in exits]))
+                     values = [out.value for out in exits]
+-                    returned = values[0] if all(value == values[0] for value in values) else Value()
++                    returned = (values[0] if all(value == values[0] for value in values)
++                                else Value(effect_pending=any(value.effect_pending for value in values)))
+                     if cacheable and returned.target is None:
+                         self.leaf_summaries[target] = returned
+                 if shadow is not None:
+@@ -1425,7 +1576,7 @@ class _Analysis:
+             elif head == "return":
+                 value = self.program.statement_expression(stmt)
+                 value = self.expression(value, context, current) if value is not None else Value()
+-                completed.append(Exit("return", current, value))
++                completed.append(Exit("return", current, value, tokens[0]))
+                 current = None
+             elif head in {"break", "continue"} and len(tokens) == 1:
+                 completed.append(Exit(head, current))
+@@ -1444,7 +1595,7 @@ class _Analysis:
+                             value = Value(place, item.type)
+                         self._touch(place, current)
+                         current.cells[place] = Cell(item.init is not None or descriptor,
+-                                                    value=Value(value.target, item.type))
++                                                    value=Value(value.target, item.type, value.effect_pending))
+                         context.blocks[-1][item.name] = place
+                 else:
+                     self.expression(self.program.statement_expression(stmt), context, current)
+@@ -1459,10 +1610,25 @@ class _Analysis:
+         if len(states) == 1:
+             return states[0].fork()
+         first, *others = states
+-        if all(state.active == first.active and state.cells == first.cells for state in others):
++        if all(state.active == first.active and state.cells == first.cells
++               and state.effect_barriers == first.effect_barriers and state.effect_writes == first.effect_writes
++               and state.region_writes == first.region_writes for state in others):
+             return first.fork()
++        barriers = dict(first.effect_barriers)
++        for state in others:
++            for region, epoch in state.effect_barriers.items():
++                barriers[region] = max(epoch, barriers.get(region, 0))
++        common_writes = set(first.effect_writes)
++        for state in others:
++            common_writes.intersection_update(state.effect_writes)
++        writes = {place: min(state.effect_writes[place] for state in states) for place in common_writes}
++        region_writes = {}
++        for state in states:
++            for region, facts in state.region_writes.items():
++                region_writes[region] = _merge_written(region_writes.get(region, {}), facts)
+         result = State({scope: frame for scope, frame in first.active.items()
+-                        if all(state.active.get(scope) == frame for state in others)}, dict(first.cells))
++                        if all(state.active.get(scope) == frame for state in others)}, dict(first.cells),
++                       barriers, writes, region_writes)
+         # only the cells that some state does not hold as the same objects are met; the others stay as in the first
+         held = set(zip(map(id, first.cells), map(id, first.cells.values())))
+         kept = held
+@@ -1482,18 +1648,23 @@ class _Analysis:
+             pending = next((cell.pending for cell in cells if not cell.ready), None)
+             if any(not cell.ready and cell.pending is None for cell in cells):
+                 pending = None
+-            value = cells[0].value if all(cell.value == cells[0].value for cell in cells) else Value(type=key.field.type)
++            value = (cells[0].value if all(cell.value == cells[0].value for cell in cells)
++                     else Value(type=key.field.type, effect_pending=any(cell.value.effect_pending for cell in cells)))
+             origin_cell = next((cell for cell in cells if not cell.ready and
+                                 (cell.pending is not None or cell.source is not None)), cells[0])
+             sources = {cell.source for cell in cells if not cell.ready}
+             source = next(iter(sources)) if len(sources) == 1 else None
++            seeds = {cell.graph_seed for cell in cells if cell.graph_seed is not None}
++            seed = next(iter(seeds)) if len(seeds) == 1 else None
+             result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings,
+-                                     None if ready else source)
++                                     None if ready else source, seed)
+         return result
+ 
+     @staticmethod
+     def overwrite(target: State, source: State) -> None:
+         target.active, target.cells = source.active, source.cells
++        target.effect_barriers, target.effect_writes, target.region_writes = (
++            source.effect_barriers, source.effect_writes, source.region_writes)
+ 
+ 
+ def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = None) -> None:
+@@ -1509,6 +1680,7 @@ def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = N
+     complete = False
+     try:
+         analysis.call(entry, [], Context(entry), state)
++        analysis._seal_effect_demands()
+         complete = True
+     finally:
+         MEMO_REPORT.clear()
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+index 8e2b8b2f5..27acd10fd 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_region_pending.py
+@@ -1,7 +1,6 @@
+-"""Pending direct recursive effect contract; source-only, no native execution.
++"""Direct recursive graph-effect checks; source-only, no native execution.
+ 
+-The required tests are expected failures until the one-pass region/seal
+-scheduler is connected. An expected failure is not an acceptance result.
++These focused checks do not establish alias, callback, or full-closure coverage.
+ """
+ from pathlib import Path
+ import sys
+@@ -99,6 +98,73 @@ class RecursiveRegionPending(unittest.TestCase):
+         for tail in ("            return: 0\n", "            return: Seen\\other\n"):
+             self.assert_modes(AFTER, tail, False)
+ 
++    def test_same_graph_place_is_bound_to_written_write_and_return(self):
++        for body in (BEFORE, AFTER):
++            with self.subTest(body=body):
++                source = ROOT + body + ENTRY + "            return: \\(Seen\\p)\n"
++                program = analyze([("region.lm2", source)], abi=ABI,
++                                  entry="P\\Entry\\run", target_os="linux")
++                root = program.roots[0]
++                entry = resolve(root, "P\\Entry\\run", program)
++                field = resolve(root, "P\\Seen\\p", program)
++                analysis = _Analysis(program)
++                analysis.memo_enabled = False
++                analysis.call(entry, [], Context(entry), State())
++                demands = [item for item in analysis.effect_demands if item.place.field is field]
++                self.assertTrue(demands)
++                region = demands[-1].regions[0]
++                self.assertTrue(region.closed)
++                self.assertIn(demands[-1].place, region.effects)
++                write_line = next(i for i, text in enumerate(source.splitlines(), 1)
++                                  if "Seen\\p := @V\\b" in text)
++                self.assertTrue(any(write is not None and write.line == write_line
++                                    and ret is not None and ret.line == write_line + 1
++                                    for write, ret in region.effects[demands[-1].place]))
++
++    def test_two_written_graph_effects_remain_distinct(self):
++        body = BEFORE.replace("                Seen\\p := @V\\b\n",
++                              "                Seen\\p := @V\\b\n                Seen\\p := @V\\b\n")
++        source = ROOT + body + ENTRY + "            return: \\(Seen\\p)\n"
++        program = analyze([("region.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        root = program.roots[0]
++        entry = resolve(root, "P\\Entry\\run", program)
++        field = resolve(root, "P\\Seen\\p", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        analysis.call(entry, [], Context(entry), State())
++        demand = next(item for item in analysis.effect_demands if item.place.field is field)
++        rows = demand.regions[0].effects[demand.place]
++        expected = {i for i, text in enumerate(source.splitlines(), 1) if "Seen\\p := @V\\b" in text}
++        self.assertEqual({write.line for write, _ in rows}, expected)
++
++    @unittest.expectedFailure
++    def test_graph_source_of_new_data_frame_is_not_read_as_ready_after_cut(self):
++        source = r"""P:
++    D:
++        int: x := 1
++        int: n := 0
++        return: int
++        recurse:
++            if: n = 0
++                D\x := 9
++                return: 0
++            int: ignored := recurse(n - 1)
++            return: 0
++        show:
++            return: x
++    Entry:
++        return: int
++        run:
++            int: ignored := D\recurse(n := 2)
++            return: D\show()
++"""
++        program = analyze([("source_seed.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        with self.assertRaisesRegex(BootstrapError, "required recursive .* effect is not proved"):
++            validate_entry(program, entry)
++
+     @unittest.expectedFailure
+     def test_callable_target_is_not_selected_from_stale_graph_after_cut(self):
+         source = r"""P:
+@@ -146,6 +212,7 @@ class RecursiveRegionPending(unittest.TestCase):
+                 analysis, "signature_targets", side_effect=AssertionError("dynamic target enumeration")):
+             try:
+                 analysis.call(entry, [], Context(entry), State())
++                analysis._seal_effect_demands()
+             except BootstrapError as error:
+                 self.assertRegex(str(error), "required recursive .* effect is not proved")
+             else:
+-- 
+2.37.0.windows.1
+
+
+From 9e6ab972e0757cdb133eb213ff35f07e0f2a5100 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:40:12 -0300
+Subject: [PATCH 09/10] test: record pending consumer propagation gaps
+
+---
+ .../test_direct_frame_pending_consumers.py    | 94 +++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py b/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
+new file mode 100644
+index 000000000..490886f49
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
+@@ -0,0 +1,94 @@
++"""Open direct-region propagation regressions, without executing emitted code."""
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from flow import Context, State, _Analysis
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError
++
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = r"""P:
++    Shape:
++        return: int
++    S :: @Shape
++    A:
++        return: int
++        f:
++            return: 1
++    B:
++        return: int
++        g:
++            return: 2
++    Seen:
++        @S: fn := @A\f
++        @int: p := 0
++    V:
++        int: b := 2
++    D:
++        int: n
++        return: int
++        recurse:
++            if: n = 0
++                Seen\fn := @B\g
++                Seen\p := @V\b
++                return: 0
++            int: ignored := recurse(n - 1)
++            return: 0
++    Entry:
++        return: int
++        run:
++            int: ignored := D\recurse(2)
++"""
++
++
++def analysis_for(tail):
++    program = analyze([("pending-consumer.lm2", SOURCE + tail)], abi=ABI,
++                      entry="P\\Entry\\run", target_os="linux")
++    entry = resolve(program.roots[0], "P\\Entry\\run", program)
++    analysis = _Analysis(program)
++    analysis.memo_enabled = False
++    return analysis, entry
++
++
++class PendingConsumers(unittest.TestCase):
++    def test_array_read_keeps_original_demand(self):
++        analysis, entry = analysis_for("            []@S: values := [Seen\\fn]\n"
++                                       "            return: values[0]()\n")
++        # Permit the old enumeration here only to establish the separate
++        # premise; the next test forbids it.
++        with patch.object(analysis, "signature_targets", return_value=[]):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertEqual([(d.place.field.name, d.token.line, d.token.text)
++                          for d in analysis.effect_demands], [("fn", 32, "\\")])
++
++    @unittest.expectedFailure
++    def test_array_element_call_does_not_enumerate_pending_target(self):
++        analysis, entry = analysis_for("            []@S: values := [Seen\\fn]\n"
++                                       "            return: values[0]()\n")
++        with patch.object(analysis, "signature_targets",
++                          side_effect=AssertionError("enumerated pending callable")):
++            try:
++                result = analysis.call(entry, [], Context(entry), State())
++                analysis._seal_effect_demands()
++            except BootstrapError as error:
++                self.assertRegex(str(error), "required .* effect is not proved|"
++                                            "required pending .* not proved")
++            else:
++                self.assertTrue(result.effect_pending)
++
++    @unittest.expectedFailure
++    def test_dereference_retains_pending_value(self):
++        analysis, entry = analysis_for("            return: \\(Seen\\p)\n")
++        result = analysis.call(entry, [], Context(entry), State())
++        self.assertTrue(analysis.effect_demands)
++        self.assertTrue(analysis.effect_uses)
++        self.assertTrue(result.effect_pending)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 599aab3c5fe59bf2083ea85aa7d97f8b34564db1 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:42:57 -0300
+Subject: [PATCH 10/10] Guard dependent consumers of pending effects
+
+---
+ lmx-dev/bootstrap/flow.py                     |  92 +++++++---
+ .../test_direct_frame_pending_consumers.py    | 171 +++++++++++++++---
+ 2 files changed, 218 insertions(+), 45 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index fc4112420..977dc71cb 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -43,6 +43,12 @@ class Value:
+     effect_pending: bool = False
+ 
+ 
++@dataclass(frozen=True)
++class _PendingPlace:
++    """A required place depends on a value whose recursive effects are unproved."""
++    token: object
++
++
+ @dataclass(eq=False)
+ class _EffectRegion:
+     target: Scope
+@@ -885,13 +891,15 @@ class _Analysis:
+ 
+         def value_shape(value: Value) -> tuple:
+             if isinstance(value.target, Scope):
+-                return ("method", id(value.target))
++                return ("method", id(value.target), value.effect_pending)
+             if isinstance(value.target, Place):
+                 pointed = state.cells.get(value.target)
+                 return ("place", place_shape(value.target),
+                         pointed.ready if pointed is not None else None,
+-                        pointed.pending is not None if pointed is not None else None)
+-            return ()
++                        pointed.pending is not None if pointed is not None else None,
++                        pointed.value.effect_pending if pointed is not None else None,
++                        value.effect_pending)
++            return (value.effect_pending,)
+ 
+         shapes = 0    # the set of the cell shapes, one bit of shape_bits each
+         for place, cell in state.cells.items():
+@@ -1094,7 +1102,7 @@ class _Analysis:
+             return place
+         return self.location(expr, replace(context, rooted=(root, place)), state)
+ 
+-    def location(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
++    def location(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | _PendingPlace | None:
+         expr = _unwrap(expr)
+         if context.rooted is not None and expr is context.rooted[0]:
+             return context.rooted[1]
+@@ -1106,10 +1114,14 @@ class _Analysis:
+             # Described native C fields are foreign storage, not LMX DATA places.
+             # The backend checks their types and names. Read the base here so an
+             # uninitialized pointer cannot acquire a value through field access.
+-            self.expression(expr.args[0], context, state)
++            base = self.expression(expr.args[0], context, state)
++            if base.effect_pending:
++                raise BootstrapError("a required pending path base is not proved", expr.token)
+             return None
+         if expr.kind == "path" and expr.token is not None and expr.token.text == "\\":
+             base = self.location(expr.args[0], context, state)
++            if isinstance(base, _PendingPlace):
++                return base
+             if isinstance(base, Scope):
+                 member = _member(base, str(expr.value))
+                 if member is None:
+@@ -1120,8 +1132,7 @@ class _Analysis:
+             else:
+                 value = self.expression(expr.args[0], context, state)
+             if value.effect_pending:
+-                self.effect_uses.append(expr.token)
+-                return None
++                raise BootstrapError("a required pending path base is not proved", expr.token)
+             if isinstance(value.target, Scope):
+                 member = _member(value.target, str(expr.value))
+                 if member is None:
+@@ -1143,11 +1154,15 @@ class _Analysis:
+             value = self.expression(expr.args[0], context, state)
+             if value.effect_pending:
+                 self.effect_uses.append(expr.token)
+-                return None
++                return _PendingPlace(expr.token)
+             return value.target if isinstance(value.target, Place) else None
+         if expr.kind == "index":
+-            self.expression(expr.args[0], context, state)
+-            self.expression(expr.args[1], context, state)
++            base = self.expression(expr.args[0], context, state)
++            if base.effect_pending:
++                raise BootstrapError("a required pending index base is not proved", expr.token)
++            index = self.expression(expr.args[1], context, state)
++            if index.effect_pending:
++                raise BootstrapError("a required pending index is not proved", expr.token)
+             return None
+         return None   # not a place: the compiler refuses the form that needs one
+ 
+@@ -1189,6 +1204,8 @@ class _Analysis:
+             if _c_name(expr) is not None:
+                 return Value()
+             where = self.location(expr, context, state)
++            if isinstance(where, _PendingPlace):
++                return Value(type=self.native_type(expr), effect_pending=True)
+             if isinstance(where, Place):
+                 return self.read(where, context, state, expr)
+             if isinstance(where, Scope):
+@@ -1201,6 +1218,8 @@ class _Analysis:
+                 if expr.args[0].kind == "group":
+                     return Value()
+                 where = self.location(expr.args[0], context, state)
++                if isinstance(where, _PendingPlace):
++                    raise BootstrapError("a required pending address is not proved", where.token)
+                 if isinstance(where, Scope):
+                     return Value(where, Type("pointer", target=Type("record", target=where)))
+                 if isinstance(where, Place):
+@@ -1208,9 +1227,13 @@ class _Analysis:
+                 return Value()
+             if expr.value == "\\":
+                 where = self.location(expr, context, state)
++                if isinstance(where, _PendingPlace):
++                    return Value(type=self.native_type(expr), effect_pending=True)
+                 return self.read(where, context, state, expr) if isinstance(where, Place) else Value()
+             if expr.value in {"++", "--"}:
+                 where = self.location(expr.args[0], context, state)
++                if isinstance(where, _PendingPlace):
++                    raise BootstrapError("a required pending write place is not proved", where.token)
+                 value = self.read(where, context, state, expr) if isinstance(where, Place) else Value()
+                 self.write(where, value, state, expr)
+                 return value
+@@ -1218,12 +1241,16 @@ class _Analysis:
+             return Value(effect_pending=value.effect_pending)
+         if expr.kind == "postfix":
+             where = self.location(expr.args[0], context, state)
++            if isinstance(where, _PendingPlace):
++                raise BootstrapError("a required pending write place is not proved", where.token)
+             value = self.read(where, context, state, expr) if isinstance(where, Place) else Value()
+             self.write(where, value, state, expr)
+             return value
+         if expr.kind == "binary":
+             if expr.value in ASSIGNMENTS:
+                 where = self.destination(expr.args[0], context, state)
++                if isinstance(where, _PendingPlace):
++                    raise BootstrapError("a required pending write place is not proved", where.token)
+                 if expr.value != ":=" and isinstance(where, Place):
+                     self.read(where, context, state, expr.args[0])
+                 value = self.expression(expr.args[1], context, state)
+@@ -1231,6 +1258,8 @@ class _Analysis:
+                 return value
+             left = self.expression(expr.args[0], context, state)
+             if expr.value in LOGICAL:
++                if left.effect_pending:
++                    raise BootstrapError("a required pending condition is not proved", expr.args[0].token)
+                 branch = state.fork()
+                 right = self.expression(expr.args[1], context, branch)
+                 self.overwrite(state, self.meet([state, branch]))
+@@ -1238,7 +1267,9 @@ class _Analysis:
+                 right = self.expression(expr.args[1], context, state)
+             return Value(effect_pending=left.effect_pending or right.effect_pending)
+         if expr.kind == "conditional":
+-            self.expression(expr.args[0], context, state)
++            condition = self.expression(expr.args[0], context, state)
++            if condition.effect_pending:
++                raise BootstrapError("a required pending condition is not proved", expr.args[0].token)
+             yes, no = state.fork(), state.fork()
+             y = self.expression(expr.args[1], context, yes)
+             n = self.expression(expr.args[2], context, no)
+@@ -1248,9 +1279,10 @@ class _Analysis:
+             value = self.expression(expr.args[0], context, state)
+             return Value(value.target, parse_type(expr.value, context.scope, self.program), value.effect_pending)
+         if expr.kind == "array":
++            pending = False
+             for item in expr.args:
+-                self.expression(item, context, state)
+-            return Value()
++                pending = self.expression(item, context, state).effect_pending or pending
++            return Value(effect_pending=pending)
+         if expr.kind == "call":
+             return self.invocation(expr, context, state)
+         return Value()   # any other form is outside the subset and the compiler refuses it
+@@ -1267,6 +1299,9 @@ class _Analysis:
+         if callee is None or analysis.actuals is None:
+             return Value()
+         where = self.location(expr.args[0], context, state)
++        if isinstance(where, _PendingPlace):
++            self.effect_uses.append(expr.token)
++            return Value(type=callee.result(), effect_pending=True)
+         if callee.kind == "method":
+             return self.call(callee.scope, analysis.actuals, context, state, direct=True, occurrence=expr.token)
+         value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
+@@ -1291,7 +1326,9 @@ class _Analysis:
+             outcomes.append((branch, self.call(target, analysis.actuals, context, branch)))
+         self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
+         values = [value for _, value in outcomes]
+-        return values[0] if all(value == values[0] for value in values) else Value(type=callee.scope.result)
++        return (values[0] if all(value == values[0] for value in values)
++                else Value(type=callee.scope.result,
++                           effect_pending=any(value.effect_pending for value in values)))
+ 
+     def door(self, expr: Expr, name: str, context: Context, state: State) -> Value:
+         """A door's actuals are read by the caller; it has no places of its own (context.receivers is empty)."""
+@@ -1303,7 +1340,11 @@ class _Analysis:
+             if len(expr.args) != 3:
+                 return Value()
+             reference = self.expression(expr.args[1], context, state)
++            if reference.effect_pending:
++                raise BootstrapError("a required pending callback target is not proved", expr.args[1].token)
+             argument = self.expression(expr.args[2], context, state)
++            if argument.effect_pending:
++                raise BootstrapError("a required pending callback argument is not proved", expr.args[2].token)
+             if not isinstance(reference.target, Scope) and self.signature(reference.type) is None:
+                 return Value()
+             # An OS invocation receives one explicit argument in a fresh namespace. It never inherits the creator's
+@@ -1316,11 +1357,14 @@ class _Analysis:
+         if name in ("length", "parent"):
+             if len(expr.args) != 2 or expr.args[1].kind == "named":
+                 return Value()
+-            self.expression(expr.args[1], context, state)
+-            return Value(type=SIZE if name == "length" else STRUCTURE_REFERENCE)
++            value = self.expression(expr.args[1], context, state)
++            return Value(type=SIZE if name == "length" else STRUCTURE_REFERENCE,
++                         effect_pending=value.effect_pending)
++        pending = False
+         for actual in expr.args[1:]:
+-            self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
+-        return Value()
++            pending = self.expression(actual.args[0] if actual.kind == "named" else actual,
++                                      context, state).effect_pending or pending
++        return Value(effect_pending=pending)
+ 
+     @staticmethod
+     def signature(type_: Type | None) -> Scope | None:
+@@ -1547,7 +1591,9 @@ class _Analysis:
+             tokens = stmt.tokens
+             head = tokens[0].text
+             if head == "if" and len(tokens) > 1 and tokens[1].text == ":":
+-                self.expression(self.program.statement_expression(stmt), context, current)
++                condition = self.program.statement_expression(stmt)
++                if self.expression(condition, context, current).effect_pending:
++                    raise BootstrapError("a required pending condition is not proved", condition.token)
+                 yes = self.block(stmt.children, context.nested(), current.fork())
+                 if index + 1 < len(statements) and statements[index + 1].tokens[0].text == "else":
+                     index += 1
+@@ -1560,7 +1606,8 @@ class _Analysis:
+                 current = self.meet(onward) if onward else None
+             elif head == "while" and len(tokens) > 1 and tokens[1].text == ":":
+                 condition = self.program.statement_expression(stmt)
+-                self.expression(condition, context, current)
++                if self.expression(condition, context, current).effect_pending:
++                    raise BootstrapError("a required pending condition is not proved", condition.token)
+                 exits = self.block(stmt.children, context.nested(), current.fork())
+                 onward = [current]
+                 for out in exits:
+@@ -1568,7 +1615,8 @@ class _Analysis:
+                         completed.append(out)
+                     else:
+                         if out.kind != "break":
+-                            self.expression(condition, context, out.state)
++                            if self.expression(condition, context, out.state).effect_pending:
++                                raise BootstrapError("a required pending condition is not proved", condition.token)
+                         onward.append(out.state)
+                 current = self.meet(onward)
+             elif head == "else":
+@@ -1592,7 +1640,7 @@ class _Analysis:
+                         place = Place("local", item, context.invocation)
+                         descriptor = item.type.kind in {"record", "array"}
+                         if descriptor:
+-                            value = Value(place, item.type)
++                            value = Value(place, item.type, value.effect_pending)
+                         self._touch(place, current)
+                         current.cells[place] = Cell(item.init is not None or descriptor,
+                                                     value=Value(value.target, item.type, value.effect_pending))
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py b/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
+index 490886f49..ee6527594 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_pending_consumers.py
+@@ -27,6 +27,7 @@ SOURCE = r"""P:
+     Seen:
+         @S: fn := @A\f
+         @int: p := 0
++        int: flag := 0
+     V:
+         int: b := 2
+     D:
+@@ -36,6 +37,7 @@ SOURCE = r"""P:
+             if: n = 0
+                 Seen\fn := @B\g
+                 Seen\p := @V\b
++                Seen\flag := 1
+                 return: 0
+             int: ignored := recurse(n - 1)
+             return: 0
+@@ -46,8 +48,8 @@ SOURCE = r"""P:
+ """
+ 
+ 
+-def analysis_for(tail):
+-    program = analyze([("pending-consumer.lm2", SOURCE + tail)], abi=ABI,
++def analysis_for(tail, source=SOURCE):
++    program = analyze([("pending-consumer.lm2", source + tail)], abi=ABI,
+                       entry="P\\Entry\\run", target_os="linux")
+     entry = resolve(program.roots[0], "P\\Entry\\run", program)
+     analysis = _Analysis(program)
+@@ -59,35 +61,158 @@ class PendingConsumers(unittest.TestCase):
+     def test_array_read_keeps_original_demand(self):
+         analysis, entry = analysis_for("            []@S: values := [Seen\\fn]\n"
+                                        "            return: values[0]()\n")
+-        # Permit the old enumeration here only to establish the separate
+-        # premise; the next test forbids it.
+-        with patch.object(analysis, "signature_targets", return_value=[]):
++        with self.assertRaisesRegex(BootstrapError, "required pending index base") as error:
+             analysis.call(entry, [], Context(entry), State())
+         self.assertEqual([(d.place.field.name, d.token.line, d.token.text)
+-                          for d in analysis.effect_demands], [("fn", 32, "\\")])
++                          for d in analysis.effect_demands], [("fn", 34, "\\")])
++        self.assertEqual((error.exception.source, error.exception.line), ("pending-consumer.lm2", 35))
+ 
+-    @unittest.expectedFailure
+     def test_array_element_call_does_not_enumerate_pending_target(self):
+-        analysis, entry = analysis_for("            []@S: values := [Seen\\fn]\n"
+-                                       "            return: values[0]()\n")
+-        with patch.object(analysis, "signature_targets",
+-                          side_effect=AssertionError("enumerated pending callable")):
+-            try:
+-                result = analysis.call(entry, [], Context(entry), State())
+-                analysis._seal_effect_demands()
+-            except BootstrapError as error:
+-                self.assertRegex(str(error), "required .* effect is not proved|"
+-                                            "required pending .* not proved")
+-            else:
+-                self.assertTrue(result.effect_pending)
+-
+-    @unittest.expectedFailure
+-    def test_dereference_retains_pending_value(self):
++        for enabled, verify in ((False, False), (True, False), (True, True)):
++            with self.subTest(memo=enabled, verify=verify):
++                analysis, entry = analysis_for("            []@S: values := [Seen\\fn]\n"
++                                               "            return: values[0]()\n")
++                analysis.memo_enabled = enabled
++                analysis.memo_verify = verify
++                with patch.object(analysis, "signature_targets",
++                                  side_effect=AssertionError("enumerated pending callable")):
++                    with self.assertRaisesRegex(BootstrapError, "required pending index base"):
++                        analysis.call(entry, [], Context(entry), State())
++
++    def test_pending_index_refuses_before_access(self):
++        analysis, entry = analysis_for("            []int: values := [4; 5]\n"
++                                       "            return: values[Seen\\flag]\n")
++        with self.assertRaisesRegex(BootstrapError, "required pending index is not proved"):
++            analysis.call(entry, [], Context(entry), State())
++
++    def test_dereference_retains_pending_until_seal(self):
+         analysis, entry = analysis_for("            return: \\(Seen\\p)\n")
+         result = analysis.call(entry, [], Context(entry), State())
+         self.assertTrue(analysis.effect_demands)
+-        self.assertTrue(analysis.effect_uses)
+         self.assertTrue(result.effect_pending)
++        with self.assertRaisesRegex(BootstrapError, "required recursive .* effect is not proved"):
++            analysis._seal_effect_demands()
++
++    def test_pending_condition_does_not_visit_callable_branch(self):
++        analysis, entry = analysis_for("            if: Seen\\flag != 0\n"
++                                       "                []@S: values := [@A\\f]\n"
++                                       "                return: values[0]()\n"
++                                       "            return: 0\n")
++        with patch.object(analysis, "signature_targets",
++                          side_effect=AssertionError("enumerated dependent branch")):
++            with self.assertRaisesRegex(BootstrapError, "required pending condition"):
++                analysis.call(entry, [], Context(entry), State())
++
++    def test_unrelated_array_and_callable_still_use_existing_analysis(self):
++        analysis, entry = analysis_for("            []@S: values := [@A\\f]\n"
++                                       "            return: values[0]()\n")
++        with patch.object(analysis, "signature_targets", return_value=[]) as targets:
++            analysis.call(entry, [], Context(entry), State())
++        self.assertTrue(targets.called)
++        self.assertFalse(analysis.effect_demands)
++        analysis._seal_effect_demands()
++
++    def test_unread_recursion_effect_does_not_refuse(self):
++        analysis, entry = analysis_for("            return: 0\n")
++        analysis.call(entry, [], Context(entry), State())
++        self.assertFalse(analysis.effect_demands)
++        analysis._seal_effect_demands()
++
++    def test_pending_actual_does_not_enumerate_callable(self):
++        source = SOURCE.replace("    Entry:\n", r"""    Apply:
++        @S: target
++        return: int
++        run:
++            return: target()
++    Entry:
++""")
++        analysis, entry = analysis_for("            return: Apply\\run(Seen\\fn)\n", source)
++        with patch.object(analysis, "signature_targets",
++                          side_effect=AssertionError("enumerated pending actual")):
++            result = analysis.call(entry, [], Context(entry), State())
++        self.assertTrue(result.effect_pending)
++        with self.assertRaisesRegex(BootstrapError, "required recursive .* effect is not proved"):
++            analysis._seal_effect_demands()
++
++    def test_call_state_distinguishes_pending_and_ready_actuals(self):
++        from dataclasses import replace
++        analysis, entry = analysis_for("            return: 0\n")
++        target = resolve(analysis.program.roots[0], "P\\Seen\\fn", analysis.program)
++        from flow import Cell, Place, Value
++        place = Place("graph", target)
++        ready = State(cells={place: Cell(True, value=Value())})
++        pending = State(cells={place: replace(ready.cells[place], value=Value(effect_pending=True))})
++        self.assertNotEqual(analysis.call_state(entry, ready), analysis.call_state(entry, pending))
++
++    def test_pending_callback_target_is_not_enumerated(self):
++        analysis, entry = analysis_for("            @c.LmxCallback: item := "
++                                       "sys\\c\\callback(Seen\\fn, 0)\n"
++                                       "            return: 0\n")
++        with patch.object(analysis, "signature_targets",
++                          side_effect=AssertionError("enumerated pending callback")), \
++             patch.object(analysis, "check_callback",
++                          side_effect=AssertionError("analysed pending callback")):
++            with self.assertRaisesRegex(BootstrapError, "required pending callback target"):
++                analysis.call(entry, [], Context(entry), State())
++
++    def test_pending_callback_argument_does_not_analyse_callback(self):
++        analysis, entry = analysis_for("            @c.LmxCallback: item := "
++                                       "sys\\c\\callback(@A\\f, Seen\\flag)\n"
++                                       "            return: 0\n")
++        with patch.object(analysis, "check_callback",
++                          side_effect=AssertionError("analysed pending argument")):
++            with self.assertRaisesRegex(BootstrapError, "required pending callback argument"):
++                analysis.call(entry, [], Context(entry), State())
++
++    def test_ready_callback_keeps_existing_ingress(self):
++        source = r"""P:
++    Work:
++        @int: payload
++        return: int
++        run:
++            return: 0
++    S :: Work
++    Entry:
++        return: int
++        run:
++"""
++        analysis, entry = analysis_for("            @S: target := @Work\\run\n"
++                                       "            @c.LmxCallback: item := "
++                                       "sys\\c\\callback(target, 0)\n"
++                                       "            return: 0\n", source)
++        with patch.object(analysis, "check_callback", wraps=analysis.check_callback) as callback:
++            analysis.call(entry, [], Context(entry), State())
++        callback.assert_called_once()
++        self.assertEqual(callback.call_args.args[0].path, ("P", "Work", "run"))
++        analysis._seal_effect_demands()
++
++    def test_ready_callback_after_recursion_restores_caller_stack(self):
++        source = SOURCE.replace("    Entry:\n", r"""    Work:
++        @int: payload
++        return: int
++        run:
++            return: 0
++    Entry:
++""")
++        analysis, entry = analysis_for("            @c.LmxCallback: item := "
++                                       "sys\\c\\callback(@Work\\run, 0)\n"
++                                       "            return: 0\n", source)
++        original = analysis.check_callback
++        checked = []
++
++        def check(target, argument, actual):
++            before = (analysis.calls, analysis.contexts, tuple(analysis.calls), tuple(analysis.contexts))
++            original(target, argument, actual)
++            self.assertIs(analysis.calls, before[0])
++            self.assertIs(analysis.contexts, before[1])
++            self.assertEqual(tuple(analysis.calls), before[2])
++            self.assertEqual(tuple(analysis.contexts), before[3])
++            checked.append(target.path)
++
++        with patch.object(analysis, "check_callback", side_effect=check):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertEqual(checked, [("P", "Work", "run")])
++        analysis._seal_effect_demands()
+ 
+ 
+ if __name__ == "__main__":
+-- 
+2.37.0.windows.1
+

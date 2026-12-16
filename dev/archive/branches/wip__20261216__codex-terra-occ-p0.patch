@@ -1,0 +1,1347 @@
+# Archive of the worktree codex-terra-occ-p0 (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-occ-p0/LMX
+# HEAD at removal: ed69cd9a43b6249b4e2ab634403355b1af2c980d WIP retain local composite name control
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 8 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 9f1f7956c34c0bbb64adc5a1f656a817d3b4ce4e Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:12:43 -0300
+Subject: [PATCH 1/8] WIP add occurrence template graph probe
+
+---
+ .../tests/p0_occurrence_template_probe.lm2    | 98 +++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+new file mode 100644
+index 000000000..889e99492
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -0,0 +1,98 @@
++include: "<stddef.h>"
++
++# Proposed occurrence graph regression. This fixture is deliberately not in
++# the accepted closure: its checks require the author-approved target P0 form.
++# The old square occurrence probes remain historical evidence.
++P0OccurrenceTemplateCheck:
++    return: int
++    run:
++        @KernelArena: arena := Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result := 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "(i)field\n" 0U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\(i)field\n" 2U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\ (i)field\n" 2U)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_source_at_to_int:
++        @KernelArena: arena
++        @char: source
++        size_t: at
++        return: int
++        test:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 3
++            int: result := 4
++            if: document\code = 0 && document\root != 0
++                @lmx: root := document\root
++                result := P0OccurrenceTemplateCheck\arena_root_at_word_to_int\shape(arena root at "i")
++                if: result = 0 && Builder\arena_root\graph(arena root) != 0
++                    result := 5
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_root_at_word_to_int\shape(arena root at "i")
++                if: result = 0
++                    @@: fields := (cast: (@@) root\storage)
++                    @lmx: occurrence := (cast: (@lmx) fields[at])
++                    @@: part := (cast: (@@) occurrence\storage)
++                    @: retained := part[0]
++                    @lmx: renamed := Names\arena_bytes_count\intern(arena "j" 1U)
++                    if: renamed = 0 || Names\arena_slot_record\rename(arena part renamed) != 0
++                        result := 6
++                    else:
++                        if: part[0] != retained || parent(occurrence) != root
++                            result := 7
++                        else:
++                            result := P0OccurrenceTemplateCheck\arena_root_at_word_to_int\shape(arena root at "j")
++                    if: result = 0
++                        result := P0OccurrenceTemplateCheck\arena_root_at_to_int\roundtrip(arena root at)
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_root_at_word_to_int:
++        @KernelArena: arena
++        @lmx: root
++        size_t: at
++        @char: word
++        return: int
++        shape:
++            if: root = 0 || root\storage = 0 || length(root) != at + 1U
++                return: 8
++            @@: slots := (cast: (@@) root\storage)
++            if: at = 2U
++                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots) "struct") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 1U) "\\") = 0
++                    return: 9
++            if: slots[at] = 0 || Records\value\type_of((cast: (@byte) slots[at])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at) "(n0)field") = 0
++                return: 10
++            @lmx: occurrence := (cast: (@lmx) slots[at])
++            if: parent(occurrence) != root || length(occurrence) != 1U || occurrence\storage = 0
++                return: 11
++            @@: part := (cast: (@@) occurrence\storage)
++            if: Printer\arena_place\field(arena part) != Printer\field\atom || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena part) word) = 0
++                return: 12
++            return: 0
++    ---
++    arena_root_at_to_int:
++        @KernelArena: arena
++        @lmx: root
++        size_t: at
++        return: int
++        roundtrip:
++            @lmx: text := Printer\arena_structure\text(arena root)
++            if: text = 0
++                return: 13
++            @P0Document: again := Parser\arena_source_count\parse(arena (cast: (@char) text\storage) length(text))
++            if: again = 0
++                return: 14
++            int: result := 15
++            if: again\code = 0 && again\root != 0
++                result := P0OccurrenceTemplateCheck\arena_root_at_word_to_int\shape(arena again\root at "j")
++                if: result = 0 && PrinterCheck\arena_left_right\equal(arena root again\root) = 0
++                    result := 16
++            Parser\document\close(again)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 89abff80723c4d40a83bc1c83bcab794e87c7ecc Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:13:18 -0300
+Subject: [PATCH 2/8] WIP add occurrence boundary preservation probes
+
+---
+ .../tests/p0_occurrence_template_probe.lm2    | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index 889e99492..78d3ca560 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -16,6 +16,20 @@ P0OccurrenceTemplateCheck:
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\(i)field\n" 2U)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\ (i)field\n" 2U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "(i) field\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "[n]T: value\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "@(n)T: value\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "[](n)T: value\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "a[i]\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "s\\[i]\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "s\\(\\p)[i]\n")
+         Arena\arena\release(arena)
+         return: result
+     ---
+@@ -96,3 +110,23 @@ P0OccurrenceTemplateCheck:
+                     result := 16
+             Parser\document\close(again)
+             return: result
++    ---
++    arena_source_to_int:
++        @KernelArena: arena
++        @char: source
++        return: int
++        control:
++            @P0Document: first := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: first = 0
++                return: 17
++            int: result := 18
++            if: first\code = 0 && first\root != 0
++                @lmx: text := Printer\arena_structure\text(arena first\root)
++                if: text != 0
++                    @P0Document: second := Parser\arena_source_count\parse(arena (cast: (@char) text\storage) length(text))
++                    if: second != 0
++                        if: second\code = 0 && second\root != 0 && PrinterCheck\arena_left_right\equal(arena first\root second\root) != 0
++                            result := 0
++                        Parser\document\close(second)
++            Parser\document\close(first)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 0395b211aad2bc5ea2fba670a8adcb0e9f40e6cb Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:13:55 -0300
+Subject: [PATCH 3/8] WIP probe occurrence expression field
+
+---
+ .../tests/p0_occurrence_template_probe.lm2    | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index 78d3ca560..d67c9d412 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -16,6 +16,8 @@ P0OccurrenceTemplateCheck:
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\(i)field\n" 2U)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\ (i)field\n" 2U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\expression(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "(i) field\n")
+             if: result = 0
+@@ -130,3 +132,28 @@ P0OccurrenceTemplateCheck:
+                         Parser\document\close(second)
+             Parser\document\close(first)
+             return: result
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        # One placeholder owns one expression field; it is not folded or run.
++        expression:
++            @char: source := "(i+f())field\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 19
++            int: result := 20
++            if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
++                @@: outer := (cast: (@@) document\root\storage)
++                if: outer[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
++                    @lmx: occurrence := (cast: (@lmx) outer[0])
++                    if: length(occurrence) = 1U && occurrence\storage != 0
++                        @@: input := (cast: (@@) occurrence\storage)
++                        if: input[0] != 0 && Records\value\type_of((cast: (@byte) input[0])) = Types\arena_to_ref_lmx\structure(arena)
++                            @lmx: expression := (cast: (@lmx) input[0])
++                            if: length(expression) = 3U && expression\storage != 0
++                                @@: items := (cast: (@@) expression\storage)
++                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items) "i") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 1U) "+") != 0 && Printer\arena_place\field(arena items + 2U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 2U) "f") != 0
++                                    result := 0
++            Parser\document\close(document)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 6cc2710dba22750583f2e77019b658a913668c3b Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:14:54 -0300
+Subject: [PATCH 4/8] WIP correct occurrence expression and frame probes
+
+---
+ .../tests/p0_occurrence_template_probe.lm2    | 61 ++++++++++++++++---
+ 1 file changed, 52 insertions(+), 9 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index d67c9d412..69eb6b2da 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -16,6 +16,12 @@ P0OccurrenceTemplateCheck:
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\(i)field\n" 2U)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\ (i)field\n" 2U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field()\n" 0U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field: z\n" 1U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\empty(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_to_int\expression(arena)
+             if: result = 0
+@@ -136,7 +142,22 @@ P0OccurrenceTemplateCheck:
+     arena_to_int:
+         @KernelArena: arena
+         return: int
+-        # One placeholder owns one expression field; it is not folded or run.
++        # Empty selector input stays empty; it is not the numeric selector zero.
++        empty:
++            @char: source := "()field\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 23
++            int: result := 24
++            if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
++                @@: outer := (cast: (@@) document\root\storage)
++                if: outer[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
++                    @lmx: expression := (cast: (@lmx) outer[0])
++                    if: parent(expression) = document\root && length(expression) = 0U
++                        result := 0
++            Parser\document\close(document)
++            return: result
++        # The expression Structure keeps its written fields; it is not folded or run.
+         expression:
+             @char: source := "(i+f())field\n"
+             @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+@@ -147,13 +168,35 @@ P0OccurrenceTemplateCheck:
+                 @@: outer := (cast: (@@) document\root\storage)
+                 if: outer[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
+                     @lmx: occurrence := (cast: (@lmx) outer[0])
+-                    if: length(occurrence) = 1U && occurrence\storage != 0
+-                        @@: input := (cast: (@@) occurrence\storage)
+-                        if: input[0] != 0 && Records\value\type_of((cast: (@byte) input[0])) = Types\arena_to_ref_lmx\structure(arena)
+-                            @lmx: expression := (cast: (@lmx) input[0])
+-                            if: length(expression) = 3U && expression\storage != 0
+-                                @@: items := (cast: (@@) expression\storage)
+-                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items) "i") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 1U) "+") != 0 && Printer\arena_place\field(arena items + 2U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 2U) "f") != 0
+-                                    result := 0
++                    if: length(occurrence) = 3U && occurrence\storage != 0
++                        @@: items := (cast: (@@) occurrence\storage)
++                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items) "i") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 1U) "+") != 0 && Printer\arena_place\field(arena items + 2U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 2U) "f") != 0
++                            result := 0
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_source_count_to_int:
++        @KernelArena: arena
++        @char: source
++        size_t: count
++        return: int
++        # A Frame keeps the occurrence in its original composite NAME,
++        # separately from the Frame BODY (never its first actual).
++        frame:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 21
++            int: result := 22
++            if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
++                @lmx: root := document\root
++                @@: outer := (cast: (@@) root\storage)
++                if: outer[0] != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
++                    @lmx: body := (cast: (@lmx) outer[0]), head := Names\arena_slot\lookup(arena outer)
++                    if: parent(body) = root && length(body) = count && head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena) && parent(head) = 0 && length(head) = 1U && head\storage != 0
++                        @@: item := (cast: (@@) head\storage)
++                        if: item[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena item) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) item[0])) = Types\arena_to_ref_lmx\structure(arena)
++                            @lmx: expression := (cast: (@lmx) item[0])
++                            if: parent(expression) = head && length(expression) = 1U && expression\storage != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) expression\storage)) "i") != 0
++                                result := 0
+             Parser\document\close(document)
+             return: result
+-- 
+2.37.0.windows.1
+
+
+From 1d9f8bdedee65cbebebbc1487f565b2730b4660f Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:16:34 -0300
+Subject: [PATCH 5/8] WIP distinguish syntactic occurrence names
+
+---
+ .../tests/p0_occurrence_template_probe.lm2    | 61 +++++++++++++++++--
+ 1 file changed, 57 insertions(+), 4 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index 69eb6b2da..1a22291e6 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -39,6 +39,10 @@ P0OccurrenceTemplateCheck:
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "s\\(\\p)[i]\n")
+         Arena\arena\release(arena)
++        if: result = 0
++            result := P0OccurrenceTemplateCheck\mode_to_int\identity(0)
++        if: result = 0
++            result := P0OccurrenceTemplateCheck\mode_to_int\identity(1)
+         return: result
+     ---
+     arena_source_at_to_int:
+@@ -89,7 +93,7 @@ P0OccurrenceTemplateCheck:
+             if: at = 2U
+                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots) "struct") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 1U) "\\") = 0
+                     return: 9
+-            if: slots[at] = 0 || Records\value\type_of((cast: (@byte) slots[at])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at) "(n0)field") = 0
++            if: slots[at] = 0 || Records\value\type_of((cast: (@byte) slots[at])) != Types\arena_to_ref_lmx\structure(arena) || P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena slots + at) "(n0)field") = 0
+                 return: 10
+             @lmx: occurrence := (cast: (@lmx) slots[at])
+             if: parent(occurrence) != root || length(occurrence) != 1U || occurrence\storage = 0
+@@ -151,7 +155,7 @@ P0OccurrenceTemplateCheck:
+             int: result := 24
+             if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
+                 @@: outer := (cast: (@@) document\root\storage)
+-                if: outer[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
++                if: outer[0] != 0 && P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
+                     @lmx: expression := (cast: (@lmx) outer[0])
+                     if: parent(expression) = document\root && length(expression) = 0U
+                         result := 0
+@@ -166,7 +170,7 @@ P0OccurrenceTemplateCheck:
+             int: result := 20
+             if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
+                 @@: outer := (cast: (@@) document\root\storage)
+-                if: outer[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
++                if: outer[0] != 0 && P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena outer) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) outer[0])) = Types\arena_to_ref_lmx\structure(arena)
+                     @lmx: occurrence := (cast: (@lmx) outer[0])
+                     if: length(occurrence) = 3U && occurrence\storage != 0
+                         @@: items := (cast: (@@) occurrence\storage)
+@@ -194,9 +198,58 @@ P0OccurrenceTemplateCheck:
+                     @lmx: body := (cast: (@lmx) outer[0]), head := Names\arena_slot\lookup(arena outer)
+                     if: parent(body) = root && length(body) = count && head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\structure(arena) && parent(head) = 0 && length(head) = 1U && head\storage != 0
+                         @@: item := (cast: (@@) head\storage)
+-                        if: item[0] != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena item) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) item[0])) = Types\arena_to_ref_lmx\structure(arena)
++                        if: item[0] != 0 && P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena item) "(n0)field") != 0 && Records\value\type_of((cast: (@byte) item[0])) = Types\arena_to_ref_lmx\structure(arena)
+                             @lmx: expression := (cast: (@lmx) item[0])
+                             if: parent(expression) = head && length(expression) = 1U && expression\storage != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) expression\storage)) "i") != 0
+                                 result := 0
+             Parser\document\close(document)
+             return: result
++    ---
++    arena_name_word_to_int:
++        @KernelArena: arena
++        @lmx: name
++        @char: word
++        return: int
++        typed:
++            if: name = 0
++                return: 0
++            @lmx: type := Records\value\type_of((cast: (@byte) name))
++            if: type = 0 || type = Types\arena_to_ref_lmx\characters(arena)
++                return: 0
++            @KernelTypeFields: fields := (cast: (@KernelTypeFields) type\storage)
++            if: fields\family != Types\arena_to_ref_lmx\characters(arena) || (cast: (@lmx) \fields\target) != Types\arena_to_ref_lmx\character(arena)
++                return: 0
++            size_t: count := Memory\text\measure(word)
++            return: (cast: (int) (length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0))
++    ---
++    mode_to_int:
++        int: mode
++        return: int
++        # Both canonicalization orders keep equal bytes but distinct kinds.
++        # Two occurrence slots share S, while their expression graphs do not.
++        identity:
++            @KernelArena: arena := Arena\chunk_size\create(4096U)
++            if: arena = 0 || Types\arena_to_int\start(arena) != 0
++                return: 25
++            @lmx: ordinary := 0
++            if: mode = 0
++                ordinary := Names\arena_bytes_count\intern(arena "(n0)field" 9U)
++            @char: source := "(i)field (j)field\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            int: result := 26
++            if: document != 0 && document\code = 0 && document\root != 0 && length(document\root) = 2U && document\root\storage != 0
++                if: mode != 0
++                    ordinary := Names\arena_bytes_count\intern(arena "(n0)field" 9U)
++                @@: slots := (cast: (@@) document\root\storage)
++                @lmx: first := Names\arena_slot\lookup(arena slots), second := Names\arena_slot\lookup(arena slots + 1U)
++                if: ordinary != 0 && first = second && first != ordinary && P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena first "(n0)field") != 0 && Printer\arena_name_word\equals(arena ordinary "(n0)field") != 0 && slots[0] != slots[1]
++                    @lmx: left := (cast: (@lmx) slots[0]), right := (cast: (@lmx) slots[1])
++                    if: length(left) = 1U && length(right) = 1U && left\storage != 0 && right\storage != 0
++                        @@: a := (cast: (@@) left\storage), b := (cast: (@@) right\storage)
++                        @lmx: k := Names\arena_bytes_count\intern(arena "k" 1U)
++                        if: k != 0 && Names\arena_slot_record\rename(arena a k) = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena a) "k") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena b) "j") != 0
++                            result := 0
++            if: document != 0
++                Parser\document\close(document)
++            Arena\arena\release(arena)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 7a4a791c196a6945e75edaf916c24a1ed3e34db9 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:21:32 -0300
+Subject: [PATCH 6/8] WIP retain typed occurrence templates in P0 graph
+
+---
+ lmx-dev/kernel-2/kernel/builder.lm2           |  14 +-
+ lmx-dev/kernel-2/kernel/fields.lm2            |  57 +++++++
+ lmx-dev/kernel-2/kernel/graph_transfer.lm2    |   3 +
+ lmx-dev/kernel-2/kernel/layout.lm2            |   2 +
+ lmx-dev/kernel-2/kernel/names.lm2             |  78 ++++++----
+ lmx-dev/kernel-2/kernel/printer.lm2           |  53 +++++++
+ lmx-dev/kernel-2/kernel/types.lm2             |  11 ++
+ .../tests/p0_occurrence_template_probe.lm2    | 141 +++++++++++++++++-
+ 8 files changed, 323 insertions(+), 36 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/kernel/builder.lm2 b/lmx-dev/kernel-2/kernel/builder.lm2
+index 577c21911..e4f5adca8 100644
+--- a/lmx-dev/kernel-2/kernel/builder.lm2
++++ b/lmx-dev/kernel-2/kernel/builder.lm2
+@@ -46,8 +46,13 @@ Builder:
+                             steps[count]\next := 0U
+                             count := count + 1U
+                         else:
+-                            # a spelling the parser service read is this context's from here on
+-                            @lmx: spelled := Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
++                            # Preserve syntactic kind while interning the
++                            # parser service's spelling in this context.
++                            @lmx: spelled := 0
++                            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(arena)
++                                spelled := Names\arena_bytes_count\syntactic(arena, (cast: (@char) name\storage), length(name))
++                            else:
++                                spelled := Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
+                             if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+                                 failed := 1
+                             ---
+@@ -96,6 +101,11 @@ Builder:
+                 if: name = 0 || Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena)
+                     i := i + 1U
+                     continue
++                # This is the original occurrence expression, not a TYPE
++                # Frame even when its selected spelling is a TYPE word.
++                if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(arena)
++                    i := i + 1U
++                    continue
+                 int: type_status := 0
+                 @lmx: type := 0, declared := 0
+                 @byte: record := 0
+diff --git a/lmx-dev/kernel-2/kernel/fields.lm2 b/lmx-dev/kernel-2/kernel/fields.lm2
+index 835a0dcef..314126ac2 100644
+--- a/lmx-dev/kernel-2/kernel/fields.lm2
++++ b/lmx-dev/kernel-2/kernel/fields.lm2
+@@ -331,6 +331,17 @@ Fields:
+                 close := 0U
+             if: Scan\document_slice_end_open_out_close_to_int\paren(document context\slice end i @close) = 0
+                 return: 1
++            # A word glued to the closing parenthesis belongs to this
++            # occurrence, including when it is a Frame head.
++            size_t: attached := close + 1U
++            if: attached < end && text[attached] != '@' && (text[attached] = '`' || Scan\character\is_word_start_byte(text[attached]) != 0)
++                size_t: tail := attached
++                if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice end attached @tail) = 0
++                    return: 1
++                if: tail < end && text[tail] = ':' && (tail + 1U >= end || (text[tail + 1U] != ':' && text[tail + 1U] != '='))
++                    return: Fields\document_context_start_stop_then_to_int\head(document context i tail Fields\then\colon_head)
++                if: tail < end && text[tail] = '('
++                    return: Fields\document_context_start_stop_then_to_int\head(document context i tail Fields\then\call_head)
+             size_t: stop := 0U
+             Scan\text_end_index_start_out_end\suffix_run(text, end, close + 1U, @stop)
+             if: stop < end && text[stop] = ':' && (stop + 1U >= end || (text[stop + 1U] != ':' && text[stop + 1U] != '='))
+@@ -836,6 +847,32 @@ Fields:
+                 if: name = 0
+                     return: Parser\document_to_int\out_of_memory(document)
+                 ---
++            # A glued (expression)name is one occurrence. In a Frame
++            # head it is one part of the original composite NAME; counted
++            # TYPE groups after @ or [] remain in their existing path.
++            if: child\kind = Fields\kind\group && (child\then = Fields\then\field || (below\kind = Fields\kind\run && child\start = below\start)) && close + 1U < below\end
++                @char: source := below\slice\text
++                size_t: start := close + 1U
++                if: source[start] != '@' && (source[start] = '`' || Scan\character\is_word_start_byte(source[start]) != 0)
++                    size_t: stop := start
++                    if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document below\slice below\end start @stop) = 0 || stop <= start
++                        return: 1
++                    # A glued Mix mark has its own graph, not bytes of S.
++                    # Its occurrence composition is not yet established.
++                    if: source[start] != '`'
++                        size_t: at := start
++                        while: at < stop
++                            if: source[at] = '{'
++                                return: Scan\document_slice_index_code_message_to_int\refused(document below\slice child\start 6 "occurrence_mix_unresolved")
++                            at := at + 1U
++                    @lmx: template := Fields\document_text_count_to_ref_lmx\occurrence(document source + start stop - start)
++                    @lmx: expression := Parser\document_body_to_ref_lmx\close(document child\body)
++                    if: template = 0 || expression = 0 || Parser\document_body_value_name\field(document below\body (cast: (@byte) expression) template) != 0
++                        return: Parser\document_to_int\out_of_memory(document)
++                    below\at := stop
++                    if: child\then = Fields\then\field
++                        below\expect_field := 0
++                    return: 0
+             # Segment the index first: [a;b]field keeps ]field as a final
+             # physical field of the square, outside the nested segment.
+             @P0Body: grouped := Fields\document_body_to_ref_P0Body\segmented(document child\body)
+@@ -873,6 +910,26 @@ Fields:
+                 below\expect_field := 0
+             return: 0
+     ---
++    # The source suffix is kept whole; n0 names its editable expression
++    # field. No source bytes or ordinary name are retagged.
++    document_text_count_to_ref_lmx:
++        @P0Document: document
++        @char: text
++        size_t: count
++        return: @lmx
++        occurrence:
++            if: count > (cast: (size_t) -1) - 4U
++                return: 0
++            @char: bytes := (cast: (@char) Memory\count_size\allocate(count + 4U 1U))
++            if: bytes = 0
++                return: 0
++            Memory\destination_source_count\copy(bytes "(n0)" 4U)
++            if: count != 0U
++                Memory\destination_source_count\copy(bytes + 4U text count)
++            @lmx: name := Names\arena_bytes_count\syntactic(document\arena bytes count + 4U)
++            Memory\address\free(bytes)
++            return: name
++    ---
+     document_context_at_to_int:
+         @P0Document: document
+         @P0Context: context
+diff --git a/lmx-dev/kernel-2/kernel/graph_transfer.lm2 b/lmx-dev/kernel-2/kernel/graph_transfer.lm2
+index 8f1d4d05e..14ed5f939 100644
+--- a/lmx-dev/kernel-2/kernel/graph_transfer.lm2
++++ b/lmx-dev/kernel-2/kernel/graph_transfer.lm2
+@@ -182,6 +182,9 @@ GraphTransfer:
+                 @KernelArena:
+                     source := (cast: (@KernelArena) \fields\source)
+                     canonical := Types\arena_to_ref_KernelArena\canonical(source)
++                if: Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\syntactic_name(source)
++                    @KernelArena: destination := (cast: (@KernelArena) \fields\destination)
++                    return: Names\arena_bytes_count\syntactic(destination (cast: (@char) named\storage) length(named))
+                 if: Records\value\type_of((cast: (@byte) named)) = Types\arena_to_ref_lmx\characters(source) && Arena\arena_address\owns_value(canonical, (cast: (@byte) named)) != 0
+                     return: named
+                 return: (cast: (@lmx) GraphTransfer\context_value\copy(context, (cast: (@byte) named)))
+diff --git a/lmx-dev/kernel-2/kernel/layout.lm2 b/lmx-dev/kernel-2/kernel/layout.lm2
+index 08d7e2a76..c1c5ceacf 100644
+--- a/lmx-dev/kernel-2/kernel/layout.lm2
++++ b/lmx-dev/kernel-2/kernel/layout.lm2
+@@ -75,6 +75,8 @@ layout:
+         @@: conversion_head conversion_index
+         # the Thread of the context's parser service, which sys\fromLmx asks: set before its lane starts
+         @@: parser
++        # Internal syntactic-name descriptor; appended to preserve prior offsets.
++        @lmx: syntactic_name_type
+     KernelLinkFields:
+         @lmx: value
+         @@: next
+diff --git a/lmx-dev/kernel-2/kernel/names.lm2 b/lmx-dev/kernel-2/kernel/names.lm2
+index 8ea46ed54..8b28da88d 100644
+--- a/lmx-dev/kernel-2/kernel/names.lm2
++++ b/lmx-dev/kernel-2/kernel/names.lm2
+@@ -12,46 +12,58 @@ Names:
+         size_t: count
+         return: @lmx
+         intern:
+-            if: arena = 0 || (bytes = 0 && count != 0U)
++            if: arena = 0 || arena\root = 0
+                 return: 0
+-            @KernelArena: canonical := Types\arena_to_ref_KernelArena\canonical(arena)
+-            if: canonical = 0
++            return: arena_kind\intern(arena Types\arena_to_ref_lmx\characters(arena))
++        # Syntactic atoms are canonical by (kind, bytes), not by bytes alone.
++        syntactic:
++            if: arena = 0 || arena\root = 0
+                 return: 0
+-            # an arena a parse of the service fills keeps its own spellings (Names\arena\own_spellings)
+-            @KernelRootFields:
+-                held := (cast: (@KernelRootFields) arena\root\storage)
+-                shared := (cast: (@KernelRootFields) canonical\root\storage)
+-            if: held\names != shared\names
+-                return: arena_to_ref_lmx\intern(arena)
+-            return: arena_to_ref_lmx\intern(canonical)
+-        arena_to_ref_lmx:
++            return: arena_kind\intern(arena Types\arena_to_ref_lmx\syntactic_name(arena))
++        arena_kind:
+             @KernelArena: arena
++            @lmx: kind
+             return: @lmx
+             intern:
+-                @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+-                @lmx: buckets := (cast: (@lmx) \roots\name_index), row := (cast: (@lmx) \roots\names)
+-                if: buckets != 0
+-                    @@: slots := (cast: (@@) buckets\storage)
+-                    row := (cast: (@lmx) slots[Names\text_count\hash(bytes count) & (length(buckets) - 1U)])
+-                while: row != 0
+-                    Memory\observed\name_row()
+-                    @KernelNameRowFields: fields := (cast: (@KernelNameRowFields) row\storage)
+-                    @lmx: existing := (cast: (@lmx) fields\value)
+-                    if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+-                        return: existing
+-                    if: buckets != 0
+-                        row := (cast: (@lmx) \fields\chain)
+-                    else:
+-                        row := (cast: (@lmx) \fields\next)
+-                    ---
+-                @lmx: spelling := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
+-                if: spelling = 0
++                if: arena = 0 || kind = 0 || (bytes = 0 && count != 0U)
+                     return: 0
+-                if: count != 0U
+-                    Memory\destination_source_count\copy(spelling\storage bytes count)
+-                if: Names\arena_head_index_key_value\add(arena roots\names roots\name_index 0 (cast: (@) spelling)) != 0
++                @KernelArena: canonical := Types\arena_to_ref_KernelArena\canonical(arena)
++                if: canonical = 0
+                     return: 0
+-                return: spelling
++                # A parser service keeps both kinds in its own table.
++                @KernelRootFields:
++                    held := (cast: (@KernelRootFields) arena\root\storage)
++                    shared := (cast: (@KernelRootFields) canonical\root\storage)
++                if: held\names != shared\names
++                    return: arena_to_ref_lmx\intern(arena)
++                return: arena_to_ref_lmx\intern(canonical)
++            arena_to_ref_lmx:
++                @KernelArena: arena
++                return: @lmx
++                intern:
++                    @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
++                    @lmx: buckets := (cast: (@lmx) \roots\name_index), row := (cast: (@lmx) \roots\names)
++                    if: buckets != 0
++                        @@: slots := (cast: (@@) buckets\storage)
++                        row := (cast: (@lmx) slots[Names\text_count\hash(bytes count) & (length(buckets) - 1U)])
++                    while: row != 0
++                        Memory\observed\name_row()
++                        @KernelNameRowFields: fields := (cast: (@KernelNameRowFields) row\storage)
++                        @lmx: existing := (cast: (@lmx) fields\value)
++                        if: Records\value\type_of((cast: (@byte) existing)) = kind && length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
++                            return: existing
++                        if: buckets != 0
++                            row := (cast: (@lmx) \fields\chain)
++                        else:
++                            row := (cast: (@lmx) \fields\next)
++                    @lmx: spelling := Records\arena_description_parent_count\create(arena kind arena\root count)
++                    if: spelling = 0
++                        return: 0
++                    if: count != 0U
++                        Memory\destination_source_count\copy(spelling\storage bytes count)
++                    if: Names\arena_head_index_key_value\add(arena roots\names roots\name_index 0 (cast: (@) spelling)) != 0
++                        return: 0
++                    return: spelling
+     ---
+     # an arena of one parse of the service keeps the spellings it reads itself, so that the parser writes nothing shared;
+     # the receiver of its graph interns them in its context (Builder)
+diff --git a/lmx-dev/kernel-2/kernel/printer.lm2 b/lmx-dev/kernel-2/kernel/printer.lm2
+index d06281d4c..cc8df6b76 100644
+--- a/lmx-dev/kernel-2/kernel/printer.lm2
++++ b/lmx-dev/kernel-2/kernel/printer.lm2
+@@ -17,6 +17,8 @@ Printer:
+         int: closed := 4
+         # The final ]field atom of a square, after its index has printed.
+         int: square_terminal := 5
++        # The literal tail of a validated syntactic occurrence template.
++        int: occurrence_tail := 6
+     flag:
+         # the first field of the list stands after a space, as after the : of a short form
+         int: led := 1
+@@ -39,6 +41,7 @@ Printer:
+             disabled_mark := 11
+             depth := 12
+             frame := 13
++            occurrence := 14
+     ---
+     arena_structure:
+         @KernelArena: arena
+@@ -82,6 +85,11 @@ Printer:
+                     state\count := state\count - 1U
+                     state\closed := 1
+                     continue
++                if: job\kind = Printer\job\occurrence_tail
++                    @lmx: template := job\list
++                    state\count := state\count - 1U
++                    Printer\state_bytes_count\write(state (cast: (@char) template\storage) + 4U length(template) - 4U)
++                    continue
+                 if: job\kind = Printer\job\square_terminal
+                     @lmx: square := job\list
+                     size_t: column := job\column
+@@ -333,6 +341,15 @@ Printer:
+                 return
+             @lmx: body := (cast: (@lmx) value)
+             size_t: inner := state\column + 4U
++            if: kind = Printer\field\occurrence
++                if: Printer\arena_name\occurrence(arena name) = 0
++                    state\failed := 1
++                    return
++                Printer\state_word\write(state "(")
++                Printer\state_kind_list_column_flags\push(state Printer\job\occurrence_tail name column 0)
++                Printer\state_text\push(state ")")
++                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
++                return
+             if: kind = Printer\field\frame
+                 if: Printer\arena_place\callable(arena place) != 0
+                     Printer\state_text\push(state ")")
+@@ -383,6 +400,16 @@ Printer:
+         size_t: column
+         written:
+             if: Printer\arena_name\composite(state\arena name) = 0
++                # A typed template is printable only through its occurrence
++                # Structure, never as an unrelated text atom.
++                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(state\arena)
++                    state\failed := 1
++                    return
++                # An ordinary external NAME which starts with '(' cannot be
++                # printed as a raw occurrence without changing its kind.
++                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(state\arena) && length(name) != 0U && \(cast: (@char) name\storage) = '('
++                    state\failed := 1
++                    return
+                 size_t: from := 0U
+                 if: name = state\hashed
+                     from := 1U
+@@ -1037,6 +1064,8 @@ Printer:
+                 return: Printer\field\record
+             if: name = 0
+                 return: Printer\field\group
++            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(arena)
++                return: Printer\field\occurrence
+             if: Printer\arena_name\composite(arena name) != 0
+                 return: Printer\field\frame
+             @char: bytes := (cast: (@char) name\storage)
+@@ -1085,6 +1114,8 @@ Printer:
+             @lmx: word := Names\arena_slot\lookup(arena last)
+             if: word != 0 && Printer\arena_place_square\square(arena last) != 0
+                 return: 1
++            if: word != 0 && Printer\arena_place\field(arena last) = Printer\field\occurrence
++                return: Printer\arena_name\occurrence(arena word)
+             if: word = 0 || Printer\arena_name\composite(arena word) != 0
+                 return: 0
+             return: Scan\character\is_word_start_byte(\(cast: (@char) word\storage)) != 0
+@@ -1123,6 +1154,28 @@ Printer:
+         return: int
+         composite:
+             return: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
++        # Only a well-formed typed template can be expanded. Exact
++        # backquoted suffixes retain their doubled-backtick spelling.
++        occurrence:
++            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\syntactic_name(arena) || length(name) < 5U || name\storage = 0
++                return: 0
++            @char: bytes := (cast: (@char) name\storage)
++            size_t: count := length(name)
++            if: Memory\left_right_count\compare(bytes "(n0)" 4U) != 0
++                return: 0
++            if: bytes[4] != '`'
++                if: Scan\character\is_word_start_byte(bytes[4]) = 0
++                    return: 0
++                return: (cast: (int) (Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(bytes count 4U) = count))
++            size_t: i := 5U
++            while: i < count
++                if: bytes[i] = '`'
++                    if: i + 1U < count && bytes[i + 1U] = '`'
++                        i := i + 2U
++                        continue
++                    return: (cast: (int) (i + 1U = count))
++                i := i + 1U
++            return: 0
+         # a head of one string a call may head: a word or a name in backquotes, a # before one
+         callable:
+             @char: bytes := (cast: (@char) name\storage)
+diff --git a/lmx-dev/kernel-2/kernel/types.lm2 b/lmx-dev/kernel-2/kernel/types.lm2
+index 6ce3141a0..6b5bf6e31 100644
+--- a/lmx-dev/kernel-2/kernel/types.lm2
++++ b/lmx-dev/kernel-2/kernel/types.lm2
+@@ -299,6 +299,14 @@ Types:
+                 return: 1
+             if: system() != 0
+                 return: 1
++            # A syntactic atom has a distinct internal TypeRef while its
++            # payload is the same character-array representation. It is
++            # anchored directly in the canonical root, not in type_rows.
++            @lmx: syntactic_name := Records\arena_description_parent_count\create(arena meta root sizeof(KernelTypeFields) / sizeof(@))
++            if: syntactic_name = 0
++                return: 1
++            Memory\destination_source_count\copy(syntactic_name\storage characters\storage sizeof(KernelTypeFields))
++            roots\syntactic_name_type := syntactic_name
+             sys\bindNatives(arena)
+             return: 0
+         # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
+@@ -1212,6 +1220,9 @@ Types:
+         characters:
+             @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+             return: roots\characters
++        syntactic_name:
++            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
++            return: roots\syntactic_name_type
+         absent_size:
+             @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+             return: roots\absent_size
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index 1a22291e6..2e59299ba 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -12,6 +12,8 @@ P0OccurrenceTemplateCheck:
+         int: result := 2
+         if: Types\arena_to_int\start(arena) = 0
+             result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "(i)field\n" 0U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int_transfer\transfer(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_at_to_int\test(arena "struct\\(i)field\n" 2U)
+             if: result = 0
+@@ -20,16 +22,32 @@ P0OccurrenceTemplateCheck:
+                 result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field()\n" 0U)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field: z\n" 1U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\mixed_refusal(arena)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\quoted(arena)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\malformed(arena)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\indexed_shape(arena "(i)field[j]\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\indexed_shape(arena "(i)field [j]\n")
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_to_int\empty(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_to_int\expression(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "(i) field\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "() field\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "`(n0)field`: x\n")
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "[n]T: value\n")
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "@(n)T: value\n")
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "(Model)@: value\n")
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_to_int\control(arena "[](n)T: value\n")
+             if: result = 0
+@@ -127,6 +145,19 @@ P0OccurrenceTemplateCheck:
+         @KernelArena: arena
+         @char: source
+         return: int
++        # Both retain S/E and the following square. The current P0 graph
++        # has no persisted adjacency proof; role selection stays open.
++        indexed_shape:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 35
++            int: result := 36
++            if: document\code = 0 && document\root != 0 && length(document\root) = 2U && document\root\storage != 0
++                @@: slots := (cast: (@@) document\root\storage)
++                if: P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena slots) "(n0)field") != 0 && Printer\arena_place_square\square(arena slots + 1U) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 1U) "[") != 0
++                    result := 0
++            Parser\document\close(document)
++            return: result
+         control:
+             @P0Document: first := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+             if: first = 0
+@@ -146,6 +177,50 @@ P0OccurrenceTemplateCheck:
+     arena_to_int:
+         @KernelArena: arena
+         return: int
++        # This bounded implementation does not flatten a glued Mix mark.
++        mixed_refusal:
++            @char: source := "(i)field{Mix}tail\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 44
++            int: result := 45
++            if: document\code != 0 && document\message != 0 && Memory\text\measure(document\message) = 25U && Memory\left_right_count\compare(document\message "occurrence_mix_unresolved" 25U) = 0
++                result := 0
++            Parser\document\close(document)
++            return: result
++        # An exact NAME is not reserved by the syntactic template.
++        quoted:
++            @char: source := "(i)`field`\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 42
++            int: result := 43
++            if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
++                @@: slot := (cast: (@@) document\root\storage)
++                if: P0OccurrenceTemplateCheck\arena_name_word_to_int\typed(arena Names\arena_slot\lookup(arena slot) "(n0)`field`") != 0
++                    result := P0OccurrenceTemplateCheck\arena_root_to_int\equal_roundtrip(arena document\root)
++            Parser\document\close(document)
++            return: result
++        # An ordinary external NAME with identical bytes and a malformed
++        # typed template must not be emitted as a valid occurrence.
++        malformed:
++            @lmx: root := Graph\arena_parent_count\create(arena 0 1U), other := Graph\arena_parent_count\create(arena 0 1U)
++            if: root = 0 || other = 0 || root\storage = 0 || other\storage = 0
++                return: 30
++            @lmx: first := Graph\arena_parent_count\create(arena root 0U), second := Graph\arena_parent_count\create(arena other 0U)
++            @lmx: ordinary := Names\arena_bytes_count\intern(arena "(n0)field" 9U), invalid := Names\arena_bytes_count\syntactic(arena "(n1)field" 9U)
++            if: first = 0 || second = 0 || ordinary = 0 || invalid = 0
++                return: 31
++            @@: slot := (cast: (@@) root\storage), other_slot := (cast: (@@) other\storage)
++            \slot := first,
++            \other_slot := second
++            if: Names\arena_slot_record\bind(arena slot ordinary) != 0 || Names\arena_slot_record\bind(arena other_slot invalid) != 0
++                return: 32
++            if: Printer\arena_structure\text(arena root) != 0 || Printer\arena_structure\text(arena other) != 0
++                return: 33
++            if: \slot != (cast: (@) first) || \other_slot != (cast: (@) second) || Names\arena_slot\lookup(arena slot) != ordinary || Names\arena_slot\lookup(arena other_slot) != invalid
++                return: 34
++            return: 0
+         # Empty selector input stays empty; it is not the numeric selector zero.
+         empty:
+             @char: source := "()field\n"
+@@ -176,6 +251,10 @@ P0OccurrenceTemplateCheck:
+                         @@: items := (cast: (@@) occurrence\storage)
+                         if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items) "i") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 1U) "+") != 0 && Printer\arena_place\field(arena items + 2U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + 2U) "f") != 0
+                             result := 0
++                            if: Builder\arena_root\graph(arena document\root) != 0 || outer[0] != (cast: (@) occurrence) || length(occurrence) != 3U
++                                result := 46
++                            if: result = 0
++                                result := P0OccurrenceTemplateCheck\arena_root_to_int\equal_roundtrip(arena document\root)
+             Parser\document\close(document)
+             return: result
+     ---
+@@ -202,6 +281,12 @@ P0OccurrenceTemplateCheck:
+                             @lmx: expression := (cast: (@lmx) item[0])
+                             if: parent(expression) = head && length(expression) = 1U && expression\storage != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) expression\storage)) "i") != 0
+                                 result := 0
++                                if: Builder\arena_root\graph(arena root) != 0
++                                    result := 37
++                                if: result = 0 && (outer[0] != (cast: (@) body) || Names\arena_slot\lookup(arena outer) != head || item[0] != (cast: (@) expression) || parent(expression) != head)
++                                    result := 38
++                                if: result = 0
++                                    result := P0OccurrenceTemplateCheck\arena_root_to_int\equal_roundtrip(arena root)
+             Parser\document\close(document)
+             return: result
+     ---
+@@ -214,7 +299,7 @@ P0OccurrenceTemplateCheck:
+             if: name = 0
+                 return: 0
+             @lmx: type := Records\value\type_of((cast: (@byte) name))
+-            if: type = 0 || type = Types\arena_to_ref_lmx\characters(arena)
++            if: type = 0 || type != Types\arena_to_ref_lmx\syntactic_name(arena) || type = Types\arena_to_ref_lmx\characters(arena)
+                 return: 0
+             @KernelTypeFields: fields := (cast: (@KernelTypeFields) type\storage)
+             if: fields\family != Types\arena_to_ref_lmx\characters(arena) || (cast: (@lmx) \fields\target) != Types\arena_to_ref_lmx\character(arena)
+@@ -253,3 +338,57 @@ P0OccurrenceTemplateCheck:
+                 Parser\document\close(document)
+             Arena\arena\release(arena)
+             return: result
++    ---
++    # Source and destination use private spelling tables but share their
++    # canonical TYPE owner. After transfer the source can be released.
++    arena_to_int_transfer:
++        @KernelArena: arena
++        return: int
++        transfer:
++            @KernelArena: source := Arena\chunk_size\create(4096U), destination := Arena\chunk_size\create(4096U)
++            if: source = 0 || destination = 0
++                return: 27
++            int: result := 28
++            if: Types\arena_canonical\start(source arena) = 0 && Types\arena_canonical\start(destination arena) = 0 && Names\arena\own_spellings(source) = 0 && Names\arena\own_spellings(destination) = 0 && Types\arena_to_ref_lmx\syntactic_name(source) = Types\arena_to_ref_lmx\syntactic_name(arena) && Types\arena_to_ref_lmx\syntactic_name(destination) = Types\arena_to_ref_lmx\syntactic_name(arena)
++                @char: text := "(i)field\n"
++                @P0Document: document := Parser\arena_source_count\parse(source text Memory\text\measure(text))
++                if: document != 0
++                    if: document\code = 0 && document\root != 0
++                        @lmx: copied := GraphTransfer\source_destination_graph_eternal_roots\copy(source destination document\root 0)
++                        if: copied != 0
++                            Parser\document\close(document)
++                            document := 0
++                            Arena\arena\release(source)
++                            source := 0
++                            @lmx: token := ExecutionRoots\arena_value\retain(destination (cast: (@byte) copied))
++                            if: token != 0 && Collection\arena_thread\collect(destination 0) = 0
++                                result := P0OccurrenceTemplateCheck\arena_root_at_word_to_int\shape(destination copied 0U "i")
++                                if: result = 0
++                                    @@: slots := (cast: (@@) copied\storage)
++                                    @lmx: named := Names\arena_slot\lookup(destination slots)
++                                    if: Arena\arena_address\owns_value(destination (cast: (@byte) named)) = 0
++                                        result := 29
++                                ExecutionRoots\arena_token\release(destination token)
++                    if: document != 0
++                        Parser\document\close(document)
++            if: source != 0
++                Arena\arena\release(source)
++            Arena\arena\release(destination)
++            return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        equal_roundtrip:
++            @lmx: text := Printer\arena_structure\text(arena root)
++            if: text = 0
++                return: 39
++            @P0Document: document := Parser\arena_source_count\parse(arena (cast: (@char) text\storage) length(text))
++            if: document = 0
++                return: 40
++            int: result := 41
++            if: document\code = 0 && document\root != 0 && PrinterCheck\arena_left_right\equal(arena root document\root) != 0
++                result := 0
++            Parser\document\close(document)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From efdb122a5aa20b60326f0c09fa1cf6d76ef4e4f9 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:25:58 -0300
+Subject: [PATCH 7/8] WIP guard foreign names and narrow printer refusal
+
+---
+ lmx-dev/kernel-2/kernel/builder.lm2           |  12 +-
+ lmx-dev/kernel-2/kernel/printer.lm2           |  32 ++++-
+ .../tests/p0_occurrence_template_probe.lm2    | 123 +++++++++++++++++-
+ 3 files changed, 160 insertions(+), 7 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/kernel/builder.lm2 b/lmx-dev/kernel-2/kernel/builder.lm2
+index e4f5adca8..073c8bb43 100644
+--- a/lmx-dev/kernel-2/kernel/builder.lm2
++++ b/lmx-dev/kernel-2/kernel/builder.lm2
+@@ -49,12 +49,20 @@ Builder:
+                             # Preserve syntactic kind while interning the
+                             # parser service's spelling in this context.
+                             @lmx: spelled := 0
+-                            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(arena)
++                            @lmx: name_type := Records\value\type_of((cast: (@byte) name))
++                            if: name_type = Types\arena_to_ref_lmx\syntactic_name(arena)
+                                 spelled := Names\arena_bytes_count\syntactic(arena, (cast: (@char) name\storage), length(name))
+                             else:
+-                                spelled := Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
++                                if: name_type = Types\arena_to_ref_lmx\characters(arena)
++                                    spelled := Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
++                                # A different canonical TYPE does not prove
++                                # ordinary text: refuse before any downgrade.
++                                ---
+                             if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
++                                # Do not let the slot's literal processing
++                                # overwrite this NAME failure.
+                                 failed := 1
++                                continue
+                             ---
+                         ---
+                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\literal_spelling(arena)
+diff --git a/lmx-dev/kernel-2/kernel/printer.lm2 b/lmx-dev/kernel-2/kernel/printer.lm2
+index cc8df6b76..5ee5b0796 100644
+--- a/lmx-dev/kernel-2/kernel/printer.lm2
++++ b/lmx-dev/kernel-2/kernel/printer.lm2
+@@ -405,11 +405,12 @@ Printer:
+                 if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\syntactic_name(state\arena)
+                     state\failed := 1
+                     return
+-                # An ordinary external NAME which starts with '(' cannot be
+-                # printed as a raw occurrence without changing its kind.
++                # Only an ordinary text which would be re-read as a glued
++                # occurrence needs refusal. A bare '(' may be a name part.
+                 if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(state\arena) && length(name) != 0U && \(cast: (@char) name\storage) = '('
+-                    state\failed := 1
+-                    return
++                    if: Printer\arena_name\ordinary_occurrence(state\arena name) != 0
++                        state\failed := 1
++                        return
+                 size_t: from := 0U
+                 if: name = state\hashed
+                     from := 1U
+@@ -1154,6 +1155,29 @@ Printer:
+         return: int
+         composite:
+             return: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
++        # Return 1 if this ordinary external spelling is read as a glued
++        # occurrence; -1 if temporary scanner state cannot be allocated.
++        # Reuse the existing balanced scanner, without reparsing a graph.
++        ordinary_occurrence:
++            if: name = 0 || name\storage = 0 || length(name) = 0U || \(cast: (@char) name\storage) != '('
++                return: 0
++            @P0Slice: slice := (cast: (@P0Slice) Memory\count_size\allocate(1U sizeof(P0Slice)))
++            if: slice = 0
++                return: -1
++            slice\text := (cast: (@char) name\storage)
++            slice\count := length(name),
++            slice\line := 1U,
++            slice\column := 1U
++            size_t: close := 0U
++            int: found := Scan\document_slice_end_open_out_close_to_int\paren(0 slice length(name) 0U @close)
++            int: result := 0
++            if: found != 0 && close + 1U < length(name)
++                @char: text := (cast: (@char) name\storage)
++                char: next := text[close + 1U]
++                if: next != '@' && (next = '`' || Scan\character\is_word_start_byte(next) != 0)
++                    result := 1
++            Memory\address\free(slice)
++            return: result
+         # Only a well-formed typed template can be expanded. Exact
+         # backquoted suffixes retain their doubled-backtick spelling.
+         occurrence:
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index 2e59299ba..e121f6d81 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -22,6 +22,10 @@ P0OccurrenceTemplateCheck:
+                 result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field()\n" 0U)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_source_count_to_int\frame(arena "(i)field: z\n" 1U)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\foreign_names(arena)
++            if: result = 0
++                result := P0OccurrenceTemplateCheck\arena_to_int\bare_open(arena)
+             if: result = 0
+                 result := P0OccurrenceTemplateCheck\arena_to_int\mixed_refusal(arena)
+             if: result = 0
+@@ -177,6 +181,47 @@ P0OccurrenceTemplateCheck:
+     arena_to_int:
+         @KernelArena: arena
+         return: int
++        # A different canonical context's ordinary text and typed S both
++        # need transfer; neither can be silently changed to this context.
++        foreign_names:
++            @KernelArena: foreign := Arena\chunk_size\create(4096U)
++            if: foreign = 0 || Types\arena_to_int\start(foreign) != 0
++                return: 47
++            @lmx: ordinary := Names\arena_bytes_count\intern(foreign "plain" 5U), syntactic := Names\arena_bytes_count\syntactic(foreign "(n0)field" 9U)
++            @lmx: composite := Graph\arena_parent_count\create(foreign 0 1U)
++            @lmx: local := Names\arena_bytes_count\intern(arena "plain" 5U)
++            @lmx: local_external := Names\arena_bytes_count\intern(arena "(n0)field" 9U), local_syntactic := Names\arena_bytes_count\syntactic(arena "(n0)field" 9U)
++            int: result := 48
++            if: ordinary != 0 && syntactic != 0 && composite != 0 && local != 0 && local_external != 0 && local_syntactic != 0 && local_external != local_syntactic
++                result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena ordinary 1)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena syntactic 1)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena composite 1)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local 0)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local_external 0)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local_syntactic 0)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_to_int\foreign_literal(arena syntactic)
++            Arena\arena\release(foreign)
++            return: result
++        # A bare '(' NAME part must not be rejected merely for its first byte.
++        bare_open:
++            @lmx: root := Graph\arena_parent_count\create(arena 0 1U)
++            @byte: atom := Records\arena_description\intern(arena Types\arena_to_ref_lmx\name(arena))
++            if: root = 0 || root\storage = 0 || atom = 0
++                return: 49
++            @@: slot := (cast: (@@) root\storage)
++            \slot := atom
++            if: Names\arena_slot_bytes_count\bind(arena slot "(" 1U) != 0
++                return: 50
++            @lmx: text := Printer\arena_structure\text(arena root)
++            if: text = 0 || length(text) != 1U || text\storage = 0 || \(cast: (@char) text\storage) != '('
++                return: 51
++            return: 0
+         # This bounded implementation does not flatten a glued Mix mark.
+         mixed_refusal:
+             @char: source := "(i)field{Mix}tail\n"
+@@ -353,7 +398,7 @@ P0OccurrenceTemplateCheck:
+                 @char: text := "(i)field\n"
+                 @P0Document: document := Parser\arena_source_count\parse(source text Memory\text\measure(text))
+                 if: document != 0
+-                    if: document\code = 0 && document\root != 0
++                    if: document\code = 0 && document\root != 0 && Builder\arena_root\graph(source document\root) = 0
+                         @lmx: copied := GraphTransfer\source_destination_graph_eternal_roots\copy(source destination document\root 0)
+                         if: copied != 0
+                             Parser\document\close(document)
+@@ -392,3 +437,79 @@ P0OccurrenceTemplateCheck:
+                 result := 0
+             Parser\document\close(document)
+             return: result
++    ---
++    arena_name_expected_to_int:
++        @KernelArena: arena
++        @lmx: name
++        int: expected
++        return: int
++        builder_name:
++            @lmx: root := Graph\arena_parent_count\create(arena 0 1U)
++            if: root = 0 || root\storage = 0
++                return: 52
++            @lmx: body := Graph\arena_parent_count\create(arena root 0U)
++            if: body = 0
++                return: 53
++            @@: slot := (cast: (@@) root\storage)
++            \slot := body
++            if: Names\arena_slot_record\bind(arena slot name) != 0
++                return: 54
++            int: status := Builder\arena_root\graph(arena root)
++            if: (expected != 0 && status = 0) || (expected = 0 && status != 0)
++                return: 55
++            if: \slot != (cast: (@) body) || Names\arena_slot\lookup(arena slot) != name || parent(body) != root
++                return: 56
++            return: 0
++    ---
++    # Diagnostic entry, intentionally not part of run/acceptance. It records
++    # the open transaction seam: an earlier literal can be built before a
++    # later foreign NAME is refused. It does not make that mutation a norm.
++    mixed_transaction_seam:
++        return: int
++        observe:
++            @KernelArena: arena := Arena\chunk_size\create(4096U), foreign := Arena\chunk_size\create(4096U)
++            if: arena = 0 || foreign = 0 || Types\arena_to_int\start(arena) != 0 || Types\arena_to_int\start(foreign) != 0
++                return: 57
++            @P0Document: document := Parser\arena_source_count\parse(arena "1\n" 2U)
++            @lmx: root := Graph\arena_parent_count\create(arena 0 2U)
++            @lmx: child := Graph\arena_parent_count\create(arena root 0U)
++            @lmx: other := Names\arena_bytes_count\syntactic(foreign "(n0)field" 9U)
++            int: result := 58
++            if: document != 0 && document\code = 0 && document\root != 0 && root != 0 && root\storage != 0 && child != 0 && other != 0
++                @@: original := (cast: (@@) document\root\storage), slots := (cast: (@@) root\storage)
++                if: length(document\root) = 1U && original != 0
++                    slots[0] := original[0],
++                    slots[1] := child
++                    @lmx: number_name := Names\arena_slot\lookup(arena original)
++                    if: number_name != 0 && Names\arena_slot_record\bind(arena slots number_name) = 0 && Names\arena_slot_record\bind(arena slots + 1U other) = 0 && Records\value\type_of((cast: (@byte) slots[0])) = Types\arena_to_ref_lmx\literal_spelling(arena)
++                        if: Builder\arena_root\graph(arena root) != 0 && Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_to_ref_lmx\literal_spelling(arena) && slots[1] = (cast: (@) child) && Names\arena_slot\lookup(arena slots + 1U) = other
++                            result := 0
++            if: document != 0
++                Parser\document\close(document)
++            Arena\arena\release(foreign)
++            Arena\arena\release(arena)
++            return: result
++    ---
++    arena_name_to_int:
++        @KernelArena: arena
++        @lmx: name
++        return: int
++        # The refused NAME must not be followed by literal conversion on
++        # that same slot, which would overwrite Builder's failure.
++        foreign_literal:
++            @P0Document: document := Parser\arena_source_count\parse(arena "1\n" 2U)
++            if: document = 0
++                return: 59
++            int: result := 60
++            if: document\code = 0 && document\root != 0 && length(document\root) = 1U && document\root\storage != 0
++                @@: original := (cast: (@@) document\root\storage)
++                @lmx: root := Graph\arena_parent_count\create(arena 0 1U)
++                if: root != 0 && root\storage != 0
++                    @@: slot := (cast: (@@) root\storage)
++                    \slot := \original
++                    @: value := \slot
++                    if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\literal_spelling(arena) && Names\arena_slot_record\bind(arena slot name) = 0
++                        if: Builder\arena_root\graph(arena root) != 0 && \slot = value && Names\arena_slot\lookup(arena slot) = name
++                            result := 0
++            Parser\document\close(document)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From ed69cd9a43b6249b4e2ab634403355b1af2c980d Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:26:12 -0300
+Subject: [PATCH 8/8] WIP retain local composite name control
+
+---
+ lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2 b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+index e121f6d81..a50eca6ff 100644
+--- a/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
++++ b/lmx-dev/kernel-2/tests/p0_occurrence_template_probe.lm2
+@@ -190,9 +190,10 @@ P0OccurrenceTemplateCheck:
+             @lmx: ordinary := Names\arena_bytes_count\intern(foreign "plain" 5U), syntactic := Names\arena_bytes_count\syntactic(foreign "(n0)field" 9U)
+             @lmx: composite := Graph\arena_parent_count\create(foreign 0 1U)
+             @lmx: local := Names\arena_bytes_count\intern(arena "plain" 5U)
++            @lmx: local_composite := Graph\arena_parent_count\create(arena 0 1U)
+             @lmx: local_external := Names\arena_bytes_count\intern(arena "(n0)field" 9U), local_syntactic := Names\arena_bytes_count\syntactic(arena "(n0)field" 9U)
+             int: result := 48
+-            if: ordinary != 0 && syntactic != 0 && composite != 0 && local != 0 && local_external != 0 && local_syntactic != 0 && local_external != local_syntactic
++            if: ordinary != 0 && syntactic != 0 && composite != 0 && local != 0 && local_composite != 0 && local_external != 0 && local_syntactic != 0 && local_external != local_syntactic
+                 result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena ordinary 1)
+                 if: result = 0
+                     result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena syntactic 1)
+@@ -200,6 +201,8 @@ P0OccurrenceTemplateCheck:
+                     result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena composite 1)
+                 if: result = 0
+                     result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local 0)
++                if: result = 0
++                    result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local_composite 0)
+                 if: result = 0
+                     result := P0OccurrenceTemplateCheck\arena_name_expected_to_int\builder_name(arena local_external 0)
+                 if: result = 0
+-- 
+2.37.0.windows.1
+

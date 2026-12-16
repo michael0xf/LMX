@@ -1,0 +1,182 @@
+# Archive of the worktree codex-terra-choose-design (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-choose-design/LMX
+# HEAD at removal: fb82dd31272eb635def705dda4537251940f07fa Clarify equivalent explicit type selections
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 2 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 206642cfb60a334ee1fee832e4c085fb39b379d1 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:23:40 -0300
+Subject: [PATCH 1/2] Document ordered choose type forms in translator design
+
+---
+ design/astra/CALLS_NAMES_AND_DATA.md        |  9 +++++++++
+ design/stage-3-translator/P3-BINDING.md     | 17 +++++++++++++++++
+ design/stage-3-translator/P4-EXPRESSIONS.md |  9 +++++++++
+ design/stage-3-translator/P5-LOWERING.md    |  8 ++++++++
+ 4 files changed, 43 insertions(+)
+
+diff --git a/design/astra/CALLS_NAMES_AND_DATA.md b/design/astra/CALLS_NAMES_AND_DATA.md
+index 633ad1b38..fcb5351b7 100644
+--- a/design/astra/CALLS_NAMES_AND_DATA.md
++++ b/design/astra/CALLS_NAMES_AND_DATA.md
+@@ -91,6 +91,15 @@
+ | §4, later resize of shared value | Отложить проверку fixed-formal ограничения после изменения общей цели. | Fixed instance не resize-ится и не имеет capacity. Alias динамической цели может существовать через pointer, но не через скрытую замену Array-формала. |
+ | §2, «nothing is cached for the pair» | Не кешировать результат value-dependent геометрии как TYPE-факт. | Этот смысл сохраняется; blanket запрет кеша стабильного directed TYPE relation не следует. Текущая общая TYPE-проверка и текущая shape/value проверка должны оставаться различными. |
+ 
++Явный `choose` — отдельная написанная операция и не превращает ожидаемый TYPE или тип обычного actual
++в неявный отбор одноимённого объявления. Для уточнения автора о нескольких типах сохраняются отдельные
++формы `struct\choose(type(a))\choose(type(b))\field`, `struct\choose(type(a) type(b))\field` и
++`struct\choose(type(a b))\field`: два шага, два actual одного шага и один actual с групповым
++результатом `(t1 t2)` соответственно. Порядок `a`, затем `b` не меняется; произвольное разворачивание
++групп из этого не выводится. `choose(T)(a b)` сохраняет два аргумента последующего вызова. Различающие
++проверки должны сохранять TypeRef identity, исходные формы и применимые эффекты; совпадение целей и
++разрешение неоднозначной роли пользовательского `choose` не предполагаются. Реализация остаётся открытой.
++
+ Источники строк: [DESIGN-P1-2-rev2 §1](../names-p1-2/DESIGN-P1-2-rev2.md#1-decisions), [DESIGN-P1-2-rev2 §2](../names-p1-2/DESIGN-P1-2-rev2.md#2-the-mechanism), [DESIGN-P1-2-rev2 §3](../names-p1-2/DESIGN-P1-2-rev2.md#3-controls--expectations-written-now-before-any-code), [DESIGN-P1-2-rev2 §4](../names-p1-2/DESIGN-P1-2-rev2.md#4-boundaries-recorded-in-the-witness-not-п12), [DESIGN-P1-2-rev2 §4a](../names-p1-2/DESIGN-P1-2-rev2.md#4a-the-builder-edit-for-a-char-head-without-a-value-fable-opus-fable-p1-2-design-20261129-05), [REVIEW-P1-2 §8, Addendum 3](../names-p1-2/REVIEW-P1-2.md#8-addendum-3-2026-11-29-about-0820-sp-two-coding-decisions-and-the-builder-parity-for-char). Современные ограничения: [Array capacity/construction](../../docs/spec/LMX_semantics.en.md#array-capacity), [pointer/Array writes](../../docs/spec/LMX_semantics.en.md#pointer-assignment), [допуск и TYPE-проверки](../../docs/spec/LMX_semantics.en.md#admission), [одна выбранная цель и actuals](../../docs/spec/LMX_semantics.en.md#whole-arguments).
+ 
+ Строка Q1c заслуживает отдельного внимания: дополнение 1 исторически **сохранило** разрешение []int length3 → [3]int, а не сняло его вместе с обратным []int → [2][3]int. Поэтому нельзя утверждать, будто сам старый review уже содержит нынешний строгий запрет. Здесь нужна явная редакция проекта под текущую норму, а не выбор удобной ранней фразы. Этот обзор показывает расхождение, не вводит ещё одну конверсию.
+diff --git a/design/stage-3-translator/P3-BINDING.md b/design/stage-3-translator/P3-BINDING.md
+index ceaaa505a..b03d18969 100644
+--- a/design/stage-3-translator/P3-BINDING.md
++++ b/design/stage-3-translator/P3-BINDING.md
+@@ -145,6 +145,23 @@ CODE вводит новую Structure `int` с полем `fresh`; индекс
+ 
+ ### 3.2 Пути
+ 
++**Явный `choose`, уточнение автора 13 декабря.** Удерживаются три написанные формы:
++
++```lmx
++struct\choose(type(a))\choose(type(b))\field
++struct\choose(type(a) type(b))\field
++struct\choose(type(a b))\field
++```
++
++В первой форме два последовательных шага выбора; следующий шаг использует результат предыдущего.
++Во второй у одного `choose` два написанных actual. В третьей у `choose` одно выражение `type(a b)`,
++которое возвращает группу `(t1 t2)`. Порядок `a`, затем `b` сохраняется; исходные формы и границы
++их аргументов не сливаются. Существующий одиночный `choose(T)` и последующий вызов `choose(T)(args)`
++сохраняют свои формы. Явная операция `choose` не отменяет запрет неявно выбирать одноимённое объявление
++по ожидаемому TYPE или типу actual. Одинаковая цель трёх форм не предполагается без доказанных ветвей.
++Разрешение роли написанного `choose` при одноимённом пользовательском методе остаётся открытым; эта
++запись не устанавливает приоритет. Это требование к реализации, не квитанция её готовности.
++
+ В начале операнда `\` сохраняет префиксное разыменование: `\p`, `\\p`, `\s\p = \(s\p)`. После значения первая `\` открывает шаг,
+ каждая следующая разыменовывает результат **этого правого шага** до следующего перехода. Поэтому `s\\p\q = (\(s\p))\q`,
+ `s\p\\q = \(s\p\q)`, а `s\\p\\q` разыменовывает результат каждого из двух шагов. Явное `(\s)\p` имеет другую основу.
+diff --git a/design/stage-3-translator/P4-EXPRESSIONS.md b/design/stage-3-translator/P4-EXPRESSIONS.md
+index 7add0d6ca..7dff226cb 100644
+--- a/design/stage-3-translator/P4-EXPRESSIONS.md
++++ b/design/stage-3-translator/P4-EXPRESSIONS.md
+@@ -23,6 +23,15 @@
+ 
+ ## 1. Что решают выражения и чего не решают
+ 
++**Контроль `choose` с несколькими типами.** Общая группировка сохраняет исходные границы:
++`struct\choose(type(a))\choose(type(b))\field` содержит два последовательных шага `choose`,
++`struct\choose(type(a) type(b))\field` — два actual одного `choose`, а
++`struct\choose(type(a b))\field` — один actual: `type(a b)` с групповым результатом `(t1 t2)`.
++Порядок `a`, затем `b` сохраняется. Из последнего примера не следует автоматическое разворачивание групп
++в произвольных вызовах. В `choose(T)(a b)` поля `a`, `b` относятся к последующему вызову выбранного,
++а не превращаются в ключи `choose`. Потребитель использует общие исходные вхождения и результаты
++группировки, без дополнительного парсера или обхода графа. Это контроль требуемой формы, не готовая реализация.
++
+ Вход — чистый граф метода и результаты связывания P3. Голова Frame — ресивер или Structure программы, поля её тела — общая последовательность
+ аргументов ([DESIGN §2](DESIGN.md#receivers)); поток полей списка — атомы, слова, группы, квадраты и Frame; P3 сказала, что называет каждое слово.
+ Граф, как он записан, и есть вход: разметки нет. P4 решает:
+diff --git a/design/stage-3-translator/P5-LOWERING.md b/design/stage-3-translator/P5-LOWERING.md
+index d37ffc501..d9711b5e0 100644
+--- a/design/stage-3-translator/P5-LOWERING.md
++++ b/design/stage-3-translator/P5-LOWERING.md
+@@ -110,6 +110,14 @@
+ 
+ ## 4. Формы: L2 → L1
+ 
++**Контроль `choose`.** При будущей реализации три формы из [P3](P3-BINDING.md#32-пути) и
++[P4](P4-EXPRESSIONS.md#1-что-решают-выражения-и-чего-не-решают) проходят по уже связанным исходным
++вхождениям: последовательность шагов и границы actual сохраняются, отдельный поиск имён во время
++исполнения и новый обход графа не вводятся. Проверять точную identity TypeRef ключей и выбранного
++места, достижимость только доказанных целей и порядок/однократность эффектов согласно общим правилам.
++Сравнения нужны на различающих ветвях; равенство результатов трёх форм заранее не предполагается.
++Эти проверки открыты и не подтверждаются прежними квитанциями P5.
++
+ Колонка P — печатает ли форму P2 (раздел в P2-C-BODIES): «да» — уже печатается, «Н» — запрос Haiku (раздел 7), «P6» — решение вне P5.
+ 
+ | L2 | факты анализа | L1 | P |
+-- 
+2.37.0.windows.1
+
+
+From fb82dd31272eb635def705dda4537251940f07fa Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:27:33 -0300
+Subject: [PATCH 2/2] Clarify equivalent explicit type selections
+
+---
+ design/astra/CALLS_NAMES_AND_DATA.md     | 8 ++++++--
+ design/stage-3-translator/P3-BINDING.md  | 6 +++++-
+ design/stage-3-translator/P5-LOWERING.md | 8 ++++++--
+ 3 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/design/astra/CALLS_NAMES_AND_DATA.md b/design/astra/CALLS_NAMES_AND_DATA.md
+index fcb5351b7..7f5f64e76 100644
+--- a/design/astra/CALLS_NAMES_AND_DATA.md
++++ b/design/astra/CALLS_NAMES_AND_DATA.md
+@@ -97,8 +97,12 @@
+ `struct\choose(type(a b))\field`: два шага, два actual одного шага и один actual с групповым
+ результатом `(t1 t2)` соответственно. Порядок `a`, затем `b` не меняется; произвольное разворачивание
+ групп из этого не выводится. `choose(T)(a b)` сохраняет два аргумента последующего вызова. Различающие
+-проверки должны сохранять TypeRef identity, исходные формы и применимые эффекты; совпадение целей и
+-разрешение неоднозначной роли пользовательского `choose` не предполагаются. Реализация остаётся открытой.
++проверки должны сохранять TypeRef identity, исходные формы и применимые эффекты. Для одной Structure,
++тех же полных типов, однозначных ветвей и уже доказанной встроенной роли `choose` все три формы
++выбирают одно и то же место `field`. Контроли `int → double`, `double → int`, `int → int` сравнивают
++адреса для каждой формы; подготовленные разные места имеют разные адреса. Это не утверждает общего
++тождества эффектов и не сливает Expr или actual. Разрешение неоднозначной роли пользовательского
++`choose` остаётся открытым. Реализация остаётся открытой.
+ 
+ Источники строк: [DESIGN-P1-2-rev2 §1](../names-p1-2/DESIGN-P1-2-rev2.md#1-decisions), [DESIGN-P1-2-rev2 §2](../names-p1-2/DESIGN-P1-2-rev2.md#2-the-mechanism), [DESIGN-P1-2-rev2 §3](../names-p1-2/DESIGN-P1-2-rev2.md#3-controls--expectations-written-now-before-any-code), [DESIGN-P1-2-rev2 §4](../names-p1-2/DESIGN-P1-2-rev2.md#4-boundaries-recorded-in-the-witness-not-п12), [DESIGN-P1-2-rev2 §4a](../names-p1-2/DESIGN-P1-2-rev2.md#4a-the-builder-edit-for-a-char-head-without-a-value-fable-opus-fable-p1-2-design-20261129-05), [REVIEW-P1-2 §8, Addendum 3](../names-p1-2/REVIEW-P1-2.md#8-addendum-3-2026-11-29-about-0820-sp-two-coding-decisions-and-the-builder-parity-for-char). Современные ограничения: [Array capacity/construction](../../docs/spec/LMX_semantics.en.md#array-capacity), [pointer/Array writes](../../docs/spec/LMX_semantics.en.md#pointer-assignment), [допуск и TYPE-проверки](../../docs/spec/LMX_semantics.en.md#admission), [одна выбранная цель и actuals](../../docs/spec/LMX_semantics.en.md#whole-arguments).
+ 
+diff --git a/design/stage-3-translator/P3-BINDING.md b/design/stage-3-translator/P3-BINDING.md
+index b03d18969..bbf28cd69 100644
+--- a/design/stage-3-translator/P3-BINDING.md
++++ b/design/stage-3-translator/P3-BINDING.md
+@@ -158,7 +158,11 @@ struct\choose(type(a b))\field
+ которое возвращает группу `(t1 t2)`. Порядок `a`, затем `b` сохраняется; исходные формы и границы
+ их аргументов не сливаются. Существующий одиночный `choose(T)` и последующий вызов `choose(T)(args)`
+ сохраняют свои формы. Явная операция `choose` не отменяет запрет неявно выбирать одноимённое объявление
+-по ожидаемому TYPE или типу actual. Одинаковая цель трёх форм не предполагается без доказанных ветвей.
++по ожидаемому TYPE или типу actual. При одной и той же Structure, тех же полных типах в порядке
++`a`, `b`, однозначных ветвях и уже доказанной встроенной роли `choose` все три формы выбирают одно и то
++же место `field`. Контроли используют пары `int → double`, `double → int`, `int → int` и ветви с разными
++адресами: для каждой пары сравнивают место во всех трёх формах и различают адреса разных выбранных мест.
++Это не сливает исходные Expr или границы actual и не устанавливает общего тождества эффектов форм.
+ Разрешение роли написанного `choose` при одноимённом пользовательском методе остаётся открытым; эта
+ запись не устанавливает приоритет. Это требование к реализации, не квитанция её готовности.
+ 
+diff --git a/design/stage-3-translator/P5-LOWERING.md b/design/stage-3-translator/P5-LOWERING.md
+index d9711b5e0..1c035c82c 100644
+--- a/design/stage-3-translator/P5-LOWERING.md
++++ b/design/stage-3-translator/P5-LOWERING.md
+@@ -115,8 +115,12 @@
+ вхождениям: последовательность шагов и границы actual сохраняются, отдельный поиск имён во время
+ исполнения и новый обход графа не вводятся. Проверять точную identity TypeRef ключей и выбранного
+ места, достижимость только доказанных целей и порядок/однократность эффектов согласно общим правилам.
+-Сравнения нужны на различающих ветвях; равенство результатов трёх форм заранее не предполагается.
+-Эти проверки открыты и не подтверждаются прежними квитанциями P5.
++Для одной Structure, тех же полных типов, однозначных ветвей и уже доказанной встроенной роли
++`choose` все три формы должны дать одно и то же место `field`. На различающих ветвях проверить пары
++`int → double`, `double → int`, `int → int`: в каждой сравнить адрес выбранного места у трёх форм,
++а разные выбранные места в подготовленной пробе должны иметь разные адреса. Исходные Expr и actual
++остаются различными; общее тождество эффектов из равенства места не следует. Эти проверки открыты и
++не подтверждаются прежними квитанциями P5.
+ 
+ Колонка P — печатает ли форму P2 (раздел в P2-C-BODIES): «да» — уже печатается, «Н» — запрос Haiku (раздел 7), «P6» — решение вне P5.
+ 
+-- 
+2.37.0.windows.1
+

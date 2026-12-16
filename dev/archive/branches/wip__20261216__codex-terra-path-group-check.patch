@@ -1,0 +1,440 @@
+# Archive of the worktree codex-terra-path-group-check (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-path-group-check/LMX
+# HEAD at removal: 496ed558245a0c884f395bb98379f72b83cd29c1 Support owner-relative computed member group
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 496ed558245a0c884f395bb98379f72b83cd29c1 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:26:46 -0300
+Subject: [PATCH] Support owner-relative computed member group
+
+---
+ lmx-dev/bootstrap/compiler.py                 | 106 ++++++++------
+ lmx-dev/bootstrap/completion.py               |   3 +
+ lmx-dev/bootstrap/flow.py                     |  23 ++-
+ lmx-dev/bootstrap/semantic.py                 |  52 +++++++
+ .../tests/test_path_relative_semantics.py     | 133 ++++++++++++++++++
+ 5 files changed, 275 insertions(+), 42 deletions(-)
+ create mode 100644 lmx-dev/bootstrap/tests/test_path_relative_semantics.py
+
+diff --git a/lmx-dev/bootstrap/compiler.py b/lmx-dev/bootstrap/compiler.py
+index f5fdfe871..2d9dbaede 100644
+--- a/lmx-dev/bootstrap/compiler.py
++++ b/lmx-dev/bootstrap/compiler.py
+@@ -19,7 +19,7 @@ from runtime import ATOMIC_DECLARATIONS, core_prelude, thread_local_declarations
+ from numeric import NumericABI, guard_c, integer_bits, literal_exact
+ from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
+                       array_reference_actual, c_member, condition_refusal, converted, door_callee, place_of, refused,
+-                      require_storage_type)
++                      relative_group_name, require_storage_type)
+ from ctables import (C_ATOMIC, C_ATOMIC_ADAPTER, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
+                      STRUCT_TAGS, STRUCTURE_REFERENCE, VOID)
+ from arrays import extent_count, initializer_elements, string_length, validate_count
+@@ -1128,13 +1128,20 @@ class Typing:
+             if path[2:] in C_CONSTANTS:
+                 return Result(C_CONSTANTS[path[2:]])
+             return refused("C constant has no bootstrap ABI description", expr.token)
+-        left = base()
++        return self.path_member(expr, base())
++
++    def relative_name(self, expr: Expr, owner: Result) -> Result:
++        """Bind this original name as a member of the retained path owner."""
++        return self.path_member(expr, owner, relative=True)
++
++    def path_member(self, expr: Expr, left: Result, *, relative=False) -> Result:
+         if left.refusal is not None:
+             return Result(refusal=left.refusal)
+         if left.type is None:
+-            return refused("cannot determine the expression TYPE without execution", expr.args[0].token)
++            return refused("cannot determine the expression TYPE without execution",
++                           expr.token if relative else expr.args[0].token)
+         member = str(expr.value)
+-        if expr.token and expr.token.text == "\\":
++        if relative or expr.token and expr.token.text == "\\":
+             try:
+                 field = self.b.c_field(left.type, member, expr.token)
+             except BootstrapError as error:
+@@ -1430,6 +1437,44 @@ class Body:
+             return self.field(target)
+         return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
+ 
++    def path_member(self, expr: Expr, base: Value, *, relative=False) -> Value:
++        """Use one evaluated owner for the original selected member occurrence."""
++        if relative or expr.token and expr.token.text == "\\":
++            field = self.b.c_field(base.type, str(expr.value), expr.token)
++            if field is not None:
++                if base.type.kind == "pointer":
++                    base = self.saved(base)
++                    access = f"({base.code})->{field.name}"
++                    return Value(access, field.type, f"&({access})")
++                access = f"({base.code}).{field.name}"
++                return Value(access, field.type, f"&({access})" if base.place else None)
++        if base.scope is not None:
++            target = _member(base.scope, expr.value)
++            if isinstance(target, Scope):
++                return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
++            if (isinstance(target, Field) and target.scope not in self.b.record_models
++                    and self.b.static_pointer_target(target) is not None):
++                return Value(self.b.scope_ref(self.b.static_pointer_target(target)), target.type)
++            return self.field(target, graph=True)
++        owner = member_owner(base.type)
++        field = owner.fields[expr.value]
++        base = self.saved(base)
++        container, slot = f"({base.code})", field.index
++        place = field.physical_place
++        if place is not None:
++            if place.owner is not owner:
++                raise BootstrapError("record member physical owner does not match TYPE", expr.token)
++            slot = place.field_slot
++            if place.container_slot is not None:
++                container = f"((Lmx *)({base.code})->storage[{place.container_slot}])"
++        if field.type.kind in ("record", "array"):
++            return Value(f"((Lmx *){container}->storage[{slot}])", field.type)
++        if (field.type.kind == "pointer" and owner not in self.b.record_models
++                and self.b.static_pointer_target(field) is not None):
++            return Value(self.b.scope_ref(self.b.static_pointer_target(field)), field.type)
++        pointer = f"(({self.b.ctype(field.type)} *){container}->storage[{slot}])"
++        return Value(f"*{pointer}", field.type, pointer)
++
+     def expression(self, expr: Expr, expected: Type | None = None) -> Value:
+         analysis = self.analysed(expr)
+         if expected is not None and expected.kind == "scalar" and literal_value(expr) and not self.b.literal_admitted(expected, expr):
+@@ -1488,42 +1533,23 @@ class Body:
+             path = expr_path(expr)
+             if path and path.startswith("c."):
+                 return Value(path[2:], analysis.type)
+-            base = self.expression(expr.args[0])
+-            if expr.token and expr.token.text == "\\":
+-                field = self.b.c_field(base.type, str(expr.value), expr.token)
+-                if field is not None:
+-                    if base.type.kind == "pointer":
+-                        base = self.saved(base)
+-                        access = f"({base.code})->{field.name}"
+-                        return Value(access, field.type, f"&({access})")
+-                    access = f"({base.code}).{field.name}"
+-                    return Value(access, field.type, f"&({access})" if base.place else None)
+-            if base.scope is not None:
+-                target = _member(base.scope, expr.value)
+-                if isinstance(target, Scope):
+-                    return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
+-                if (isinstance(target, Field) and target.scope not in self.b.record_models
+-                        and self.b.static_pointer_target(target) is not None):
+-                    return Value(self.b.scope_ref(self.b.static_pointer_target(target)), target.type)
+-                return self.field(target, graph=True)
+-            owner = member_owner(base.type)
+-            field = owner.fields[expr.value]
+-            base = self.saved(base)
+-            container, slot = f"({base.code})", field.index
+-            place = field.physical_place
+-            if place is not None:
+-                if place.owner is not owner:
+-                    raise BootstrapError("record member physical owner does not match TYPE", expr.token)
+-                slot = place.field_slot
+-                if place.container_slot is not None:
+-                    container = f"((Lmx *)({base.code})->storage[{place.container_slot}])"
+-            if field.type.kind in ("record", "array"):
+-                return Value(f"((Lmx *){container}->storage[{slot}])", field.type)
+-            if (field.type.kind == "pointer" and owner not in self.b.record_models
+-                    and self.b.static_pointer_target(field) is not None):
+-                return Value(self.b.scope_ref(self.b.static_pointer_target(field)), field.type)
+-            pointer = f"(({self.b.ctype(field.type)} *){container}->storage[{slot}])"
+-            return Value(f"*{pointer}", field.type, pointer)
++            return self.path_member(expr, self.expression(expr.args[0]))
++        if expr.kind == "path_group":
++            name = relative_group_name(expr.args[1])
++            if name is None:
++                raise BootstrapError("computed path step is outside the bootstrap subset", expr.token)
++            owner = self.expression(expr.args[0])
++            selected = self.path_member(name, owner, relative=True)
++            marker = object()
++            previous = self.rooted.get(id(name), marker)
++            self.rooted[id(name)] = selected
++            try:
++                return self.expression(expr.args[1], expected)
++            finally:
++                if previous is marker:
++                    del self.rooted[id(name)]
++                else:
++                    self.rooted[id(name)] = previous
+         if expr.kind == "index":
+             return self.index(expr)
+         if expr.kind == "call":
+diff --git a/lmx-dev/bootstrap/completion.py b/lmx-dev/bootstrap/completion.py
+index 507bfa094..9c8381d38 100644
+--- a/lmx-dev/bootstrap/completion.py
++++ b/lmx-dev/bootstrap/completion.py
+@@ -69,6 +69,9 @@ class CompletionTyping:
+             return UNKNOWN
+         return _result_of(self.field_fact(owner, str(expr.value)) or _member(owner, str(expr.value)))
+ 
++    def relative_name(self, expr, owner) -> Result:
++        return self.path(expr, lambda: owner)
++
+     def type_from(self, tokens):
+         return None   # a cast is a value, not a declared place
+ 
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index ad8d7e7b2..8a5c4e332 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -17,7 +17,7 @@ from compiler import ensure_typed
+ from ctables import SIZE, STRUCTURE_REFERENCE
+ from model import (Field, Program, Scope, Signature, Type, _member, c_member_base, member_owner, method_parameters,
+                    parse_type, pointer_depth_message, resolve, string_pointer_record)
+-from semantic import ASSIGNMENTS, LOGICAL
++from semantic import ASSIGNMENTS, LOGICAL, relative_group_name
+ from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
+ 
+ 
+@@ -983,6 +983,25 @@ class _Analysis:
+             if _c_name(expr) is not None:
+                 return None
+             return self.bare(str(expr.value), context, state, expr)
++        if expr.kind == "path_group":
++            name = relative_group_name(expr.args[1])
++            if name is None:
++                return None   # the common semantic consumer refuses this shape
++            owner = self.expression(expr.args[0], context, state)
++            selected = None
++            if isinstance(owner.target, Scope):
++                item = _member(owner.target, str(name.value))
++                selected = self.graph_place(item) if isinstance(item, Field) else item
++            elif isinstance(owner.target, Place):
++                model = member_owner(owner.type)
++                item = None if model is None else model.fields.get(str(name.value))
++                if item is not None:
++                    selected = Place("member", item, parent=owner.target)
++            if selected is None:
++                # The native C layout/type checker owns C places; unlike a
++                # lexical lookup, this never substitutes an external name.
++                return None
++            return self.location(expr.args[1], replace(context, rooted=(name, selected)), state)
+         if expr.kind == "path" and expr.token is not None and expr.token.text == ".":
+             # Described native C fields are foreign storage, not LMX DATA places.
+             # The backend checks their types and names. Read the base here so an
+@@ -1051,7 +1070,7 @@ class _Analysis:
+         expr = _unwrap(expr)
+         if expr.kind in {"number", "char", "string"}:
+             return Value()
+-        if expr.kind in {"name", "path", "index"}:
++        if expr.kind in {"name", "path", "path_group", "index"}:
+             if _c_name(expr) is not None:
+                 return Value()
+             where = self.location(expr, context, state)
+diff --git a/lmx-dev/bootstrap/semantic.py b/lmx-dev/bootstrap/semantic.py
+index b86fa310e..60714570c 100644
+--- a/lmx-dev/bootstrap/semantic.py
++++ b/lmx-dev/bootstrap/semantic.py
+@@ -429,6 +429,57 @@ def _group(env, node):
+     return analyse(env, node.args[0])
+ 
+ 
++def relative_group_name(group: Expr) -> Expr | None:
++    """The original name in the currently supported computed path step.
++
++    This bounded form covers ``s\\(\\p)`` without rewriting the group or
++    its tokens.  Other computed steps need their own binding facts before the
++    bootstrap may consume them.
++    """
++    if group.kind != "group" or len(group.args) != 1:
++        return None
++    value = group.args[0]
++    if value.kind != "unary" or value.value != "\\":
++        return None
++    while value.kind == "unary" and value.value == "\\":
++        value = value.args[0]
++    return value if value.kind == "name" else None
++
++
++class RelativeStep:
++    """Analyze the retained right occurrence in its selected owner's context."""
++
++    def __init__(self, environment, owner):
++        self.environment = environment
++        self.owner = owner
++
++    def __getattr__(self, name):
++        # The ordinary call adapter uses a `base` attribute to unwrap actual
++        # environments.  Do not unwrap away the owner of a path step.
++        if name == "base":
++            raise AttributeError(name)
++        return getattr(self.environment, name)
++
++    def name(self, node):
++        member = getattr(self.environment, "relative_name", None)
++        if member is None:
++            return refused("computed path owner cannot be bound in this context", node.token)
++        return member(node, self.owner)
++
++
++def _path_group(env, node):
++    group = node.args[1]
++    name = relative_group_name(group)
++    if name is None:
++        return refused("computed path step is outside the bootstrap subset", group.token)
++    owner = analyse(env, node.args[0])
++    if owner.refusal is not None:
++        return Result(refusal=owner.refusal)
++    if owner.type is None:
++        return UNKNOWN
++    return analyse(RelativeStep(env, owner), group)
++
++
+ def analyse_elements(env, node: Expr) -> None:
+     """The elements of an Array initializer, through its rows, which are Array literals or groups of several fields."""
+     if node.kind == "array" or node.kind == "group" and len(node.args) != 1:
+@@ -853,6 +904,7 @@ _KINDS: dict[str, Callable] = {
+     "index": _index, "unary": _unary, "postfix": _postfix, "binary": _binary, "conditional": _conditional,
+     "name": lambda env, node: env.name(node),
+     "path": lambda env, node: env.path(node, lambda: analyse(env, node.args[0])),
++    "path_group": _path_group,
+     "call": _call,
+ }
+ 
+diff --git a/lmx-dev/bootstrap/tests/test_path_relative_semantics.py b/lmx-dev/bootstrap/tests/test_path_relative_semantics.py
+new file mode 100644
+index 000000000..641caa3fc
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_path_relative_semantics.py
+@@ -0,0 +1,133 @@
++"""Source-only controls for the retained computed member occurrence.
++
++The source parser has a separate owner; the new Expr is constructed here only
++to test the semantic/consumer boundary, not as proof of parser integration.
++"""
++
++from pathlib import Path
++import sys
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from compiler import Backend, Body, Typing
++from flow import Cell, Place, State, Value as FlowValue, _Analysis
++from model import Type, analyze, resolve
++from numeric import NumericABI
++from semantic import analyse
++from syntax import Expr, Token
++
++
++SOURCE = """P:
++    Box:
++        @@int: p := 0
++    runner:
++        @Box: s := @Box
++        @int: p := 0
++        int: i := 1
++        return: int
++        run:
++            return: 0
++"""
++
++
++def token(kind, text, column):
++    return Token(kind, text, 1, column, 'path-probe.lm2')
++
++
++def step():
++    owner = Expr('name', 's', token=token('name', 's', 1))
++    name = Expr('name', 'p', token=token('name', 'p', 5))
++    inner = Expr('unary', '\\', [name], token('op', '\\', 4))
++    group = Expr('group', None, [inner], token('op', '(', 3))
++    path = Expr('path_group', None, [owner, group], token('op', '\\', 2))
++    index = Expr('name', 'i', token=token('name', 'i', 8))
++    return owner, name, group, path, index, Expr('index', None, [path, index], token('op', '[', 7))
++
++
++class RelativeGroup(unittest.TestCase):
++    def setUp(self):
++        self.program = analyze([('p.lm2', SOURCE)], abi=NumericABI.for_model('lp64'),
++                               target_os='linux', entry='P\\runner\\run')
++        root = self.program.roots[0]
++        self.method = resolve(root, 'P\\runner\\run', self.program)
++        self.box = resolve(root, 'P\\Box', self.program)
++        self.backend = Backend(self.program, self.program.abi)
++        self.typing = Typing(self.backend, self.method, {})
++
++    def test_original_group_name_uses_owner_not_external_same_name(self):
++        owner, name, group, path, index, expression = step()
++        result = analyse(self.typing, expression)
++        self.assertIsNone(result.refusal)
++        self.assertEqual(result.type, Type('scalar', 'int'))
++        self.assertTrue(result.place)
++        selected = self.program.result(name)
++        external = self.typing.name(name)
++        self.assertEqual(selected.type.target.kind, 'pointer')
++        self.assertEqual(external.type.target.kind, 'scalar')
++        self.assertEqual(self.program.result(index).type, Type('scalar', 'int'))
++        self.assertIs(path.args[0], owner)
++        self.assertIs(path.args[1], group)
++        self.assertIs(group.args[0].args[0], name)
++
++    def test_lowering_selects_member_once_and_restores_lexical_environment(self):
++        owner, name, group, path, index, expression = step()
++        result = analyse(self.typing, expression)
++        self.assertIsNone(result.refusal)
++
++        class CountingBody(Body):
++            def __init__(self, backend, scope):
++                super().__init__(backend, scope)
++                self.owner_reads = 0
++
++            def expression(self, expr, expected=None):
++                if expr is owner:
++                    self.owner_reads += 1
++                return super().expression(expr, expected)
++
++        body = CountingBody(self.backend, self.method)
++        value = body.expression(expression)
++        self.assertEqual(body.owner_reads, 1)
++        self.assertEqual(value.type, Type('scalar', 'int'))
++        self.assertIsNotNone(value.place)
++        self.assertNotIn(id(name), body.rooted)
++        code = '\n'.join(body.lines)
++        self.assertIn('storage[0]', code)
++        self.assertNotIn(self.backend.field_name(self.method.parent.fields['p']), code)
++
++    def test_unproved_computed_shape_refuses_before_lexical_fallback(self):
++        owner, name, group, path, index, expression = step()
++        group.args[0] = name
++        result = analyse(self.typing, path)
++        self.assertIsNotNone(result.refusal)
++        self.assertIn('computed path step is outside', result.refusal.message)
++        self.assertNotIn(id(name), self.program.results)
++
++    def test_flow_uses_selected_member_target_not_external_name(self):
++        owner, name, group, path, index, expression = step()
++        self.assertIsNone(analyse(self.typing, expression).refusal)
++        flow = _Analysis(self.program)
++        state = State()
++        context = flow.context(self.method, state)
++        runner = self.method.parent
++        space, activation = context.bindings[runner]
++        owner_place = Place(space, runner.fields['s'], activation)
++        member_place = flow.graph_place(self.box.fields['p'])
++        target_place = Place('local', runner.fields['p'], context.invocation)
++        state.cells[owner_place] = Cell(True, value=FlowValue(self.box, runner.fields['s'].type))
++        state.cells[member_place] = Cell(True, value=FlowValue(target_place, self.box.fields['p'].type))
++        state.cells[target_place] = Cell(True, value=FlowValue(type=runner.fields['p'].type))
++        selected = flow.location(path, context, state)
++        self.assertEqual(selected, target_place)
++        self.assertNotIn(Place(space, runner.fields['p'], activation), state.cells)
++
++    def test_absent_member_refuses_instead_of_finding_lexical_name(self):
++        owner, name, group, path, index, expression = step()
++        name.value = 'i'  # `i` exists in the lexical runner, but not Box
++        result = analyse(self.typing, path)
++        self.assertIsNotNone(result.refusal)
++        self.assertIn('has no field', result.refusal.message)
++
++
++if __name__ == '__main__':
++    unittest.main()
+-- 
+2.37.0.windows.1
+

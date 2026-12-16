@@ -1,0 +1,2257 @@
+# Archive of the worktree codex-terra-path-kernel (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-path-kernel/LMX
+# HEAD at removal: e1ebe7c59714e7062570d73366da58bee7b26445 WIP retain computed head boundary through grouping
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 15 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 36cded521971ac64a093f1a8aa3e99de703d8c94 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:22:57 -0300
+Subject: [PATCH 01/15] test: add source probes for path-step grouping
+
+---
+ .../tests/path_step_grouping_probe.lm2        | 45 +++++++++++++
+ lmx-dev/kernel-2/tests/path_step_p0_probe.lm2 | 65 +++++++++++++++++++
+ 2 files changed, 110 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+new file mode 100644
+index 000000000..e947f0029
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+@@ -0,0 +1,45 @@
++include: "<stddef.h>"
++
++# Standalone source contract. ExpressionCheck performs the real P0 parse,
++# Builder, Binding and Expression grouping; a failed match is not a native
++# execution result. No case is registered by this file.
++PathStepGroupingProbe:
++    return: int
++    run:
++        # The initial prefix retains its old reach across a path.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @int: p\n    return: int\n    run:\n        \\inner\\p\n" "list code\n  (pre \\ (\\ inner p))\n") = 0
++            return: 1
++        # The second separator applies to the selected member, not to the
++        # independently visible name p. No separator whitespace is required.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    @int: p\n    inner:\n        @int: p\n    return: int\n    run:\n        inner\\\\p\n" "list code\n  (pre \\ (\\ inner p))\n") = 0
++            return: 2
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    @int: p\n    inner:\n        @int: p\n    return: int\n    run:\n        inner\\ \\p\n" "list code\n  (pre \\ (\\ inner p))\n") = 0
++            return: 3
++        # The first step's dereference finishes before the following step.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("layout:\n    Inner:\n        @int: q\n    Outer:\n        @Inner: p\nprobe:\n    @Outer: s\n    return: int\n    run:\n        s\\\\p\\q\n" "list code\n  (\\ (pre \\ (\\ s p)) q)\n") = 0
++            return: 4
++        # Moving the extra separator changes which selected result it reads.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("layout:\n    Inner:\n        @int: q\n    Outer:\n        @Inner: p\nprobe:\n    @Outer: s\n    return: int\n    run:\n        s\\p\\\\q\n" "list code\n  (pre \\ (\\ (\\ s p) q))\n") = 0
++            return: 5
++        # A normal single step remains a selected field, not a dereference.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @int: p\n    return: int\n    run:\n        inner\\p\n" "list code\n  (\\ inner p)\n") = 0
++            return: 6
++        # The index belongs to p before the selected result is dereferenced.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    int: i 1\n    inner:\n        @@int: p\n    return: int\n    run:\n        inner\\\\p[i]\n" "list code\n  (pre \\ (\\ inner p[]))\nlist square\n  i\n") = 0
++            return: 7
++        # Likewise a call is part of the selected right step.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @int: p\n        return: @int\n        get:\n            return: p\n    return: int\n    run:\n        inner\\\\get()\n" "list code\n  (pre \\ (\\ inner get:))\nlist frame get\n") = 0
++            return: 8
++        # No comma: the path is one actual. With a comma the double
++        # dereference starts the second actual instead.
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @int: p\n    f:\n        int: x\n        return: int\n        go:\n            return: x\n    return: int\n    run:\n        f(inner \\\\p)\n" "list code\n  f:\nlist frame f\n  (pre \\ (\\ inner p)) => x\n") = 0
++            return: 9
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    @@int: p\n    inner:\n        @int: p\n    f:\n        lmx: x\n        int: y\n        return: int\n        go:\n            return: y\n    return: int\n    run:\n        f(inner, \\\\p)\n" "list code\n  f:\nlist frame f\n  inner => x\n  (pre \\ (pre \\ p)) => y\n") = 0
++            return: 10
++        return: 0
++    ---
++    source_expected_to_int:
++        @char: source expected
++        return: int
++        matches:
++            return: ExpressionCheck\source_count_expected_bytes_typed\matches(source Memory\text\measure(source) expected Memory\text\measure(expected) 0)
+diff --git a/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
+new file mode 100644
+index 000000000..f0e875665
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
+@@ -0,0 +1,65 @@
++include: "<stddef.h>"
++
++# Standalone P0 control. Each source is independently parsed; `separators`
++# inspects the six original atom slots of s\\p\q before Builder or Binding.
++# This fixture does not register a test case or claim semantic acceptance.
++PathStepP0Probe:
++    return: int
++    run:
++        if: PathStepP0Probe\source_to_int\separators("probe:\n    run:\n        s\\\\p\\q\n") = 0
++            return: 1
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\\\p[i]\n") = 0
++            return: 2
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\(\\p)[i]\n") = 0
++            return: 3
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\\\method()\n") = 0
++            return: 4
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\\\[i]field\n") = 0
++            return: 5
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        f(a \\\\p)\n") = 0
++            return: 6
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        f(a, \\\\p)\n") = 0
++            return: 7
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        make()\\\\p[index()]\n") = 0
++            return: 8
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\\\p\\\\q := 0\n") = 0
++            return: 9
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        @s\\\\p\n") = 0
++            return: 10
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    @Calls\\Host: entry\n    run:\n        entry\n") = 0
++            return: 11
++        return: 0
++    ---
++    source_to_int:
++        @char: source
++        return: int
++        accepts:
++            @KernelArena: arena := Arena\chunk_size\create(4096U)
++            if: arena = 0
++                return: 0
++            int: result := 0
++            if: Types\arena_to_int\start(arena) = 0
++                @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++                if: document != 0
++                    result := document\code = 0 && document\root != 0
++                    Parser\document\close(document)
++            Arena\arena\release(arena)
++            return: result
++        separators:
++            @KernelArena: arena := Arena\chunk_size\create(4096U)
++            if: arena = 0
++                return: 0
++            int: result := 0
++            if: Types\arena_to_int\start(arena) = 0
++                @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++                if: document != 0
++                    if: document\code = 0 && document\root != 0
++                        @lmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root)
++                        if: group != 0
++                            @lmx: code := BindingCheck\arena_group\method(arena group)
++                            if: code != 0 && length(code) = 6U && code\storage != 0
++                                @@: slots := (cast: (@@) code\storage)
++                                result := Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots) "s") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 1U) "\\") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 2U) "\\") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 3U) "p") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 4U) "\\") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 5U) "q") != 0
++                    Parser\document\close(document)
++            Arena\arena\release(arena)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 9846806f6b51bff995b30ce9983703952cd8fb3c Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:24:09 -0300
+Subject: [PATCH 02/15] test: add path evaluation and address controls
+
+---
+ .../kernel-2/tests/path_step_effect_probe.lm2 | 80 +++++++++++++++++++
+ .../tests/path_step_grouping_probe.lm2        |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_effect_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_step_effect_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_effect_probe.lm2
+new file mode 100644
+index 000000000..10d7e2072
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_effect_probe.lm2
+@@ -0,0 +1,80 @@
++include: "<stddef.h>"
++
++# A native-ready distinguishing source, not an acceptance registration. The
++# two indexed paths use the same base and nonzero index but return 31 and 17.
++layout:
++    PathStepBox:
++        @@int: p
++    PathStepInner:
++        @int: q
++    PathStepOuter:
++        @PathStepInner: p
++PathStepEffectProbe:
++    base_counter:
++        @PathStepBox: box
++        @int: calls
++        return: @PathStepBox
++        get:
++            \calls := \calls + 1
++            return: box
++    ---
++    index_counter:
++        @int: calls
++        return: int
++        get:
++            \calls := \calls + 1
++            return: 1
++    ---
++    return: int
++    run:
++        @int: left := (cast: (@int) Memory\count_size\allocate(2U sizeof(int)))
++        @int: right := (cast: (@int) Memory\count_size\allocate(2U sizeof(int)))
++        @int: other := (cast: (@int) Memory\count_size\allocate(2U sizeof(int)))
++        @@int: values := (cast: (@@int) Memory\count_size\allocate(2U sizeof(@int)))
++        @@int: p := (cast: (@@int) Memory\count_size\allocate(2U sizeof(@int)))
++        @PathStepBox: box := (cast: (@PathStepBox) Memory\count_size\allocate(1U sizeof(PathStepBox)))
++        @PathStepInner: inner := (cast: (@PathStepInner) Memory\count_size\allocate(1U sizeof(PathStepInner)))
++        @PathStepOuter: outer := (cast: (@PathStepOuter) Memory\count_size\allocate(1U sizeof(PathStepOuter)))
++        int: result := 0
++        if: left = 0 || right = 0 || other = 0 || values = 0 || p = 0 || box = 0 || inner = 0 || outer = 0
++            result := 1
++        else:
++            left[0] := 11
++            left[1] := 17
++            right[0] := 31
++            right[1] := 37
++            other[0] := 51
++            other[1] := 57
++            values[0] := left
++            values[1] := right
++            p[0] := other
++            p[1] := other
++            box\p := values
++            # p in the written right group denotes box's member, not the
++            # differently valued local p. The index is outside that group.
++            if: box\\p[1] != 31 || box\(\p)[1] != 17
++                result := 2
++            if: @box\\p[1] != @right[0] || @box\(\p)[1] != @left[1]
++                result := 6
++            int: base_calls := 0, index_calls := 0
++            if: PathStepEffectProbe\base_counter\get(box @base_calls)\\p[PathStepEffectProbe\index_counter\get(@index_calls)] != 31 || base_calls != 1 || index_calls != 1
++                result := 3
++            int: point := 9
++            outer\p := inner
++            inner\q := @point
++            outer\p\q := 0
++            if: inner\q != 0 || point != 9
++                result := 4
++            inner\q := @point
++            outer\p\\q := 5
++            if: inner\q != @point || point != 5
++                result := 5
++        Memory\address\free(outer)
++        Memory\address\free(inner)
++        Memory\address\free(box)
++        Memory\address\free(p)
++        Memory\address\free(values)
++        Memory\address\free(other)
++        Memory\address\free(right)
++        Memory\address\free(left)
++        return: result
+diff --git a/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+index e947f0029..7e50d4acb 100644
+--- a/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
++++ b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+@@ -36,6 +36,8 @@ PathStepGroupingProbe:
+             return: 9
+         if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    @@int: p\n    inner:\n        @int: p\n    f:\n        lmx: x\n        int: y\n        return: int\n        go:\n            return: y\n    return: int\n    run:\n        f(inner, \\\\p)\n" "list code\n  f:\nlist frame f\n  inner => x\n  (pre \\ (pre \\ p)) => y\n") = 0
+             return: 10
++        if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @@int: p\n    return: int\n    run:\n        inner\\\\\\p\n" "list code\n  (pre \\ (pre \\ (\\ inner p)))\n") = 0
++            return: 11
+         return: 0
+     ---
+     source_expected_to_int:
+-- 
+2.37.0.windows.1
+
+
+From b150d23c127d6798fac630ef6433046678918198 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:25:06 -0300
+Subject: [PATCH 03/15] test: cover path occurrence and step boundaries
+
+---
+ .../tests/path_step_grouping_probe.lm2        |  2 ++
+ .../tests/path_step_occurrence_probe.lm2      | 21 +++++++++++++++++++
+ lmx-dev/kernel-2/tests/path_step_p0_probe.lm2 |  8 +++++++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_occurrence_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+index 7e50d4acb..e66ecae19 100644
+--- a/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
++++ b/lmx-dev/kernel-2/tests/path_step_grouping_probe.lm2
+@@ -38,6 +38,8 @@ PathStepGroupingProbe:
+             return: 10
+         if: PathStepGroupingProbe\source_expected_to_int\matches("probe:\n    inner:\n        @@int: p\n    return: int\n    run:\n        inner\\\\\\p\n" "list code\n  (pre \\ (pre \\ (\\ inner p)))\n") = 0
+             return: 11
++        if: PathStepGroupingProbe\source_expected_to_int\matches("layout:\n    Inner:\n        @int: q\n    Outer:\n        @Inner: p\nprobe:\n    @Outer: s\n    return: int\n    run:\n        s\\\\p\\\\q\n" "list code\n  (pre \\ (\\ (pre \\ (\\ s p)) q))\n") = 0
++            return: 12
+         return: 0
+     ---
+     source_expected_to_int:
+diff --git a/lmx-dev/kernel-2/tests/path_step_occurrence_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_occurrence_probe.lm2
+new file mode 100644
+index 000000000..f5ba2c17b
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_occurrence_probe.lm2
+@@ -0,0 +1,21 @@
++include: "<stddef.h>"
++
++# Separate source-level Binding contract on one graph: occurrence numbering
++# counts all same-named members in physical order, not their absolute slots.
++# The broader mixed-kind and runtime-index contracts need further controls.
++PathStepOccurrenceProbe:
++    return: int
++    run:
++        if: PathStepOccurrenceProbe\source_expected_to_int\matches("probe:\n    D:\n        field:\n            return: int\n        a:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        b:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n    return: int\n    run:\n        return: D\\[5]field\n" "name D -> structure 0 0\nname [5]field -> structure 0 0 7\n") = 0
++            return: 1
++        if: PathStepOccurrenceProbe\source_expected_to_int\matches("probe:\n    D:\n        field:\n            return: int\n        a:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        b:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n    return: int\n    run:\n        return: D\\[6]field\n" "refused B2 0 2 0 2\n") = 0
++            return: 2
++        if: PathStepOccurrenceProbe\source_expected_to_int\matches("probe:\n    D:\n        field:\n            return: int\n        a:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        b:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n        field:\n            return: int\n    return: int\n    run:\n        return: D\\field\n" "refused B5 0 2 0 2\n") = 0
++            return: 3
++        return: 0
++    ---
++    source_expected_to_int:
++        @char: source expected
++        return: int
++        matches:
++            return: BindingCheck\source_count_expected_bytes_target_bytes\matches(source Memory\text\measure(source) expected Memory\text\measure(expected) "" 0U)
+diff --git a/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
+index f0e875665..bbe1c858a 100644
+--- a/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
++++ b/lmx-dev/kernel-2/tests/path_step_p0_probe.lm2
+@@ -28,6 +28,14 @@ PathStepP0Probe:
+             return: 10
+         if: PathStepP0Probe\source_to_int\accepts("probe:\n    @Calls\\Host: entry\n    run:\n        entry\n") = 0
+             return: 11
++        # These establish written forms only. Their member numbering and
++        # role-dependent legality must be checked by Binding, not by P0.
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    int: a\n    int: b\n    run:\n        probe\\[0]int\\a\n        probe\\[1]int\\b\n") = 0
++            return: 12
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        s\\(p + k)\n") = 0
++            return: 13
++        if: PathStepP0Probe\source_to_int\accepts("probe:\n    run:\n        D\\[5]field\n        D\\[6]field\n        D\\field\n        D\\[myIndex()]field\n") = 0
++            return: 14
+         return: 0
+     ---
+     source_to_int:
+-- 
+2.37.0.windows.1
+
+
+From b5bb3ee81bf8b22bb692c65dae9218eaea217fcf Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:28:07 -0300
+Subject: [PATCH 04/15] wip: retain explicit dereferences on named path steps
+
+---
+ lmx-dev/kernel-2/kernel/binding.lm2           | 94 ++++++++++++++++++-
+ lmx-dev/kernel-2/kernel/expression.lm2        | 49 ++++++++++
+ lmx-dev/kernel-2/kernel/layout.lm2            |  6 ++
+ .../tests/path_step_refusal_probe.lm2         | 24 +++++
+ 4 files changed, 171 insertions(+), 2 deletions(-)
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_refusal_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/kernel/binding.lm2 b/lmx-dev/kernel-2/kernel/binding.lm2
+index 67618e325..45db16699 100644
+--- a/lmx-dev/kernel-2/kernel/binding.lm2
++++ b/lmx-dev/kernel-2/kernel/binding.lm2
+@@ -419,6 +419,8 @@ Binding:
+             frame\before_kind := 0
+             frame\before_slot := 0
+             frame\before_container := 0
++            frame\pending_derefs := 0U
++            frame\before_derefs := 0U
+             frame\pathats := 0
+             frame\path_first := 0U
+             frame\ended := 0
+@@ -540,6 +542,8 @@ Binding:
+             parent\before_kind := 0
+             parent\before_slot := 0
+             parent\before_container := 0
++            parent\pending_derefs := 0U
++            parent\before_derefs := 0U
+             parent\pathats := 0
+             return: 0
+         # whether the list that was read holds one expression: a field, and no second expression begins in it (a TYPE written as a
+@@ -624,6 +628,13 @@ Binding:
+             if: kind = Printer\field\depth
+                 Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\plain 0 Binding\openings\depth)
+                 return: 0
++            # Until a bound computed right step is available, do not resolve
++            # its names in the enclosing lexical scope. Other non-atom steps
++            # after extra separators likewise need their own proved result.
++            if: top\step != 0 && (kind = Printer\field\group || (top\pending_derefs != 0U && kind != Printer\field\atom))
++                walk\refusal\rule := "path_step_unresolved"
++                walk\refusal\slot := slot
++                return: 1
+             top\count := top\count + 1U
+             # a free square names an operation by its first field, and the group that ends it; any other field after the first says it is
+             # an index or a slice, unless the first is a Frame that names it, which the settings of the operation may follow
+@@ -660,6 +671,8 @@ Binding:
+             top\before_kind := 0
+             top\before_slot := 0
+             top\before_container := 0
++            top\pending_derefs := 0U
++            top\before_derefs := 0U
+             top\pathats := 0
+             top\path_first := 0U
+             return: 0
+@@ -691,20 +704,38 @@ Binding:
+         sign:
+             @KernelArena: arena := walk\arena
+             @lmx: name := Names\arena_slot\lookup(arena slot)
+-            top\step := 0
+             if: Printer\arena_name_word\equals(arena name "\\") != 0
++                if: top\step != 0
++                    top\pending_derefs := top\pending_derefs + 1U
++                    top\prev := Operand\class\operation
++                    return: 0
++                if: top\prev = Operand\class\type
++                    size_t: ahead := Binding\arena_list_at_to_size_t\after(arena top\list top\next)
++                    if: ahead < length(top\list) && Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) != 0
++                        walk\refusal\rule := "path_step_unresolved"
++                        walk\refusal\slot := slot
++                        return: 1
++                top\pending_derefs := 0U
+                 if: top\prev = Operand\class\value
+                     top\step := 1
+                 else:
+                     top\before_slot := 0
++                    top\before_derefs := 0U
+                     top\pathats := 0
+                     top\path_first := 0U
+                 top\prev := Operand\class\operation
+                 return: 0
++            if: top\step != 0 && top\pending_derefs != 0U
++                walk\refusal\rule := "path_step_unresolved"
++                walk\refusal\slot := slot
++                return: 1
++            top\step := 0
+             top\prev := Operand\class\operation
+             top\before_slot := 0
+             top\pathats := 0
+             top\path_first := 0U
++            top\pending_derefs := 0U
++            top\before_derefs := 0U
+             # a sign that is the first field of a free square may name an operation: the only field, or one with a group after it
+             if: top\squared = 1 && top\count = 1U && Binding\arena_name_to_int\operation_sign(arena name) != 0
+                 top\operating := 1
+@@ -762,6 +793,7 @@ Binding:
+             top\before_kind := walk\kind
+             top\before_slot := walk\slot
+             top\before_container := walk\container
++            top\before_derefs := 0U
+             top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
+             # the address of a Structure is taken by a word written with @ that no step follows
+             if: steps = 0 && top\pathats != 0 && walk\typing = 0
+@@ -773,6 +805,24 @@ Binding:
+             int: outcome := member()
+             if: outcome = 1 || outcome < 0
+                 return: outcome
++            if: top\pending_derefs != 0U
++                # Only a bound variable whose pointer depth is already known
++                # is admitted here. A group, index or call needs its own
++                # retained step and is refused before this branch.
++                if: outcome != 0 || walk\kind != Binding\denotes\variable
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
++                if: Binding\walk_slot_to_int\shape(walk walk\slot) < 0
++                    return: -1
++                if: walk\shape = Binding\shapes\unknown || walk\shape = Binding\shapes\nothing || walk\shape = Binding\shapes\signature
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
++                if: walk\pointers < top\pending_derefs
++                    walk\refusal\rule := "B3"
++                    walk\refusal\slot := slot
++                    return: 1
+             top\step := 0
+             top\prev := Operand\class\value
+             # the member that ends a path is a TYPE where it is one (an alias of a TYPE, Calls\Host), or a Structure in the place of a TYPE
+@@ -787,6 +837,8 @@ Binding:
+                 top\before_kind := walk\kind
+                 top\before_slot := walk\slot
+                 top\before_container := walk\container
++                top\before_derefs := top\pending_derefs
++                top\pending_derefs := 0U
+                 # the last step of a path whose first word is written with @ takes the address of what it names
+                 size_t: ahead := Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+                 if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
+@@ -794,6 +846,8 @@ Binding:
+                 return: 0
+             top\before_slot := 0
+             top\before_container := 0
++            top\pending_derefs := 0U
++            top\before_derefs := 0U
+             top\pathats := 0
+             return: 0
+         # a step of a path: the field at slot selects a member of what the step before it denotes, and is bound to it. A step
+@@ -850,10 +904,14 @@ Binding:
+                 word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                 if: word = 0
+                     return: -1
+-            int: selects := Binding\walk_before_to_int\owner(walk top\before_kind top\before_slot top\before_container)
++            int: selects := Binding\walk_before_derefs_to_int\owner(walk top\before_kind top\before_slot top\before_container top\before_derefs)
+             if: selects < 0
+                 return: -1
+             if: selects = 0
++                if: top\before_derefs != 0U
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
+                 # sys read as the word of the language (the program holds no module of that name): the steps under it are those the language tells, any other is no member of it, B2
+                 if: Binding\walk_list_slot_to_int\sys_step(walk top\list slot) = 0
+                     walk\refusal\rule := "B2"
+@@ -2002,6 +2060,38 @@ Binding:
+             \result := (cast: (size_t) Printer\source_width\read(value, Types\item\bytes(target)))
+             return: 1
+     ---
++    walk_before_derefs_to_int:
++        @BindingWalk: walk
++        int: kind
++        @@: target
++        @lmx: container
++        size_t: derefs
++        return: int
++        # The owner after a bound explicit dereference of the previous step.
++        # The lexical lookup and the ordinary no-dereference path stay the
++        # same; no runtime value or user code is read here.
++        owner:
++            if: derefs = 0U
++                return: Binding\walk_before_to_int\owner(walk kind target container)
++            if: target = 0 || kind != Binding\denotes\variable
++                return: 2
++            walk\slot := target
++            walk\container := container
++            if: Binding\walk_slot_to_int\shape(walk target) < 0
++                return: -1
++            if: walk\shape = Binding\shapes\unknown
++                return: 0
++            if: walk\pointers < derefs
++                return: 2
++            walk\pointers := walk\pointers - derefs
++            if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\link || walk\shape = Binding\shapes\model
++                if: walk\pointers > 1U
++                    return: 2
++                return: 1
++            if: walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\nothing
++                return: 2
++            return: 0
++    ---
+     walk_before_to_int:
+         @BindingWalk: walk
+         int: kind
+diff --git a/lmx-dev/kernel-2/kernel/expression.lm2 b/lmx-dev/kernel-2/kernel/expression.lm2
+index 7d2440149..34d525192 100644
+--- a/lmx-dev/kernel-2/kernel/expression.lm2
++++ b/lmx-dev/kernel-2/kernel/expression.lm2
+@@ -422,6 +422,7 @@ Expression:
+             step\strength := strength
+             step\open := 0
+             step\base := 0U
++            step\path_mark := 0
+             walk\step_count := walk\step_count + 1U
+             return: 0
+     ---
+@@ -471,6 +472,40 @@ Expression:
+     walk_to_int:
+         @ExpressionWalk: walk
+         return: int
++        # Complete one path whose extra original separators wait above its
++        # first separator. Reverse only that bounded stack run, then reduce it
++        # once: the selected step comes first and each extra separator wraps
++        # that result before a following path transition can consume it.
++        close_path:
++            size_t: end := walk\step_count
++            if: end = 0U || walk\steps[end - 1U]\path_mark != 2
++                return: 0
++            size_t: first := end - 1U
++            while: first != 0U && walk\steps[first]\path_mark = 2
++                first := first - 1U
++            if: walk\steps[first]\path_mark != 1
++                return: Expression\walk_rule_slot_to_int\refused(walk "path_step_unresolved" walk\nodes[walk\steps[end - 1U]\number - 1U]\slot)
++            size_t: low := first, high := end - 1U
++            while: low < high
++                @ExpressionStep: a := walk\steps + low, b := walk\steps + high
++                size_t: number := a\number, base := a\base
++                int: strength := a\strength, open := a\open, mark := a\path_mark
++                a\number := b\number
++                a\base := b\base
++                a\strength := b\strength
++                a\open := b\open
++                a\path_mark := b\path_mark
++                b\number := number
++                b\base := base
++                b\strength := strength
++                b\open := open
++                b\path_mark := mark
++                low := low + 1U
++                high := high - 1U
++            while: walk\step_count > first
++                if: reduce() != 0
++                    return: 1
++            return: 0
+         # the operation on the top of the stack gets its arguments from the operands, and becomes one of them: 0, or 1 where they are
+         # not there
+         reduce:
+@@ -917,6 +952,11 @@ Expression:
+             @KernelArena: arena := walk\binding\arena
+             @@: slot := walk\fields[walk\here]\slot
+             @lmx: word := Names\arena_slot\lookup(arena slot)
++            if: walk\have != 0 && walk\step_count != 0U && walk\steps[walk\step_count - 1U]\path_mark = 2
++                if: Printer\arena_name_word\equals(arena word "++") != 0 || Printer\arena_name_word\equals(arena word "--") != 0
++                    return: Expression\walk_rule_slot_to_int\refused(walk "path_step_unresolved" slot)
++                if: Expression\walk_to_int\close_path(walk) != 0
++                    return: 1
+             if: word = walk\question
+                 return: question()
+             if: word = walk\colon
+@@ -946,12 +986,19 @@ Expression:
+                 if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) sign\rightward) != 0
+                     return: 1
+                 Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\infix sign\priority)
++                if: Printer\arena_name_word\equals(arena word "\\") != 0
++                    walk\steps[walk\step_count - 1U]\path_mark := 1
+                 walk\have := 0
+                 return: 0
+             if: usage = Operand\uses\prefix
+                 if: walk\have != 0 && finish() != 0
+                     return: 1
++                int: path_extra := 0
++                if: Printer\arena_name_word\equals(arena word "\\") != 0 && walk\step_count != 0U && walk\steps[walk\step_count - 1U]\path_mark != 0
++                    path_extra := 1
+                 Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\prefix sign\threshold)
++                if: path_extra != 0
++                    walk\steps[walk\step_count - 1U]\path_mark := 2
+                 walk\have := 0
+                 return: 0
+             if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) - 1 1) != 0
+@@ -1036,6 +1083,8 @@ Expression:
+             return: 0
+         # the expression ends: what waits for its argument is reduced, and the operand left is a root; 0, or 1 where one is refused
+         finish:
++            if: walk\have != 0 && Expression\walk_to_int\close_path(walk) != 0
++                return: 1
+             while: walk\step_count != 0U
+                 if: Expression\walk_to_int\reduce(walk) != 0
+                     return: 1
+diff --git a/lmx-dev/kernel-2/kernel/layout.lm2 b/lmx-dev/kernel-2/kernel/layout.lm2
+index 08d7e2a76..fbb98f5fc 100644
+--- a/lmx-dev/kernel-2/kernel/layout.lm2
++++ b/lmx-dev/kernel-2/kernel/layout.lm2
+@@ -509,6 +509,9 @@ layout:
+         int: prev step before_kind
+         @@: before_slot
+         @lmx: before_container
++        # Additional original backslashes on the unfinished right step, and
++        # those already applied to the selected value used by the next step.
++        size_t: pending_derefs before_derefs
+         int: pathats
+         size_t: count first row
+         int: member
+@@ -648,6 +651,9 @@ layout:
+         size_t: number
+         int: strength open
+         size_t: base
++        # 0 ordinary, 1 path separator waiting for its right side, 2 an
++        # additional original separator of that same unfinished step.
++        int: path_mark
+     # the roots of the expressions of a list: where its numbers begin in the table of roots, how many they are, and the node whose
+     # field opened the list, 0 for the CODE of a method or a group of a depth modifier; for a square that is an index or a slice, how
+     # many parts it has (one for an index, two or three for a slice) and the node of each, 0 where it is left out
+diff --git a/lmx-dev/kernel-2/tests/path_step_refusal_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_refusal_probe.lm2
+new file mode 100644
+index 000000000..822f40383
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_refusal_probe.lm2
+@@ -0,0 +1,24 @@
++include: "<stddef.h>"
++
++# Addressable refusals of the first bounded path implementation. These are
++# Binding checks on original graph slots; the fixtures do not execute CODE.
++PathStepRefusalProbe:
++    return: int
++    run:
++        # int has no pointer level to remove from the selected member.
++        if: PathStepRefusalProbe\source_expected_to_int\matches("probe:\n    inner:\n        int: p\n    return: int\n    run:\n        return: inner\\\\p\n" "refused B3 0 2 0 3\n") = 0
++            return: 1
++        # The right group is not yet bound relative to inner. Do not fall back
++        # to the identically named enclosing variable p.
++        if: PathStepRefusalProbe\source_expected_to_int\matches("probe:\n    @int: p\n    inner:\n        @int: p\n    return: int\n    run:\n        return: inner\\(\\p)\n" "refused path_step_unresolved 0 3 0 2\n") = 0
++            return: 2
++        # A glued indexed right member still needs the common bound result.
++        if: PathStepRefusalProbe\source_expected_to_int\matches("probe:\n    inner:\n        @@int: p\n    return: int\n    run:\n        return: inner\\\\p[1]\n" "refused path_step_unresolved 0 2 0 3\n") = 0
++            return: 3
++        return: 0
++    ---
++    source_expected_to_int:
++        @char: source expected
++        return: int
++        matches:
++            return: BindingCheck\source_count_expected_bytes_target_bytes\matches(source Memory\text\measure(source) expected Memory\text\measure(expected) "" 0U)
+-- 
+2.37.0.windows.1
+
+
+From 211b0f7c8e024728ad392f3b25d27872bd43d5ea Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:37:11 -0300
+Subject: [PATCH 05/15] wip: bind dereferenced calls on static paths
+
+---
+ lmx-dev/kernel-2/kernel/binding.lm2           | 111 +++++++++++++++++-
+ lmx-dev/kernel-2/kernel/layout.lm2            |   4 +
+ .../tests/path_step_call_effect_probe.lm2     |  21 ++++
+ .../kernel-2/tests/path_step_call_probe.lm2   |  32 +++++
+ 4 files changed, 167 insertions(+), 1 deletion(-)
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_call_effect_probe.lm2
+ create mode 100644 lmx-dev/kernel-2/tests/path_step_call_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/kernel/binding.lm2 b/lmx-dev/kernel-2/kernel/binding.lm2
+index 45db16699..67433e4cb 100644
+--- a/lmx-dev/kernel-2/kernel/binding.lm2
++++ b/lmx-dev/kernel-2/kernel/binding.lm2
+@@ -421,6 +421,7 @@ Binding:
+             frame\before_container := 0
+             frame\pending_derefs := 0U
+             frame\before_derefs := 0U
++            frame\path_static := 0
+             frame\pathats := 0
+             frame\path_first := 0U
+             frame\ended := 0
+@@ -544,6 +545,7 @@ Binding:
+             parent\before_container := 0
+             parent\pending_derefs := 0U
+             parent\before_derefs := 0U
++            parent\path_static := 0
+             parent\pathats := 0
+             return: 0
+         # whether the list that was read holds one expression: a field, and no second expression begins in it (a TYPE written as a
+@@ -631,7 +633,7 @@ Binding:
+             # Until a bound computed right step is available, do not resolve
+             # its names in the enclosing lexical scope. Other non-atom steps
+             # after extra separators likewise need their own proved result.
+-            if: top\step != 0 && (kind = Printer\field\group || (top\pending_derefs != 0U && kind != Printer\field\atom))
++            if: top\step != 0 && (kind = Printer\field\group || (top\pending_derefs != 0U && kind != Printer\field\atom && kind != Printer\field\frame))
+                 walk\refusal\rule := "path_step_unresolved"
+                 walk\refusal\slot := slot
+                 return: 1
+@@ -673,6 +675,7 @@ Binding:
+             top\before_container := 0
+             top\pending_derefs := 0U
+             top\before_derefs := 0U
++            top\path_static := 0
+             top\pathats := 0
+             top\path_first := 0U
+             return: 0
+@@ -736,6 +739,7 @@ Binding:
+             top\path_first := 0U
+             top\pending_derefs := 0U
+             top\before_derefs := 0U
++            top\path_static := 0
+             # a sign that is the first field of a free square may name an operation: the only field, or one with a group after it
+             if: top\squared = 1 && top\count = 1U && Binding\arena_name_to_int\operation_sign(arena name) != 0
+                 top\operating := 1
+@@ -794,6 +798,7 @@ Binding:
+             top\before_slot := walk\slot
+             top\before_container := walk\container
+             top\before_derefs := 0U
++            top\path_static := (cast: (int) (walk\kind = Binding\denotes\structure))
+             top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
+             # the address of a Structure is taken by a word written with @ that no step follows
+             if: steps = 0 && top\pathats != 0 && walk\typing = 0
+@@ -839,6 +844,8 @@ Binding:
+                 top\before_container := walk\container
+                 top\before_derefs := top\pending_derefs
+                 top\pending_derefs := 0U
++                if: walk\kind != Binding\denotes\structure
++                    top\path_static := 0
+                 # the last step of a path whose first word is written with @ takes the address of what it names
+                 size_t: ahead := Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+                 if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
+@@ -848,6 +855,7 @@ Binding:
+             top\before_container := 0
+             top\pending_derefs := 0U
+             top\before_derefs := 0U
++            top\path_static := 0
+             top\pathats := 0
+             return: 0
+         # a step of a path: the field at slot selects a member of what the step before it denotes, and is bound to it. A step
+@@ -1127,6 +1135,13 @@ Binding:
+             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+             if: Printer\arena_name\composite(arena head) != 0
+                 @@: parts := (cast: (@@) head\storage)
++                # A grouped computed receiver has no ordinary name binding.
++                # Keep it distinct from a named member call until its own
++                # Boundary and target have been proved.
++                if: walk\coded != 0 && top\members = 0 && length(head) != 0U && Printer\arena_place\field(arena parts) = Printer\field\group
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
+                 if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@lmx) \parts)) != 0
+                     walk\refusal\rule := "E14"
+                     walk\refusal\slot := slot
+@@ -1176,6 +1191,51 @@ Binding:
+         stepping:
+             @KernelArena: arena := walk\arena
+             @lmx: body := (cast: (@lmx) \slot)
++            if: top\pending_derefs != 0U
++                # P5 can carry a member call only where its entire left path
++                # is made of statically selected program Structures. A call
++                # through a computed receiver needs its own Boundary.
++                if: top\path_static = 0 || top\pathats != 0
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
++                size_t: following := Binding\arena_list_at_to_size_t\after(arena top\list top\next)
++                if: following < length(top\list)
++                    @@: next_slot := (cast: (@@) top\list\storage) + following
++                    if: Binding\arena_place_to_int\backslash(arena next_slot) != 0 || Printer\arena_place\field(arena next_slot) = Printer\field\square
++                        walk\refusal\rule := "path_step_unresolved"
++                        walk\refusal\slot := next_slot
++                        return: 1
++                # A refused call must not enqueue CODE. Bind its original
++                # occurrence first, prove its result, then publish reach once.
++                @BindingWork: work := walk\work
++                walk\work := 0
++                int: selected := member()
++                walk\work := work
++                if: selected < 0
++                    return: selected
++                if: selected = 1
++                    return: 1
++                if: selected != 0 || walk\kind != Binding\denotes\method
++                    walk\refusal\rule := "path_step_unresolved"
++                    walk\refusal\slot := slot
++                    return: 1
++                @BindingResult: called := Binding\walk_slot_to_ref_result\result(walk slot)
++                int: proof := Binding\walk_result_count_to_int\call_return(walk called top\pending_derefs)
++                if: proof < 0
++                    return: -1
++                if: proof != 0
++                    walk\refusal\rule := "path_step_unresolved"
++                    if: proof = 2
++                        walk\refusal\rule := "B3"
++                    walk\refusal\slot := slot
++                    return: 1
++                if: Binding\walk_to_int\reach(walk) < 0
++                    return: -1
++                Binding\walk_top_list_to_int\push(walk top body Binding\classes\actuals 0 Binding\openings\frame)
++                walk\push_member := 1
++                walk\push_yields := 1
++                return: 0
+             if: top\pathats != 0
+                 size_t: first := Binding\arena_list_at_to_size_t\after(arena body 0U)
+                 if: first < length(body)
+@@ -1615,6 +1675,7 @@ Binding:
+             walk\member_occurrence := 0U
+             made\target := walk\slot
+             made\container := walk\container
++            made\proved_return := 0
+             walk\result_count := walk\result_count + 1U
+             # a Structure that is called is a method of the call tree
+             if: walk\kind = Binding\denotes\method && walk\typing = 0
+@@ -2982,6 +3043,52 @@ Binding:
+                 return: 0
+             return: walk\slot
+     ---
++    walk_result_count_to_int:
++        @BindingWalk: walk
++        @BindingResult: result
++        size_t: count
++        return: int
++        # Prove a direct named call's result has count pointer levels. This
++        # first bounded contract accepts a plain system TYPE word only; it
++        # retains the original return slot for Typing. No call is executed.
++        # 0 proved, 1 not proved, 2 insufficient depth, -1 allocation.
++        call_return:
++            @KernelArena: arena := walk\arena
++            if: result = 0 || result\kind != Binding\denotes\method
++                return: 1
++            @@: declared := Binding\walk_result_to_ref\returned(walk result)
++            if: declared = 0
++                return: 1
++            @lmx: description := (cast: (@lmx) \declared)
++            if: description = 0 || length(description) != 1U || description\storage = 0
++                return: 1
++            @@: atom := (cast: (@@) description\storage)
++            if: Printer\arena_place\field(arena atom) != Printer\field\atom || Printer\arena_place\operator(arena atom) != 0
++                return: 1
++            @lmx: word := Names\arena_slot\lookup(arena atom)
++            if: word = 0 || Printer\arena_name\composite(arena word) != 0
++                return: 1
++            size_t: levels := Builder\word\ats(word)
++            if: levels >= length(word)
++                return: 1
++            @lmx: base := word
++            if: levels != 0U
++                base := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + levels length(word) - levels)
++                if: base = 0
++                    return: -1
++            if: Printer\arena_name_word\equals(arena base "void") != 0
++                return: 1
++            @lmx: type := Types\arena_spelling\system(arena base)
++            if: type = 0
++                return: 1
++            @KernelTypeFields: descriptor_fields := (cast: (@KernelTypeFields) type\storage)
++            if: descriptor_fields\family = Types\arena_to_ref_lmx\pointer(arena)
++                return: 1
++            if: levels < count
++                return: 2
++            result\proved_return := declared
++            return: 0
++    ---
+     walk_result_to_ref:
+         @BindingWalk: walk
+         @BindingResult: result
+@@ -2990,6 +3097,8 @@ Binding:
+         # target takes: the result a call gives; 0 where there is none
+         returned:
+             @KernelArena: arena := walk\arena
++            if: result\proved_return != 0
++                return: result\proved_return
+             @lmx: data := Binding\walk_result_to_lmx\data(walk result)
+             if: data = 0
+                 return: 0
+diff --git a/lmx-dev/kernel-2/kernel/layout.lm2 b/lmx-dev/kernel-2/kernel/layout.lm2
+index fbb98f5fc..76e3db46c 100644
+--- a/lmx-dev/kernel-2/kernel/layout.lm2
++++ b/lmx-dev/kernel-2/kernel/layout.lm2
+@@ -512,6 +512,8 @@ layout:
+         # Additional original backslashes on the unfinished right step, and
+         # those already applied to the selected value used by the next step.
+         size_t: pending_derefs before_derefs
++        # Every already bound left step denotes a program Structure.
++        int: path_static
+         int: pathats
+         size_t: count first row
+         int: member
+@@ -529,6 +531,8 @@ layout:
+         size_t: count occurrence
+         @@: target
+         @lmx: container
++        # A return slot already proved for an explicitly dereferenced call.
++        @@: proved_return
+     # a receiver the language reads by its word, and how (Binding receivers)
+     BindingContract:
+         @lmx: name
+diff --git a/lmx-dev/kernel-2/tests/path_step_call_effect_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_call_effect_probe.lm2
+new file mode 100644
+index 000000000..e4bae2b9f
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_call_effect_probe.lm2
+@@ -0,0 +1,21 @@
++include: "<stddef.h>"
++
++# A standalone native-ready entry, not a registered acceptance test. The
++# ordinary call and both written member-call forms each advance calls once.
++PathStepCallEffectProbe:
++    target:
++        @int: value calls
++        return: @int
++        get:
++            \calls := \calls + 1
++            return: value
++    ---
++    return: int
++    run:
++        int: value := 42, calls := 0
++        @int: ordinary := target\get(@value @calls)
++        int: by_parentheses := target\\get(@value @calls)
++        int: by_colon := target\\get: @value, @calls
++        if: ordinary != @value || by_parentheses != 42 || by_colon != 42 || calls != 3
++            return: 1
++        return: 0
+diff --git a/lmx-dev/kernel-2/tests/path_step_call_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_call_probe.lm2
+new file mode 100644
+index 000000000..c4a027d92
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_step_call_probe.lm2
+@@ -0,0 +1,32 @@
++include: "<stddef.h>"
++
++# Direct P0 -> Builder -> Binding -> Expression controls. These expected
++# trees are a source contract, not evidence of an executed test or a native
++# call. The grouped receiver remains a distinct, currently refused case.
++PathStepCallProbe:
++    return: int
++    run:
++        if: PathStepCallProbe\source_expected_to_int\grouped("probe:\n    s:\n        return: @int\n        get:\n            return: 0\n    return: int\n    run:\n        s\\get()\n" "list code\n  (\\ s get:)\nlist frame get\n") = 0
++            return: 1
++        if: PathStepCallProbe\source_expected_to_int\grouped("probe:\n    s:\n        return: @int\n        get:\n            return: 0\n    return: int\n    run:\n        s\\\\get()\n" "list code\n  (pre \\ (\\ s get:))\nlist frame get\n") = 0
++            return: 2
++        if: PathStepCallProbe\source_expected_to_int\grouped("probe:\n    s:\n        int: n\n        return: @int\n        get:\n            return: 0\n    return: int\n    run:\n        s\\\\get: 2\n" "list code\n  (pre \\ (\\ s get:))\nlist frame get\n  2 => n\n") = 0
++            return: 3
++        # A known scalar return has no pointer level to remove.
++        if: PathStepCallProbe\source_expected_to_int\bound("probe:\n    s:\n        return: int\n        get:\n            return: 0\n    return: int\n    run:\n        return: s\\\\get()\n" "refused B3 0 2 0 3\n") = 0
++            return: 4
++        # A runtime receiver does not become a static call target merely
++        # because its member has the same spelling as the method above.
++        if: PathStepCallProbe\source_expected_to_int\bound("R:\n    return: @int\n    get:\n        return: 0\nprobe:\n    @R: s\n    return: int\n    run:\n        s\\\\get()\n" "refused path_step_unresolved 1 2 3\n") = 0
++            return: 5
++        if: PathStepCallProbe\source_expected_to_int\bound("probe:\n    s:\n        return: @int\n        get:\n            return: 0\n    return: int\n    run:\n        (s\\\\get): 2\n" "refused path_step_unresolved 0 2 0\n") = 0
++            return: 6
++        return: 0
++    ---
++    source_expected_to_int:
++        @char: source expected
++        return: int
++        grouped:
++            return: ExpressionCheck\source_count_expected_bytes_typed\matches(source Memory\text\measure(source) expected Memory\text\measure(expected) 0)
++        bound:
++            return: BindingCheck\source_count_expected_bytes_target_bytes\matches(source Memory\text\measure(source) expected Memory\text\measure(expected) "" 0U)
+-- 
+2.37.0.windows.1
+
+
+From ef98fea589cba472efe8373aa153a31431a09f90 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:37:38 -0300
+Subject: [PATCH 06/15] wip: narrow grouped path-call refusal
+
+---
+ lmx-dev/kernel-2/kernel/binding.lm2 | 33 ++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/kernel/binding.lm2 b/lmx-dev/kernel-2/kernel/binding.lm2
+index 67433e4cb..fdd4b7767 100644
+--- a/lmx-dev/kernel-2/kernel/binding.lm2
++++ b/lmx-dev/kernel-2/kernel/binding.lm2
+@@ -1139,9 +1139,10 @@ Binding:
+                 # Keep it distinct from a named member call until its own
+                 # Boundary and target have been proved.
+                 if: walk\coded != 0 && top\members = 0 && length(head) != 0U && Printer\arena_place\field(arena parts) = Printer\field\group
+-                    walk\refusal\rule := "path_step_unresolved"
+-                    walk\refusal\slot := slot
+-                    return: 1
++                    if: Binding\arena_group_to_int\unproved_path(arena (cast: (@lmx) \parts)) != 0
++                        walk\refusal\rule := "path_step_unresolved"
++                        walk\refusal\slot := slot
++                        return: 1
+                 if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@lmx) \parts)) != 0
+                     walk\refusal\rule := "E14"
+                     walk\refusal\slot := slot
+@@ -1374,6 +1375,32 @@ Binding:
+             walk\push_yields := 0
+             return: 0
+     ---
++    arena_group_to_int:
++        @KernelArena: arena
++        @lmx: group
++        return: int
++        # An unresolved computed call head containing a run of separators.
++        # Read its existing fields only to refuse it; no call or lookup of
++        # its contents is attempted. Other grouped heads keep their route.
++        unproved_path:
++            if: group = 0 || (length(group) != 0U && group\storage = 0)
++                return: 1
++            @@: items := (cast: (@@) group\storage)
++            size_t: at := 0U
++            int: previous := 0
++            while: at < length(group)
++                @@: item := items + at
++                at := at + 1U
++                if: Binding\arena_place_to_int\skipped(arena item) != 0
++                    continue
++                if: Binding\arena_place_to_int\backslash(arena item) != 0
++                    if: previous != 0
++                        return: 1
++                    previous := 1
++                else:
++                    previous := 0
++            return: 0
++    ---
+     arena_place_to_int:
+         @KernelArena: arena
+         @@: place
+-- 
+2.37.0.windows.1
+
+
+From cd6952a6a850abc13976c63c2ffe9d3d09478d0e Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:38:21 -0300
+Subject: [PATCH 07/15] wip: leave computed call boundary unresolved
+
+---
+ lmx-dev/kernel-2/kernel/binding.lm2           | 34 -------------------
+ .../kernel-2/tests/path_step_call_probe.lm2   |  3 +-
+ 2 files changed, 2 insertions(+), 35 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/kernel/binding.lm2 b/lmx-dev/kernel-2/kernel/binding.lm2
+index fdd4b7767..f6e87ad62 100644
+--- a/lmx-dev/kernel-2/kernel/binding.lm2
++++ b/lmx-dev/kernel-2/kernel/binding.lm2
+@@ -1135,14 +1135,6 @@ Binding:
+             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+             if: Printer\arena_name\composite(arena head) != 0
+                 @@: parts := (cast: (@@) head\storage)
+-                # A grouped computed receiver has no ordinary name binding.
+-                # Keep it distinct from a named member call until its own
+-                # Boundary and target have been proved.
+-                if: walk\coded != 0 && top\members = 0 && length(head) != 0U && Printer\arena_place\field(arena parts) = Printer\field\group
+-                    if: Binding\arena_group_to_int\unproved_path(arena (cast: (@lmx) \parts)) != 0
+-                        walk\refusal\rule := "path_step_unresolved"
+-                        walk\refusal\slot := slot
+-                        return: 1
+                 if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@lmx) \parts)) != 0
+                     walk\refusal\rule := "E14"
+                     walk\refusal\slot := slot
+@@ -1375,32 +1367,6 @@ Binding:
+             walk\push_yields := 0
+             return: 0
+     ---
+-    arena_group_to_int:
+-        @KernelArena: arena
+-        @lmx: group
+-        return: int
+-        # An unresolved computed call head containing a run of separators.
+-        # Read its existing fields only to refuse it; no call or lookup of
+-        # its contents is attempted. Other grouped heads keep their route.
+-        unproved_path:
+-            if: group = 0 || (length(group) != 0U && group\storage = 0)
+-                return: 1
+-            @@: items := (cast: (@@) group\storage)
+-            size_t: at := 0U
+-            int: previous := 0
+-            while: at < length(group)
+-                @@: item := items + at
+-                at := at + 1U
+-                if: Binding\arena_place_to_int\skipped(arena item) != 0
+-                    continue
+-                if: Binding\arena_place_to_int\backslash(arena item) != 0
+-                    if: previous != 0
+-                        return: 1
+-                    previous := 1
+-                else:
+-                    previous := 0
+-            return: 0
+-    ---
+     arena_place_to_int:
+         @KernelArena: arena
+         @@: place
+diff --git a/lmx-dev/kernel-2/tests/path_step_call_probe.lm2 b/lmx-dev/kernel-2/tests/path_step_call_probe.lm2
+index c4a027d92..2486bdef8 100644
+--- a/lmx-dev/kernel-2/tests/path_step_call_probe.lm2
++++ b/lmx-dev/kernel-2/tests/path_step_call_probe.lm2
+@@ -2,7 +2,8 @@ include: "<stddef.h>"
+ 
+ # Direct P0 -> Builder -> Binding -> Expression controls. These expected
+ # trees are a source contract, not evidence of an executed test or a native
+-# call. The grouped receiver remains a distinct, currently refused case.
++# call. The grouped receiver is distinct and still needs a proved Boundary;
++# the expected refusal below is a future control, not a current verdict.
+ PathStepCallProbe:
+     return: int
+     run:
+-- 
+2.37.0.windows.1
+
+
+From 9410ed7a709a82639e86d8977722f156ac127a69 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:39:55 -0300
+Subject: [PATCH 08/15] test: distinguish computed and named call heads
+
+---
+ .../tests/path_computed_head_p0_probe.lm2     | 78 +++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2 b/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
+new file mode 100644
+index 000000000..faf629e31
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
+@@ -0,0 +1,78 @@
++include: "<stddef.h>"
++
++# Unregistered P0-only contract for the two different written receivers. It
++# inspects the original Frame, NAME, group and BODY before Builder or Binding;
++# it does not claim either receiver has been bound or called.
++PathComputedHeadP0Probe:
++    return: int
++    run:
++        @KernelArena: arena := Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result := 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := PathComputedHeadP0Probe\arena_source_grouped_to_int\inspect(arena "probe:\n    run:\n        (s\\\\p): 2\n" 1)
++            if: result = 0
++                result := PathComputedHeadP0Probe\arena_source_grouped_to_int\inspect(arena "probe:\n    run:\n        s\\\\p: 2\n" 0)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_source_grouped_to_int:
++        @KernelArena: arena
++        @char: source
++        int: grouped
++        return: int
++        inspect:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 3
++            int: result := 4
++            if: document\code = 0 && document\root != 0
++                @lmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root)
++                if: group != 0
++                    @lmx: code := BindingCheck\arena_group\method(arena group)
++                    if: code != 0 && code\storage != 0
++                        result := PathComputedHeadP0Probe\arena_code_grouped_to_int\inspect(arena code grouped)
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_code_grouped_to_int:
++        @KernelArena: arena
++        @lmx: code
++        int: grouped
++        return: int
++        inspect:
++            @@: fields := (cast: (@@) code\storage)
++            @@: call := fields
++            if: grouped != 0
++                if: length(code) != 1U || Printer\arena_place\field(arena fields) != Printer\field\frame
++                    return: 5
++                @lmx: name := Names\arena_slot\lookup(arena fields)
++                if: name = 0 || Printer\arena_name\composite(arena name) = 0 || length(name) != 1U || name\storage = 0
++                    return: 6
++                @@: head := (cast: (@@) name\storage)
++                if: Printer\arena_place\field(arena head) != Printer\field\group
++                    return: 7
++                @lmx: receiver := (cast: (@lmx) \head)
++                if: receiver = 0 || receiver\storage = 0 || length(receiver) != 4U
++                    return: 8
++                @@: parts := (cast: (@@) receiver\storage)
++                if: PathComputedHeadP0Probe\arena_slots_to_int\spelled(arena parts) = 0
++                    return: 9
++            else:
++                if: length(code) != 4U || PathComputedHeadP0Probe\arena_slots_to_int\spelled(arena fields) = 0
++                    return: 10
++                call := fields + 3U
++                if: Printer\arena_place\field(arena call) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena call) "p") = 0
++                    return: 11
++            @lmx: body := (cast: (@lmx) \call)
++            if: body = 0 || body\storage = 0 || length(body) != 1U || Printer\arena_place\field(arena (cast: (@@) body\storage)) != Printer\field\literal
++                return: 12
++            return: 0
++    ---
++    arena_slots_to_int:
++        @KernelArena: arena
++        @@: slots
++        return: int
++        spelled:
++            return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots) "s") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 1U) "\\") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 2U) "\\") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + 3U) "p") != 0
+-- 
+2.37.0.windows.1
+
+
+From eca08f6d65e9ba730c3690cbf15aa0872e780ccc Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:40:31 -0300
+Subject: [PATCH 09/15] test: add computed receiver signature source
+
+---
+ .../tests/path_computed_boundary_source.lm2   | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2 b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+new file mode 100644
+index 000000000..4aee56bd0
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+@@ -0,0 +1,20 @@
++include: "<stddef.h>"
++
++# Unregistered source for the unresolved computed-receiver Boundary. The
++# callable's signature is an admission fact; it does not select or enqueue
++# the CODE of a particular method merely because the signature is written.
++PathComputedBoundarySource:
++    Template:
++        int: n
++        return: int
++        get:
++            return: n
++    ---
++    S :: @Template
++    Holder:
++        @S: pointer
++        return: int
++        positional:
++            return: (Holder\\pointer): 2
++        named:
++            return: (Holder\\pointer): n := 2
+-- 
+2.37.0.windows.1
+
+
+From 9bfb84c268e00fa1791d2bccea910e0569e81d44 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:41:41 -0300
+Subject: [PATCH 10/15] test: add computed-call ordering sources
+
+---
+ .../tests/path_computed_boundary_source.lm2   | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2 b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+index 4aee56bd0..3062017e7 100644
+--- a/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
++++ b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+@@ -11,10 +11,45 @@ PathComputedBoundarySource:
+             return: n
+     ---
+     S :: @Template
++    EmptyTemplate:
++        return: int
++        get:
++            return: 42
++    ---
++    EmptyS :: @EmptyTemplate
++    EmptyHolder:
++        @EmptyS: pointer
++        return: int
++        empty:
++            return: (EmptyHolder\\pointer):
++    ---
++    choose:
++        @int: trace
++        @S: pointer
++        return: @S
++        run:
++            \trace := \trace * 10 + 1
++            return: pointer
++    ---
++    actual:
++        @int: trace
++        return: int
++        next:
++            \trace := \trace * 10 + 2
++            return: 2
++    ---
+     Holder:
+         @S: pointer
++        @int: trace
+         return: int
+         positional:
+             return: (Holder\\pointer): 2
+         named:
+             return: (Holder\\pointer): n := 2
++        # When pointer addresses Template\get and trace starts at 0, a
++        # successful call returns 2 and the written effect order is 12.
++        ordered:
++            return: (\PathComputedBoundarySource\choose\run(trace pointer)): PathComputedBoundarySource\actual\next(trace)
++        # A head proven not callable is refused before evaluating BODY.
++        invalid:
++            return: (1): PathComputedBoundarySource\actual\next(trace)
+-- 
+2.37.0.windows.1
+
+
+From 30213cc3dacd2ae1ec5c04d4f10ef1ff8228aa93 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:43:01 -0300
+Subject: [PATCH 11/15] test: retain signature binding and work controls
+
+---
+ .../tests/path_signature_binding_probe.lm2    | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_signature_binding_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_signature_binding_probe.lm2 b/lmx-dev/kernel-2/tests/path_signature_binding_probe.lm2
+new file mode 100644
+index 000000000..6681669bc
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_signature_binding_probe.lm2
+@@ -0,0 +1,71 @@
++include: "<stddef.h>"
++
++# P3 source contract: a known named signature keeps its exact alias slot and
++# pointer level, and mentioning it without a call adds no method to Work.
++# This source test does not claim the current Expr carries that TYPE fact.
++PathSignatureBindingProbe:
++    return: int
++    run:
++        @KernelArena: arena := Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result := 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := PathSignatureBindingProbe\arena_to_int\check(arena)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        check:
++            @char: source := "Template:\n    int: n\n    return: int\n    get:\n        return: n\nS :: @Template\nprobe:\n    @S: p\n    return: int\n    run:\n        \\p\n"
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 3
++            int: result := 4
++            if: document\code = 0 && document\root != 0 && Builder\arena_root\graph(arena document\root) = 0
++                result := PathSignatureBindingProbe\arena_root_to_int\check(arena document\root)
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group := BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 5
++            @lmx: code := BindingCheck\arena_group\method(arena group)
++            if: code = 0 || length(code) != 2U || code\storage = 0
++                return: 6
++            @@: code_slots := (cast: (@@) code\storage)
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena code_slots + 1U) "p") = 0
++                return: 7
++            @lmx: roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: roots = 0
++                return: 8
++            @@: root_slots := (cast: (@@) roots\storage)
++            root_slots[0] := (cast: (@) root)
++            @BindingWalk: walk := Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingRefusal: refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            @BindingWork: work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            int: result := 9
++            if: walk != 0 && refusal != 0 && work != 0
++                int: outcome := Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal work)
++                if: outcome = 0 && work\count = 0U
++                    @BindingResult: bound := Binding\walk_slot_to_ref_result\result(walk code_slots + 1U)
++                    if: bound != 0 && bound\kind = Binding\denotes\variable
++                        walk\container := bound\container
++                        if: Binding\walk_slot_to_int\shape(walk bound\target) = 0 && walk\shape = Binding\shapes\signature && walk\pointers = 1U && walk\alias != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena walk\alias) "S") != 0
++                            result := 0
++            if: refusal != 0
++                Memory\address\free(refusal\path)
++            if: work != 0
++                Memory\address\free(work\items)
++            if: walk != 0
++                Binding\walk_to_int\release(walk)
++            Memory\address\free(work)
++            Memory\address\free(refusal)
++            return: result
+-- 
+2.37.0.windows.1
+
+
+From 8a4a25b5ab7451c9f1bf19eff4da1aeab7aaba15 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:44:01 -0300
+Subject: [PATCH 12/15] test: retain grouped type-head parsing control
+
+---
+ .../tests/path_computed_head_p0_probe.lm2      | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2 b/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
+index faf629e31..14f6fe765 100644
+--- a/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
++++ b/lmx-dev/kernel-2/tests/path_computed_head_p0_probe.lm2
+@@ -14,9 +14,27 @@ PathComputedHeadP0Probe:
+             result := PathComputedHeadP0Probe\arena_source_grouped_to_int\inspect(arena "probe:\n    run:\n        (s\\\\p): 2\n" 1)
+             if: result = 0
+                 result := PathComputedHeadP0Probe\arena_source_grouped_to_int\inspect(arena "probe:\n    run:\n        s\\\\p: 2\n" 0)
++            # A documented group-headed TYPE spelling remains its own P0
++            # form; parsing alone says nothing about its later binding.
++            if: result = 0
++                result := PathComputedHeadP0Probe\arena_source_to_int\accept(arena "probe:\n    run:\n        (Model)@: x\n")
+         Arena\arena\release(arena)
+         return: result
+     ---
++    arena_source_to_int:
++        @KernelArena: arena
++        @char: source
++        return: int
++        accept:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 13
++            int: outcome := 14
++            if: document\code = 0 && document\root != 0
++                outcome := 0
++            Parser\document\close(document)
++            return: outcome
++    ---
+     arena_source_grouped_to_int:
+         @KernelArena: arena
+         @char: source
+-- 
+2.37.0.windows.1
+
+
+From 870badc48f0396e4525c13e51a53da7b6f582272 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:44:57 -0300
+Subject: [PATCH 13/15] test: contrast pending receiver body roles
+
+---
+ lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2 | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2 b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+index 3062017e7..964f6c746 100644
+--- a/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
++++ b/lmx-dev/kernel-2/tests/path_computed_boundary_source.lm2
+@@ -41,11 +41,19 @@ PathComputedBoundarySource:
+     Holder:
+         @S: pointer
+         @int: trace
++        # T is provided by the enclosing invocation. Its computed head
++        # and the callable head below contain the same written n := 2;
++        # their BODY roles cannot be chosen just from that spelling.
++        lmx: T
++        int: n
+         return: int
+         positional:
+             return: (Holder\\pointer): 2
+         named:
+             return: (Holder\\pointer): n := 2
++        computed_type:
++            (T): n := 2
++            return: n
+         # When pointer addresses Template\get and trace starts at 0, a
+         # successful call returns 2 and the written effect order is 12.
+         ordered:
+-- 
+2.37.0.windows.1
+
+
+From 57d251312ab00b8da05844bd456bb4621c4b9318 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:46:20 -0300
+Subject: [PATCH 14/15] test: distinguish path reach and callback contracts
+
+---
+ .../tests/path_reach_contract_source.lm2      | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/path_reach_contract_source.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/path_reach_contract_source.lm2 b/lmx-dev/kernel-2/tests/path_reach_contract_source.lm2
+new file mode 100644
+index 000000000..db292d4cd
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_reach_contract_source.lm2
+@@ -0,0 +1,48 @@
++# Unregistered source contract for a future selected-entry K2 route.
++# Selecting keeper alone must preserve each written graph address and return
++# 42, without translating the unknown call in NotCalled. Selecting directBad
++# or explicitly selecting NotCalled\run must reach that call. Merely matching
++# @S does not add a CODE entry. These are requirements, not test verdicts.
++PathReachContract:
++    SignatureModel:
++        return: int
++        run:
++            return: 0
++    ---
++    S :: @SignatureModel
++    NotCalled:
++        return: int
++        run:
++            return: Unknown\never()
++    ---
++    CallbackModel:
++        @: argument
++        return: int
++        run:
++            return: 0
++    ---
++    CallbackS :: @CallbackModel
++    CallbackBad:
++        @: argument
++        return: int
++        run:
++            return: Unknown\never()
++    ---
++    return: int
++    keeper:
++        []@: saved := [@PathReachContract\NotCalled\run]
++        @S: compatible := @PathReachContract\NotCalled\run
++        if: length(saved) != 1U || saved[0] != @PathReachContract\NotCalled\run || compatible != @PathReachContract\NotCalled\run
++            return: 41
++        return: 42
++    directBad:
++        return: PathReachContract\NotCalled\run()
++    # Native callback dependencies belong to this reached operation's
++    # contract. They are distinct from admitting CallbackS or holding its
++    # address, and this source does not claim callback support is ready.
++    callbackEntry:
++        @CallbackS: entry := @PathReachContract\CallbackBad\run
++        @: carrier := sys\c\callback(entry 0)
++        if: carrier = 0
++            return: 1
++        return: 0
+-- 
+2.37.0.windows.1
+
+
+From e1ebe7c59714e7062570d73366da58bee7b26445 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:53:40 -0300
+Subject: [PATCH 15/15] WIP retain computed head boundary through grouping
+
+---
+ lmx-dev/kernel-2/kernel/binding.lm2           | 169 +++++++++++++++++-
+ lmx-dev/kernel-2/kernel/expression.lm2        |  28 +++
+ lmx-dev/kernel-2/kernel/layout.lm2            |  16 ++
+ lmx-dev/kernel-2/kernel/lower.lm2             |  12 +-
+ lmx-dev/kernel-2/kernel/lower_ref.lm2         |   6 +-
+ lmx-dev/kernel-2/kernel/translation.lm2       |   4 +-
+ lmx-dev/kernel-2/kernel/typing.lm2            |   5 +
+ .../tests/path_computed_pending_probe.lm2     | 129 +++++++++++++
+ 8 files changed, 355 insertions(+), 14 deletions(-)
+ create mode 100644 lmx-dev/kernel-2/tests/path_computed_pending_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/kernel/binding.lm2 b/lmx-dev/kernel-2/kernel/binding.lm2
+index f6e87ad62..253cf6ca4 100644
+--- a/lmx-dev/kernel-2/kernel/binding.lm2
++++ b/lmx-dev/kernel-2/kernel/binding.lm2
+@@ -81,6 +81,7 @@ Binding:
+             os := 5
+             index := 6
+             sliced := 7
++            computed_type := 8
+     ---
+     # how a list was opened
+     openings:
+@@ -89,6 +90,7 @@ Binding:
+             frame := 2
+             depth := 3
+             head := 4
++            computed_head := 5
+     ---
+     # how a step written with an occurrence, S\[N]f, was selected: by a constant number checked against the members, or by an
+     # expression, whose selection happens at run time (K50: no consumer reads it as a statically selected member)
+@@ -101,6 +103,7 @@ Binding:
+             skipped := 4
+             depth := 5
+             qualifier := 6
++            pending := 7
+     ---
+     int_to_char:
+         int: code
+@@ -308,11 +311,24 @@ Binding:
+         @BindingRefusal: refusal
+         @BindingWork: work
+         return: int
+-        # binds the DATA of a method, the fields of group, then its CODE, the fields of code: 0 where every word is bound, 1 where one
+-        # is refused, which refusal names, -1 where memory is short. The Structures the method calls, and those whose address it takes,
+-        # are added to work where one is given. The results and the log of the lists stay from one call to the next: a unit that is
+-        # bound from several entries is read from one walk, and what the entries bind is keyed by slots, which are not the same
++        # Ordinary callers see a pending computed receiver as an explicit
++        # refusal. Only the P4 scheduler requests the separate pending status.
+         bind:
++            int: outcome := attempt()
++            if: outcome = 2
++                return: 1
++            return: outcome
++        bind_pending:
++            return: attempt()
++        # The results and lists stay from one call to the next, keyed by the
++        # source slots. 2 means a required computed head is held for P4.
++        attempt:
++            if: walk\boundary_pending != 0
++                refusal\rule := "path_step_unresolved"
++                if: walk\boundary_type_head != 0
++                    refusal\rule := "computed_type_unresolved"
++                refusal\slot := walk\boundary_frame
++                return: 2
+             walk\group := group
+             walk\code := code
+             walk\refusal := refusal
+@@ -320,6 +336,12 @@ Binding:
+             int: outcome := Binding\walk_list_to_int\visit(walk group 0)
+             if: outcome = 0
+                 outcome := Binding\walk_list_to_int\visit(walk code 1)
++            if: outcome = 0 && walk\boundary_pending != 0
++                refusal\rule := "path_step_unresolved"
++                if: walk\boundary_type_head != 0
++                    refusal\rule := "computed_type_unresolved"
++                refusal\slot := walk\boundary_frame
++                return: 2
+             return: outcome
+         # Only the internal generated-L1 pipeline may opt in. The ordinary source bind stays unchanged.
+         bind_l1:
+@@ -364,6 +386,8 @@ Binding:
+                 if: top\rowed = 0
+                     top\rowed := 1
+                     if: Binding\walk_row_to_int\reserved(walk top) != 0
++                        if: walk\boundary_frame != 0
++                            Binding\walk_to_int\cancel_boundary(walk)
+                         return: -1
+                 @lmx: here := top\list
+                 size_t: limit := length(here)
+@@ -375,12 +399,20 @@ Binding:
+                             where := (cast: (@@) here\storage) + (length(here) - 1U)
+                         walk\refusal\rule := "square_invalid",
+                         walk\refusal\slot := where
++                        if: walk\boundary_frame != 0
++                            Binding\walk_to_int\cancel_boundary(walk)
+                         return: 1
+                 if: top\next >= limit
+                     if: walk\depth = 0U
+                         break
+                     walk\depth := walk\depth - 1U
+-                    Binding\walk_popped_to_int\closed(walk top)
++                    int: closed := Binding\walk_popped_to_int\closed(walk top)
++                    if: closed != 0
++                        if: walk\boundary_frame != 0
++                            Binding\walk_to_int\cancel_boundary(walk)
++                        return: closed
++                    if: walk\boundary_pending != 0
++                        return: 0
+                     continue
+                 size_t: index := top\next
+                 top\next := index + 1U
+@@ -389,6 +421,8 @@ Binding:
+                 walk\head_squares := 0
+                 int: outcome := Binding\walk_frame_slot_to_int\read(walk top slot)
+                 if: outcome != 0
++                    if: walk\boundary_frame != 0
++                        Binding\walk_to_int\cancel_boundary(walk)
+                     return: outcome
+                 if: walk\push_list = 0
+                     Binding\walk_row_index_to_int\logged(walk top index)
+@@ -397,6 +431,8 @@ Binding:
+                 # first read, in the order of the graph)
+                 if: walk\push_list != 0
+                     if: Binding\walk_pushed_to_int\frame(walk slot here walk\push_list walk\push_class walk\push_members walk\push_opening walk\push_typing walk\push_squared walk\push_yields walk\push_member) != 0
++                        if: walk\boundary_frame != 0
++                            Binding\walk_to_int\cancel_boundary(walk)
+                         return: -1
+                 @lmx: head := walk\head_squares
+                 if: head != 0
+@@ -406,6 +442,8 @@ Binding:
+                         @@: held := (cast: (@@) head\storage) + piece
+                         if: Printer\arena_place_square\square(arena held) != 0
+                             if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@lmx) \held) Binding\classes\plain 0 Binding\openings\head 0 1 1 0) != 0
++                                if: walk\boundary_frame != 0
++                                    Binding\walk_to_int\cancel_boundary(walk)
+                                 return: -1
+             return: 0
+     ---
+@@ -426,6 +464,8 @@ Binding:
+             frame\path_first := 0U
+             frame\ended := 0
+             frame\operating := 0
++            frame\computed_type_head := 0
++            frame\computed_type := 0
+             return: 0
+     ---
+     walk_row_to_int:
+@@ -476,6 +516,7 @@ Binding:
+                 field\class := Binding\fields\skipped
+                 field\after := Binding\fields\skipped
+                 field\opens := 0U
++                field\head_opens := 0U
+                 i := i + 1U
+             frame\first := walk\field_count
+             frame\row := walk\list_count
+@@ -514,6 +555,56 @@ Binding:
+             # a square of a head is no field of the list that holds the Frame: what the Frame leaves is told by its body
+             if: popped\opening = Binding\openings\head
+                 return: 0
++            if: popped\opening = Binding\openings\computed_head
++                @KernelArena: arena := walk\arena
++                @BindingFrame: parent := walk\frames + walk\depth
++                @BindingField: pending := walk\fields + (parent\first + parent\next - 1U)
++                pending\head_opens := popped\row + 1U
++                walk\boundary_head_list := pending\head_opens
++                walk\work := walk\boundary_work
++                walk\boundary_work := 0
++                walk\boundary_work_held := 0
++                # A single atom already bound as TYPE is a proof, not an
++                # inference from BODY. Only a bare, single new declaration
++                # is in this first consumer; writes remain neutral.
++                size_t: first := Binding\arena_list_at_to_size_t\after(arena popped\list 0U)
++                if: first < length(popped\list) && Binding\arena_list_at_to_size_t\after(arena popped\list first + 1U) = length(popped\list)
++                    @@: atom := (cast: (@@) popped\list\storage) + first
++                    @BindingResult: known := Binding\walk_slot_to_ref_result\result(walk atom)
++                    if: Printer\arena_place\field(arena atom) = Printer\field\atom && known != 0 && known\kind = Binding\denotes\type
++                        walk\boundary_type_head := atom
++                        @lmx: type_name := Names\arena_slot\lookup(arena atom)
++                        if: known\target = 0 && Builder\word\ats(type_name) = 0U
++                            walk\boundary_type := Types\arena_spelling\system(arena type_name)
++                        @lmx: body := walk\boundary_body
++                        if: walk\boundary_type != 0 && length(body) = 1U && body\storage != 0 && Printer\arena_place\field(arena (cast: (@@) body\storage)) = Printer\field\atom && Printer\arena_place\operator(arena (cast: (@@) body\storage)) = 0
++                            @@: frame_slot := walk\boundary_frame
++                            @lmx: owner := walk\boundary_owner, type_fact := walk\boundary_type
++                            walk\kind := Binding\denotes\type
++                            walk\slot := known\target
++                            walk\container := known\container
++                            if: Binding\walk_slot_int_to_int\bound(walk frame_slot Binding\nouns\computed_type) = 0
++                                return: -1
++                            @BindingResult: proof := Binding\walk_slot_to_ref_result\result(walk frame_slot)
++                            proof\proved_head := atom
++                            proof\proved_type := type_fact
++                            walk\boundary_frame := 0
++                            walk\boundary_head := 0
++                            walk\boundary_type_head := 0
++                            walk\boundary_owner := 0
++                            walk\boundary_body := 0
++                            walk\boundary_type := 0
++                            walk\boundary_head_list := 0U
++                            int: pushed := Binding\walk_pushed_to_int\frame(walk frame_slot owner body Binding\classes\declaring 0 Binding\openings\frame 0 0 0 0)
++                            if: pushed != 0
++                                return: pushed
++                            walk\frames[walk\depth]\computed_type_head := atom
++                            walk\frames[walk\depth]\computed_type := type_fact
++                            return: 0
++                pending\class := Binding\fields\pending
++                pending\after := Binding\fields\pending
++                walk\boundary_pending := 1
++                return: 0
+             @BindingFrame: parent := walk\frames + walk\depth
+             @BindingField: logged := walk\fields + (parent\first + (parent\next - 1U))
+             logged\opens := popped\row + 1U
+@@ -820,7 +911,7 @@ Binding:
+                     return: 1
+                 if: Binding\walk_slot_to_int\shape(walk walk\slot) < 0
+                     return: -1
+-                if: walk\shape = Binding\shapes\unknown || walk\shape = Binding\shapes\nothing || walk\shape = Binding\shapes\signature
++                if: walk\shape = Binding\shapes\unknown || walk\shape = Binding\shapes\nothing || (walk\shape = Binding\shapes\signature && walk\alias = 0)
+                     walk\refusal\rule := "path_step_unresolved"
+                     walk\refusal\slot := slot
+                     return: 1
+@@ -1020,6 +1111,11 @@ Binding:
+             int: outcome := Binding\walk_container_at_to_int\declare(walk top\placed at)
+             if: outcome != 0
+                 return: outcome
++            if: top\computed_type_head != 0
++                @BindingResult: declaration := Binding\walk_slot_to_ref_result\result(walk top\opener)
++                if: declaration != 0 && declaration\noun = Binding\nouns\declaration
++                    declaration\proved_head := top\computed_type_head
++                    declaration\proved_type := top\computed_type
+             return: absent()
+         # a name and :: and a description: the name is a TYPE alias, which is bound; the description is what the alias stands for, one
+         # DATA (B7: a value, a call or an operation of values describes none), its words looked up as every word is, and is no part
+@@ -1135,6 +1231,24 @@ Binding:
+             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+             if: Printer\arena_name\composite(arena head) != 0
+                 @@: parts := (cast: (@@) head\storage)
++                if: walk\l1_controls = 0 && walk\coded != 0 && top\members = 0 && length(head) = 1U && parts != 0 && Printer\arena_place\field(arena parts) = Printer\field\group
++                    if: walk\boundary_frame != 0
++                        walk\refusal\rule := "path_step_unresolved"
++                        walk\refusal\slot := slot
++                        return: 1
++                    # Keep the original head and BODY separately. The BODY is
++                    # a neutral range until the grouped head proves a role.
++                    walk\boundary_frame := slot
++                    walk\boundary_head := parts
++                    walk\boundary_owner := top\list
++                    walk\boundary_body := (cast: (@lmx) \slot)
++                    walk\boundary_first := 0U
++                    walk\boundary_past := length(walk\boundary_body)
++                    walk\boundary_work := walk\work
++                    walk\boundary_work_held := 1
++                    walk\work := 0
++                    Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \parts) Binding\classes\plain 0 Binding\openings\computed_head)
++                    return: 0
+                 if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@lmx) \parts)) != 0
+                     walk\refusal\rule := "E14"
+                     walk\refusal\slot := slot
+@@ -1669,6 +1783,8 @@ Binding:
+             made\target := walk\slot
+             made\container := walk\container
+             made\proved_return := 0
++            made\proved_head := 0
++            made\proved_type := 0
+             walk\result_count := walk\result_count + 1U
+             # a Structure that is called is a method of the call tree
+             if: walk\kind = Binding\denotes\method && walk\typing = 0
+@@ -1703,6 +1819,12 @@ Binding:
+             @lmx: head := Names\arena_slot\lookup(arena place)
+             if: Printer\arena_name_word\equals(arena head "os") != 0
+                 return: 5
++            # A grouped NAME is never a word. Only the retained proof may
++            # identify this Frame as a declaration before word dispatch.
++            if: Printer\arena_name\composite(arena head) != 0 && length(head) = 1U && head\storage != 0
++                @@: part := (cast: (@@) head\storage)
++                if: Printer\arena_place\field(arena part) = Printer\field\group
++                    return: Binding\walk_container_at_to_int\typed(walk container at)
+             int: receiver := Binding\walk_name_to_int\receiver(walk head)
+             if: receiver = Binding\receivers\plain
+                 return: 0
+@@ -1727,6 +1849,12 @@ Binding:
+             if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
+                 return: 0
+             @lmx: head := Names\arena_slot\lookup(arena place)
++            if: Printer\arena_name\composite(arena head) != 0 && length(head) = 1U && head\storage != 0
++                @@: part := (cast: (@@) head\storage)
++                if: Printer\arena_place\field(arena part) = Printer\field\group
++                    @BindingResult: proof := Binding\walk_slot_to_ref_result\result(walk place)
++                    if: proof != 0 && proof\proved_head != 0
++                        return: 1
+             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                 return: 1
+             if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+@@ -2205,7 +2333,12 @@ Binding:
+                 if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
+                     return: Binding\walk_slot_to_int\path(walk slot)
+             @lmx: head := Names\arena_slot\lookup(arena slot)
+-            if: head = 0 || Printer\arena_name\composite(arena head) != 0
++            if: head = 0
++                return: 0
++            if: Printer\arena_name\composite(arena head) != 0
++                @BindingResult: computed := Binding\walk_slot_to_ref_result\result(walk slot)
++                if: computed != 0 && computed\proved_head != 0 && computed\proved_type != 0
++                    return: Binding\walk_type_to_int\shape(walk computed\proved_type)
+                 return: 0
+             size_t: ats := Builder\word\ats(head)
+             if: ats = length(head)
+@@ -2531,6 +2664,24 @@ Binding:
+     walk_to_int:
+         @BindingWalk: walk
+         return: int
++        # Restore the caller's Work and discard an unpublished Boundary when
++        # its head cannot be read. The source graph remains untouched.
++        cancel_boundary:
++            if: walk\boundary_work_held != 0
++                walk\work := walk\boundary_work
++            walk\boundary_work := 0
++            walk\boundary_work_held := 0
++            walk\boundary_frame := 0
++            walk\boundary_head := 0
++            walk\boundary_type_head := 0
++            walk\boundary_owner := 0
++            walk\boundary_body := 0
++            walk\boundary_type := 0
++            walk\boundary_head_list := 0U
++            walk\boundary_first := 0U
++            walk\boundary_past := 0U
++            walk\boundary_pending := 0
++            return: 0
+         # whether what walk\kind and walk\slot name can head a call: 0 where it can, 1 where it cannot (a TYPE, a number or a record
+         # of the layout), -1 where memory is short. Any Structure is called as it is, a pointer to one, to lmx or to nothing is the
+         # link to what it calls, and a TYPE that tells nothing is left to the types
+@@ -2623,7 +2774,7 @@ Binding:
+             while: held != 0U
+                 held := held - 1U
+                 @BindingFrame: frame := walk\frames + held
+-                if: frame\opening = Binding\openings\head && frame\opener != 0 && Names\arena_slot\lookup(arena frame\opener) = level
++                if: (frame\opening = Binding\openings\head || frame\opening = Binding\openings\computed_head) && frame\opener != 0 && Names\arena_slot\lookup(arena frame\opener) = level
+                     walk\bridge_at := Binding\arena_list_slot_to_size_t\index(arena frame\placed frame\opener)
+                     return: frame\placed
+             return: 0
+@@ -2647,7 +2798,7 @@ Binding:
+                     size_t: place := (cast: (size_t) (current - (cast: (@@) row\list\storage)))
+                     if: place < length(row\list)
+                         found := 1
+-                        if: row\opening = Binding\openings\head
++                        if: row\opening = Binding\openings\head || row\opening = Binding\openings\computed_head
+                             told := row\opener
+                         current := row\opener
+                     at := at + 1U
+diff --git a/lmx-dev/kernel-2/kernel/expression.lm2 b/lmx-dev/kernel-2/kernel/expression.lm2
+index 34d525192..b49133d64 100644
+--- a/lmx-dev/kernel-2/kernel/expression.lm2
++++ b/lmx-dev/kernel-2/kernel/expression.lm2
+@@ -402,6 +402,10 @@ Expression:
+             made\opens := opens
+             if: opens != 0U
+                 walk\lists[opens - 1U]\owner := walk\node_count
++            size_t: head_opens := walk\fields[walk\here]\head_opens
++            made\head_opens := head_opens
++            if: head_opens != 0U
++                walk\lists[head_opens - 1U]\owner := walk\node_count
+             # what the node is as an argument: a TYPE written as an operand, or a value; the typing refines it
+             int: class := walk\fields[walk\here]\class
+             if: class = Operand\class\type
+@@ -611,6 +615,30 @@ Expression:
+                 return: -1
+             walk\node_count := 0U
+             walk\root_count := 0U
++            if: binding\boundary_pending != 0
++                # The head has one ordinary grouping, while the original
++                # BODY is still an unread neutral range. No actual or TYPE
++                # role has been inferred; refuse the required consumer at
++                # the original Frame until its role can be proved.
++                if: binding\boundary_head_list = 0U || binding\boundary_head_list > count
++                    return: Expression\walk_rule_slot_to_int\refused(walk "path_step_unresolved" binding\boundary_frame)
++                size_t: head_list := binding\boundary_head_list - 1U
++                # No BODY was opened and P3 stopped at this Boundary, so the
++                # remaining lists are precisely the original head subtree.
++                while: head_list < count
++                    int: head_grouped := Expression\walk_index_to_int\list(walk head_list)
++                    if: head_grouped != 0
++                        return: head_grouped
++                    head_list := head_list + 1U
++                head_list := binding\boundary_head_list - 1U
++                while: head_list < count
++                    int: head_contract := Expression\walk_index_to_int\contract(walk head_list)
++                    if: head_contract != 0
++                        return: head_contract
++                    head_list := head_list + 1U
++                if: binding\boundary_type_head != 0
++                    return: Expression\walk_rule_slot_to_int\refused(walk "computed_type_unresolved" binding\boundary_frame)
++                return: Expression\walk_rule_slot_to_int\refused(walk "path_step_unresolved" binding\boundary_frame)
+             i := 0U
+             while: i < count
+                 int: outcome := Expression\walk_index_to_int\list(walk i)
+diff --git a/lmx-dev/kernel-2/kernel/layout.lm2 b/lmx-dev/kernel-2/kernel/layout.lm2
+index 76e3db46c..ba41d25a6 100644
+--- a/lmx-dev/kernel-2/kernel/layout.lm2
++++ b/lmx-dev/kernel-2/kernel/layout.lm2
+@@ -519,6 +519,9 @@ layout:
+         int: member
+         size_t: path_first
+         int: ended operating rowed
++        # Original atom that proved a computed head to be a TYPE, if any.
++        @@: computed_type_head
++        @lmx: computed_type
+     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
+     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. A step written with an
+     # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
+@@ -533,6 +536,9 @@ layout:
+         @lmx: container
+         # A return slot already proved for an explicitly dereferenced call.
+         @@: proved_return
++        # Original head atom proving a computed declaration's TYPE role.
++        @@: proved_head
++        @lmx: proved_type
+     # a receiver the language reads by its word, and how (Binding receivers)
+     BindingContract:
+         @lmx: name
+@@ -547,6 +553,8 @@ layout:
+         @@: slot
+         int: class after
+         size_t: opens
++        # The original group in a computed NAME; opens remains the BODY.
++        size_t: head_opens
+     # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
+     # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
+     # was read in the CODE of the method, whether it was a square (1 a free one, 2 one glued to a word, 3 the body of a Frame that
+@@ -608,6 +616,13 @@ layout:
+         @lmx: head_squares
+         @@: head_opener
+         size_t: bridge_at
++        # One required computed head suspended until the P4 seal. Its BODY
++        # is a neutral view of original slots, never an inferred actual list.
++        @@: boundary_frame boundary_head boundary_type_head
++        @lmx: boundary_owner boundary_body boundary_type
++        size_t: boundary_head_list boundary_first boundary_past
++        int: boundary_pending boundary_work_held
++        @BindingWork: boundary_work
+         # the selection a step written with an occurrence binds with (Binding selections), the member word it names, and the
+         # number of the same-named members of its owner with the number the step selects; taken into the result at the binding
+         # and cleared there, so that no later result carries them
+@@ -646,6 +661,7 @@ layout:
+         size_t: left right second
+         @@: depth
+         size_t: opens
++        size_t: head_opens
+         @lmx: type owner
+         size_t: levels
+         int: sort done
+diff --git a/lmx-dev/kernel-2/kernel/lower.lm2 b/lmx-dev/kernel-2/kernel/lower.lm2
+index 146bf5519..91a0b5232 100644
+--- a/lmx-dev/kernel-2/kernel/lower.lm2
++++ b/lmx-dev/kernel-2/kernel/lower.lm2
+@@ -1496,8 +1496,16 @@ Lower:
+                 if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                     return: 2
+             else:
+-                if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
+-                    return: 2
++                @BindingResult: computed := Binding\walk_slot_to_ref_result\result(grouping\binding slot)
++                if: computed != 0 && computed\proved_head != 0 && computed\proved_type != 0
++                    int: spelled := Lower\arena_type_text_to_int\spelled(arena computed\proved_type out)
++                    if: spelled = 1
++                        return: 2
++                    if: spelled != 0
++                        return: Lower\job_slot_rule_to_int\refuse(job slot "computed_type_unresolved")
++                else:
++                    if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
++                        return: 2
+             if: LowerOut\text_word_to_int\add(out ": ") != 0
+                 return: 2
+             # the NAME is written as it stands: it is bound to no word
+diff --git a/lmx-dev/kernel-2/kernel/lower_ref.lm2 b/lmx-dev/kernel-2/kernel/lower_ref.lm2
+index 080e799cb..6785d2869 100644
+--- a/lmx-dev/kernel-2/kernel/lower_ref.lm2
++++ b/lmx-dev/kernel-2/kernel/lower_ref.lm2
+@@ -66,7 +66,11 @@ LowerRef:
+                 if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                     return: 1
+                 return: 0
+-            return: Lower\arena_slot_to_int\type_text(job\grouping\binding\arena slot out)
++            @BindingWalk: binding := job\grouping\binding
++            @BindingResult: computed := Binding\walk_slot_to_ref_result\result(binding slot)
++            if: computed != 0 && computed\proved_head != 0 && computed\proved_type != 0
++                return: Lower\arena_type_text_to_int\spelled(binding\arena computed\proved_type out)
++            return: Lower\arena_slot_to_int\type_text(binding\arena slot out)
+     ---
+     # whether the word at a node is a TYPE that names a signature, as the TYPE of a cast does (cast: (@Name) x): its result is a TYPE whose target is an alias
+     # of the program, a name before ::, with the one @ before it
+diff --git a/lmx-dev/kernel-2/kernel/translation.lm2 b/lmx-dev/kernel-2/kernel/translation.lm2
+index 311fb65a5..b40080d29 100644
+--- a/lmx-dev/kernel-2/kernel/translation.lm2
++++ b/lmx-dev/kernel-2/kernel/translation.lm2
+@@ -92,8 +92,8 @@ Translation:
+                 @BindingWalk: binding := Binding\arena_roots_target_to_ref_walk\make(arena unit\roots unit\target)
+                 if: binding = 0
+                     return: 2
+-                int: outcome := Binding\walk_group_code_refusal_work_to_int\bind(binding method\parent method refusal work)
+-                if: outcome = 0
++                int: outcome := Binding\walk_group_code_refusal_work_to_int\bind_pending(binding method\parent method refusal work)
++                if: outcome = 0 || outcome = 2
+                     @ExpressionWalk: grouping := Expression\binding_to_ref_walk\make(binding)
+                     if: grouping = 0
+                         outcome := 2
+diff --git a/lmx-dev/kernel-2/kernel/typing.lm2 b/lmx-dev/kernel-2/kernel/typing.lm2
+index 89c507d9e..6d2acb9e3 100644
+--- a/lmx-dev/kernel-2/kernel/typing.lm2
++++ b/lmx-dev/kernel-2/kernel/typing.lm2
+@@ -636,6 +636,11 @@ Typing:
+             @lmx: head := Names\arena_slot\lookup(arena slot)
+             if: head = 0
+                 return: 0
++            if: Printer\arena_name\composite(arena head) != 0
++                @BindingResult: computed := Binding\walk_slot_to_ref_result\result(binding slot)
++                if: computed != 0 && computed\proved_head != 0 && computed\proved_type != 0
++                    made\type := computed\proved_type
++                    return: 0
+             int:
+                 type_status := 0
+                 counted := Builder\arena_head_status_to_int\classify(arena head @type_status)
+diff --git a/lmx-dev/kernel-2/tests/path_computed_pending_probe.lm2 b/lmx-dev/kernel-2/tests/path_computed_pending_probe.lm2
+new file mode 100644
+index 000000000..d54e62706
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/path_computed_pending_probe.lm2
+@@ -0,0 +1,129 @@
++include: "<stddef.h>"
++
++# Unregistered P0 -> Binding -> Expression source contract. An unproved
++# computed head is grouped once, while its original BODY and later CODE stay
++# unread. A directly bound TYPE atom follows the ordinary declaring path.
++PathComputedPendingProbe:
++    return: int
++    run:
++        @KernelArena: arena := Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result := 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := PathComputedPendingProbe\arena_source_proven_to_int\check(arena "probe:\n    lmx: T\n    int: n\n    return: int\n    run:\n        (T): n := 2\n        return: Unknown\\never()\n" 0)
++            if: result = 0
++                result := PathComputedPendingProbe\arena_source_proven_to_int\check(arena "probe:\n    return: int\n    run:\n        (int): x\n        x := 2\n        return: x\n" 1)
++            if: result = 0
++                result := PathComputedPendingProbe\arena_source_proven_to_int\check(arena "probe:\n    int: n\n    return: int\n    run:\n        (int): n := 2\n        return: n\n" 2)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_source_proven_to_int:
++        @KernelArena: arena
++        @char: source
++        int: proven
++        return: int
++        check:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 3
++            int: result := 4
++            if: document\code = 0 && document\root != 0 && Builder\arena_root\graph(arena document\root) = 0
++                result := PathComputedPendingProbe\arena_root_proven_to_int\check(arena document\root proven)
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_root_proven_to_int:
++        @KernelArena: arena
++        @lmx: root
++        int: proven
++        return: int
++        check:
++            @lmx: group := BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 5
++            @lmx: code := BindingCheck\arena_group\method(arena group)
++            if: code = 0 || length(code) < 1U || code\storage = 0
++                return: 6
++            @@: code_slots := (cast: (@@) code\storage), frame := code_slots
++            if: Printer\arena_place\field(arena frame) != Printer\field\frame
++                return: 7
++            @lmx: head := Names\arena_slot\lookup(arena frame), body := (cast: (@lmx) \frame)
++            if: head = 0 || Printer\arena_name\composite(arena head) = 0 || length(head) != 1U || head\storage = 0 || body = 0 || body\storage = 0
++                return: 8
++            @@: head_slot := (cast: (@@) head\storage)
++            @lmx: head_group := (cast: (@lmx) \head_slot)
++            if: Printer\arena_place\field(arena head_slot) != Printer\field\group || head_group = 0 || head_group\storage = 0
++                return: 9
++            @@: head_items := (cast: (@@) head_group\storage), body_items := (cast: (@@) body\storage)
++            @lmx: roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: roots = 0
++                return: 10
++            @@: root_slots := (cast: (@@) roots\storage)
++            root_slots[0] := (cast: (@) root)
++            @BindingWalk: walk := Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingRefusal: refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            @BindingWork: work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            int: result := 11
++            if: walk != 0 && refusal != 0 && work != 0
++                int: bound := Binding\walk_group_code_refusal_work_to_int\bind_pending(walk group code refusal work)
++                if: proven != 1 && bound = 2 && walk\boundary_pending != 0 && walk\boundary_frame = frame && walk\boundary_head = head_slot && walk\boundary_owner = code && walk\boundary_body = body && walk\boundary_first = 0U && walk\boundary_past = length(body) && work\count = 0U && Binding\walk_slot_to_ref_result\result(walk body_items) = 0
++                    result := PathComputedPendingProbe\walk_head_body_proven_to_int\pending(walk refusal frame head_items body proven)
++                if: proven = 1 && bound = 0 && walk\boundary_pending = 0
++                    result := PathComputedPendingProbe\walk_head_body_proven_to_int\typed(walk refusal frame head_items body)
++            if: refusal != 0
++                Memory\address\free(refusal\path)
++            if: work != 0
++                Memory\address\free(work\items)
++            if: walk != 0
++                Binding\walk_to_int\release(walk)
++            Memory\address\free(work)
++            Memory\address\free(refusal)
++            return: result
++    ---
++    walk_head_body_proven_to_int:
++        @BindingWalk: walk
++        @BindingRefusal: refusal
++        @@: frame head_items
++        @lmx: body
++        int: proven
++        return: int
++        pending:
++            size_t: head_list := walk\boundary_head_list
++            if: head_list = 0U
++                return: 12
++            @ExpressionWalk: grouping := Expression\binding_to_ref_walk\make(walk)
++            if: grouping = 0
++                return: 13
++            int: result := 14
++            @char: expected := "path_step_unresolved"
++            if: proven = 2
++                expected := "computed_type_unresolved"
++                if: walk\boundary_type_head != head_items
++                    Expression\walk_to_int\release(grouping)
++                    return: 18
++            size_t: expected_size := Memory\text\measure(expected)
++            if: Expression\walk_words_to_int\priorities(grouping refusal) = 0 && Expression\walk_refusal_to_int\group(grouping refusal) = 1 && refusal\slot = frame && refusal\rule != 0 && Memory\text\measure(refusal\rule) = expected_size && Memory\left_right_count\compare(refusal\rule expected expected_size) = 0 && Expression\walk_index_to_size_t\roots(grouping head_list - 1U) = 1U
++                size_t: root := Expression\walk_index_number_to_size_t\root(grouping head_list - 1U 0U)
++                if: Expression\walk_node_to_ref\slot(grouping root) = head_items && (cast: (@lmx) \frame) = body && walk\boundary_body = body
++                    result := 0
++            Expression\walk_to_int\release(grouping)
++            return: result
++        typed:
++            @BindingResult: declaration := Binding\walk_slot_to_ref_result\result(walk frame)
++            if: declaration = 0 || declaration\noun != Binding\nouns\declaration || declaration\proved_head != head_items
++                return: 15
++            @ExpressionWalk: grouping := Expression\binding_to_ref_walk\make(walk)
++            if: grouping = 0
++                return: 16
++            int: result := 17
++            if: Expression\walk_words_to_int\priorities(grouping refusal) = 0 && Expression\walk_refusal_to_int\group(grouping refusal) = 0
++                size_t: at := 0U
++                while: at < grouping\node_count
++                    @ExpressionNode: node := grouping\nodes + at
++                    if: node\slot = frame && node\head_opens != 0U && node\opens != 0U && node\head_opens != node\opens && (cast: (@lmx) \frame) = body
++                        result := 0
++                    at := at + 1U
++            Expression\walk_to_int\release(grouping)
++            return: result
+-- 
+2.37.0.windows.1
+

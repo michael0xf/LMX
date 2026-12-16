@@ -1,0 +1,1441 @@
+# Archive of the worktree codex-terra-k2-typed-names (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-typed-names/LMX
+# HEAD at removal: fbc31f0b0b8a136314a91660992dd4f6c68278ae wip: attach proven graph names without scans
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 3 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 986f276abb357ea16f0ff05fd12f736889247be6 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 19:47:32 -0300
+Subject: [PATCH 1/4] wip: add bounded typed slot-name runtime
+
+---
+ lmx-dev/bootstrap/runtime.py                  | 190 +++++++++++++++
+ .../bootstrap/tests/test_typed_slot_names.py  | 224 ++++++++++++++++++
+ 2 files changed, 414 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_typed_slot_names.py
+
+diff --git a/lmx-dev/bootstrap/runtime.py b/lmx-dev/bootstrap/runtime.py
+index 4f697bd71..5b76e74dc 100644
+--- a/lmx-dev/bootstrap/runtime.py
++++ b/lmx-dev/bootstrap/runtime.py
+@@ -26,6 +26,26 @@ static void lmx_count_allocation(void);
+ typedef struct Lmx Lmx;
+ typedef const Lmx *TypeRef;
+ struct Lmx { Lmx *parent; size_t length; void **storage; };
++/* A source slot can have a text name or an actual Structure as its name. */
++enum { LM_NAME_ABSENT, LM_NAME_TEXT, LM_NAME_STRUCTURE, LM_NAME_AMBIGUOUS };
++typedef struct LmNameRef {
++    int kind;
++    union { const char *text; Lmx *structure; } value;
++} LmNameRef;
++/* Issued by the trusted builder only for its path from the published root.
++   This is a held-graph capability, not validation of an arbitrary C value. */
++typedef struct LmNameProof {
++    struct LmContext *holder;
++    Lmx *root;
++    Lmx *owner;
++    void **root_storage;
++    void **owner_storage;
++    Lmx *root_parent;
++    Lmx *owner_parent;
++    size_t index;
++    size_t generation;
++    LmNameRef name;
++} LmNameProof;
+ typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
+ typedef struct LmChunk {
+     struct LmChunk *next;
+@@ -44,10 +64,14 @@ typedef struct LmActivation {
+ typedef struct LmContext {
+     LmMessage message;
+     struct LmContext *canonical;
++    struct LmContext *root_owner;
++    Lmx *published_root;
++    size_t name_generation;
+     int sealed;
+     Lmx *root;
+     Lmx *types;
+     Lmx *names;
++    Lmx *structure_names;
+     Lmx *comments;
+     Lmx *native;
+     Lmx *requirements;
+@@ -460,6 +484,168 @@ static void lm_name(LmContext *context, void **slot, const char *name) {
+     lm_name_at(context, slot, lm_intern(context, name));
+ }
+ 
++/* Only the live part of a message is admitted; chunks left after a callback
++   rewind are not live even if they still contain earlier bytes. */
++static int lm_name_message_span(LmContext *context, const void *pointer, size_t bytes) {
++    LmChunk *chunk;
++    uintptr_t address = (uintptr_t)pointer;
++    if (!pointer || !context->message.last) return 0;
++    for (chunk = context->message.first; chunk; chunk = chunk->next) {
++        uintptr_t start = (uintptr_t)chunk->bytes;
++        if (chunk->used <= chunk->capacity && address >= start && address - start <= chunk->used &&
++            bytes <= chunk->used - (size_t)(address - start)) return 1;
++        if (chunk == context->message.last) break;
++    }
++    return 0;
++}
++
++/* Internal trusted-builder contract: extent and message ownership checks are
++   not a registry proving that an arbitrary forged pointer came from
++   lm_structure. The builder supplies actual Lmx objects. */
++static int lm_name_message_value(LmContext *context, Lmx *value, int structure) {
++    uintptr_t address = (uintptr_t)value;
++    TypeRef type;
++    if (!value || address < sizeof(TypeRef) ||
++        !lm_name_message_span(context, (const void *)(address - sizeof(TypeRef)), sizeof(TypeRef) + sizeof *value))
++        return 0;
++    memcpy(&type, (const void *)(address - sizeof(TypeRef)), sizeof type);
++    if (!type || (structure && type != context->structure_type) || value->length > SIZE_MAX / sizeof(void *))
++        return 0;
++    return !value->length || lm_name_message_span(context, value->storage, value->length * sizeof(void *));
++}
++
++static int lm_name_message_slot(LmContext *context, Lmx *owner, size_t index, void ***slot) {
++    if (!context || !lm_name_message_value(context, owner, 0) || index >= owner->length) return 0;
++    *slot = &owner->storage[index];
++    return 1;
++}
++
++/* Local lookup only. Borrowed graph names need a producer-proven capability,
++   not a chunk-only or root-owner fallback. Storage relocation is not admitted. */
++static int lm_name_lookup(LmContext *context, Lmx *owner, size_t index, LmNameRef *out) {
++    LmContext *holder;
++    void **slot = NULL;
++    size_t i;
++    if (!out) return 1;
++    out->kind = LM_NAME_ABSENT;
++    out->value.structure = NULL;
++    if (!context) return 1;
++    holder = context;
++    if (!lm_name_message_slot(holder, owner, index, &slot)) return 1;
++    for (i = 0; i < holder->names->length; ++i) {
++        Lmx *row = (Lmx *)holder->names->storage[i];
++        const char *text;
++        if (*(void ***)row->storage[0] != slot) continue;
++        text = (const char *)row->storage[1];
++        if (out->kind != LM_NAME_ABSENT && (out->kind != LM_NAME_TEXT || out->value.text != text)) {
++            out->kind = LM_NAME_AMBIGUOUS;
++            return 1;
++        }
++        out->kind = LM_NAME_TEXT;
++        out->value.text = text;
++    }
++    if (holder->structure_names) for (i = 0; i < holder->structure_names->length; ++i) {
++        Lmx *row = (Lmx *)holder->structure_names->storage[i];
++        Lmx *name;
++        if (*(Lmx **)row->storage[0] != owner || *(size_t *)row->storage[1] != index) continue;
++        name = (Lmx *)row->storage[2];
++        if (*(void ***)row->storage[3] != owner->storage || *(Lmx **)row->storage[4] != owner->parent ||
++            *(Lmx **)row->storage[5] != name->parent) return 1;
++        if (out->kind != LM_NAME_ABSENT && (out->kind != LM_NAME_STRUCTURE || out->value.structure != name)) {
++            out->kind = LM_NAME_AMBIGUOUS;
++            return 1;
++        }
++        out->kind = LM_NAME_STRUCTURE;
++        out->value.structure = name;
++    }
++    return 0;
++}
++
++/* The builder passes a complete Structure from this message. Its NAME row
++   stores owner+index, not a raw slot address; table publication is last. */
++static int lm_name_record_at(LmContext *context, Lmx *owner, size_t index, Lmx *name) {
++    LmNameRef found;
++    Lmx *table, *row;
++    Lmx *owner_parent, *name_parent;
++    void **owner_storage;
++    void **slot = NULL;
++    int new_table;
++    if (!context || !lm_name_message_slot(context, owner, index, &slot) ||
++        !lm_name_message_value(context, name, 1) || lm_name_lookup(context, owner, index, &found)) return 1;
++    if (found.kind != LM_NAME_ABSENT)
++        return found.kind == LM_NAME_STRUCTURE && found.value.structure == name ? 0 : 1;
++    new_table = context->structure_names == NULL;
++    table = new_table ? lm_structure(context, context->structure_type, NULL, 0) : context->structure_names;
++    owner_storage = owner->storage;
++    owner_parent = owner->parent;
++    name_parent = name->parent;
++    row = lm_structure(context, context->structure_type, table, 6);
++    row->storage[0] = lm_record(context, context->pointer_type, sizeof owner, LM_ALIGN(void *), &owner);
++    row->storage[1] = lm_record(context, context->size_type, sizeof index, LM_ALIGN(size_t), &index);
++    row->storage[2] = name;
++    row->storage[3] = lm_record(context, context->pointer_type, sizeof owner_storage, LM_ALIGN(void *), &owner_storage);
++    row->storage[4] = lm_record(context, context->pointer_type, sizeof owner_parent, LM_ALIGN(void *), &owner_parent);
++    row->storage[5] = lm_record(context, context->pointer_type, sizeof name_parent, LM_ALIGN(void *), &name_parent);
++    lm_append(context, table, row);
++    if (new_table) context->structure_names = table;
++    return 0;
++}
++
++/* The graph producer calls this only after its whole root has been published.
++   An association or membership in the same message is not a path proof. */
++static int lm_name_publish_graph(LmContext *holder, Lmx *root) {
++    if (!holder || !root || holder->root_owner != holder || holder->root != root ||
++        !lm_name_message_value(holder, root, 1) || holder->published_root ||
++        holder->name_generation == SIZE_MAX) return 1;
++    ++holder->name_generation;
++    holder->published_root = root;
++    return 0;
++}
++
++/* Internal producer-only issuance: the caller has established owner/index on
++   its path from root while building the published, retained source graph. */
++static int lm_name_prove_builder(LmContext *holder, Lmx *root, Lmx *owner, size_t index, LmNameProof *out) {
++    LmNameRef found;
++    if (!out) return 1;
++    memset(out, 0, sizeof *out);
++    if (!holder || !root || holder->published_root != root || holder->root != root ||
++        !lm_name_message_value(holder, root, 1) ||
++        lm_name_lookup(holder, owner, index, &found) || found.kind == LM_NAME_ABSENT) return 1;
++    out->holder = holder;
++    out->root = root;
++    out->owner = owner;
++    out->root_storage = root->storage;
++    out->owner_storage = owner->storage;
++    out->root_parent = root->parent;
++    out->owner_parent = owner->parent;
++    out->index = index;
++    out->generation = holder->name_generation;
++    out->name = found;
++    return 0;
++}
++
++/* No ancestry walk or address-based fallback: the read-only consumer carries
++   the builder proof while the graph is held without mutation or relocation. */
++static int lm_name_lookup_proven(LmContext *reader, const LmNameProof *proof, LmNameRef *out) {
++    LmNameRef found;
++    if (!out) return 1;
++    out->kind = LM_NAME_ABSENT;
++    out->value.structure = NULL;
++    if (!reader || !proof || !proof->holder || !proof->root || reader->root != proof->root ||
++        reader->root_owner != proof->holder || proof->holder->published_root != proof->root ||
++        proof->holder->root != proof->root || proof->holder->name_generation != proof->generation ||
++        !lm_name_message_value(proof->holder, proof->root, 1) ||
++        !lm_name_message_value(proof->holder, proof->owner, 0) ||
++        proof->root->storage != proof->root_storage || proof->root->parent != proof->root_parent ||
++        proof->owner->storage != proof->owner_storage || proof->owner->parent != proof->owner_parent ||
++        lm_name_lookup(proof->holder, proof->owner, proof->index, &found) || found.kind != proof->name.kind) return 1;
++    if ((found.kind == LM_NAME_TEXT && found.value.text != proof->name.value.text) ||
++        (found.kind == LM_NAME_STRUCTURE && found.value.structure != proof->name.value.structure) ||
++        (found.kind != LM_NAME_TEXT && found.kind != LM_NAME_STRUCTURE)) return 1;
++    *out = found;
++    return 0;
++}
++
+ static void lm_boot_description(LmContext *context, Lmx *description, const char *name,
+                                  size_t size, size_t alignment) {
+     size_t zero = 0;
+@@ -484,6 +670,7 @@ static void lm_context_init(LmContext *context) {
+     size_t i, zero = 0, one = 1;
+     memset(context, 0, sizeof *context);
+     context->canonical = context;
++    context->root_owner = context;
+     for (i = 0; i < PRIMARY_COUNT; ++i)
+         primary[i] = (Lmx *)lm_record(context, NULL, sizeof(Lmx), LM_ALIGN(Lmx), NULL);
+     context->meta = primary[0];
+@@ -523,6 +710,7 @@ static void lm_context_fork(LmContext *child, LmContext *parent) {
+     LmContext *owner = parent->canonical;
+     memset(child, 0, sizeof *child);
+     child->canonical = owner;
++    child->root_owner = parent->root_owner;
+     child->root = parent->root;
+     child->types = owner->types;
+     child->strings = owner->strings;
+@@ -588,6 +776,8 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
+     *context->reserve_count = 0;
+     context->names->storage = NULL;
+     context->names->length = 0;
++    context->structure_names = NULL;
++    context->published_root = NULL;
+     context->comments->storage = NULL;
+     context->comments->length = 0;
+     memset(context->cells, 0, sizeof context->cells);
+diff --git a/lmx-dev/bootstrap/tests/test_typed_slot_names.py b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+new file mode 100644
+index 000000000..d8b77fa35
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+@@ -0,0 +1,224 @@
++"""Source-only checks and a separately runnable C probe; no C is run here."""
++
++from pathlib import Path
++import re
++import sys
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from runtime import CORE_PRELUDE, PRELUDE
++
++
++DRIVER = r'''
++#define REQUIRE(test) do { if (!(test)) { fprintf(stderr, "typed names invariant at %d\n", __LINE__); return 1; } } while (0)
++
++static TypeRef probe_type(const void *value) {
++    TypeRef type;
++    memcpy(&type, (const unsigned char *)value - sizeof(TypeRef), sizeof type);
++    return type;
++}
++
++int main(void) {
++    LmContext owner, foreign, child, grandchild;
++    LmMark mark;
++    LmNameRef result;
++    LmNameProof root_proof, open_proof, tail_proof, missing_proof = {0};
++    Lmx *root, *head, *square, *same_shape, *other_square, *foreign_head, *wrong_type, *unlinked;
++    Lmx *local_owner, *local_head, *reused_owner, *reused_head;
++    void **saved_storage, **relocated;
++    char *open, *tail, *text, *different;
++    size_t before, text_rows;
++
++    lm_context_init(&owner);
++    lm_context_init(&foreign);
++    root = lm_structure(&owner, owner.structure_type, NULL, 4);
++    owner.root = root;
++    root->storage[0] = lm_structure(&owner, owner.structure_type, root, 0);
++    root->storage[1] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    root->storage[2] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    root->storage[3] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    open = lm_intern(&owner, "[");
++    tail = lm_intern(&owner, "]@char");
++    text = lm_intern(&owner, "plain");
++    different = lm_intern(&owner, "different");
++
++    head = lm_structure(&owner, owner.structure_type, NULL, 1);
++    square = lm_structure(&owner, owner.structure_type, head, 1);
++    head->storage[0] = square;
++    square->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    lm_name_at(&owner, &head->storage[0], open);
++    lm_name_at(&owner, &square->storage[0], tail);
++    REQUIRE(lm_name_record_at(&owner, root, 0, head) == 0);
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0);
++    REQUIRE(result.kind == LM_NAME_STRUCTURE && result.value.structure == head);
++    REQUIRE(probe_type(head) == owner.structure_type && head->parent == NULL && head->length == 1);
++    REQUIRE(head->storage[0] == square && square->parent == head && square->length == 1);
++    REQUIRE(probe_type(square->storage[0]) == owner.name_type);
++    REQUIRE(lm_name_lookup(&owner, head, 0, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
++    REQUIRE(lm_name_lookup(&owner, square, 0, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
++
++    before = owner.structure_names->length;
++    REQUIRE(lm_name_record_at(&owner, root, 0, head) == 0 && owner.structure_names->length == before);
++    same_shape = lm_structure(&owner, owner.structure_type, NULL, 1);
++    REQUIRE(lm_name_record_at(&owner, root, 0, same_shape) != 0 && owner.structure_names->length == before);
++    other_square = lm_structure(&owner, owner.structure_type, same_shape, 1);
++    same_shape->storage[0] = other_square;
++    other_square->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    lm_name_at(&owner, &same_shape->storage[0], open);
++    lm_name_at(&owner, &other_square->storage[0], tail);
++    REQUIRE(lm_name_record_at(&owner, root, 2, same_shape) == 0);
++    REQUIRE(lm_name_lookup(&owner, root, 2, &result) == 0 && result.value.structure == same_shape);
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0 && result.value.structure == head && head != same_shape);
++    before = owner.structure_names->length;
++    saved_storage = root->storage;
++    relocated = (void **)lm_backing(&owner, root->length * sizeof(void *), LM_ALIGN(void *), saved_storage);
++    root->storage = relocated;
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
++    root->storage = saved_storage;
++    root->parent = head;
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
++    root->parent = NULL;
++    head->parent = root;
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
++    head->parent = NULL;
++    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0 && result.value.structure == head);
++    foreign_head = lm_structure(&foreign, foreign.structure_type, NULL, 1);
++    wrong_type = lm_structure(&owner, owner.name_type, NULL, 1);
++    REQUIRE(lm_name_record_at(&owner, root, 3, foreign_head) != 0);
++    REQUIRE(lm_name_record_at(&owner, root, 3, wrong_type) != 0);
++    REQUIRE(lm_name_record_at(&owner, root, 4, head) != 0);
++    REQUIRE(owner.structure_names->length == before);
++    REQUIRE(lm_name_lookup(&owner, root, 3, &result) == 0 && result.kind == LM_NAME_ABSENT);
++    REQUIRE(lm_name_lookup(&owner, root, 4, &result) != 0);
++
++    /* Legacy append remains observable; the new single-name view reports
++       genuinely different associations without changing that old API. */
++    text_rows = owner.names->length;
++    lm_name_at(&owner, &root->storage[1], text);
++    lm_name_at(&owner, &root->storage[1], text);
++    REQUIRE(owner.names->length == text_rows + 2);
++    REQUIRE(lm_name_lookup(&owner, root, 1, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == text);
++    REQUIRE(lm_name_record_at(&owner, root, 1, head) != 0 && owner.structure_names->length == before);
++    lm_name_at(&owner, &root->storage[1], different);
++    REQUIRE(owner.names->length == text_rows + 3);
++    REQUIRE(lm_name_lookup(&owner, root, 1, &result) != 0 && result.kind == LM_NAME_AMBIGUOUS);
++
++    /* This named object shares the owner's message but is not on the source
++       graph; the producer never issues a path proof for it. */
++    unlinked = lm_structure(&owner, owner.structure_type, NULL, 1);
++    unlinked->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
++    lm_name_at(&owner, &unlinked->storage[0], text);
++    REQUIRE(lm_name_lookup(&owner, unlinked, 0, &result) == 0 && result.kind == LM_NAME_TEXT);
++    REQUIRE(lm_name_prove_builder(&owner, root, root, 0, &root_proof) != 0);
++    /* These three issuances model the builder's proven path through the
++       published root, its NAME Structure, and the NAME's square child. */
++    REQUIRE(lm_name_publish_graph(&owner, root) == 0);
++    REQUIRE(lm_name_publish_graph(&owner, root) != 0);
++    REQUIRE(lm_name_prove_builder(&owner, root, root, 0, &root_proof) == 0);
++    REQUIRE(lm_name_prove_builder(&owner, root, head, 0, &open_proof) == 0);
++    REQUIRE(lm_name_prove_builder(&owner, root, square, 0, &tail_proof) == 0);
++    owner.sealed = 1;
++    lm_context_fork(&child, &owner);
++    lm_context_mark(&child, &mark);
++    REQUIRE(child.root == root && child.root_owner == &owner && child.names->length == 0);
++    REQUIRE(lm_name_lookup(&child, root, 0, &result) != 0);
++    REQUIRE(lm_name_lookup(&child, unlinked, 0, &result) != 0);
++    REQUIRE(lm_name_lookup(&child, foreign_head, 0, &result) != 0);
++    REQUIRE(lm_name_lookup_proven(&child, &missing_proof, &result) != 0);
++    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
++    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
++    REQUIRE(lm_name_lookup_proven(&child, &tail_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
++    root->storage = relocated;
++    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) != 0);
++    root->storage = saved_storage;
++    head->parent = root;
++    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) != 0);
++    head->parent = NULL;
++    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) == 0 && result.value.text == open);
++    local_owner = lm_structure(&child, child.structure_type, NULL, 2);
++    local_head = lm_structure(&child, child.structure_type, NULL, 0);
++    REQUIRE(lm_name_record_at(&child, local_owner, 0, local_head) == 0);
++    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) == 0 && result.value.structure == local_head);
++    lm_name_at(&child, &local_owner->storage[1], open);
++    REQUIRE(lm_name_lookup(&child, local_owner, 1, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
++    REQUIRE(lm_name_record_at(&child, root, 3, local_head) != 0);
++    lm_context_fork(&grandchild, &child);
++    REQUIRE(grandchild.root == root && grandchild.root_owner == &owner);
++    REQUIRE(lm_name_lookup_proven(&grandchild, &root_proof, &result) == 0 && result.value.structure == head);
++    REQUIRE(lm_name_lookup_proven(&grandchild, &tail_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
++    REQUIRE(lm_name_lookup(&grandchild, local_owner, 0, &result) != 0);
++    lm_context_rewind(&child, &mark);
++    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) != 0);
++    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
++    /* Reusing exactly the old child address must not revive its old NAME. */
++    reused_owner = lm_structure(&child, child.structure_type, NULL, 2);
++    REQUIRE(reused_owner == local_owner);
++    REQUIRE(lm_name_lookup(&child, reused_owner, 0, &result) == 0 && result.kind == LM_NAME_ABSENT);
++    reused_head = lm_structure(&child, child.structure_type, NULL, 0);
++    REQUIRE(lm_name_record_at(&child, reused_owner, 0, reused_head) == 0);
++    REQUIRE(lm_name_lookup(&child, reused_owner, 0, &result) == 0 && result.value.structure == reused_head);
++    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
++    lm_context_destroy(&grandchild);
++    lm_context_destroy(&child);
++    lm_context_destroy(&foreign);
++    lm_context_destroy(&owner);
++    puts("typed slot names: PASS");
++    return 0;
++}
++'''
++
++
++def native_source():
++    return "#define LMX_CALLBACKS 1\n" + PRELUDE + "\n" + DRIVER
++
++
++def function_body(text, name):
++    match = re.search(r"\b" + re.escape(name) + r"\([^;{}]*\)\s*\{", text)
++    if not match:
++        raise AssertionError("missing C definition: " + name)
++    depth = 1
++    for index in range(match.end(), len(text)):
++        if text[index] == "{":
++            depth += 1
++        elif text[index] == "}":
++            depth -= 1
++            if depth == 0:
++                return text[match.end():index]
++    raise AssertionError("unclosed C definition: " + name)
++
++
++class TypedSlotNameSource(unittest.TestCase):
++    def test_legacy_name_at_keeps_two_slot_append(self):
++        body = function_body(CORE_PRELUDE, "lm_name_at")
++        self.assertIn("context->names, 2", body)
++        self.assertIn("row->storage[1] = canonical;", body)
++        self.assertIn("lm_append(context, context->names, row);", body)
++        self.assertNotIn("lm_name_lookup", body)
++
++    def test_structure_row_is_complete_before_publication(self):
++        body = function_body(CORE_PRELUDE, "lm_name_record_at")
++        self.assertLess(body.index("lm_name_message_value(context, name, 1)"), body.index("lm_structure(context"))
++        self.assertLess(body.index("row->storage[0] ="), body.index("lm_append(context, table, row)"))
++        self.assertLess(body.index("row->storage[1] ="), body.index("lm_append(context, table, row)"))
++        self.assertLess(body.index("row->storage[2] = name;"), body.index("lm_append(context, table, row)"))
++        for slot in (3, 4, 5):
++            self.assertLess(body.index(f"row->storage[{slot}] ="), body.index("lm_append(context, table, row)"))
++        self.assertLess(body.index("lm_append(context, table, row)"), body.index("context->structure_names = table"))
++        self.assertNotIn("(char *)name", body)
++
++    def test_fork_lookup_uses_shared_root_owner(self):
++        fork = function_body(CORE_PRELUDE, "lm_context_fork")
++        lookup = function_body(CORE_PRELUDE, "lm_name_lookup")
++        proven = function_body(CORE_PRELUDE, "lm_name_lookup_proven")
++        issuer = function_body(CORE_PRELUDE, "lm_name_prove_builder")
++        self.assertIn("child->root = parent->root;", fork)
++        self.assertIn("child->root_owner = parent->root_owner;", fork)
++        self.assertIn("reader->root_owner != proof->holder", proven)
++        self.assertIn("holder->published_root != root", issuer)
++        self.assertNotIn("root_owner", lookup)
++        self.assertNotIn("holder = context->canonical;", lookup)
++        self.assertIn("#define LMX_CALLBACKS 1", native_source())
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 1ace62973d72a3c29455ce4969bba5b9dae4ad91 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 19:48:58 -0300
+Subject: [PATCH 2/4] fix: preserve actual graph owner across forks
+
+---
+ lmx-dev/bootstrap/runtime.py                  | 18 +++++++---
+ .../bootstrap/tests/test_typed_slot_names.py  | 33 +++++++++++++++++--
+ 2 files changed, 44 insertions(+), 7 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/runtime.py b/lmx-dev/bootstrap/runtime.py
+index 5b76e74dc..49b9ad01b 100644
+--- a/lmx-dev/bootstrap/runtime.py
++++ b/lmx-dev/bootstrap/runtime.py
+@@ -67,6 +67,8 @@ typedef struct LmContext {
+     struct LmContext *root_owner;
+     Lmx *published_root;
+     size_t name_generation;
++    LmNameProof *graph_name_proofs;
++    size_t graph_name_count;
+     int sealed;
+     Lmx *root;
+     Lmx *types;
+@@ -594,10 +596,11 @@ static int lm_name_record_at(LmContext *context, Lmx *owner, size_t index, Lmx *
+ /* The graph producer calls this only after its whole root has been published.
+    An association or membership in the same message is not a path proof. */
+ static int lm_name_publish_graph(LmContext *holder, Lmx *root) {
+-    if (!holder || !root || holder->root_owner != holder || holder->root != root ||
+-        !lm_name_message_value(holder, root, 1) || holder->published_root ||
++    if (!holder || !root || !lm_name_message_value(holder, root, 1) || holder->published_root ||
+         holder->name_generation == SIZE_MAX) return 1;
+     ++holder->name_generation;
++    holder->root = root;
++    holder->root_owner = holder;
+     holder->published_root = root;
+     return 0;
+ }
+@@ -625,7 +628,8 @@ static int lm_name_prove_builder(LmContext *holder, Lmx *root, Lmx *owner, size_
+ }
+ 
+ /* No ancestry walk or address-based fallback: the read-only consumer carries
+-   the builder proof while the graph is held without mutation or relocation. */
++   the builder proof while the holder and graph remain alive without mutation,
++   rewind or relocation.  The ordinary fork lifetime contract holds the holder. */
+ static int lm_name_lookup_proven(LmContext *reader, const LmNameProof *proof, LmNameRef *out) {
+     LmNameRef found;
+     if (!out) return 1;
+@@ -745,7 +749,7 @@ typedef void *(*LmxPosixCallback)(void *);
+ typedef DWORD (WINAPI *LmxWin32Callback)(LPVOID);
+ #endif
+ /* An activation context as its fork left it: the next entry of a packet starts there. */
+-typedef struct LmMark { LmChunk *chunk; size_t used; void **reserves; size_t reserve_slots; } LmMark;
++typedef struct LmMark { LmChunk *chunk; size_t used; void **reserves; size_t reserve_slots; Lmx *root; LmContext *root_owner; } LmMark;
+ 
+ struct LmxCallback {
+     LmContext context;
+@@ -764,6 +768,8 @@ static void lm_context_mark(const LmContext *context, LmMark *mark) {
+     mark->used = mark->chunk->used;
+     mark->reserves = context->reserves->storage;
+     mark->reserve_slots = context->reserves->length;
++    mark->root = context->root;
++    mark->root_owner = context->root_owner;
+ }
+ 
+ /* Everything the context allocated since its mark is gone; its chunks stay and are filled again. */
+@@ -778,6 +784,10 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
+     context->names->length = 0;
+     context->structure_names = NULL;
+     context->published_root = NULL;
++    context->graph_name_proofs = NULL;
++    context->graph_name_count = 0;
++    context->root = mark->root;
++    context->root_owner = mark->root_owner;
+     context->comments->storage = NULL;
+     context->comments->length = 0;
+     memset(context->cells, 0, sizeof context->cells);
+diff --git a/lmx-dev/bootstrap/tests/test_typed_slot_names.py b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+index d8b77fa35..88414a33b 100644
+--- a/lmx-dev/bootstrap/tests/test_typed_slot_names.py
++++ b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+@@ -19,12 +19,12 @@ static TypeRef probe_type(const void *value) {
+ }
+ 
+ int main(void) {
+-    LmContext owner, foreign, child, grandchild;
++    LmContext owner, foreign, child, grandchild, child_graph_reader;
+     LmMark mark;
+     LmNameRef result;
+-    LmNameProof root_proof, open_proof, tail_proof, missing_proof = {0};
++    LmNameProof root_proof, open_proof, tail_proof, child_root_proof, missing_proof = {0};
+     Lmx *root, *head, *square, *same_shape, *other_square, *foreign_head, *wrong_type, *unlinked;
+-    Lmx *local_owner, *local_head, *reused_owner, *reused_head;
++    Lmx *local_owner, *local_head, *reused_owner, *reused_head, *child_root, *child_root_head;
+     void **saved_storage, **relocated;
+     char *open, *tail, *text, *different;
+     size_t before, text_rows;
+@@ -147,7 +147,28 @@ int main(void) {
+     REQUIRE(lm_name_lookup_proven(&grandchild, &root_proof, &result) == 0 && result.value.structure == head);
+     REQUIRE(lm_name_lookup_proven(&grandchild, &tail_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
+     REQUIRE(lm_name_lookup(&grandchild, local_owner, 0, &result) != 0);
++    /* A fork may publish its own graph without changing the inherited TYPE
++       owner or earlier readers of the old root.  The reader must finish before
++       the child's message is rewound or destroyed. */
++    REQUIRE(lm_name_publish_graph(&child, root) != 0);
++    REQUIRE(child.root == root && child.root_owner == &owner);
++    child_root = lm_structure(&child, child.structure_type, NULL, 1);
++    child_root->storage[0] = lm_record(&child, child.name_type, 0, 1, NULL);
++    child_root_head = lm_structure(&child, child.structure_type, NULL, 0);
++    REQUIRE(lm_name_record_at(&child, child_root, 0, child_root_head) == 0);
++    REQUIRE(lm_name_publish_graph(&child, child_root) == 0);
++    REQUIRE(child.root == child_root && child.root_owner == &child && child.canonical == &owner);
++    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) == 0 && result.value.structure == local_head);
++    REQUIRE(lm_name_prove_builder(&child, child_root, child_root, 0, &child_root_proof) == 0);
++    lm_context_fork(&child_graph_reader, &child);
++    REQUIRE(child_graph_reader.canonical == &owner && child_graph_reader.root_owner == &child && child_graph_reader.root == child_root);
++    REQUIRE(lm_name_lookup_proven(&child_graph_reader, &child_root_proof, &result) == 0 && result.value.structure == child_root_head);
++    REQUIRE(lm_name_lookup_proven(&child_graph_reader, &root_proof, &result) != 0);
++    REQUIRE(lm_name_lookup_proven(&grandchild, &root_proof, &result) == 0 && result.value.structure == head);
++    lm_context_destroy(&child_graph_reader);
+     lm_context_rewind(&child, &mark);
++    REQUIRE(child.root == root && child.root_owner == &owner && child.published_root == NULL);
++    REQUIRE(lm_name_lookup_proven(&child, &child_root_proof, &result) != 0);
+     REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) != 0);
+     REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
+     /* Reusing exactly the old child address must not revive its old NAME. */
+@@ -211,10 +232,16 @@ class TypedSlotNameSource(unittest.TestCase):
+         lookup = function_body(CORE_PRELUDE, "lm_name_lookup")
+         proven = function_body(CORE_PRELUDE, "lm_name_lookup_proven")
+         issuer = function_body(CORE_PRELUDE, "lm_name_prove_builder")
++        publish = function_body(CORE_PRELUDE, "lm_name_publish_graph")
++        rewind = function_body(CORE_PRELUDE, "lm_context_rewind")
+         self.assertIn("child->root = parent->root;", fork)
+         self.assertIn("child->root_owner = parent->root_owner;", fork)
+         self.assertIn("reader->root_owner != proof->holder", proven)
+         self.assertIn("holder->published_root != root", issuer)
++        self.assertLess(publish.index("lm_name_message_value(holder, root, 1)"), publish.index("holder->root = root;"))
++        self.assertIn("holder->root_owner = holder;", publish)
++        self.assertIn("context->root = mark->root;", rewind)
++        self.assertIn("context->root_owner = mark->root_owner;", rewind)
+         self.assertNotIn("root_owner", lookup)
+         self.assertNotIn("holder = context->canonical;", lookup)
+         self.assertIn("#define LMX_CALLBACKS 1", native_source())
+-- 
+2.37.0.windows.1
+
+
+From f971dd679a0b88f25e24859003f7e3e1b21e9e25 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 19:50:41 -0300
+Subject: [PATCH 3/4] wip: narrow typed name to graph binding
+
+---
+ lmx-dev/bootstrap/runtime.py                  | 186 ++----------
+ .../bootstrap/tests/test_typed_slot_names.py  | 277 ++++--------------
+ 2 files changed, 81 insertions(+), 382 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/runtime.py b/lmx-dev/bootstrap/runtime.py
+index 49b9ad01b..a8002b134 100644
+--- a/lmx-dev/bootstrap/runtime.py
++++ b/lmx-dev/bootstrap/runtime.py
+@@ -26,26 +26,6 @@ static void lmx_count_allocation(void);
+ typedef struct Lmx Lmx;
+ typedef const Lmx *TypeRef;
+ struct Lmx { Lmx *parent; size_t length; void **storage; };
+-/* A source slot can have a text name or an actual Structure as its name. */
+-enum { LM_NAME_ABSENT, LM_NAME_TEXT, LM_NAME_STRUCTURE, LM_NAME_AMBIGUOUS };
+-typedef struct LmNameRef {
+-    int kind;
+-    union { const char *text; Lmx *structure; } value;
+-} LmNameRef;
+-/* Issued by the trusted builder only for its path from the published root.
+-   This is a held-graph capability, not validation of an arbitrary C value. */
+-typedef struct LmNameProof {
+-    struct LmContext *holder;
+-    Lmx *root;
+-    Lmx *owner;
+-    void **root_storage;
+-    void **owner_storage;
+-    Lmx *root_parent;
+-    Lmx *owner_parent;
+-    size_t index;
+-    size_t generation;
+-    LmNameRef name;
+-} LmNameProof;
+ typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
+ typedef struct LmChunk {
+     struct LmChunk *next;
+@@ -64,11 +44,6 @@ typedef struct LmActivation {
+ typedef struct LmContext {
+     LmMessage message;
+     struct LmContext *canonical;
+-    struct LmContext *root_owner;
+-    Lmx *published_root;
+-    size_t name_generation;
+-    LmNameProof *graph_name_proofs;
+-    size_t graph_name_count;
+     int sealed;
+     Lmx *root;
+     Lmx *types;
+@@ -486,8 +461,8 @@ static void lm_name(LmContext *context, void **slot, const char *name) {
+     lm_name_at(context, slot, lm_intern(context, name));
+ }
+ 
+-/* Only the live part of a message is admitted; chunks left after a callback
+-   rewind are not live even if they still contain earlier bytes. */
++/* The trusted graph builder passes objects allocated in this live message.
++   These checks do not authenticate arbitrary forged C pointers. */
+ static int lm_name_message_span(LmContext *context, const void *pointer, size_t bytes) {
+     LmChunk *chunk;
+     uintptr_t address = (uintptr_t)pointer;
+@@ -501,155 +476,41 @@ static int lm_name_message_span(LmContext *context, const void *pointer, size_t
+     return 0;
+ }
+ 
+-/* Internal trusted-builder contract: extent and message ownership checks are
+-   not a registry proving that an arbitrary forged pointer came from
+-   lm_structure. The builder supplies actual Lmx objects. */
+ static int lm_name_message_value(LmContext *context, Lmx *value, int structure) {
+     uintptr_t address = (uintptr_t)value;
+     TypeRef type;
+     if (!value || address < sizeof(TypeRef) ||
+-        !lm_name_message_span(context, (const void *)(address - sizeof(TypeRef)), sizeof(TypeRef) + sizeof *value))
+-        return 0;
++        !lm_name_message_span(context, (const void *)(address - sizeof(TypeRef)), sizeof(TypeRef) + sizeof *value)) return 0;
+     memcpy(&type, (const void *)(address - sizeof(TypeRef)), sizeof type);
+-    if (!type || (structure && type != context->structure_type) || value->length > SIZE_MAX / sizeof(void *))
+-        return 0;
++    if (!type || (structure && type != context->structure_type) || value->length > SIZE_MAX / sizeof(void *)) return 0;
+     return !value->length || lm_name_message_span(context, value->storage, value->length * sizeof(void *));
+ }
+ 
+-static int lm_name_message_slot(LmContext *context, Lmx *owner, size_t index, void ***slot) {
+-    if (!context || !lm_name_message_value(context, owner, 0) || index >= owner->length) return 0;
+-    *slot = &owner->storage[index];
+-    return 1;
+-}
+-
+-/* Local lookup only. Borrowed graph names need a producer-proven capability,
+-   not a chunk-only or root-owner fallback. Storage relocation is not admitted. */
+-static int lm_name_lookup(LmContext *context, Lmx *owner, size_t index, LmNameRef *out) {
+-    LmContext *holder;
+-    void **slot = NULL;
+-    size_t i;
+-    if (!out) return 1;
+-    out->kind = LM_NAME_ABSENT;
+-    out->value.structure = NULL;
+-    if (!context) return 1;
+-    holder = context;
+-    if (!lm_name_message_slot(holder, owner, index, &slot)) return 1;
+-    for (i = 0; i < holder->names->length; ++i) {
+-        Lmx *row = (Lmx *)holder->names->storage[i];
+-        const char *text;
+-        if (*(void ***)row->storage[0] != slot) continue;
+-        text = (const char *)row->storage[1];
+-        if (out->kind != LM_NAME_ABSENT && (out->kind != LM_NAME_TEXT || out->value.text != text)) {
+-            out->kind = LM_NAME_AMBIGUOUS;
+-            return 1;
+-        }
+-        out->kind = LM_NAME_TEXT;
+-        out->value.text = text;
+-    }
+-    if (holder->structure_names) for (i = 0; i < holder->structure_names->length; ++i) {
+-        Lmx *row = (Lmx *)holder->structure_names->storage[i];
+-        Lmx *name;
+-        if (*(Lmx **)row->storage[0] != owner || *(size_t *)row->storage[1] != index) continue;
+-        name = (Lmx *)row->storage[2];
+-        if (*(void ***)row->storage[3] != owner->storage || *(Lmx **)row->storage[4] != owner->parent ||
+-            *(Lmx **)row->storage[5] != name->parent) return 1;
+-        if (out->kind != LM_NAME_ABSENT && (out->kind != LM_NAME_STRUCTURE || out->value.structure != name)) {
+-            out->kind = LM_NAME_AMBIGUOUS;
+-            return 1;
+-        }
+-        out->kind = LM_NAME_STRUCTURE;
+-        out->value.structure = name;
+-    }
+-    return 0;
+-}
+-
+-/* The builder passes a complete Structure from this message. Its NAME row
+-   stores owner+index, not a raw slot address; table publication is last. */
++/* The producer proves each slot has exactly one NAME, including text names.
++   The table contains (owner, index, Structure); it is not an execution lookup.
++   Structural relocation/resize while this association is used is unsupported. */
+ static int lm_name_record_at(LmContext *context, Lmx *owner, size_t index, Lmx *name) {
+-    LmNameRef found;
+     Lmx *table, *row;
+-    Lmx *owner_parent, *name_parent;
+-    void **owner_storage;
+-    void **slot = NULL;
++    size_t i;
+     int new_table;
+-    if (!context || !lm_name_message_slot(context, owner, index, &slot) ||
+-        !lm_name_message_value(context, name, 1) || lm_name_lookup(context, owner, index, &found)) return 1;
+-    if (found.kind != LM_NAME_ABSENT)
+-        return found.kind == LM_NAME_STRUCTURE && found.value.structure == name ? 0 : 1;
+-    new_table = context->structure_names == NULL;
+-    table = new_table ? lm_structure(context, context->structure_type, NULL, 0) : context->structure_names;
+-    owner_storage = owner->storage;
+-    owner_parent = owner->parent;
+-    name_parent = name->parent;
+-    row = lm_structure(context, context->structure_type, table, 6);
++    if (!context || !lm_name_message_value(context, owner, 0) || index >= owner->length ||
++        !lm_name_message_value(context, name, 1)) return 1;
++    table = context->structure_names;
++    if (table) for (i = 0; i < table->length; ++i) {
++        row = (Lmx *)table->storage[i];
++        if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index) return 1;
++    }
++    new_table = table == NULL;
++    if (new_table) table = lm_structure(context, context->structure_type, NULL, 0);
++    row = lm_structure(context, context->structure_type, table, 3);
+     row->storage[0] = lm_record(context, context->pointer_type, sizeof owner, LM_ALIGN(void *), &owner);
+     row->storage[1] = lm_record(context, context->size_type, sizeof index, LM_ALIGN(size_t), &index);
+     row->storage[2] = name;
+-    row->storage[3] = lm_record(context, context->pointer_type, sizeof owner_storage, LM_ALIGN(void *), &owner_storage);
+-    row->storage[4] = lm_record(context, context->pointer_type, sizeof owner_parent, LM_ALIGN(void *), &owner_parent);
+-    row->storage[5] = lm_record(context, context->pointer_type, sizeof name_parent, LM_ALIGN(void *), &name_parent);
+     lm_append(context, table, row);
+     if (new_table) context->structure_names = table;
+     return 0;
+ }
+ 
+-/* The graph producer calls this only after its whole root has been published.
+-   An association or membership in the same message is not a path proof. */
+-static int lm_name_publish_graph(LmContext *holder, Lmx *root) {
+-    if (!holder || !root || !lm_name_message_value(holder, root, 1) || holder->published_root ||
+-        holder->name_generation == SIZE_MAX) return 1;
+-    ++holder->name_generation;
+-    holder->root = root;
+-    holder->root_owner = holder;
+-    holder->published_root = root;
+-    return 0;
+-}
+-
+-/* Internal producer-only issuance: the caller has established owner/index on
+-   its path from root while building the published, retained source graph. */
+-static int lm_name_prove_builder(LmContext *holder, Lmx *root, Lmx *owner, size_t index, LmNameProof *out) {
+-    LmNameRef found;
+-    if (!out) return 1;
+-    memset(out, 0, sizeof *out);
+-    if (!holder || !root || holder->published_root != root || holder->root != root ||
+-        !lm_name_message_value(holder, root, 1) ||
+-        lm_name_lookup(holder, owner, index, &found) || found.kind == LM_NAME_ABSENT) return 1;
+-    out->holder = holder;
+-    out->root = root;
+-    out->owner = owner;
+-    out->root_storage = root->storage;
+-    out->owner_storage = owner->storage;
+-    out->root_parent = root->parent;
+-    out->owner_parent = owner->parent;
+-    out->index = index;
+-    out->generation = holder->name_generation;
+-    out->name = found;
+-    return 0;
+-}
+-
+-/* No ancestry walk or address-based fallback: the read-only consumer carries
+-   the builder proof while the holder and graph remain alive without mutation,
+-   rewind or relocation.  The ordinary fork lifetime contract holds the holder. */
+-static int lm_name_lookup_proven(LmContext *reader, const LmNameProof *proof, LmNameRef *out) {
+-    LmNameRef found;
+-    if (!out) return 1;
+-    out->kind = LM_NAME_ABSENT;
+-    out->value.structure = NULL;
+-    if (!reader || !proof || !proof->holder || !proof->root || reader->root != proof->root ||
+-        reader->root_owner != proof->holder || proof->holder->published_root != proof->root ||
+-        proof->holder->root != proof->root || proof->holder->name_generation != proof->generation ||
+-        !lm_name_message_value(proof->holder, proof->root, 1) ||
+-        !lm_name_message_value(proof->holder, proof->owner, 0) ||
+-        proof->root->storage != proof->root_storage || proof->root->parent != proof->root_parent ||
+-        proof->owner->storage != proof->owner_storage || proof->owner->parent != proof->owner_parent ||
+-        lm_name_lookup(proof->holder, proof->owner, proof->index, &found) || found.kind != proof->name.kind) return 1;
+-    if ((found.kind == LM_NAME_TEXT && found.value.text != proof->name.value.text) ||
+-        (found.kind == LM_NAME_STRUCTURE && found.value.structure != proof->name.value.structure) ||
+-        (found.kind != LM_NAME_TEXT && found.kind != LM_NAME_STRUCTURE)) return 1;
+-    *out = found;
+-    return 0;
+-}
+-
+ static void lm_boot_description(LmContext *context, Lmx *description, const char *name,
+                                  size_t size, size_t alignment) {
+     size_t zero = 0;
+@@ -674,7 +535,6 @@ static void lm_context_init(LmContext *context) {
+     size_t i, zero = 0, one = 1;
+     memset(context, 0, sizeof *context);
+     context->canonical = context;
+-    context->root_owner = context;
+     for (i = 0; i < PRIMARY_COUNT; ++i)
+         primary[i] = (Lmx *)lm_record(context, NULL, sizeof(Lmx), LM_ALIGN(Lmx), NULL);
+     context->meta = primary[0];
+@@ -714,7 +574,6 @@ static void lm_context_fork(LmContext *child, LmContext *parent) {
+     LmContext *owner = parent->canonical;
+     memset(child, 0, sizeof *child);
+     child->canonical = owner;
+-    child->root_owner = parent->root_owner;
+     child->root = parent->root;
+     child->types = owner->types;
+     child->strings = owner->strings;
+@@ -749,7 +608,7 @@ typedef void *(*LmxPosixCallback)(void *);
+ typedef DWORD (WINAPI *LmxWin32Callback)(LPVOID);
+ #endif
+ /* An activation context as its fork left it: the next entry of a packet starts there. */
+-typedef struct LmMark { LmChunk *chunk; size_t used; void **reserves; size_t reserve_slots; Lmx *root; LmContext *root_owner; } LmMark;
++typedef struct LmMark { LmChunk *chunk; size_t used; void **reserves; size_t reserve_slots; } LmMark;
+ 
+ struct LmxCallback {
+     LmContext context;
+@@ -768,8 +627,6 @@ static void lm_context_mark(const LmContext *context, LmMark *mark) {
+     mark->used = mark->chunk->used;
+     mark->reserves = context->reserves->storage;
+     mark->reserve_slots = context->reserves->length;
+-    mark->root = context->root;
+-    mark->root_owner = context->root_owner;
+ }
+ 
+ /* Everything the context allocated since its mark is gone; its chunks stay and are filled again. */
+@@ -783,11 +640,6 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
+     context->names->storage = NULL;
+     context->names->length = 0;
+     context->structure_names = NULL;
+-    context->published_root = NULL;
+-    context->graph_name_proofs = NULL;
+-    context->graph_name_count = 0;
+-    context->root = mark->root;
+-    context->root_owner = mark->root_owner;
+     context->comments->storage = NULL;
+     context->comments->length = 0;
+     memset(context->cells, 0, sizeof context->cells);
+diff --git a/lmx-dev/bootstrap/tests/test_typed_slot_names.py b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+index 88414a33b..5df1edc88 100644
+--- a/lmx-dev/bootstrap/tests/test_typed_slot_names.py
++++ b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+@@ -1,4 +1,4 @@
+-"""Source-only checks and a separately runnable C probe; no C is run here."""
++"""Source checks and a C graph-inspection probe; C execution is separate."""
+ 
+ from pathlib import Path
+ import re
+@@ -12,239 +12,86 @@ from runtime import CORE_PRELUDE, PRELUDE
+ DRIVER = r'''
+ #define REQUIRE(test) do { if (!(test)) { fprintf(stderr, "typed names invariant at %d\n", __LINE__); return 1; } } while (0)
+ 
+-static TypeRef probe_type(const void *value) {
+-    TypeRef type;
+-    memcpy(&type, (const unsigned char *)value - sizeof(TypeRef), sizeof type);
+-    return type;
++/* Test-only inspection of a graph held by its owner, not execution lookup. */
++static Lmx *inspect_name(LmContext *e, Lmx *owner, size_t index) {
++    size_t i;
++    if (!e->structure_names) return NULL;
++    for (i = 0; i < e->structure_names->length; ++i) {
++        Lmx *row = (Lmx *)e->structure_names->storage[i];
++        if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index)
++            return (Lmx *)row->storage[2];
++    }
++    return NULL;
+ }
+ 
+ int main(void) {
+-    LmContext owner, foreign, child, grandchild, child_graph_reader;
+-    LmMark mark;
+-    LmNameRef result;
+-    LmNameProof root_proof, open_proof, tail_proof, child_root_proof, missing_proof = {0};
+-    Lmx *root, *head, *square, *same_shape, *other_square, *foreign_head, *wrong_type, *unlinked;
+-    Lmx *local_owner, *local_head, *reused_owner, *reused_head, *child_root, *child_root_head;
+-    void **saved_storage, **relocated;
+-    char *open, *tail, *text, *different;
+-    size_t before, text_rows;
+-
+-    lm_context_init(&owner);
++    LmContext e, foreign;
++    Lmx *root, *head, *square, *head2, *bad, *foreign_head, *row;
++    char *open, *tail;
++    size_t before;
++    lm_context_init(&e);
+     lm_context_init(&foreign);
+-    root = lm_structure(&owner, owner.structure_type, NULL, 4);
+-    owner.root = root;
+-    root->storage[0] = lm_structure(&owner, owner.structure_type, root, 0);
+-    root->storage[1] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    root->storage[2] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    root->storage[3] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    open = lm_intern(&owner, "[");
+-    tail = lm_intern(&owner, "]@char");
+-    text = lm_intern(&owner, "plain");
+-    different = lm_intern(&owner, "different");
+-
+-    head = lm_structure(&owner, owner.structure_type, NULL, 1);
+-    square = lm_structure(&owner, owner.structure_type, head, 1);
++    root = lm_structure(&e, e.structure_type, NULL, 2);
++    head = lm_structure(&e, e.structure_type, NULL, 1);
++    square = lm_structure(&e, e.structure_type, head, 1);
+     head->storage[0] = square;
+-    square->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    lm_name_at(&owner, &head->storage[0], open);
+-    lm_name_at(&owner, &square->storage[0], tail);
+-    REQUIRE(lm_name_record_at(&owner, root, 0, head) == 0);
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0);
+-    REQUIRE(result.kind == LM_NAME_STRUCTURE && result.value.structure == head);
+-    REQUIRE(probe_type(head) == owner.structure_type && head->parent == NULL && head->length == 1);
+-    REQUIRE(head->storage[0] == square && square->parent == head && square->length == 1);
+-    REQUIRE(probe_type(square->storage[0]) == owner.name_type);
+-    REQUIRE(lm_name_lookup(&owner, head, 0, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
+-    REQUIRE(lm_name_lookup(&owner, square, 0, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
+-
+-    before = owner.structure_names->length;
+-    REQUIRE(lm_name_record_at(&owner, root, 0, head) == 0 && owner.structure_names->length == before);
+-    same_shape = lm_structure(&owner, owner.structure_type, NULL, 1);
+-    REQUIRE(lm_name_record_at(&owner, root, 0, same_shape) != 0 && owner.structure_names->length == before);
+-    other_square = lm_structure(&owner, owner.structure_type, same_shape, 1);
+-    same_shape->storage[0] = other_square;
+-    other_square->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    lm_name_at(&owner, &same_shape->storage[0], open);
+-    lm_name_at(&owner, &other_square->storage[0], tail);
+-    REQUIRE(lm_name_record_at(&owner, root, 2, same_shape) == 0);
+-    REQUIRE(lm_name_lookup(&owner, root, 2, &result) == 0 && result.value.structure == same_shape);
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0 && result.value.structure == head && head != same_shape);
+-    before = owner.structure_names->length;
+-    saved_storage = root->storage;
+-    relocated = (void **)lm_backing(&owner, root->length * sizeof(void *), LM_ALIGN(void *), saved_storage);
+-    root->storage = relocated;
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
+-    root->storage = saved_storage;
+-    root->parent = head;
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
+-    root->parent = NULL;
+-    head->parent = root;
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) != 0);
+-    head->parent = NULL;
+-    REQUIRE(lm_name_lookup(&owner, root, 0, &result) == 0 && result.value.structure == head);
+-    foreign_head = lm_structure(&foreign, foreign.structure_type, NULL, 1);
+-    wrong_type = lm_structure(&owner, owner.name_type, NULL, 1);
+-    REQUIRE(lm_name_record_at(&owner, root, 3, foreign_head) != 0);
+-    REQUIRE(lm_name_record_at(&owner, root, 3, wrong_type) != 0);
+-    REQUIRE(lm_name_record_at(&owner, root, 4, head) != 0);
+-    REQUIRE(owner.structure_names->length == before);
+-    REQUIRE(lm_name_lookup(&owner, root, 3, &result) == 0 && result.kind == LM_NAME_ABSENT);
+-    REQUIRE(lm_name_lookup(&owner, root, 4, &result) != 0);
+-
+-    /* Legacy append remains observable; the new single-name view reports
+-       genuinely different associations without changing that old API. */
+-    text_rows = owner.names->length;
+-    lm_name_at(&owner, &root->storage[1], text);
+-    lm_name_at(&owner, &root->storage[1], text);
+-    REQUIRE(owner.names->length == text_rows + 2);
+-    REQUIRE(lm_name_lookup(&owner, root, 1, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == text);
+-    REQUIRE(lm_name_record_at(&owner, root, 1, head) != 0 && owner.structure_names->length == before);
+-    lm_name_at(&owner, &root->storage[1], different);
+-    REQUIRE(owner.names->length == text_rows + 3);
+-    REQUIRE(lm_name_lookup(&owner, root, 1, &result) != 0 && result.kind == LM_NAME_AMBIGUOUS);
+-
+-    /* This named object shares the owner's message but is not on the source
+-       graph; the producer never issues a path proof for it. */
+-    unlinked = lm_structure(&owner, owner.structure_type, NULL, 1);
+-    unlinked->storage[0] = lm_record(&owner, owner.name_type, 0, 1, NULL);
+-    lm_name_at(&owner, &unlinked->storage[0], text);
+-    REQUIRE(lm_name_lookup(&owner, unlinked, 0, &result) == 0 && result.kind == LM_NAME_TEXT);
+-    REQUIRE(lm_name_prove_builder(&owner, root, root, 0, &root_proof) != 0);
+-    /* These three issuances model the builder's proven path through the
+-       published root, its NAME Structure, and the NAME's square child. */
+-    REQUIRE(lm_name_publish_graph(&owner, root) == 0);
+-    REQUIRE(lm_name_publish_graph(&owner, root) != 0);
+-    REQUIRE(lm_name_prove_builder(&owner, root, root, 0, &root_proof) == 0);
+-    REQUIRE(lm_name_prove_builder(&owner, root, head, 0, &open_proof) == 0);
+-    REQUIRE(lm_name_prove_builder(&owner, root, square, 0, &tail_proof) == 0);
+-    owner.sealed = 1;
+-    lm_context_fork(&child, &owner);
+-    lm_context_mark(&child, &mark);
+-    REQUIRE(child.root == root && child.root_owner == &owner && child.names->length == 0);
+-    REQUIRE(lm_name_lookup(&child, root, 0, &result) != 0);
+-    REQUIRE(lm_name_lookup(&child, unlinked, 0, &result) != 0);
+-    REQUIRE(lm_name_lookup(&child, foreign_head, 0, &result) != 0);
+-    REQUIRE(lm_name_lookup_proven(&child, &missing_proof, &result) != 0);
+-    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
+-    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
+-    REQUIRE(lm_name_lookup_proven(&child, &tail_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
+-    root->storage = relocated;
+-    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) != 0);
+-    root->storage = saved_storage;
+-    head->parent = root;
+-    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) != 0);
+-    head->parent = NULL;
+-    REQUIRE(lm_name_lookup_proven(&child, &open_proof, &result) == 0 && result.value.text == open);
+-    local_owner = lm_structure(&child, child.structure_type, NULL, 2);
+-    local_head = lm_structure(&child, child.structure_type, NULL, 0);
+-    REQUIRE(lm_name_record_at(&child, local_owner, 0, local_head) == 0);
+-    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) == 0 && result.value.structure == local_head);
+-    lm_name_at(&child, &local_owner->storage[1], open);
+-    REQUIRE(lm_name_lookup(&child, local_owner, 1, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == open);
+-    REQUIRE(lm_name_record_at(&child, root, 3, local_head) != 0);
+-    lm_context_fork(&grandchild, &child);
+-    REQUIRE(grandchild.root == root && grandchild.root_owner == &owner);
+-    REQUIRE(lm_name_lookup_proven(&grandchild, &root_proof, &result) == 0 && result.value.structure == head);
+-    REQUIRE(lm_name_lookup_proven(&grandchild, &tail_proof, &result) == 0 && result.kind == LM_NAME_TEXT && result.value.text == tail);
+-    REQUIRE(lm_name_lookup(&grandchild, local_owner, 0, &result) != 0);
+-    /* A fork may publish its own graph without changing the inherited TYPE
+-       owner or earlier readers of the old root.  The reader must finish before
+-       the child's message is rewound or destroyed. */
+-    REQUIRE(lm_name_publish_graph(&child, root) != 0);
+-    REQUIRE(child.root == root && child.root_owner == &owner);
+-    child_root = lm_structure(&child, child.structure_type, NULL, 1);
+-    child_root->storage[0] = lm_record(&child, child.name_type, 0, 1, NULL);
+-    child_root_head = lm_structure(&child, child.structure_type, NULL, 0);
+-    REQUIRE(lm_name_record_at(&child, child_root, 0, child_root_head) == 0);
+-    REQUIRE(lm_name_publish_graph(&child, child_root) == 0);
+-    REQUIRE(child.root == child_root && child.root_owner == &child && child.canonical == &owner);
+-    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) == 0 && result.value.structure == local_head);
+-    REQUIRE(lm_name_prove_builder(&child, child_root, child_root, 0, &child_root_proof) == 0);
+-    lm_context_fork(&child_graph_reader, &child);
+-    REQUIRE(child_graph_reader.canonical == &owner && child_graph_reader.root_owner == &child && child_graph_reader.root == child_root);
+-    REQUIRE(lm_name_lookup_proven(&child_graph_reader, &child_root_proof, &result) == 0 && result.value.structure == child_root_head);
+-    REQUIRE(lm_name_lookup_proven(&child_graph_reader, &root_proof, &result) != 0);
+-    REQUIRE(lm_name_lookup_proven(&grandchild, &root_proof, &result) == 0 && result.value.structure == head);
+-    lm_context_destroy(&child_graph_reader);
+-    lm_context_rewind(&child, &mark);
+-    REQUIRE(child.root == root && child.root_owner == &owner && child.published_root == NULL);
+-    REQUIRE(lm_name_lookup_proven(&child, &child_root_proof, &result) != 0);
+-    REQUIRE(lm_name_lookup(&child, local_owner, 0, &result) != 0);
+-    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
+-    /* Reusing exactly the old child address must not revive its old NAME. */
+-    reused_owner = lm_structure(&child, child.structure_type, NULL, 2);
+-    REQUIRE(reused_owner == local_owner);
+-    REQUIRE(lm_name_lookup(&child, reused_owner, 0, &result) == 0 && result.kind == LM_NAME_ABSENT);
+-    reused_head = lm_structure(&child, child.structure_type, NULL, 0);
+-    REQUIRE(lm_name_record_at(&child, reused_owner, 0, reused_head) == 0);
+-    REQUIRE(lm_name_lookup(&child, reused_owner, 0, &result) == 0 && result.value.structure == reused_head);
+-    REQUIRE(lm_name_lookup_proven(&child, &root_proof, &result) == 0 && result.value.structure == head);
+-    lm_context_destroy(&grandchild);
+-    lm_context_destroy(&child);
++    square->storage[0] = lm_record(&e, e.name_type, 0, 1, NULL);
++    open = lm_intern(&e, "[");
++    tail = lm_intern(&e, "]@char");
++    lm_name_at(&e, &head->storage[0], open);
++    lm_name_at(&e, &square->storage[0], tail);
++    REQUIRE(inspect_name(&e, root, 0) == NULL);
++    REQUIRE(lm_name_record_at(&e, root, 0, head) == 0);
++    REQUIRE(inspect_name(&e, root, 0) == head);
++    REQUIRE(head->parent == NULL && head->length == 1 && head->storage[0] == square);
++    REQUIRE(square->parent == head && square->length == 1);
++    REQUIRE(e.names->length == 2);
++    row = (Lmx *)e.names->storage[0];
++    REQUIRE(*(void ***)row->storage[0] == &head->storage[0] && row->storage[1] == open);
++    row = (Lmx *)e.names->storage[1];
++    REQUIRE(*(void ***)row->storage[0] == &square->storage[0] && row->storage[1] == tail);
++    head2 = lm_structure(&e, e.structure_type, NULL, 0);
++    REQUIRE(lm_name_record_at(&e, root, 1, head2) == 0);
++    REQUIRE(inspect_name(&e, root, 1) == head2 && head != head2);
++    before = e.structure_names->length;
++    REQUIRE(lm_name_record_at(&e, root, 0, head2) != 0);
++    REQUIRE(lm_name_record_at(&e, root, 2, head2) != 0);
++    bad = lm_structure(&e, e.name_type, NULL, 0);
++    foreign_head = lm_structure(&foreign, foreign.structure_type, NULL, 0);
++    REQUIRE(lm_name_record_at(&e, root, 1, bad) != 0);
++    REQUIRE(lm_name_record_at(&e, root, 1, foreign_head) != 0);
++    REQUIRE(e.structure_names->length == before && inspect_name(&e, root, 0) == head);
+     lm_context_destroy(&foreign);
+-    lm_context_destroy(&owner);
+-    puts("typed slot names: PASS");
++    lm_context_destroy(&e);
++    puts("typed graph NAME: PASS");
+     return 0;
+ }
+ '''
+ 
+ 
+ def native_source():
+-    return "#define LMX_CALLBACKS 1\n" + PRELUDE + "\n" + DRIVER
+-
+-
+-def function_body(text, name):
+-    match = re.search(r"\b" + re.escape(name) + r"\([^;{}]*\)\s*\{", text)
+-    if not match:
+-        raise AssertionError("missing C definition: " + name)
+-    depth = 1
+-    for index in range(match.end(), len(text)):
+-        if text[index] == "{":
+-            depth += 1
+-        elif text[index] == "}":
+-            depth -= 1
+-            if depth == 0:
+-                return text[match.end():index]
+-    raise AssertionError("unclosed C definition: " + name)
++    return PRELUDE + "\n" + DRIVER
+ 
+ 
+ class TypedSlotNameSource(unittest.TestCase):
+-    def test_legacy_name_at_keeps_two_slot_append(self):
+-        body = function_body(CORE_PRELUDE, "lm_name_at")
+-        self.assertIn("context->names, 2", body)
+-        self.assertIn("row->storage[1] = canonical;", body)
+-        self.assertIn("lm_append(context, context->names, row);", body)
+-        self.assertNotIn("lm_name_lookup", body)
+-
+-    def test_structure_row_is_complete_before_publication(self):
+-        body = function_body(CORE_PRELUDE, "lm_name_record_at")
+-        self.assertLess(body.index("lm_name_message_value(context, name, 1)"), body.index("lm_structure(context"))
+-        self.assertLess(body.index("row->storage[0] ="), body.index("lm_append(context, table, row)"))
+-        self.assertLess(body.index("row->storage[1] ="), body.index("lm_append(context, table, row)"))
++    def test_bind_is_explicit_and_publishes_complete_row(self):
++        body = CORE_PRELUDE.split("static int lm_name_record_at(", 1)[1].split("\n}", 1)[0]
++        self.assertIn("row->storage[2] = name;", body)
+         self.assertLess(body.index("row->storage[2] = name;"), body.index("lm_append(context, table, row)"))
+-        for slot in (3, 4, 5):
+-            self.assertLess(body.index(f"row->storage[{slot}] ="), body.index("lm_append(context, table, row)"))
+         self.assertLess(body.index("lm_append(context, table, row)"), body.index("context->structure_names = table"))
+         self.assertNotIn("(char *)name", body)
+ 
+-    def test_fork_lookup_uses_shared_root_owner(self):
+-        fork = function_body(CORE_PRELUDE, "lm_context_fork")
+-        lookup = function_body(CORE_PRELUDE, "lm_name_lookup")
+-        proven = function_body(CORE_PRELUDE, "lm_name_lookup_proven")
+-        issuer = function_body(CORE_PRELUDE, "lm_name_prove_builder")
+-        publish = function_body(CORE_PRELUDE, "lm_name_publish_graph")
+-        rewind = function_body(CORE_PRELUDE, "lm_context_rewind")
+-        self.assertIn("child->root = parent->root;", fork)
+-        self.assertIn("child->root_owner = parent->root_owner;", fork)
+-        self.assertIn("reader->root_owner != proof->holder", proven)
+-        self.assertIn("holder->published_root != root", issuer)
+-        self.assertLess(publish.index("lm_name_message_value(holder, root, 1)"), publish.index("holder->root = root;"))
+-        self.assertIn("holder->root_owner = holder;", publish)
+-        self.assertIn("context->root = mark->root;", rewind)
+-        self.assertIn("context->root_owner = mark->root_owner;", rewind)
+-        self.assertNotIn("root_owner", lookup)
+-        self.assertNotIn("holder = context->canonical;", lookup)
+-        self.assertIn("#define LMX_CALLBACKS 1", native_source())
++    def test_no_execution_name_reader_or_fork_capability(self):
++        for identifier in ("lm_name_lookup", "LmNameProof", "root_owner", "name_generation"):
++            self.assertNotIn(identifier, CORE_PRELUDE)
++        self.assertIn("static Lmx *inspect_name(", DRIVER)
++        self.assertNotIn("static Lmx *inspect_name(", CORE_PRELUDE)
++
++    def test_rewind_clears_local_associations(self):
++        body = CORE_PRELUDE.split("static void lm_context_rewind(", 1)[1].split("\n}", 1)[0]
++        self.assertIn("context->structure_names = NULL;", body)
++        self.assertIn("lm_name_at(&e, &head->storage[0], open);", DRIVER)
++        self.assertIn("lm_name_at(&e, &square->storage[0], tail);", DRIVER)
+ 
+ 
+ if __name__ == "__main__":
+-- 
+2.37.0.windows.1
+
+
+From fbc31f0b0b8a136314a91660992dd4f6c68278ae Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 19:53:28 -0300
+Subject: [PATCH 4/4] wip: attach proven graph names without scans
+
+---
+ lmx-dev/bootstrap/runtime.py                  | 67 ++++++-------------
+ .../bootstrap/tests/test_typed_slot_names.py  | 59 ++++++++++------
+ 2 files changed, 59 insertions(+), 67 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/runtime.py b/lmx-dev/bootstrap/runtime.py
+index a8002b134..73d700f6a 100644
+--- a/lmx-dev/bootstrap/runtime.py
++++ b/lmx-dev/bootstrap/runtime.py
+@@ -26,6 +26,9 @@ static void lmx_count_allocation(void);
+ typedef struct Lmx Lmx;
+ typedef const Lmx *TypeRef;
+ struct Lmx { Lmx *parent; size_t length; void **storage; };
++/* These are trusted values of one graph-builder run, not pointer validators. */
++typedef struct LmNameSlot { Lmx *owner; size_t index; void **storage; } LmNameSlot;
++typedef struct LmNameHead { Lmx *value; void **storage; int ready; } LmNameHead;
+ typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
+ typedef struct LmChunk {
+     struct LmChunk *next;
+@@ -461,53 +464,27 @@ static void lm_name(LmContext *context, void **slot, const char *name) {
+     lm_name_at(context, slot, lm_intern(context, name));
+ }
+ 
+-/* The trusted graph builder passes objects allocated in this live message.
+-   These checks do not authenticate arbitrary forged C pointers. */
+-static int lm_name_message_span(LmContext *context, const void *pointer, size_t bytes) {
+-    LmChunk *chunk;
+-    uintptr_t address = (uintptr_t)pointer;
+-    if (!pointer || !context->message.last) return 0;
+-    for (chunk = context->message.first; chunk; chunk = chunk->next) {
+-        uintptr_t start = (uintptr_t)chunk->bytes;
+-        if (chunk->used <= chunk->capacity && address >= start && address - start <= chunk->used &&
+-            bytes <= chunk->used - (size_t)(address - start)) return 1;
+-        if (chunk == context->message.last) break;
+-    }
+-    return 0;
+-}
+-
+-static int lm_name_message_value(LmContext *context, Lmx *value, int structure) {
+-    uintptr_t address = (uintptr_t)value;
+-    TypeRef type;
+-    if (!value || address < sizeof(TypeRef) ||
+-        !lm_name_message_span(context, (const void *)(address - sizeof(TypeRef)), sizeof(TypeRef) + sizeof *value)) return 0;
+-    memcpy(&type, (const void *)(address - sizeof(TypeRef)), sizeof type);
+-    if (!type || (structure && type != context->structure_type) || value->length > SIZE_MAX / sizeof(void *)) return 0;
+-    return !value->length || lm_name_message_span(context, value->storage, value->length * sizeof(void *));
+-}
+-
+ /* The producer proves each slot has exactly one NAME, including text names.
+-   The table contains (owner, index, Structure); it is not an execution lookup.
++   The list contains (owner, index, Structure, next); it is not an execution lookup.
++   Both witnesses describe the same builder run and its context. They cannot be
++   supplied by source code or treated as validators of arbitrary C pointers.
+    Structural relocation/resize while this association is used is unsupported. */
+-static int lm_name_record_at(LmContext *context, Lmx *owner, size_t index, Lmx *name) {
+-    Lmx *table, *row;
+-    size_t i;
+-    int new_table;
+-    if (!context || !lm_name_message_value(context, owner, 0) || index >= owner->length ||
+-        !lm_name_message_value(context, name, 1)) return 1;
+-    table = context->structure_names;
+-    if (table) for (i = 0; i < table->length; ++i) {
+-        row = (Lmx *)table->storage[i];
+-        if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index) return 1;
+-    }
+-    new_table = table == NULL;
+-    if (new_table) table = lm_structure(context, context->structure_type, NULL, 0);
+-    row = lm_structure(context, context->structure_type, table, 3);
+-    row->storage[0] = lm_record(context, context->pointer_type, sizeof owner, LM_ALIGN(void *), &owner);
+-    row->storage[1] = lm_record(context, context->size_type, sizeof index, LM_ALIGN(size_t), &index);
+-    row->storage[2] = name;
+-    lm_append(context, table, row);
+-    if (new_table) context->structure_names = table;
++static int lm_name_record_at(LmContext *context, LmNameSlot slot, LmNameHead head) {
++    Lmx *row;
++    TypeRef type;
++    if (!context || !slot.owner || !head.value || !head.ready ||
++        slot.index >= slot.owner->length || !slot.owner->storage || slot.owner->storage != slot.storage ||
++        head.value->storage != head.storage || (head.value->length && !head.storage)) return 1;
++    memcpy(&type, (const unsigned char *)slot.owner - sizeof(TypeRef), sizeof type);
++    if (!type) return 1;
++    memcpy(&type, (const unsigned char *)head.value - sizeof(TypeRef), sizeof type);
++    if (type != context->structure_type) return 1;
++    row = lm_structure(context, context->structure_type, NULL, 4);
++    row->storage[0] = lm_record(context, context->pointer_type, sizeof slot.owner, LM_ALIGN(void *), &slot.owner);
++    row->storage[1] = lm_record(context, context->size_type, sizeof slot.index, LM_ALIGN(size_t), &slot.index);
++    row->storage[2] = head.value;
++    row->storage[3] = context->structure_names;
++    context->structure_names = row;
+     return 0;
+ }
+ 
+diff --git a/lmx-dev/bootstrap/tests/test_typed_slot_names.py b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+index 5df1edc88..20f8bc15f 100644
+--- a/lmx-dev/bootstrap/tests/test_typed_slot_names.py
++++ b/lmx-dev/bootstrap/tests/test_typed_slot_names.py
+@@ -14,10 +14,8 @@ DRIVER = r'''
+ 
+ /* Test-only inspection of a graph held by its owner, not execution lookup. */
+ static Lmx *inspect_name(LmContext *e, Lmx *owner, size_t index) {
+-    size_t i;
+-    if (!e->structure_names) return NULL;
+-    for (i = 0; i < e->structure_names->length; ++i) {
+-        Lmx *row = (Lmx *)e->structure_names->storage[i];
++    Lmx *row;
++    for (row = e->structure_names; row; row = (Lmx *)row->storage[3]) {
+         if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index)
+             return (Lmx *)row->storage[2];
+     }
+@@ -25,12 +23,12 @@ static Lmx *inspect_name(LmContext *e, Lmx *owner, size_t index) {
+ }
+ 
+ int main(void) {
+-    LmContext e, foreign;
+-    Lmx *root, *head, *square, *head2, *bad, *foreign_head, *row;
++    LmContext e;
++    Lmx *root, *head, *square, *head2, *square2, *bad, *row, *before;
++    LmNameSlot slot;
++    LmNameHead completed;
+     char *open, *tail;
+-    size_t before;
+     lm_context_init(&e);
+-    lm_context_init(&foreign);
+     root = lm_structure(&e, e.structure_type, NULL, 2);
+     head = lm_structure(&e, e.structure_type, NULL, 1);
+     square = lm_structure(&e, e.structure_type, head, 1);
+@@ -40,8 +38,10 @@ int main(void) {
+     tail = lm_intern(&e, "]@char");
+     lm_name_at(&e, &head->storage[0], open);
+     lm_name_at(&e, &square->storage[0], tail);
++    slot = (LmNameSlot){root, 0, root->storage};
++    completed = (LmNameHead){head, head->storage, 1};
+     REQUIRE(inspect_name(&e, root, 0) == NULL);
+-    REQUIRE(lm_name_record_at(&e, root, 0, head) == 0);
++    REQUIRE(lm_name_record_at(&e, slot, completed) == 0);
+     REQUIRE(inspect_name(&e, root, 0) == head);
+     REQUIRE(head->parent == NULL && head->length == 1 && head->storage[0] == square);
+     REQUIRE(square->parent == head && square->length == 1);
+@@ -50,18 +50,32 @@ int main(void) {
+     REQUIRE(*(void ***)row->storage[0] == &head->storage[0] && row->storage[1] == open);
+     row = (Lmx *)e.names->storage[1];
+     REQUIRE(*(void ***)row->storage[0] == &square->storage[0] && row->storage[1] == tail);
+-    head2 = lm_structure(&e, e.structure_type, NULL, 0);
+-    REQUIRE(lm_name_record_at(&e, root, 1, head2) == 0);
++    head2 = lm_structure(&e, e.structure_type, NULL, 1);
++    square2 = lm_structure(&e, e.structure_type, head2, 1);
++    head2->storage[0] = square2;
++    square2->storage[0] = lm_record(&e, e.name_type, 0, 1, NULL);
++    lm_name_at(&e, &head2->storage[0], open);
++    lm_name_at(&e, &square2->storage[0], tail);
++    slot = (LmNameSlot){root, 1, root->storage};
++    completed = (LmNameHead){head2, head2->storage, 1};
++    REQUIRE(lm_name_record_at(&e, slot, completed) == 0);
+     REQUIRE(inspect_name(&e, root, 1) == head2 && head != head2);
+-    before = e.structure_names->length;
+-    REQUIRE(lm_name_record_at(&e, root, 0, head2) != 0);
+-    REQUIRE(lm_name_record_at(&e, root, 2, head2) != 0);
++    before = e.structure_names;
++    slot.index = 2;
++    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
++    slot.index = 1;
++    slot.owner = NULL;
++    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
++    slot.owner = root;
++    completed.ready = 0;
++    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
++    completed.ready = 1;
++    completed.storage = NULL;
++    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
+     bad = lm_structure(&e, e.name_type, NULL, 0);
+-    foreign_head = lm_structure(&foreign, foreign.structure_type, NULL, 0);
+-    REQUIRE(lm_name_record_at(&e, root, 1, bad) != 0);
+-    REQUIRE(lm_name_record_at(&e, root, 1, foreign_head) != 0);
+-    REQUIRE(e.structure_names->length == before && inspect_name(&e, root, 0) == head);
+-    lm_context_destroy(&foreign);
++    completed = (LmNameHead){bad, bad->storage, 1};
++    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
++    REQUIRE(e.structure_names == before && inspect_name(&e, root, 0) == head);
+     lm_context_destroy(&e);
+     puts("typed graph NAME: PASS");
+     return 0;
+@@ -76,9 +90,10 @@ def native_source():
+ class TypedSlotNameSource(unittest.TestCase):
+     def test_bind_is_explicit_and_publishes_complete_row(self):
+         body = CORE_PRELUDE.split("static int lm_name_record_at(", 1)[1].split("\n}", 1)[0]
+-        self.assertIn("row->storage[2] = name;", body)
+-        self.assertLess(body.index("row->storage[2] = name;"), body.index("lm_append(context, table, row)"))
+-        self.assertLess(body.index("lm_append(context, table, row)"), body.index("context->structure_names = table"))
++        self.assertIn("row->storage[2] = head.value;", body)
++        self.assertLess(body.index("row->storage[2] = head.value;"), body.index("context->structure_names = row"))
++        self.assertLess(body.index("row->storage[3] = context->structure_names;"), body.index("context->structure_names = row"))
++        self.assertNotIn("for (", body)
+         self.assertNotIn("(char *)name", body)
+ 
+     def test_no_execution_name_reader_or_fork_capability(self):
+-- 
+2.37.0.windows.1
+

@@ -1,0 +1,1458 @@
+# Archive of the worktree haiku-d2main (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: C:/Nyasha_Planet/worktrees/haiku-d2main
+# HEAD at removal: 52c091b6352983229edc4168d5cba16d630b9698 D2 held item: the prefix_of_group_sum reference block ends with its final line feed
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 5 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 1c7e8f8838bf4e4afb91bb115a20091c199cacd4 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 20:06:09 -0300
+Subject: [PATCH 1/5] D2 controls on main: prefix_of_group_sum_expr frozen by
+ the printed output; group_declaration_expr removed; the l1_address writer
+ refusal printed
+
+The controls of the D2 slices (probes, the address controls and the null guard) are carried onto main. The expression case
+prefix_of_group_sum_expr is frozen by the printed output: list code (pre - (a + b)) and list group (+ a b), the structure of the
+rule with the prefix sign over the group. The expression case group_declaration_expr is removed: a declaration produces no
+expression, and the binding reference covers the group. The l1_address probe passes the L1Unit writer's refused_rule and
+refused_node out and prints the rule before its null exit.
+
+Open, not in this commit: the binding of the value of a one-cell declaration (r :@ @(f)) reads @(f) as a declaration (f
+bound as a variable local, not the method); address_of_method stays unfrozen; prefix_of_group_sum is still marked failed
+although its six rows equal the frozen ones, the cause in BindingCheck's matcher is not yet found.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/binding-reference.txt  | 36 +++++++
+ .../kernel-3/tests/expression-reference.txt   | 22 +++++
+ lmx-dev/kernel-3/tests/l1_address.lm2         | 97 +++++++++++++++++++
+ .../kernel-draft/tests/binding-reference.txt  | 36 +++++++
+ .../tests/expression-reference.txt            | 22 +++++
+ lmx-dev/kernel-draft/tests/l1_address.lm2     | 97 +++++++++++++++++++
+ .../kernel-draft/tests/binding-reference.txt  | 36 +++++++
+ .../tests/expression-reference.txt            | 22 +++++
+ .../astra/kernel-draft/tests/l1_address.lm2   | 97 +++++++++++++++++++
+ .../astra/kernel_draft_alignment.json         |  8 +-
+ .../redesign/astra/restoration_manifest.json  | 12 +--
+ 11 files changed, 475 insertions(+), 10 deletions(-)
+ create mode 100644 lmx-dev/kernel-3/tests/l1_address.lm2
+ create mode 100644 lmx-dev/kernel-draft/tests/l1_address.lm2
+ create mode 100644 lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index 5929649b7..6fd496518 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -2058,3 +2058,39 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
++== address_of_method 151 0 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++        return: 0
++== group_declaration_at_probe 61 113 0
++probe:
++    @: p q
++    return: int
++    run:
++        return: 0
++declaration @: -> variable input 0 0
++declaration p -> variable input 0 0 0
++declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+\ No newline at end of file
+diff --git a/lmx-dev/kernel-3/tests/expression-reference.txt b/lmx-dev/kernel-3/tests/expression-reference.txt
+index 86ef631ab..182159dff 100644
+--- a/lmx-dev/kernel-3/tests/expression-reference.txt
++++ b/lmx-dev/kernel-3/tests/expression-reference.txt
+@@ -7622,3 +7622,25 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
++== address_of_method_expr 133 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++== prefix_of_group_sum_expr 75 49
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        -(a + b)
++list code
++  (pre - (a + b))
++list group
++  (+ a b)
+diff --git a/lmx-dev/kernel-3/tests/l1_address.lm2 b/lmx-dev/kernel-3/tests/l1_address.lm2
+new file mode 100644
+index 000000000..e8fb33727
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/l1_address.lm2
+@@ -0,0 +1,97 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index 5929649b7..6fd496518 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -2058,3 +2058,39 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
++== address_of_method 151 0 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++        return: 0
++== group_declaration_at_probe 61 113 0
++probe:
++    @: p q
++    return: int
++    run:
++        return: 0
++declaration @: -> variable input 0 0
++declaration p -> variable input 0 0 0
++declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+\ No newline at end of file
+diff --git a/lmx-dev/kernel-draft/tests/expression-reference.txt b/lmx-dev/kernel-draft/tests/expression-reference.txt
+index 86ef631ab..182159dff 100644
+--- a/lmx-dev/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/kernel-draft/tests/expression-reference.txt
+@@ -7622,3 +7622,25 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
++== address_of_method_expr 133 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++== prefix_of_group_sum_expr 75 49
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        -(a + b)
++list code
++  (pre - (a + b))
++list group
++  (+ a b)
+diff --git a/lmx-dev/kernel-draft/tests/l1_address.lm2 b/lmx-dev/kernel-draft/tests/l1_address.lm2
+new file mode 100644
+index 000000000..e8fb33727
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/l1_address.lm2
+@@ -0,0 +1,97 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index 5929649b7..6fd496518 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -2058,3 +2058,39 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
++== address_of_method 151 0 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++        return: 0
++== group_declaration_at_probe 61 113 0
++probe:
++    @: p q
++    return: int
++    run:
++        return: 0
++declaration @: -> variable input 0 0
++declaration p -> variable input 0 0 0
++declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+\ No newline at end of file
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+index 86ef631ab..182159dff 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+@@ -7622,3 +7622,25 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
++== address_of_method_expr 133 0
++probe:
++    p :int 1
++    q :int 2
++    f:
++        int: a
++        int: b
++        return: int
++    return: int
++    run:
++        r :@ @(f)
++== prefix_of_group_sum_expr 75 49
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        -(a + b)
++list code
++  (pre - (a + b))
++list group
++  (+ a b)
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2 b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+new file mode 100644
+index 000000000..e8fb33727
+--- /dev/null
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+@@ -0,0 +1,97 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index ead16514b..9da6060f8 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4"
++      "sha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -743,7 +743,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+-      "sha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5"
++      "sha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4"
++      "sha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+@@ -2026,7 +2026,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+-      "sha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5"
++      "sha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 3a2319283..bd48d3345 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
++      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2849,7 +2849,7 @@
+       "target": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
++      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
++      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4537,7 +4537,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+       "action": "copied_for_migration",
+-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
++      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
++      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6329,7 +6329,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
++      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From c30c4457857a2cda798bbd470213424fd4823f07 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 20:30:06 -0300
+Subject: [PATCH 2/5] D2 fix: a bare pointer group in an operand position
+ declares nothing (one predicate)
+
+The value of a one-cell declaration (r :@ @(f)), an operand after an operation, and an operand of actuals, typed or args is the
+address of its operand: its group is read as an operand, never as a TYPE. The bare-pointer branch of the binder already read this
+position, but declares(), grouping() and typed() classified the same group by its pointer head alone, so the body name f was
+declared at its own slot instead of being bound to the method f (address_of_method). One predicate, walk_container_at_to_int
+operand, now serves the branch and the three readers. The predicate reads the frame that holds the container: its class and the
+operand class before the field.
+
+Not yet run natively: the binding check of address_of_method still has an empty expectation, and it is frozen only after the run.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/kernel/binding.lm2           | 32 ++++++++++++++++++-
+ lmx-dev/kernel-draft/kernel/binding.lm2       | 32 ++++++++++++++++++-
+ .../astra/kernel-draft/kernel/binding.lm2     | 32 ++++++++++++++++++-
+ .../astra/kernel_draft_alignment.json         |  4 +--
+ .../redesign/astra/restoration_manifest.json  |  6 ++--
+ 5 files changed, 98 insertions(+), 8 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/kernel/binding.lm2 b/lmx-dev/kernel-3/kernel/binding.lm2
+index e70944da3..255403ab7 100644
+--- a/lmx-dev/kernel-3/kernel/binding.lm2
++++ b/lmx-dev/kernel-3/kernel/binding.lm2
+@@ -1221,7 +1221,7 @@ Binding:
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+             # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
+-            if: receiver = Binding\receivers\declaring && Builder\word\ats(head) = length(head) && (top\prev = Operand\class\operation || top\class = Binding\classes\declared || top\class = Binding\classes\actuals || top\class = Binding\classes\typed || top\class = Binding\classes\args)
++            if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+                 walk\push_yields := 0
+@@ -1804,6 +1804,9 @@ Binding:
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
+             if: Printer\arena_name_word\equals(arena head "os") != 0
+                 return: 5
++            # a bare pointer group in an operand position is the address of its operand, and declares nothing
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             receiver :int Binding\walk_name_to_int\receiver(walk head)
+             if: receiver = Binding\receivers\plain
+                 return: 0
+@@ -1823,6 +1826,29 @@ Binding:
+         container :@KernelLmx
+         at :size_t
+         return: int
++        # whether the Frame at at of container is a bare pointer group in an operand position: after an operation, or in a list whose fields are
++        # operands (the value of a one-cell declaration, actuals, typed or args). Such a group is the address of its operand and declares nothing. It is
++        # the position the bare-pointer branch of the binder reads, and every reader of such a group takes it here (declares, grouping, typed)
++        operand:
++            arena :@KernelArena walk\arena
++            @@: slots := (cast: (@@) container\storage), place := slots + at
++            if: Printer\arena_place\field(arena place) != Printer\field\frame
++                return: 0
++            head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: head = 0
++                return: 0
++            if: Builder\word\ats(head) != length(head) || Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring
++                return: 0
++            # the innermost frame that holds container decides: its class, and the operand class of the field before this one
++            level :size_t (walk\depth + 1U)
++            while: level != 0U
++                level := level - 1U
++                frame :@BindingFrame (walk\frames + level)
++                if: frame\list = container
++                    if: frame\prev = Operand\class\operation || frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args
++                        return: 1
++                    return: 0
++            return: 0
+         # whether the Frame at at of container declares the name its body starts with: its head is a TYPE, or it ends a TYPE written as a
+         # path under a pointer series, @Name\Name: x
+         typed:
+@@ -1831,6 +1857,8 @@ Binding:
+             if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
+                 return: 0
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                 return: 1
+             if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+@@ -1945,6 +1973,8 @@ Binding:
+                 return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring && (at = 0U || Operand\arena_data_name_to_int\computed(arena container head) = 0)
+                 return: 0
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             return: Binding\arena_body_to_int\named(arena (cast: (@KernelLmx) place@))
+         # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:
+         # a stream of atoms is cut into expressions, an operation takes its immediate neighbours only (the author: «"+" съедает только непосредственных
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index e70944da3..255403ab7 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -1221,7 +1221,7 @@ Binding:
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+             # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
+-            if: receiver = Binding\receivers\declaring && Builder\word\ats(head) = length(head) && (top\prev = Operand\class\operation || top\class = Binding\classes\declared || top\class = Binding\classes\actuals || top\class = Binding\classes\typed || top\class = Binding\classes\args)
++            if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+                 walk\push_yields := 0
+@@ -1804,6 +1804,9 @@ Binding:
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
+             if: Printer\arena_name_word\equals(arena head "os") != 0
+                 return: 5
++            # a bare pointer group in an operand position is the address of its operand, and declares nothing
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             receiver :int Binding\walk_name_to_int\receiver(walk head)
+             if: receiver = Binding\receivers\plain
+                 return: 0
+@@ -1823,6 +1826,29 @@ Binding:
+         container :@KernelLmx
+         at :size_t
+         return: int
++        # whether the Frame at at of container is a bare pointer group in an operand position: after an operation, or in a list whose fields are
++        # operands (the value of a one-cell declaration, actuals, typed or args). Such a group is the address of its operand and declares nothing. It is
++        # the position the bare-pointer branch of the binder reads, and every reader of such a group takes it here (declares, grouping, typed)
++        operand:
++            arena :@KernelArena walk\arena
++            @@: slots := (cast: (@@) container\storage), place := slots + at
++            if: Printer\arena_place\field(arena place) != Printer\field\frame
++                return: 0
++            head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: head = 0
++                return: 0
++            if: Builder\word\ats(head) != length(head) || Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring
++                return: 0
++            # the innermost frame that holds container decides: its class, and the operand class of the field before this one
++            level :size_t (walk\depth + 1U)
++            while: level != 0U
++                level := level - 1U
++                frame :@BindingFrame (walk\frames + level)
++                if: frame\list = container
++                    if: frame\prev = Operand\class\operation || frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args
++                        return: 1
++                    return: 0
++            return: 0
+         # whether the Frame at at of container declares the name its body starts with: its head is a TYPE, or it ends a TYPE written as a
+         # path under a pointer series, @Name\Name: x
+         typed:
+@@ -1831,6 +1857,8 @@ Binding:
+             if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
+                 return: 0
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                 return: 1
+             if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+@@ -1945,6 +1973,8 @@ Binding:
+                 return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring && (at = 0U || Operand\arena_data_name_to_int\computed(arena container head) = 0)
+                 return: 0
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             return: Binding\arena_body_to_int\named(arena (cast: (@KernelLmx) place@))
+         # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:
+         # a stream of atoms is cut into expressions, an operation takes its immediate neighbours only (the author: «"+" съедает только непосредственных
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+index e70944da3..255403ab7 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+@@ -1221,7 +1221,7 @@ Binding:
+                 return: absent()
+             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+             # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
+-            if: receiver = Binding\receivers\declaring && Builder\word\ats(head) = length(head) && (top\prev = Operand\class\operation || top\class = Binding\classes\declared || top\class = Binding\classes\actuals || top\class = Binding\classes\typed || top\class = Binding\classes\args)
++            if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
+                 body :@KernelLmx (cast: (@KernelLmx) slot@)
+                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+                 walk\push_yields := 0
+@@ -1804,6 +1804,9 @@ Binding:
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
+             if: Printer\arena_name_word\equals(arena head "os") != 0
+                 return: 5
++            # a bare pointer group in an operand position is the address of its operand, and declares nothing
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             receiver :int Binding\walk_name_to_int\receiver(walk head)
+             if: receiver = Binding\receivers\plain
+                 return: 0
+@@ -1823,6 +1826,29 @@ Binding:
+         container :@KernelLmx
+         at :size_t
+         return: int
++        # whether the Frame at at of container is a bare pointer group in an operand position: after an operation, or in a list whose fields are
++        # operands (the value of a one-cell declaration, actuals, typed or args). Such a group is the address of its operand and declares nothing. It is
++        # the position the bare-pointer branch of the binder reads, and every reader of such a group takes it here (declares, grouping, typed)
++        operand:
++            arena :@KernelArena walk\arena
++            @@: slots := (cast: (@@) container\storage), place := slots + at
++            if: Printer\arena_place\field(arena place) != Printer\field\frame
++                return: 0
++            head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: head = 0
++                return: 0
++            if: Builder\word\ats(head) != length(head) || Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring
++                return: 0
++            # the innermost frame that holds container decides: its class, and the operand class of the field before this one
++            level :size_t (walk\depth + 1U)
++            while: level != 0U
++                level := level - 1U
++                frame :@BindingFrame (walk\frames + level)
++                if: frame\list = container
++                    if: frame\prev = Operand\class\operation || frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args
++                        return: 1
++                    return: 0
++            return: 0
+         # whether the Frame at at of container declares the name its body starts with: its head is a TYPE, or it ends a TYPE written as a
+         # path under a pointer series, @Name\Name: x
+         typed:
+@@ -1831,6 +1857,8 @@ Binding:
+             if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
+                 return: 0
+             head :@KernelLmx Names\arena_slot\lookup(arena place)
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                 return: 1
+             if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+@@ -1945,6 +1973,8 @@ Binding:
+                 return: 0
+             if: Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring && (at = 0U || Operand\arena_data_name_to_int\computed(arena container head) = 0)
+                 return: 0
++            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
++                return: 0
+             return: Binding\arena_body_to_int\named(arena (cast: (@KernelLmx) place@))
+         # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:
+         # a stream of atoms is cut into expressions, an operation takes its immediate neighbours only (the author: «"+" съедает только непосредственных
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 9da6060f8..254ec8493 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -42,7 +42,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
+-      "sha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a"
++      "sha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
+@@ -1325,7 +1325,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
+-      "sha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a"
++      "sha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index bd48d3345..dc82067ab 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -1969,7 +1969,7 @@
+       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
+       "action": "copied_for_migration",
+-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
++      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3657,7 +3657,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
+       "action": "copied_for_migration",
+-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
++      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5449,7 +5449,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
+       "action": "copied_for_migration",
+-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
++      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From 67ae3ae047d60309d1244634594e05cb4e96b227 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 21:04:39 -0300
+Subject: [PATCH 3/5] D2 freeze: address_of_method (binding) and
+ address_of_method_expr by the printed run output and the rule
+
+Run 20261215-205550-405ab5344e2e (candidate 8a8be7136, four entries). The binding case address_of_method prints
+`name f -> structure 0 2`: f binds to the method at 0 2, with no call row, which is the rule. The expression case
+address_of_method_expr prints the declaration `r :@ @(f)` and the frame @ holding f as an operand (`list frame @` / `f`),
+not a declaration, which is also the rule. The headers: binding `== address_of_method 151 149 0`, expression
+`== address_of_method_expr 133 62`. The three copies of each reference are equal; the manifests are recomputed.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/binding-reference.txt         |  6 +++++-
+ lmx-dev/kernel-3/tests/expression-reference.txt      |  9 ++++++++-
+ lmx-dev/kernel-draft/tests/binding-reference.txt     |  6 +++++-
+ lmx-dev/kernel-draft/tests/expression-reference.txt  |  9 ++++++++-
+ .../astra/kernel-draft/tests/binding-reference.txt   |  6 +++++-
+ .../kernel-draft/tests/expression-reference.txt      |  9 ++++++++-
+ lmx-dev/redesign/astra/kernel_draft_alignment.json   |  8 ++++----
+ lmx-dev/redesign/astra/restoration_manifest.json     | 12 ++++++------
+ 8 files changed, 49 insertions(+), 16 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index 6fd496518..a28f8d30c 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -2058,7 +2058,7 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
+-== address_of_method 151 0 0
++== address_of_method 151 149 0
+ probe:
+     p :int 1
+     q :int 2
+@@ -2070,6 +2070,10 @@ probe:
+     run:
+         r :@ @(f)
+         return: 0
++declaration p :int 1 -> variable input 0 0
++declaration q :int 2 -> variable input 0 1
++declaration r: -> variable local 0 4 0
++name f -> structure 0 2
+ == group_declaration_at_probe 61 113 0
+ probe:
+     @: p q
+diff --git a/lmx-dev/kernel-3/tests/expression-reference.txt b/lmx-dev/kernel-3/tests/expression-reference.txt
+index 182159dff..e173a6320 100644
+--- a/lmx-dev/kernel-3/tests/expression-reference.txt
++++ b/lmx-dev/kernel-3/tests/expression-reference.txt
+@@ -7622,7 +7622,7 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
+-== address_of_method_expr 133 0
++== address_of_method_expr 133 62
+ probe:
+     p :int 1
+     q :int 2
+@@ -7633,6 +7633,13 @@ probe:
+     return: int
+     run:
+         r :@ @(f)
++list code
++  r :@ @(f)
++list frame r
++  :@
++  @:
++list frame @
++  f
+ == prefix_of_group_sum_expr 75 49
+ probe:
+     a :int 1
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index 6fd496518..a28f8d30c 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -2058,7 +2058,7 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
+-== address_of_method 151 0 0
++== address_of_method 151 149 0
+ probe:
+     p :int 1
+     q :int 2
+@@ -2070,6 +2070,10 @@ probe:
+     run:
+         r :@ @(f)
+         return: 0
++declaration p :int 1 -> variable input 0 0
++declaration q :int 2 -> variable input 0 1
++declaration r: -> variable local 0 4 0
++name f -> structure 0 2
+ == group_declaration_at_probe 61 113 0
+ probe:
+     @: p q
+diff --git a/lmx-dev/kernel-draft/tests/expression-reference.txt b/lmx-dev/kernel-draft/tests/expression-reference.txt
+index 182159dff..e173a6320 100644
+--- a/lmx-dev/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/kernel-draft/tests/expression-reference.txt
+@@ -7622,7 +7622,7 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
+-== address_of_method_expr 133 0
++== address_of_method_expr 133 62
+ probe:
+     p :int 1
+     q :int 2
+@@ -7633,6 +7633,13 @@ probe:
+     return: int
+     run:
+         r :@ @(f)
++list code
++  r :@ @(f)
++list frame r
++  :@
++  @:
++list frame @
++  f
+ == prefix_of_group_sum_expr 75 49
+ probe:
+     a :int 1
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index 6fd496518..a28f8d30c 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -2058,7 +2058,7 @@ probe:
+ declaration z :int 3 -> variable input 0 0
+ declaration z: -> variable local 0 2 0
+ name z -> variable input 0 0
+-== address_of_method 151 0 0
++== address_of_method 151 149 0
+ probe:
+     p :int 1
+     q :int 2
+@@ -2070,6 +2070,10 @@ probe:
+     run:
+         r :@ @(f)
+         return: 0
++declaration p :int 1 -> variable input 0 0
++declaration q :int 2 -> variable input 0 1
++declaration r: -> variable local 0 4 0
++name f -> structure 0 2
+ == group_declaration_at_probe 61 113 0
+ probe:
+     @: p q
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+index 182159dff..e173a6320 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt
+@@ -7622,7 +7622,7 @@ probe:
+         int: a + b := 1
+         return: 0
+ refused E17 0 2 0 3
+-== address_of_method_expr 133 0
++== address_of_method_expr 133 62
+ probe:
+     p :int 1
+     q :int 2
+@@ -7633,6 +7633,13 @@ probe:
+     return: int
+     run:
+         r :@ @(f)
++list code
++  r :@ @(f)
++list frame r
++  :@
++  @:
++list frame @
++  f
+ == prefix_of_group_sum_expr 75 49
+ probe:
+     a :int 1
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 254ec8493..40f4e2b94 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f"
++      "sha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -743,7 +743,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+-      "sha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59"
++      "sha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f"
++      "sha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+@@ -2026,7 +2026,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+-      "sha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59"
++      "sha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index dc82067ab..247a34266 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
++      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2849,7 +2849,7 @@
+       "target": "lmx-dev/kernel-3/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
++      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
++      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4537,7 +4537,7 @@
+       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
+       "action": "copied_for_migration",
+-      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
++      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "3daefa6f5e4cdcf86f1820460988f89d37d42e50ed175fb5069809e1b2a9346f",
++      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6329,7 +6329,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
+       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
+       "action": "copied_for_migration",
+-      "activeSha256": "df08f64f63867ad19759818621de4061d4fdacc8b49565134ff3e67bec080a59",
++      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From 24f34c239774bbc80f44fca5ef6b75c2ec61bc28 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 21:06:17 -0300
+Subject: [PATCH 4/5] l1_address: print the refused node of the writer (its
+ name, a composite name part by part)
+
+The probe prints the name of the node the L1 header pass refuses (refused_node), so that the source of the Array refusal is
+named. The probe text itself has no Array; the refusal comes from the header pass on another node. This changes only the
+probe's output. The three copies of l1_address.lm2 are equal; the manifests are recomputed.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/l1_address.lm2                | 12 ++++++++++++
+ lmx-dev/kernel-draft/tests/l1_address.lm2            | 12 ++++++++++++
+ .../redesign/astra/kernel-draft/tests/l1_address.lm2 | 12 ++++++++++++
+ 3 files changed, 36 insertions(+)
+
+diff --git a/lmx-dev/kernel-3/tests/l1_address.lm2 b/lmx-dev/kernel-3/tests/l1_address.lm2
+index e8fb33727..5b4d657c0 100644
+--- a/lmx-dev/kernel-3/tests/l1_address.lm2
++++ b/lmx-dev/kernel-3/tests/l1_address.lm2
+@@ -78,6 +78,18 @@ L1AddressCheck:
+                     Platform\text\line("l1_address: L1Unit refused, no rule")
+                 if: addr_node != 0
+                     Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
+                 return: 108
+             # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
+             # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
+diff --git a/lmx-dev/kernel-draft/tests/l1_address.lm2 b/lmx-dev/kernel-draft/tests/l1_address.lm2
+index e8fb33727..5b4d657c0 100644
+--- a/lmx-dev/kernel-draft/tests/l1_address.lm2
++++ b/lmx-dev/kernel-draft/tests/l1_address.lm2
+@@ -78,6 +78,18 @@ L1AddressCheck:
+                     Platform\text\line("l1_address: L1Unit refused, no rule")
+                 if: addr_node != 0
+                     Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
+                 return: 108
+             # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
+             # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2 b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+index e8fb33727..5b4d657c0 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+@@ -78,6 +78,18 @@ L1AddressCheck:
+                     Platform\text\line("l1_address: L1Unit refused, no rule")
+                 if: addr_node != 0
+                     Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
+                 return: 108
+             # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
+             # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
+-- 
+2.37.0.windows.1
+
+
+From 52c091b6352983229edc4168d5cba16d630b9698 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 21:54:22 -0300
+Subject: [PATCH 5/5] D2 held item: the prefix_of_group_sum reference block
+ ends with its final line feed
+
+Haiku, 15 December 2026. The block header declares 214 expected bytes, which is the six printed rows, each followed by
+a line feed. The file held 213 bytes: the last line feed was missing, so the byte compare read past the end of the file.
+The three copies now tile exactly. The block is not in main; this commit is local and is the next D2 item, held for the
+author-owner's decision on this frozen expectation.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/binding-reference.txt                | 2 +-
+ lmx-dev/kernel-draft/tests/binding-reference.txt            | 2 +-
+ .../redesign/astra/kernel-draft/tests/binding-reference.txt | 2 +-
+ lmx-dev/redesign/astra/kernel_draft_alignment.json          | 4 ++--
+ lmx-dev/redesign/astra/restoration_manifest.json            | 6 +++---
+ 5 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index a28f8d30c..729b91bc5 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -2097,4 +2097,4 @@ declaration b :int 2 -> variable input 0 1
+ declaration r: -> variable local 0 3 0
+ name a -> variable input 0 0
+ name b -> variable input 0 1
+-name r -> variable local 0 3 0
+\ No newline at end of file
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index a28f8d30c..729b91bc5 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -2097,4 +2097,4 @@ declaration b :int 2 -> variable input 0 1
+ declaration r: -> variable local 0 3 0
+ name a -> variable input 0 0
+ name b -> variable input 0 1
+-name r -> variable local 0 3 0
+\ No newline at end of file
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index a28f8d30c..729b91bc5 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -2097,4 +2097,4 @@ declaration b :int 2 -> variable input 0 1
+ declaration r: -> variable local 0 3 0
+ name a -> variable input 0 0
+ name b -> variable input 0 1
+-name r -> variable local 0 3 0
+\ No newline at end of file
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 40f4e2b94..f6f276b72 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4"
++      "sha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4"
++      "sha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 247a34266..ab8ba30bd 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "88eff705b8bb16f4a23542a55a3e821bc898aa5308961b9b2c8546d61239bcf4",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+

@@ -1,0 +1,913 @@
+# Archive of the worktree haiku-publish2 (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: C:/Nyasha_Planet/worktrees/haiku-publish2
+# HEAD at removal: b947c3e31e6dcd6e3faa477bfc2d62f00dc7af58 C8: the lower-run baseline has lexical_place_without_a_frame lowering (exit 18 to 17)
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 78ad2ab14f1bebe93e73ab29db1728b5157ead69 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 22:18:02 -0300
+Subject: [PATCH 1/4] L1 declaration head: a pointer-only TYPE is complete, the
+ group after it is the value
+
+Haiku, 15 December 2026. In the single declaration form `name :TYPE value`, a TYPE made only of @ signs (`@`, `@@`) is a
+complete head: the untyped pointer, void * in C, void ** for two signs. The group after it is the VALUE, because a count
+group @(P)T needs its base word T after it. L1Graph declaration_head now reads its head through pointer_head, so
+`p :@ (cast: (@) @(Clock\ticks))` and `r :@ @(f)` give the head `@` where the head was the group, and the writers spell
+`void *p`. Any other head of parts is still refused, and the refusal now names it as a head that is no word (a group or a
+language Array) instead of an Array alone. Syntax checked with the restored parser; the semantic controls (l1_address,
+l1_unit, and a two-sign case) run after Part 1 and are not claimed here. Not published.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/kernel/l1_emit_decl.lm2      |  4 +--
+ lmx-dev/kernel-3/kernel/l1_graph.lm2          | 35 ++++++++++++++++++-
+ lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2  |  4 +--
+ lmx-dev/kernel-draft/kernel/l1_graph.lm2      | 35 ++++++++++++++++++-
+ .../kernel-draft/kernel/l1_emit_decl.lm2      |  4 +--
+ .../astra/kernel-draft/kernel/l1_graph.lm2    | 35 ++++++++++++++++++-
+ .../astra/kernel_draft_alignment.json         |  8 ++---
+ .../redesign/astra/restoration_manifest.json  | 12 +++----
+ 8 files changed, 118 insertions(+), 19 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/kernel/l1_emit_decl.lm2 b/lmx-dev/kernel-3/kernel/l1_emit_decl.lm2
+index 76958d393..1a6361936 100644
+--- a/lmx-dev/kernel-3/kernel/l1_emit_decl.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_emit_decl.lm2
+@@ -26,7 +26,7 @@ L1EmitDecl:
+     rule:
+         return: @char
+         array:
+-            return: "a language Array ([]: or []T, [N]T) has no C header form (L1_spec section 20)"
++            return: "a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)"
+         ---
+         spelling:
+             return: "a type has no C header spelling"
+@@ -234,7 +234,7 @@ L1EmitDecl:
+             head :@KernelLmx L1Graph\declaration_head\of(arena current)
+             if: head = 0
+                 return: refusal\refuse(rule\name(), owner\of(arena current name))
+-            # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
++            # a head that is no word, a group or a language Array ([]: or []T, [N]T; L1_spec section 20), has no header form; a pointer-only TYPE is a word (L1Graph pointer_head)
+             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                 return: refusal\refuse(rule\array(), owner\of(arena current name))
+             base :@char 0
+diff --git a/lmx-dev/kernel-3/kernel/l1_graph.lm2 b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+index 8f7bb9837..7d0dd46c9 100644
+--- a/lmx-dev/kernel-3/kernel/l1_graph.lm2
++++ b/lmx-dev/kernel-3/kernel/l1_graph.lm2
+@@ -142,9 +142,42 @@ L1Graph:
+             declared :@KernelLmx 0
+             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+             if: head != 0
+-                return: head
++                return: L1Graph\pointer_head\of(arena head)
+             return: L1Graph\cell_name\lookup(arena cell)
+     ---
++    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **): the group after it is the
++    # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
++    pointer_head:
++        arena :@KernelArena
++        head :@KernelLmx
++        return: @KernelLmx
++        of:
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
++                return: head
++            parts :@@ (cast: (@@) head\storage)
++            size_t: at := 0U, levels := 0U
++            int: ended := 0
++            while: at < length(head) && ended = 0
++                word :@KernelLmx 0
++                if: Printer\arena_place\field(arena @parts[at]) != Printer\field\atom
++                    ended := 1
++                if: ended = 0
++                    word := Names\arena_slot\lookup(arena @parts[at])
++                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
++                        ended := 1
++                if: ended = 0 && Printer\arena_name_word\equals(arena word "@") = 0 && Printer\arena_name_word\equals(arena word "@@") = 0
++                    ended := 1
++                if: ended = 0
++                    levels := levels + length(word)
++                    at := at + 1U
++            if: levels = 0U || levels > 8U
++                return: head
++            if: at = length(head)
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            if: at + 1U = length(head) && Printer\arena_place\field(arena @parts[at]) = Printer\field\group
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            return: head
++    ---
+     # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
+     # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell
+     declaration_cell:
+diff --git a/lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2 b/lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2
+index 76958d393..1a6361936 100644
+--- a/lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2
++++ b/lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2
+@@ -26,7 +26,7 @@ L1EmitDecl:
+     rule:
+         return: @char
+         array:
+-            return: "a language Array ([]: or []T, [N]T) has no C header form (L1_spec section 20)"
++            return: "a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)"
+         ---
+         spelling:
+             return: "a type has no C header spelling"
+@@ -234,7 +234,7 @@ L1EmitDecl:
+             head :@KernelLmx L1Graph\declaration_head\of(arena current)
+             if: head = 0
+                 return: refusal\refuse(rule\name(), owner\of(arena current name))
+-            # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
++            # a head that is no word, a group or a language Array ([]: or []T, [N]T; L1_spec section 20), has no header form; a pointer-only TYPE is a word (L1Graph pointer_head)
+             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                 return: refusal\refuse(rule\array(), owner\of(arena current name))
+             base :@char 0
+diff --git a/lmx-dev/kernel-draft/kernel/l1_graph.lm2 b/lmx-dev/kernel-draft/kernel/l1_graph.lm2
+index 8f7bb9837..7d0dd46c9 100644
+--- a/lmx-dev/kernel-draft/kernel/l1_graph.lm2
++++ b/lmx-dev/kernel-draft/kernel/l1_graph.lm2
+@@ -142,9 +142,42 @@ L1Graph:
+             declared :@KernelLmx 0
+             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+             if: head != 0
+-                return: head
++                return: L1Graph\pointer_head\of(arena head)
+             return: L1Graph\cell_name\lookup(arena cell)
+     ---
++    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **): the group after it is the
++    # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
++    pointer_head:
++        arena :@KernelArena
++        head :@KernelLmx
++        return: @KernelLmx
++        of:
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
++                return: head
++            parts :@@ (cast: (@@) head\storage)
++            size_t: at := 0U, levels := 0U
++            int: ended := 0
++            while: at < length(head) && ended = 0
++                word :@KernelLmx 0
++                if: Printer\arena_place\field(arena @parts[at]) != Printer\field\atom
++                    ended := 1
++                if: ended = 0
++                    word := Names\arena_slot\lookup(arena @parts[at])
++                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
++                        ended := 1
++                if: ended = 0 && Printer\arena_name_word\equals(arena word "@") = 0 && Printer\arena_name_word\equals(arena word "@@") = 0
++                    ended := 1
++                if: ended = 0
++                    levels := levels + length(word)
++                    at := at + 1U
++            if: levels = 0U || levels > 8U
++                return: head
++            if: at = length(head)
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            if: at + 1U = length(head) && Printer\arena_place\field(arena @parts[at]) = Printer\field\group
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            return: head
++    ---
+     # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
+     # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell
+     declaration_cell:
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2
+index 76958d393..1a6361936 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2
+@@ -26,7 +26,7 @@ L1EmitDecl:
+     rule:
+         return: @char
+         array:
+-            return: "a language Array ([]: or []T, [N]T) has no C header form (L1_spec section 20)"
++            return: "a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)"
+         ---
+         spelling:
+             return: "a type has no C header spelling"
+@@ -234,7 +234,7 @@ L1EmitDecl:
+             head :@KernelLmx L1Graph\declaration_head\of(arena current)
+             if: head = 0
+                 return: refusal\refuse(rule\name(), owner\of(arena current name))
+-            # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
++            # a head that is no word, a group or a language Array ([]: or []T, [N]T; L1_spec section 20), has no header form; a pointer-only TYPE is a word (L1Graph pointer_head)
+             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                 return: refusal\refuse(rule\array(), owner\of(arena current name))
+             base :@char 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2
+index 8f7bb9837..7d0dd46c9 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2
+@@ -142,9 +142,42 @@ L1Graph:
+             declared :@KernelLmx 0
+             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+             if: head != 0
+-                return: head
++                return: L1Graph\pointer_head\of(arena head)
+             return: L1Graph\cell_name\lookup(arena cell)
+     ---
++    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **): the group after it is the
++    # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
++    pointer_head:
++        arena :@KernelArena
++        head :@KernelLmx
++        return: @KernelLmx
++        of:
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
++                return: head
++            parts :@@ (cast: (@@) head\storage)
++            size_t: at := 0U, levels := 0U
++            int: ended := 0
++            while: at < length(head) && ended = 0
++                word :@KernelLmx 0
++                if: Printer\arena_place\field(arena @parts[at]) != Printer\field\atom
++                    ended := 1
++                if: ended = 0
++                    word := Names\arena_slot\lookup(arena @parts[at])
++                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
++                        ended := 1
++                if: ended = 0 && Printer\arena_name_word\equals(arena word "@") = 0 && Printer\arena_name_word\equals(arena word "@@") = 0
++                    ended := 1
++                if: ended = 0
++                    levels := levels + length(word)
++                    at := at + 1U
++            if: levels = 0U || levels > 8U
++                return: head
++            if: at = length(head)
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            if: at + 1U = length(head) && Printer\arena_place\field(arena @parts[at]) = Printer\field\group
++                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
++            return: head
++    ---
+     # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
+     # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell
+     declaration_cell:
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index cf1b52ccd..cab0aace7 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -192,7 +192,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/l1_emit_decl.lm2",
+       "previousActiveSha256": "cbd9c010c71778abeecdcee520b9f2a857842294eb52cc5380174193bfd65925",
+-      "sha256": "7bfafbf668c91a8c2759d36666cfbafc218b5617744dedac689d2211c757543e"
++      "sha256": "7acd22c4f16a44f9262c7bc57e69159b717c36c1744750815036b0d97cf2a9c1"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/l1_emit_expr.lm2",
+@@ -222,7 +222,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/l1_graph.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/l1_graph.lm2",
+       "previousActiveSha256": "f228f622b5e063616e448d17e96b7ac11579b51731d57ef2fec36b5329d5f966",
+-      "sha256": "59f289232fb6f575e3ac087cddb41a87def6d2defbef6e0cfd1c6c6ad1b7d013"
++      "sha256": "535aae4db5f59c54bd66de467c3f45f70a4d4e227b93cb43cb65f71bdde4b922"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/l1_headers.lm2",
+@@ -1475,7 +1475,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/l1_emit_decl.lm2",
+       "previousActiveSha256": "655e4565f0f5760bc2f9df99e9bf1b22cbebf59eff583b69deb57d30f7e21485",
+-      "sha256": "7bfafbf668c91a8c2759d36666cfbafc218b5617744dedac689d2211c757543e"
++      "sha256": "7acd22c4f16a44f9262c7bc57e69159b717c36c1744750815036b0d97cf2a9c1"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_expr.lm2",
+@@ -1505,7 +1505,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/l1_graph.lm2",
+       "previousActiveSha256": "1dde234b01b7f2df26340bcc45ba29701d621a24d3ca39f7bfd2ea4788efaf5c",
+-      "sha256": "59f289232fb6f575e3ac087cddb41a87def6d2defbef6e0cfd1c6c6ad1b7d013"
++      "sha256": "535aae4db5f59c54bd66de467c3f45f70a4d4e227b93cb43cb65f71bdde4b922"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_headers.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 057b77e9f..d85cd7b65 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2153,7 +2153,7 @@
+       "target": "lmx-dev/kernel-3/kernel/l1_emit_decl.lm2",
+       "sourceSha256": "868d717f9d104609240f471fe58143ccd66bdeb95e90b3e4a4fed3549738a79a",
+       "action": "copied_for_migration",
+-      "activeSha256": "7bfafbf668c91a8c2759d36666cfbafc218b5617744dedac689d2211c757543e",
++      "activeSha256": "7acd22c4f16a44f9262c7bc57e69159b717c36c1744750815036b0d97cf2a9c1",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2193,7 +2193,7 @@
+       "target": "lmx-dev/kernel-3/kernel/l1_graph.lm2",
+       "sourceSha256": "0f94720d6f9079863219fbdb46c886962dea857a6e4162895b2977e373bdef61",
+       "action": "copied_for_migration",
+-      "activeSha256": "59f289232fb6f575e3ac087cddb41a87def6d2defbef6e0cfd1c6c6ad1b7d013",
++      "activeSha256": "535aae4db5f59c54bd66de467c3f45f70a4d4e227b93cb43cb65f71bdde4b922",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3841,7 +3841,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/l1_emit_decl.lm2",
+       "sourceSha256": "e6579e452c2d9a11c4d9d7ca1ebbc7e465a956afb6fdfe46f99aeeed2fa89f90",
+       "action": "copied_for_migration",
+-      "activeSha256": "7bfafbf668c91a8c2759d36666cfbafc218b5617744dedac689d2211c757543e",
++      "activeSha256": "7acd22c4f16a44f9262c7bc57e69159b717c36c1744750815036b0d97cf2a9c1",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3881,7 +3881,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/l1_graph.lm2",
+       "sourceSha256": "cebca3cd158f98b98b7e8625082f030a4f2e07970c339571a82ea2df088aca9d",
+       "action": "copied_for_migration",
+-      "activeSha256": "59f289232fb6f575e3ac087cddb41a87def6d2defbef6e0cfd1c6c6ad1b7d013",
++      "activeSha256": "535aae4db5f59c54bd66de467c3f45f70a4d4e227b93cb43cb65f71bdde4b922",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5633,7 +5633,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_emit_decl.lm2",
+       "sourceSha256": "a7717020f77cd027d3062364e8fb910635b871d90d1485a738c93b3d17e7a856",
+       "action": "copied_for_migration",
+-      "activeSha256": "7bfafbf668c91a8c2759d36666cfbafc218b5617744dedac689d2211c757543e",
++      "activeSha256": "7acd22c4f16a44f9262c7bc57e69159b717c36c1744750815036b0d97cf2a9c1",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5673,7 +5673,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/l1_graph.lm2",
+       "sourceSha256": "0f94720d6f9079863219fbdb46c886962dea857a6e4162895b2977e373bdef61",
+       "action": "copied_for_migration",
+-      "activeSha256": "59f289232fb6f575e3ac087cddb41a87def6d2defbef6e0cfd1c6c6ad1b7d013",
++      "activeSha256": "535aae4db5f59c54bd66de467c3f45f70a4d4e227b93cb43cb65f71bdde4b922",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From d30f4957e8d292e08c358dfbed413e1598abc696 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 21:54:22 -0300
+Subject: [PATCH 2/4] D2 held item: the prefix_of_group_sum reference block
+ ends with its final line feed
+
+Haiku, 15 December 2026. The block header declares 214 expected bytes, which is the six printed rows, each followed by
+a line feed. The file held 213 bytes: the last line feed was missing, so the byte compare read past the end of the file.
+The three copies now tile exactly. The block is not in main; this commit is local and is the next D2 item, held for the
+author-owner's decision on this frozen expectation.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/binding-reference.txt      | 15 +++++++++++++++
+ lmx-dev/kernel-draft/tests/binding-reference.txt  | 15 +++++++++++++++
+ .../kernel-draft/tests/binding-reference.txt      | 15 +++++++++++++++
+ .../redesign/astra/kernel_draft_alignment.json    |  4 ++--
+ lmx-dev/redesign/astra/restoration_manifest.json  |  6 +++---
+ 5 files changed, 50 insertions(+), 5 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index fbf4aa9ba..729b91bc5 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -2083,3 +2083,18 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index fbf4aa9ba..729b91bc5 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -2083,3 +2083,18 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index fbf4aa9ba..729b91bc5 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -2083,3 +2083,18 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== prefix_of_group_sum 101 214 0
++probe:
++    a :int 1
++    b :int 2
++    return: int
++    run:
++        r :int -(a + b)
++        return: r
++
++declaration a :int 1 -> variable input 0 0
++declaration b :int 2 -> variable input 0 1
++declaration r: -> variable local 0 3 0
++name a -> variable input 0 0
++name b -> variable input 0 1
++name r -> variable local 0 3 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index cab0aace7..c8f311806 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7"
++      "sha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7"
++      "sha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index d85cd7b65..b4108e26c 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "e37f7edb602e3e0107b7ca136e18eaea348b33886c031f42225590e25b59ac67",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From 345acc0afb55056c1de7a7260cb1bf5f52cf0b11 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Wed, 16 Dec 2026 00:11:12 -0300
+Subject: [PATCH 3/4] L1 address control: the function address and the refused
+ node
+
+Haiku, 15 December 2026. Ported from the D2 candidate (haiku-d2main, its tests/l1_address.lm2, identical in the three kernel
+copies): the entry L1AddressCheck\run checks that a function address written without a call names its method with no call, that
+p and q take it, and that the refused node is named. Opus's decision of 16 December: this is the control for the L1 pointer-only
+head, which the binding run 3 had no entry for. Not published.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/l1_address.lm2         | 109 ++++++++++++++++++
+ lmx-dev/kernel-draft/tests/l1_address.lm2     | 109 ++++++++++++++++++
+ .../astra/kernel-draft/tests/l1_address.lm2   | 109 ++++++++++++++++++
+ 3 files changed, 327 insertions(+)
+ create mode 100644 lmx-dev/kernel-3/tests/l1_address.lm2
+ create mode 100644 lmx-dev/kernel-draft/tests/l1_address.lm2
+ create mode 100644 lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+
+diff --git a/lmx-dev/kernel-3/tests/l1_address.lm2 b/lmx-dev/kernel-3/tests/l1_address.lm2
+new file mode 100644
+index 000000000..5b4d657c0
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/l1_address.lm2
+@@ -0,0 +1,109 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/l1_address.lm2 b/lmx-dev/kernel-draft/tests/l1_address.lm2
+new file mode 100644
+index 000000000..5b4d657c0
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/l1_address.lm2
+@@ -0,0 +1,109 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2 b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+new file mode 100644
+index 000000000..5b4d657c0
+--- /dev/null
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/l1_address.lm2
+@@ -0,0 +1,109 @@
++include: "<stddef.h>"
++
++# D2 control (positive, C level): the Clock probe of l1_unit, in its own entry so that check 88 stays as it is. A function
++# address written without a call names the method with no call; p and q take it; -(a + b) is printed as an expression.
++# The expectations are the names and shapes the design gives (P2-C-BODIES 7n); any other text is reported, not frozen.
++L1AddressCheck:
++    return: int
++    run:
++        canonical :@KernelArena Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 2
++        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            return: 3
++        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            return: 4
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 5
++        Thread\item\make_current(thread)
++        result :int L1AddressCheck\arena_root\checks(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 16
++        if: result = 0
++            Platform\text\line("kernel l1_address: PASS")
++        return: result
++    arena_root:
++        arena :@KernelArena
++        return: int
++        checks:
++            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\n"))
++            if: declarations = 0
++                return: 10
++            addr_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Clock:\n    return: int\n    ticks:\n        return: 1\nProbe:\n    run:\n        p :@ (cast: (@) @(Clock\\ticks))\n        q :@ @(Clock\\ticks)\n        a :int 1\n        b :int 2\n        r :int -(a + b)\n"))
++            if: addr_methods = 0
++                return: 100
++            addr_clock_cell :@@ L1Graph\slot_at\address(addr_methods 0U)
++            addr_clock :@KernelLmx addr_clock_cell@
++            addr_ticks_cell :@@ L1Graph\slot_at\address(addr_clock 1U)
++            addr_ticks :@KernelLmx addr_ticks_cell@
++            addr_probe_cell :@@ L1Graph\slot_at\address(addr_methods 1U)
++            addr_probe :@KernelLmx addr_probe_cell@
++            addr_run_cell :@@ L1Graph\slot_at\address(addr_probe 0U)
++            @KernelLmx: addr_run := addr_run_cell@, addr_roots := Graph\arena_parent_count\create(arena 0 1U)
++            if: addr_roots = 0
++                return: 101
++            addr_held :@@ (cast: (@@) addr_roots\storage)
++            addr_held[0] := (cast: (@) addr_methods)
++            addr_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena addr_roots 0)
++            if: addr_walk = 0
++                return: 102
++            addr_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: addr_work = 0
++                return: 103
++            if: Binding\work_method\add(addr_work addr_ticks) < 0
++                return: 104
++            if: Binding\work_method\add(addr_work addr_run) < 0
++                return: 105
++            aw :size_t 0U
++            while: aw < addr_work\count
++                @KernelLmx: addr_item := (cast: (@KernelLmx) addr_work\items[aw]), addr_item_group := addr_item\parent
++                addr_refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: addr_refusal = 0
++                    return: 106
++                if: Binding\walk_group_code_refusal_work_to_int\bind(addr_walk addr_item_group addr_item addr_refusal addr_work) != 0
++                    return: 107
++                aw := aw + 1U
++            addr_rule :@char 0
++            addr_node :@KernelLmx 0
++            addr_text :@char L1Unit\write(arena := arena, declarations := declarations, methods := addr_methods, source := "unit.lm2", calls := addr_walk, work := addr_work, refused_rule := @(addr_rule), refused_node := @(addr_node))
++            if: addr_text = 0
++                # the refusal of the writer, named before the exit: its rule, and whether it names a node
++                if: addr_rule != 0
++                    Platform\text\line("l1_address: L1Unit refused")
++                    Platform\text\line(addr_rule)
++                else:
++                    Platform\text\line("l1_address: L1Unit refused, no rule")
++                if: addr_node != 0
++                    Platform\text\line("l1_address: the refused node is named")
++                    # the name of the refused node as its bytes; a composite name prints each of its parts on a line
++                    if: Printer\arena_name\composite(arena addr_node) = 0
++                        Platform\text_count\line((cast: (@char) addr_node\storage) length(addr_node))
++                        Platform\text\line("")
++                    else:
++                        node_parts :@@ (cast: (@@) addr_node\storage)
++                        node_at :size_t 0U
++                        while: node_at < length(addr_node)
++                            @KernelLmx: node_part := (cast: (@KernelLmx) node_parts[node_at])
++                            Platform\text_count\line((cast: (@char) node_part\storage) length(node_part))
++                            Platform\text\line("")
++                            node_at := node_at + 1U
++                return: 108
++            # the printed unit as text: the function address of Clock\ticks is named with no call (its prototype and its definition
++            # are the only lines where the name is followed by its parameter list), p and q take the address, and -(a + b) is printed
++            # as an expression; the probe body is printed for review
++            addr_probe_body :@char (cast: (@char) c.strstr(addr_text "l_Probe_run_2134e1ec993f0cd0(void) {"))
++            if: c.strstr(addr_text "static int l_Clock_ticks_8d65bb7db5b03e5b(void);") = 0
++                return: 120
++            if: addr_probe_body = 0
++                return: 121
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b(") != 0
++                return: 122
++            if: c.strstr(addr_probe_body "l_Clock_ticks_8d65bb7db5b03e5b") = 0
++                return: 123
++            if: c.strstr(addr_probe_body "-(a + b)") = 0
++                return: 124
++            Platform\text\line(addr_probe_body)
++            return: 0
+-- 
+2.37.0.windows.1
+
+
+From b947c3e31e6dcd6e3faa477bfc2d62f00dc7af58 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Wed, 16 Dec 2026 00:15:52 -0300
+Subject: [PATCH 4/4] C8: the lower-run baseline has
+ lexical_place_without_a_frame lowering (exit 18 to 17)
+
+Haiku, 16 December 2026. Run 20261215-235702-0a06809c807c (binding batch 3, candidate 167b484d3) lowers
+lexical_place_without_a_frame, which the pinned baseline lists as a failure: with the pointer-only head (78ad2ab14) the case is no
+longer refused as a language Array. The strict comparer's rule on that run: disappeared lexical_place_without_a_frame, added none,
+end marker present; exit 18 to 17. Approved by Opus, 16 December 2026.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ dev/k3-frames/terra/d1-part1-baseline.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/dev/k3-frames/terra/d1-part1-baseline.json b/dev/k3-frames/terra/d1-part1-baseline.json
+index d3bb3a7c4..a613e3239 100644
+--- a/dev/k3-frames/terra/d1-part1-baseline.json
++++ b/dev/k3-frames/terra/d1-part1-baseline.json
+@@ -40,7 +40,7 @@
+       ]
+     },
+     "lower_run": {
+-      "exit": 18,
++      "exit": 17,
+       "failures": [
+         "or_stops_at_a_true_left",
+         "or_goes_on_at_a_false_left",
+@@ -58,9 +58,9 @@
+         "ref_bare_method",
+         "named_actual_effect_order",
+         "ref_call_through_a_reference",
+-        "ref_assignment_and_actual",
+-        "lexical_place_without_a_frame"
+-      ]
++        "ref_assignment_and_actual"
++      ],
++      "note": "C8, 16 December 2026: lexical_place_without_a_frame now lowers (pointer-only head, run 20261215-235702-0a06809c807c). Strict comparer rule: disappeared lexical_place_without_a_frame, added none; exit 18 to 17."
+     },
+     "lower_case": {
+       "exit": 0,
+-- 
+2.37.0.windows.1
+

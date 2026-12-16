@@ -1,0 +1,1046 @@
+# Archive of the worktree codex-terra-dot-design (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-dot-design/LMX
+# HEAD at removal: 53d5b54e74c2280f81291e2a22f84b27865fb96d Update parser and translator designs for service bases
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 53d5b54e74c2280f81291e2a22f84b27865fb96d Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:57:49 -0300
+Subject: [PATCH] Update parser and translator designs for service bases
+
+---
+ design/astra/CALLS_NAMES_AND_DATA.md          |  2 +-
+ design/astra/POINTERS_PATHS_AND_MIGRATION.md  |  4 +-
+ design/astra/README.md                        |  9 ++++
+ design/astra/STORAGE_AND_WRITES.md            |  4 +-
+ design/astra/comparison.md                    |  2 +-
+ design/astra/redesign.md                      |  8 ++--
+ design/stage-2-parser/ACCEPTANCE.md           |  7 ++++
+ design/stage-2-parser/GENERALITY-AUDIT.md     |  7 ++++
+ design/stage-2-parser/NO-SPACE-CASES.md       |  9 +++-
+ design/stage-2-parser/PARSER-LEVELS.md        |  4 ++
+ design/stage-2-parser/PARSER-THREAD.md        |  4 +-
+ design/stage-2-parser/SIGNS.md                | 12 +++++-
+ design/stage-3-translator/BUILDER-CASES.md    |  4 +-
+ design/stage-3-translator/COMPILE-REFUSALS.md |  6 ++-
+ design/stage-3-translator/DESIGN.md           | 41 +++++++++++--------
+ design/stage-3-translator/INVENTORY.md        |  4 ++
+ design/stage-3-translator/P1-TYPES.md         |  8 ++--
+ design/stage-3-translator/P2-C-BODIES.md      | 28 +++++++------
+ design/stage-3-translator/P2-C-NOTE.md        |  8 ++--
+ .../stage-3-translator/P2-CALLBACK-CARRIER.md | 14 ++++---
+ design/stage-3-translator/P3-BINDING.md       | 38 +++++++++++------
+ design/stage-3-translator/P4-EXPRESSIONS.md   | 19 +++++----
+ design/stage-3-translator/P5-LOWERING.md      | 25 +++++++----
+ design/stage-3-translator/PORT-INVENTORY.md   |  4 ++
+ design/stage-3-translator/REQUIREMENTS.md     |  7 +++-
+ .../stage-3-translator/SQUARES-ADJACENCY.md   |  2 +-
+ 26 files changed, 192 insertions(+), 88 deletions(-)
+
+diff --git a/design/astra/CALLS_NAMES_AND_DATA.md b/design/astra/CALLS_NAMES_AND_DATA.md
+index 633ad1b38..4b7af4b5c 100644
+--- a/design/astra/CALLS_NAMES_AND_DATA.md
++++ b/design/astra/CALLS_NAMES_AND_DATA.md
+@@ -105,7 +105,7 @@
+ 
+ **Исходное объявление, активное DATA-место и локаль CODE — разные объекты.** Устаревшее У5 раннего callable review ожидает, что следующий вызов снова получит исходный default. Текущий retained-DATA договор не допускает такого безусловного сброса: admitted actual обновляет существующее DATA, omission сохраняет уже установленное значение/описание, CODE locals остаются per-invocation. Для Array обновление — запись в его storage, без публикации изменения в исходное объявление. [REVIEW-CALLABLE-FORM §3, У5](../structural-call/REVIEW-CALLABLE-FORM.md#3-условия-к-будущему-дизайну) [Удержание DATA](../../docs/spec/LMX_semantics.ru.md#retained-data-frame).
+ 
+-**Общий TYPE descriptor, per-instance descriptor и адрес поля — не взаимозаменяемы.** Сигнатура извлекает требование без исполнения initializer и материализует упомянутый TYPE. Array declaration создаёт экземпляр. Обычный указатель может существовать без экземпляра целевого Array, но не без описания его TYPE. Получение трёх адресов заголовка через sys descriptor не конструирует новый Array. [TYPE](../../docs/spec/TYPE_DECLARATION_FORMS.md#type-descriptor), [header addresses](../../docs/spec/LMX_semantics.ru.md#get-descriptor).
++**Общий TYPE descriptor, per-instance descriptor и адрес поля — не взаимозаменяемы.** Сигнатура извлекает требование без исполнения initializer и материализует упомянутый TYPE. Array declaration создаёт экземпляр. Обычный указатель может существовать без экземпляра целевого Array, но не без описания его TYPE. Получение трёх адресов заголовка через `sys.descriptor` не конструирует новый Array. [TYPE](../../docs/spec/TYPE_DECLARATION_FORMS.md#type-descriptor), [header addresses](../../docs/spec/LMX_semantics.ru.md#get-descriptor).
+ 
+ **lmx-link и обычный pointer должны различаться даже при одинаковом value.** Нельзя заново использовать правило «любой pointer RHS не раскрывается» для lmx. Ссылка на данные сохраняет границу целевой группы; @link даёт адрес целевой Structure с ordinary pointer TYPE. Для уже принятого `@: holder (группа)` действует собственный договор объявляющего ресивера: pointer на написанную анонимную Structure. Это позволяет явный этап pointer declaration перед последующим pointer assignment, без новой `@(copy(...))` грамматики. Исторический §18.2 исправляет ошибку печати такой ссылки, а не отменяет правильное pointer-хранение. [REVIEW-DESIGN-STRUCTURAL-CALL §18.2](../structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md#182-поправка-хранение-правильное-ошибка-в-печати) [Договор group initializer](../../docs/spec/TYPE_DECLARATION_FORMS.md#an-ordinary-pointer-to-one-written-anonymous-group).
+ 
+diff --git a/design/astra/POINTERS_PATHS_AND_MIGRATION.md b/design/astra/POINTERS_PATHS_AND_MIGRATION.md
+index 4c4b114c5..12f4e956e 100644
+--- a/design/astra/POINTERS_PATHS_AND_MIGRATION.md
++++ b/design/astra/POINTERS_PATHS_AND_MIGRATION.md
+@@ -243,7 +243,7 @@ TypeRef. При значении фактический тип читается
+ actual/default/допустимого caller source и владение местом сохраняют общий
+ договор связывания. [DESIGN-DYNAMIC-OBJECT, §0–3](../dynamic-object/DESIGN-DYNAMIC-OBJECT.md).
+ 
+-Два setter-направления и общие методы операций в `sys` уже приняты: в объект
++Два setter-направления и общие методы операций в `sys.` уже приняты: в объект
+ и из объекта в принимающее типизированное место. Интерпретаторы L2/L3 и native
+ L3 применяют checked wrappers; native L2 использует core тех же методов без
+ автоматического admission wrapper, но всё равно читает фактический TypeRef для
+@@ -268,7 +268,7 @@ L3 применяют checked wrappers; native L2 использует core те
+ 
+ | Пункт | Статус |
+ | --- | --- |
+-| Рабочие имена `sys\dynamic\set`, `setTo` | Предложение §3; группа `sys` и два направления приняты, конкретные имена требуют закреплённой публикации |
++| Рабочие имена `sys.dynamic\set`, `setTo` | Предложение §3; группа `sys.` и два направления приняты, конкретные имена требуют закреплённой публикации |
+ | Разрешено ли уже заполненному нетипизированному объекту принимать другой фактический тип при том же интерфейсном требовании либо тип закрепляется на activation | Вопрос §9. В текущем обзоре не выводится из Array assignment: Array descriptor, pointer identity и тип нетипизированного объекта — разные предметы |
+ 
+ Схема shared canonical TypeRef также требует явного implementation-договора
+diff --git a/design/astra/README.md b/design/astra/README.md
+index c4542d2e3..8df73288b 100644
+--- a/design/astra/README.md
++++ b/design/astra/README.md
+@@ -1,5 +1,14 @@
+ # Astra: проекты и разборы ядра LMX
+ 
++**Служебные основы, 13 декабря.** `up.`, `sys.` и `math.` начинаются с первой точки;
++голые `up`, `sys`, `math` и `node` остаются обычными именами. `up.` и `math.` могут
++употребляться самостоятельно, `sys.` — там, где допустима такая основа. В `f(math. other)`
++пробел начинает следующее поле; `copy: math.` передаёт основу. Например,
++`up.(1)int\field` — выбор через служебную основу, а `up\var` — обычный путь от имени `up`.
++Общего точечного пути это не вводит; прежние `c.*`, `py.*`, точные имена, числа,
++`.:` и модификатор `1.(2)` сохраняют свои правила. Исторические письма и их примеры
++оставлены в исходном виде; это уточнение не является квитанцией реализации.
++
+ ## Новое ядро с нуля — 6 декабря 2026
+ 
+ - [redesign.md](redesign.md) — архитектура новой линии: общий DATA и вложенные методы, единый поток типизированных значений, один чистый граф, места и вызовы, граница первой самосборки.
+diff --git a/design/astra/STORAGE_AND_WRITES.md b/design/astra/STORAGE_AND_WRITES.md
+index 3f5d80c10..aa7834168 100644
+--- a/design/astra/STORAGE_AND_WRITES.md
++++ b/design/astra/STORAGE_AND_WRITES.md
+@@ -130,7 +130,7 @@ shallow `copy` и deep `merge`. Это согласовано; возвраща
+ и [L1.1b п.1/5](../leaf-writer/SPEC-L1-1b.md) описывают создание описаний по
+ запросу. Теперь надо прямо указать, что потребление `@[]T`, `@@[]T` и прочих
+ производных TYPE уже создаёт/интернирует целевой Array TYPE. Его нельзя
+-откладывать до первого Array instance, индексирования или `sys\typeof`.
++откладывать до первого Array instance, индексирования или `sys.typeof`.
+ 
+ При этом `@[][3]int: p` не создаёт Array instance. У p может отсутствовать
+ payload; существование pointer TYPE и target Array TYPE не превращает отсутствие
+@@ -222,7 +222,7 @@ capacity отсутствует и length неизменна. При неука
+ 
+ **Предложение.** Уточнить в общих операциях конструктора/восстановителя, что
+ `capacity == length` и отсутствие optional reserve entry не классифицируют
+-Array как fixed. `sys\capacity`/reserve применимы к dynamic; fixed не получает
++Array как fixed. `sys.capacity`/reserve применимы к dynamic; fixed не получает
+ синтетический ответ capacity=length. Указательный TYPE-only путь создаёт
+ описания типов, а не выполняет этот instance allocation.
+ 
+diff --git a/design/astra/comparison.md b/design/astra/comparison.md
+index f14912b23..3e10d2d56 100644
+--- a/design/astra/comparison.md
++++ b/design/astra/comparison.md
+@@ -80,7 +80,7 @@ target/actual/place/binding/admission/result contract; его зависимос
+ | Canonical TYPE в types | Описание — system Structure, требующая header/storage/record construction |
+ | Writer/restorer в records | Требуются TypeRef, размеры и выравнивание из types |
+ | Admission и аналитический test | Требуется общий call/execution contract |
+-| Полный sys\compile в translator | Нужны L1 backend, принимающий interpreter и installation/lifetime |
++| Полный `sys.compile` в translator | Нужны L1 backend, принимающий interpreter и installation/lifetime |
+ | Arena и conversion context | Есть Message owner, хотя полный thread расположен в конце |
+ 
+ Это не аргумент за монолит. Я предлагаю сохранить папки, но отделить **порядок объявления интерфейсов**, **инициализацию взаимосвязанной основы** и **приёмку законченных функций**.
+diff --git a/design/astra/redesign.md b/design/astra/redesign.md
+index 303841f38..8d3811d51 100644
+--- a/design/astra/redesign.md
++++ b/design/astra/redesign.md
+@@ -73,7 +73,7 @@ L3 использует те же семантические механизмы
+ 
+ | Прочитанный пример | Вывод для нового ядра |
+ | --- | --- |
+-| [math.lm2](../../docs/core_catalog/bindings/math.lm2), область `math\sdl\double` | `x` объединяет `sqrt`, `atan` и другие тела. `x_to_int` имеет другой результат; `xy` и `yx` различаются порядком входов. Группировки только по арности или типам недостаточно. |
++| [math.lm2](../../docs/core_catalog/bindings/math.lm2), область `math.sdl\double` | `x` объединяет `sqrt`, `atan` и другие тела. `x_to_int` имеет другой результат; `xy` и `yx` различаются порядком входов. Группировки только по арности или типам недостаточно. |
+ | [crypto.lm2](../../docs/core_catalog/bindings/crypto.lm2), ChaCha20 | DJB и X имеют одинаковый полный DATA; IETF отличается шириной счётчика, H — набором аргументов. Общая область не стирает отдельные ABI-условия операции. |
+ | [SQLite native](../../docs/core_catalog/sqlite_catalog/src/native.lm2) | Внешний владелец `lower` и вложенные области показывают лексическое использование общего контекста. Повторённые одинаковые заголовки внутри примера ещё можно факторизовать; копировать всю раскладку как идеальную не следует. |
+ | [SQLite catalogue](../../docs/core_catalog/sqlite_catalog/src/catalogue.lm2) | Выбранные providers, session и cleanup identity сохраняются в собственных CODE-локалах, когда повторный вход может изменить общий DATA. |
+@@ -99,7 +99,7 @@ L3 использует те же семантические механизмы
+ | Дополнительные аргументы части операций | Вложенная DATA-группа под общим владельцем |
+ | Промежуточное вычисление, собственный параметр при рекурсии | Кадр соответствующего вызова |
+ | Настоящая зависимость от вызывающего контекста | Обычный явный actual либо разрешённое нормой dynamic-связывание |
+-| Работа только с Си/ОС | Узкая граница `sys\c` и платформенные методы |
++| Работа только с Си/ОС | Узкая граница `sys.c` и платформенные методы |
+ | Координаты, индексы и сведения для генерации/документации | Производные данные с обозначенным сроком жизни и источником |
+ 
+ Совпадение **полного DATA** включает порядок и имена входов, полные требования типов, результат, модификаторы, значения и вычисляемые описания, а также применимые договоры. Объединять два разных владельца состояния только потому, что их поля одинаково записаны, нельзя.
+@@ -349,7 +349,7 @@ API операции должно обозначать место, фактич
+ | `kernel/binding/` | Namespace, places, actual parent/map, shared DATA, lexical/dynamic, admission и call exits | Active owner → selected call/place → binding/admission |
+ | `kernel/translator/` | Тот же граф → L1; native descriptors, прямые calls, check/translate/compile | Selected compilation → body/place/branch/type |
+ | `kernel/l1/` | Generated L1 → C; labels/fixups и C fingerprint | Translation unit → declaration/body → emission |
+-| `kernel/cdoor/` | LMX-факты C ABI и печать declarations, объявленная OS/libc-граница | Typed ABI records → `sys\c` receivers |
++| `kernel/cdoor/` | LMX-факты C ABI и печать declarations, объявленная OS/libc-граница | Typed ABI records → `sys.c` receivers |
+ | `kernel/interpreter/` | Выполнение достигнутых операций, control/exits, graph operations и sys | Activation → reached operation → effects/exits |
+ | `kernel/thread/` | R0/Thread/Message, mail, roots, collection и endturn | Thread/Message → request/turn/lifetime |
+ | `tool/`: L3 driver и нужные L2 helpers | Рецепт сборки как LMX-данные, инвентарь входов, checks и запуск CC | Build context → component/source/product |
+@@ -392,7 +392,7 @@ Namespace, places и calls внутри binding не дублируются в w
+ 
+ AOT имеет нормативный порядок: чистый граф → L1/C → предусмотренные интерпретируемые принимающие tests → машинная компиляция/регистрация после успеха. Для обновления уже работающей программы подготовленная машинная реализация принимается на endturn. Неуспешный test не превращается в успешную установку и не подразумевает автоматический откат его эффектов. Программист сам задаёт test и необходимое явное копирование данных.
+ 
+-`sys\check`, `sys\checkL3` и `sys\translate` не запускают application entry или build tests ради получения представления. Обязательная build-test phase явной компиляции следует после L1/C; её выбор не является рекурсивным поиском всех test в DATA.
++`sys.check`, `sys.checkL3` и `sys.translate` не запускают application entry или build tests ради получения представления. Обязательная build-test phase явной компиляции следует после L1/C; её выбор не является рекурсивным поиском всех test в DATA.
+ 
+ `endturn` проходит положенные finally, завершает текущий ход и обеспечивает предписанную границу следующего входа. Он не возвращается в место вызова, не перехватывается обычным catch и сам по себе не завершает Message. Сам он не ищет изменения и не компилирует. Время видимости незакомпилированной правки исполняемого тела сверх установленной нормой границы не получает нового обещания.
+ 
+diff --git a/design/stage-2-parser/ACCEPTANCE.md b/design/stage-2-parser/ACCEPTANCE.md
+index e2e4fcb1b..621e67996 100644
+--- a/design/stage-2-parser/ACCEPTANCE.md
++++ b/design/stage-2-parser/ACCEPTANCE.md
+@@ -2,6 +2,13 @@
+ 
+ Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; the last WSL run is `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
+ 
++**Later rule.** On 13 Dec the author specified service bases `up.`, `sys.` and `math.`, including
++standalone `up.` and `math.` and admissible standalone `sys.`; bare `up`, `sys`, `math` and `node` are
++ordinary names. `f(math. other)` has another field after the space. This is not general dotted path syntax:
++`up.(1)int\field` and the ordinary `up\var` are distinct; `c.*`, `py.*`, exact names, decimals, `.:`
++and `.(E)` retain their rules. The dated evidence in this document has not tested that later rule;
++see [SIGNS](SIGNS.md#c9-точка) for the current boundary.
++
+ **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
+ 
+ **Hosts** (Opus, 8 Dec). Rows of `lmx-dev/kernel-draft/VERIFICATION.md` with the target `linux`, `lp64` are Opus's WSL runs; their folders are on WSL under `/opt/apps/LMX/build2/kernel-draft/verification-*`. The other rows are Windows runs. The rows `2d1b84fff` and `c2f0737e6` of 8 Dec state WSL in the row itself.
+diff --git a/design/stage-2-parser/GENERALITY-AUDIT.md b/design/stage-2-parser/GENERALITY-AUDIT.md
+index d0a8aadf0..a75c9adbc 100644
+--- a/design/stage-2-parser/GENERALITY-AUDIT.md
++++ b/design/stage-2-parser/GENERALITY-AUDIT.md
+@@ -10,6 +10,13 @@ Scope read in full: `kernel/parser.lm2` (2025 lines), `kernel/fields.lm2` (1295)
+ parser calls in `kernel/scan.lm2`, `kernel/text.lm2`, `kernel/literal.lm2`. Other modules the parser calls are listed in
+ section 5 with the call lines; their bodies are not audited here.
+ 
++**Current boundary, 13 Dec.** The author has since specified service bases `up.`, `sys.` and `math.`;
++bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` can stand alone, as can
++`sys.` where admissible; in `f(math. other)` the space starts another field. A selected step such as
++`up.(1)int\field` is distinct from the ordinary path `up\var`. This does not make every dotted word a
++path or change `c.*`, `py.*`, exact quoted names, decimals, `.:`, or `.(E)`. The dated findings and runs below
++are observations of their original snapshot, not acceptance of this later rule. See [SIGNS](SIGNS.md#c9-точка).
++
+ ## 1. Criteria
+ 
+ - **Data grammar (K, keep).** Reads text into structure without knowing what a word or sign means: whitespace and line
+diff --git a/design/stage-2-parser/NO-SPACE-CASES.md b/design/stage-2-parser/NO-SPACE-CASES.md
+index dc362d2d3..2fdb915d2 100644
+--- a/design/stage-2-parser/NO-SPACE-CASES.md
++++ b/design/stage-2-parser/NO-SPACE-CASES.md
+@@ -3,6 +3,13 @@
+ Status: catalogue for the author's review. Nothing in the parser or in the grammar is changed by this file. Every
+ case below is marked **today's parse kept until the author's review**.
+ 
++**Service bases, 13 Dec.** The author subsequently specified `up.`, `sys.` and `math.` as service bases;
++bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` may stand alone, and
++`sys.` may do so where admissible. In `f(math. other)` the space starts another field; `copy: math.`
++uses the standalone base. `up.(1)int\field` is a service selection, whereas `up\var` is an ordinary
++path. There is no general dotted-path rule. The cases below retain their original P0 evidence, including
++`c.*`, `py.*`, quoted forms, decimals, `.:` and `1.(2)`; they are not a run of this later rule.
++
+ Scope: the spacing families and cases of the parser corpus (`tests/parser/current`, records added on 8 December 2026
+ under «spacing families») and the grammar sections they cite. Work plan: stage 2, commit c87cc1681.
+ 
+@@ -167,7 +174,7 @@ built parser matches that code is not checked here.
+ - A: `x: 1.` — tree: derived, atom `1.` (html/LMX_grammar.en.md#numbers, "1.3 Numbers" lists `1.` among the decimal forms).
+ - B: `x: 1 .` — tree: derived, atoms `1` and `.`. Nearest recorded shape: `depth_kept_dot_with_spaces` (`x: a . b`
+   gives the atom `.`).
+-- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (decimal forms) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (`.(` is the only dot form that binds to what follows).
++- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (decimal forms) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier". The author also defines the service bases `up.`, `sys.` and `math.`; they are not a general dotted path.
+ - Meaning: **language** (number spelling).
+ - Status: **today's parse kept until the author's review.**
+ 
+diff --git a/design/stage-2-parser/PARSER-LEVELS.md b/design/stage-2-parser/PARSER-LEVELS.md
+index 76528afab..e84c28de4 100644
+--- a/design/stage-2-parser/PARSER-LEVELS.md
++++ b/design/stage-2-parser/PARSER-LEVELS.md
+@@ -1,5 +1,9 @@
+ # Уровни, короткая форма, `;` и Mix: прежние разборы и порт (этап 2)
+ 
++Датированные наблюдения и старые написания служебных путей ниже относятся к указанным снимкам. Текущее
++уточнение служебных основ `up.`, `sys.`, `math.` и сохранения свободных голых имён — в [SIGNS](SIGNS.md#c9-точка);
++оно не является результатом прежних проб.
++
+ Заметка Sonnet по заданию Opus, 10 декабря 2026 года, по порядку автора того же дня (слова — в [приложении](#words)).
+ Статус: изучено и сверено с двоичным прежним P0; в основе порта исправлено одно место (раздел 6.1); метка Mix внутри слова вырезается
+ из слова (раздел 10, решение автора); признак `colon` остаётся как знание уровней самого разбора (раздел 8, решение автора); просмотр
+diff --git a/design/stage-2-parser/PARSER-THREAD.md b/design/stage-2-parser/PARSER-THREAD.md
+index ecf913cee..adf145521 100644
+--- a/design/stage-2-parser/PARSER-THREAD.md
++++ b/design/stage-2-parser/PARSER-THREAD.md
+@@ -4,6 +4,8 @@
+ согласован и реализован: `kernel/parser_service.lm2`, случай `parser_service`, весь набор разбора проходит и через
+ службу. [Решения реализации](#implemented).
+ 
++Датированные результаты относятся к своему снимку; текущее написание `sys.fromLmx` по ASTRA-DOT ими не проверялось.
++
+ ## Кто и когда
+ 
+ Корневой поток процесса (R0) при старте создаёт дочерний поток разборщика со своей ареной (тот же канонический
+@@ -34,7 +36,7 @@
+ 
+ ## Ожидание
+ 
+-`sys\fromLmx` посылает запрос и ждёт ответ в ящике своего потока в пределах лимита хода — коротким сном, как сейчас
++`sys.fromLmx` посылает запрос и ждёт ответ в ящике своего потока в пределах лимита хода — коротким сном, как сейчас
+ ждёт lane; отказ разбора, остановка или истечение срока дают 0. Синхронизация остаётся только в почте.
+ 
+ ## Модули
+diff --git a/design/stage-2-parser/SIGNS.md b/design/stage-2-parser/SIGNS.md
+index 7c65a288b..458583645 100644
+--- a/design/stage-2-parser/SIGNS.md
++++ b/design/stage-2-parser/SIGNS.md
+@@ -5,6 +5,15 @@
+ семантики; «a comma separates expressions; only the result is in the graph»; о точке и дверях: «"a.b — одно слово, а
+ запрет точечных путей в коде проверяет компиляция." -- разумеется! Какой ещё "py.*" в парсере :))».
+ 
++**Уточнение автора, 13 декабря.** Служебное начало задаётся первой точкой в `up.`, `sys.` и `math.`;
++голые `up`, `sys`, `math` и `node` — обычные имена. Самостоятельные `up.` и `math.` являются
++служебными основами; `sys.` тоже основа там, где она допустима. Например, `copy: math.` передаёт основу,
++а в `f(math. other)` пробел начинает следующее поле. `up.(1)int\field` выбирает указанное вхождение
++после служебной основы; `up\var` — обычный путь от имени `up`. Это не общее разрешение точечных путей:
++для `c.*` и `py.*` остаются их прежние правила, точные имена в обратных кавычках сохраняются как написаны.
++Проверки `.5`, `1.5`, `.:` и модификатора `1.(2)` сохраняют прежние договоры. Исторические результаты
++ниже фиксируют наблюдённый P0, а не приёмку новой служебной формы.
++
+ ## Знаки и слово
+ 
+ Знаки грамматики данных — один список, `Text\value\is_sign`: `= : . \ ? + - * / % ! < > & | ^ ~`. Слово — любые байты,
+@@ -35,7 +44,8 @@
+ - Число держит свою точку: `1.2.foo` → `1.2` `.` `foo`.
+ - Дверей `c.` и `py.` разборщик не знает: `c.p->q` → `c.p` `->` `q`, `c.buf[i]` — слово и квадрат.
+ 
+-Прежние отказы о точке и дверях (записи 341–366, 453–480) — проверки компиляции.
++Прежние отказы о точке и дверях (записи 341–366, 453–480) относятся к тогдашним проверкам компиляции;
++служебные основы `up.`, `sys.`, `math.` учитываются по уточнению выше.
+ 
+ ## C11–C15. Условие
+ 
+diff --git a/design/stage-3-translator/BUILDER-CASES.md b/design/stage-3-translator/BUILDER-CASES.md
+index 1bd1970a8..bb321ba2c 100644
+--- a/design/stage-3-translator/BUILDER-CASES.md
++++ b/design/stage-3-translator/BUILDER-CASES.md
+@@ -1,6 +1,6 @@
+ # Квадратные скобки: приёмочные случаи времени компиляции (проект, без кода)
+ 
+-**Статус.** Перенесено из design/stage-2-parser в design/stage-3-translator 8 декабря 2026 как приёмочные случаи времени компиляции: индексы, срезы и матричные операции разбирает семантический анализ, префиксы TYPE — проход построителя `sys\fromLmx`. Проект Haiku по поручению Opus, 8 декабря 2026. Редакция после указаний Опуса: проход построителя `sys\fromLmx` смысловых отказов не даёт; имена в `[w: …]` ищутся, но не отвергаются и не связываются; пример операции — `[-: 1:0]`; этап 2 — [work_plan.md](../../work_plan.md#stage-2); коды смысловых отказов назначает этап 3. Кода нет. Разрешение квадратных структур семантическим анализом — требование к реализации; дерево общего парсера дано в короткой форме. Если случай совпадает с принятой записью набора, указан её номер в `tests/parser/current/expectations.json`; остальные деревья выведены из правил и помечены «выведено». Прогонов не было. Соннет проверит выведенные деревья, когда будет строить разрешение.
++**Статус.** Перенесено из design/stage-2-parser в design/stage-3-translator 8 декабря 2026 как приёмочные случаи времени компиляции: индексы, срезы и матричные операции разбирает семантический анализ, префиксы TYPE — проход построителя `sys.fromLmx`. Проект Haiku по поручению Opus, 8 декабря 2026. Редакция после указаний Опуса: проход построителя `sys.fromLmx` смысловых отказов не даёт; имена в `[w: …]` ищутся, но не отвергаются и не связываются; пример операции — `[-: 1:0]`; этап 2 — [work_plan.md](../../work_plan.md#stage-2); коды смысловых отказов назначает этап 3. Кода нет. Разрешение квадратных структур семантическим анализом — требование к реализации; дерево общего парсера дано в короткой форме. Если случай совпадает с принятой записью набора, указан её номер в `tests/parser/current/expectations.json`; остальные деревья выведены из правил и помечены «выведено». Прогонов не было. Соннет проверит выведенные деревья, когда будет строить разрешение.
+ 
+ ## 0. Правила и соглашения
+ 
+@@ -9,7 +9,7 @@
+ - Грамматика `html/LMX_grammar.ru.md`:
+   - §2.1 — двоеточие сразу после имени образует Фрейм; пример `@: ptr Model: Other`: хвост содержит второй Фрейм.
+   - §2.7 — `#` перед структурой отключает её вместе с телом; узел остаётся в графе, транслятор имена `#…` игнорирует.
+-  - §5.1 — автономная квадратная группа: внутри скобок работает общий парсер; что это за структура (группа, префикс, индекс, срез, операция), решает семантический анализ при компиляции или интерпретации по позиции и содержимому; префикс TYPE разбирает проход построителя `sys\fromLmx`.
++  - §5.1 — автономная квадратная группа: внутри скобок работает общий парсер; что это за структура (группа, префикс, индекс, срез, операция), решает семантический анализ при компиляции или интерпретации по позиции и содержимому; префикс TYPE разбирает проход построителя `sys.fromLmx`.
+   - §5.5.1 — двоеточие без головы слева — атом; число, со знаком или без, головой не бывает; срез — одно или два двоеточия; `::` — два разделителя; ожидающий `?` берёт своё двоеточие первым.
+   - §5.7 — операции: `[op]`, `[op: args]`, `[op(args)]`; одно пространство имён для операторов и значений; таблица «общий парсер → семантический анализ»; пример `[-: 1:0]`.
+   - §6.1 — соседние квадратные суффиксы `s[i][j]` и шаги `s[i]\[j]` хранятся по-разному.
+diff --git a/design/stage-3-translator/COMPILE-REFUSALS.md b/design/stage-3-translator/COMPILE-REFUSALS.md
+index 333318c94..b6c0e7b44 100644
+--- a/design/stage-3-translator/COMPILE-REFUSALS.md
++++ b/design/stage-3-translator/COMPILE-REFUSALS.md
+@@ -2,6 +2,8 @@
+ 
+ This is the test list for the translator's semantic analysis (stage 3). Each entry is a refusal that the parser no longer makes: the parser gives a tree (exit 0 in the manifest), and the semantic analysis at compilation or interpretation refuses it by the rule.
+ 
++**Current DOT boundary (13 Dec).** The numbered records and quoted rules below retain the old source and results; they are not evidence for DOT. `up.`, `math.` and, where a value is permitted, `sys.` are service bases, with or without a following step: for example `up.var`, `sys.descriptor(up.var)`, `sys.c\layout`, and `copy: math.`. Only the first transition uses the dot. Bare `up`, `math`, `sys` and `node` are ordinary free names; B9 below does not reserve `node`. Service recognition does not turn arbitrary `a.b` into a general path or change `c.*`/`py.*`, numbers or `.(`. A space after a standalone service base separates the next actual. DOT implementation and new refusals require their own tests.
++
+ Former refusals and D-codes come from running the former P0 on each source (graph_trans-prod.exe, `0 entry 0 -- p0 <source>`, from its src folder: build2/opus-lw/stage-win-s5-19; invocation from Sonnet, 8 Dec). The stderr line 'P0 parse error N at L:C: message' gives the code and the position; the message text is matched exactly to the message lines of DIAGNOSTICS.md, which give the D-code. The former refusals agree with the git history of the expectations file for all 53 records that refused before (0 mismatches).
+ 
+ Numbers are 0-based positions in tests/parser/current/expectations.json, the numbering of DIAGNOSTICS.md and of parser-set-skips.tsv.
+@@ -12,7 +14,7 @@ Anchors: html/LMX_grammar.en.md is the author's grammar; html/LMX_semantics.en.m
+ 
+ ## Dotted paths
+ 
+-Rule: A dot inside a word is a byte of the word, and the parser keeps the whole word as one token (html/LMX_grammar.en.md#foreign, "7.3 Dots inside a word"). What a dotted word means is semantics: a dot path is a check of compilation (the author, 8 Dec). The path steps are html/LMX_grammar.en.md#field-paths-and-updates, "6.1 Path steps"; following a path is "13.1 Following a path" in html/LMX_semantics.en.md (section 13 has no anchor).
++Historical rule for these records (8 Dec): a dot inside a word was retained as a byte of the word. The current service-base qualification above applies separately; it is not a general dotted-path rule. The path steps are html/LMX_grammar.en.md#field-paths-and-updates, "6.1 Path steps"; following a path is "13.1 Following a path" in html/LMX_semantics.en.md (section 13 has no anchor).
+ 
+ Fourteen records: 350, 351, 353 to 357, 360, 361, 364 to 366, 453, and 470. Record 470 (`pyx.abs(1)`) is a dotted word, not a door: `pyx.` is not a prefix of the parser. Records 358 and 359 (number rule) and 352 (code 18) are not here.
+ 
+@@ -179,7 +181,7 @@ role/selection details are not settled by retaining those rows.
+ | B6 | compile-time refusal: the head of a call is not callable | `x(1)` with `int: x`; `Rec(1)` with a layout record | `html/LMX_semantics.en.md` 5.4: "A number or null pointer cannot be a call head."; `docs/spec/kernel-implementation.en.md` 3.4: "a bare atom is a `lmx` link, not an implicit call." | written by P3c (`tests/binding-reference.txt`, cases `call_*`) |
+ | B7 | compile-time refusal: the right side of `Name :: …` is no DATA description (a value, a call), or a call through the signature does not satisfy it | `S :: 5`, `S :: f()` | `docs/spec/LMX_semantics.en.md#fn-signature`: "`::` declares a constant named positional signature. It consumes DATA only: the left occurrence is the declaration identifier, the right occurrence is one description." `SumSignature :: @SumData` supplies the address of a named template, which needs no CODE (Astra's re-audit D1, 9 Dec); kernel-implementation 3.4: "This is one `satisfies` engine, not target overload selection or an evaluator for DATA." | written by P3c (`tests/binding-reference.txt`, cases `signature_*`); the admission of a call by the signature is P4e4's (`tests/typing-reference.txt`, cases `signature_*` and `refuse_signature_*`: an actual that the input of the signature does not take is B7, and E16 stays for the call of a method) |
+ | B8 | compile-time refusal: an `os:` receiver without an explicit target platform, a branch that names no platform, or a repeated branch | `os:` with `win:` twice | `docs/spec/L2_L3_CODING_INSTRUCTION.md`: "`os:` with `win:` and `default:` branches; only the explicit target's branch is translated."; the bootstrap (`model.select_os`): "os needs an explicit target platform", "duplicate os branch". No branch for the target and no `default` gives nothing, not a refusal | written by P3c (`tests/binding-reference.txt`, cases `os_*`) |
+-| B9 | compile-time refusal: a word outside the first build in a compiled method (`dynamic`, `required`, `immutable`, `independent`, `uninit`, `node`, `import`, `catch`, `throw`, `finally`, `for`, `switch`, `merge`, `satisfies`, `test`, `private`, `implements`) | `dynamic: int: x` | Opus, 9 Dec: an explicit «outside the first build», never a silent translation; the draft uses none of them (counted 9 Dec); `docs/spec/kernel-implementation.en.md` 3.4 describes the words themselves | written by P3c (`tests/binding-reference.txt`, cases `outside_*`) |
++| B9 | historic first-build refusal list (`dynamic`, `required`, `immutable`, `independent`, `uninit`, `node`, `import`, `catch`, `throw`, `finally`, `for`, `switch`, `merge`, `satisfies`, `test`, `private`, `implements`); the old `node` entry is superseded by the DOT boundary above | `dynamic: int: x` | Opus, 9 Dec: an explicit «outside the first build», never a silent translation; the draft uses none of them (counted 9 Dec); `docs/spec/kernel-implementation.en.md` 3.4 describes the words themselves | written by P3c (`tests/binding-reference.txt`, cases `outside_*`), before DOT |
+ 
+ ## Rows of phase P4e: refusals of constants (9 Dec)
+ 
+diff --git a/design/stage-3-translator/DESIGN.md b/design/stage-3-translator/DESIGN.md
+index 65a94f05a..9ca36b80c 100644
+--- a/design/stage-3-translator/DESIGN.md
++++ b/design/stage-3-translator/DESIGN.md
+@@ -6,16 +6,25 @@
+ «допиливать fromLmx() — который наполовину транслятор, потому что знает конечные примитивные типы и статические
+ массивы, и далее — строгий транслятор, в частности его грамматический подпарсер графа». Уточнение автора 9 декабря: «"Парсер транслятора" было неужачное выражение»; отдельного подпарсера нет ([раздел 2](#receivers)).
+ 
+-## 1. Граница: `sys\fromLmx` и `sys\compile`
+-
+-- **`sys\fromLmx(text)`** — парсер (в своём L3 Thread) и проход построителя. Построитель кладёт запись `{type value}`
++**Уточнение DOT, 13 декабря.** Первый переход от служебной основы записывается через точку: `sys.fromLmx`,
++`sys.compile`, `sys.c\layout`, `up.var`, `math.cephes\sqrt`. Следующие шаги сохраняют обычный путь `\`.
++Самостоятельные значения основ пишутся `up.`, `math.` и, где допустимо, `sys.`; пробел после основы отделяет
++следующий actual. Голые `up`, `math`, `sys` и прежнее `node` свободны для пользовательских имён и могут
++сосуществовать со служебными формами в одном блоке. Защищённое имя или строка не превращаются в операцию.
++В `up.(1)int\field` точка относится к служебной основе, а `(1)int` выбирает вхождение; это не меняет
++обычный модификатор `.(`, числа, двери `c.*`/`py.*` и пути пользовательских структур. Исторические цитаты и
++квитанции ниже сохраняют прежнее написание; наличие этого уточнения не означает реализации или нового прогона.
++
++## 1. Граница: `sys.fromLmx` и `sys.compile`
++
++- **`sys.fromLmx(text)`** — парсер (в своём L3 Thread) и проход построителя. Построитель кладёт запись `{type value}`
+   там, где объявление скомпилировалось бы: примитивы, статические массивы, указатель на литерал; иначе оставляет
+   дерево. Смысловых отказов он не даёт. Допуск записи у построителя и у переводчика один и тот же (таблица
+   преобразований этапа 3 P1, `admission.lm2`), второй копии правила нет. По правилу автора от 12 декабря
+   2026 года построитель вычисляет на этапе построения и конечное значение объявления из одних чисел, соединённых
+   встроенными операторами (`int: i, 2 * 3` — `{int 6}`); черновик это вычисление ещё не строит и кладёт запись
+   только под литерал ([TYPE-TEMPLATE-STRUCTURE, раздел 2a](TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
+-- **`sys\compile([@S])`** получает массив с адресом S и строит дерево вызовов от S с требованиями к их данным.
++- **`sys.compile([@S])`** получает массив с адресом S и строит дерево вызовов от S с требованиями к их данным.
+   Цепочка: связывание → ресиверы и выражения → перевод в L1 → C → компилятор C → регистрация входов. SLJIT
+   позже встаёт за тот же оператор после тех же ступеней до понижения.
+ 
+@@ -26,7 +35,7 @@
+ 
+ Отдельной ступени разбора графа нет: прежний подпарсер G удалён. Переводчик потребляет готовый граф по общим правилам и толкует смысл потреблённого:
+ 
+-- **Голова Frame** находится по имени, составная — как выражение ([семантика 5.4](../../html/LMX_semantics.en.md#l3-receiver): «This rule applies to user methods and system operations, including `for`, `=`, `**`, `::` and `merge`»). Это пользовательская структура или ресивер (`int`, `if`, `while`, `return`, `cast`, `sizeof`, `for`, операции). Ресиверы получают аргументы по общим правилам и внешне ничем не отличаются от пользовательских вызовов; `if` и `for` просто получают аргументы. Их особенность одна: ресивер в роли DATA выполняется, поэтому `int: x 5` в DATA — объявление `x`, а пользовательская структура в DATA остаётся данными. Других особых ролей нет: модификатор (`const`, `immutable`, `independent`, …) — такой же ресивер, он возвращает транслятору корень со всеми атрибутами (автор, 9 декабря: «то есть все особые роли _сводятся только к тому что ресивер в роли data выполняется_ -- на этом все особые роли ресиверов заканчиваются»; «но опять же это как реализовать -- ресивер модификатора может просто вернуть транслятору корень со всеми атрибутами -- то есть там тоже никакой осоой роли»; «"if" "for" -- просто получают аргументы, внешне ничем от пользовательских вызовов не отличаются»). Библиотечные структуры (`sys\…`, `Clock\…`) ведут себя совершенно стандартно, как пользовательские: путь выбирает метод, `sys\` правил не меняет (автор, 9 декабря: «точней сказать так: все эти библиотечные sys\ Clock\ ведут себя совершенно стандартно -- точно так же как польззовательские структуры. Ресиверы отличаются тем что прямо в кадре вызываются по своим правилам, а "sys\" тут уже не меняет никаких парвил»). Шаг `\` ресивер не вызывает: `struct\for` — поле, а `sys\operator: a b` и `Clock\ulong\now()` — обычные структурные вызовы.
++- **Голова Frame** находится по имени, составная — как выражение ([семантика 5.4](../../html/LMX_semantics.en.md#l3-receiver): «This rule applies to user methods and system operations, including `for`, `=`, `**`, `::` and `merge`»). Это пользовательская структура или ресивер (`int`, `if`, `while`, `return`, `cast`, `sizeof`, `for`, операции). Ресиверы получают аргументы по общим правилам и внешне ничем не отличаются от пользовательских вызовов; `if` и `for` просто получают аргументы. Их особенность одна: ресивер в роли DATA выполняется, поэтому `int: x 5` в DATA — объявление `x`, а пользовательская структура в DATA остаётся данными. Других особых ролей нет: модификатор (`const`, `immutable`, `independent`, …) — такой же ресивер, он возвращает транслятору корень со всеми атрибутами (автор, 9 декабря: «то есть все особые роли _сводятся только к тому что ресивер в роли data выполняется_ -- на этом все особые роли ресиверов заканчиваются»; «но опять же это как реализовать -- ресивер модификатора может просто вернуть транслятору корень со всеми атрибутами -- то есть там тоже никакой осоой роли»; «"if" "for" -- просто получают аргументы, внешне ничем от пользовательских вызовов не отличаются»). Служебная основа `sys.` даёт доступ к библиотеке; обычная структура `Clock` использует путь `Clock\…`. После первого служебного перехода выбор метода работает по общим правилам (автор, 9 декабря: «точней сказать так: все эти библиотечные sys\ Clock\ ведут себя совершенно стандартно -- точно так же как польззовательские структуры. Ресиверы отличаются тем что прямо в кадре вызываются по своим правилам, а "sys\" тут уже не меняет никаких парвил»). Простой шаг выбора имени не вызывает ресивер: `struct\for` — поле, а `sys.operator: a b` и `Clock\ulong\now()` — обычные структурные вызовы; вызов может входить в правый шаг по договору PATH.
+ - **Соседние блоки.** Правила «`else` берёт предыдущий `if`» в языке не было: `else` всегда был просто аргументом (автор, 9 декабря: «не было в языке правила что else чего-то берет, он всегда был просто аргументом, просто когда уточнили способ именования аргументов, то на основании старых форм "else:" агенты придуммали правило из других языков. Не убирайте а сделайте "Одно общее правило присоединения предыдущего блока, по слову автора об `until`" но оно все равно не будет общим потому что "else" вызывает сам if типа как "throws" вызывает catch. То есть это три разных семантических поведения и пока каждое с одним примером: until, if, throws-catch (намного сложней чем if)»). Три разных семантических поведения, пока по одному примеру: `until` присоединяет предыдущий блок; `if` сам вызывает свой аргумент `else`; `throws` вызывает `catch` (сложнее, чем `if`). Текущее поведение не меняется: это три базовые семантические конструкции, и потому исключения (автор: «не меняйте текущее поведение (то есть оставляете что придумали агенты), это три семантических  случая и да, это "исключения" ровно потому что это базовые семантические конструкции»).
+ - **Поля тела** — общая последовательность аргументов ([семантика 7.6.1](../../html/LMX_semantics.en.md#two-kinds-of-receivers): «All operations use this common argument sequence; the selected operation's contract specifies each input's role»). Роли DATA, CODE, TYPE, RAW и NAME задаёт договор ресивера: `int: x 5` — ресивер `int` с аргументами `x 5`, его договор объявляет `x`.
+ - **Поток атомов** — выражение; его группирует P4 по приоритетам, шаблонам операций и классам аргументов. `==` — два атома и отказ, `:=` — один атом-операция.
+@@ -47,14 +56,14 @@
+ 
+ | Фаза | Содержание | Исполнитель | Приёмка |
+ | --- | --- | --- | --- |
+-| F | `sys\fromLmx` до конца: типы литералов, примитивы, статические массивы, указатель на литерал | Sonnet | случаи построителя; `parser_random` |
++| F | `sys.fromLmx` до конца: типы литералов, примитивы, статические массивы, указатель на литерал | Sonnet | случаи построителя; `parser_random` |
+ | P1 | типы и таблица преобразований | сделано (Haiku, `b56e1ed67`) | WSL 20/20 |
+ | P2 | L1 → C: печать L1, платформенные части | Haiku | печать по `L1_spec_en.md`; сверка с выводом прежней линии на примерах |
+-| C | двери C: записи C-интерфейса, приёмники `sys\c…` | Haiku | проба `c_call_one_actual` возвращает 7 |
++| C | двери C: записи C-интерфейса, приёмники `sys.c…` | Haiku | проба `c_call_one_actual` возвращает 7 |
+ | P3 | связывание | Sonnet | правила `kernel-implementation.en.md` §3.4–3.5 |
+ | P4 | выражения | Sonnet | `EXPRESSION_ALGORITHM.md`, CORE §5 |
+ | P5 | перевод графа в L1 | Sonnet | случаи черновика, переведённые новым переводчиком, проходят; вызов вычисляет все actuals по порядку до связывания с DATA ([норма](../../docs/spec/kernel-implementation.en.md#retained-data-frame)): `Probe\pair\sum(1, Probe\pair\sum(10, 20))` = 31, так же вложенный пользовательский оператор |
+-| P6 | `sys\compile` и инструмент первой сборки | Sonnet | первая сборка (раздел 5) |
++| P6 | `sys.compile` и инструмент первой сборки | Sonnet | первая сборка (раздел 5) |
+ 
+ P2 и C идут параллельно с P3 и P4. Каждая фаза — модули в `lmx-dev/kernel-draft/kernel/` и свои случаи; каждый
+ отправленный хэш проходит приёмку черновика на WSL по случаям.
+@@ -62,9 +71,9 @@ P2 и C идут параллельно с P3 и P4. Каждая фаза — 
+ <a id="selected-call-translation"></a>
+ ### Обход вызовов от выбранного адреса (P6)
+ 
+-У `sys\translate([@Case\keep])` единственный аргумент — массив с адресом метода `keep` внутри `Case`. Драйвер начинает обход с `keep`. При связывании ему доступны DATA физического родителя метода и собственный CODE метода. Каждую вновь достигнутую известную цель драйвер добавляет по адресу. Повторный вызов использует тот же метод. [Договор системных методов](../../docs/spec/LMX_semantics.ru.md#explicit-compilation)
++У `sys.translate([@Case\keep])` единственный аргумент — массив с адресом метода `keep` внутри `Case`. Драйвер начинает обход с `keep`. При связывании ему доступны DATA физического родителя метода и собственный CODE метода. Каждую вновь достигнутую известную цель драйвер добавляет по адресу. Повторный вызов использует тот же метод. [Договор системных методов](../../docs/spec/LMX_semantics.ru.md#explicit-compilation)
+ 
+-У `sys\compile` один формальный аргумент — массив адресов точек входа. Для косвенного вызова программист перечисляет возможные входы явно. В `sys\compile([@A, @B])` квадратные скобки создают значение Array. В `sys\compile(@(@A, @B))` внешний `@` берёт адрес безымянной Structure, содержащей те же два адреса. `lmx: entries` в DATA получает типизированный указатель на переданную структуру LMX и обращается к её `storage`. В поле `[]@: entries` элементы копируются из `storage` источника в `storage` поля. Обе формы сохраняют адреса методов A и B и их порядок. Готовая переменная-массив `entries` подходящего типа передаётся как `sys\compile(entries)`. `sys\translate` принимает такой же массив. [Значение Array и его хранение](../../docs/spec/TYPE_DECLARATION_FORMS.md#array-rank)
++У `sys.compile` один формальный аргумент — массив адресов точек входа. Для косвенного вызова программист перечисляет возможные входы явно. В `sys.compile([@A, @B])` квадратные скобки создают значение Array. В `sys.compile(@(@A, @B))` внешний `@` берёт адрес безымянной Structure, содержащей те же два адреса. `lmx: entries` в DATA получает типизированный указатель на переданную структуру LMX и обращается к её `storage`. В поле `[]@: entries` элементы копируются из `storage` источника в `storage` поля. Обе формы сохраняют адреса методов A и B и их порядок. Готовая переменная-массив `entries` подходящего типа передаётся как `sys.compile(entries)`. `sys.translate` принимает такой же массив. [Значение Array и его хранение](../../docs/spec/TYPE_DECLARATION_FORMS.md#array-rank)
+ 
+ У обычного метода `method(@(@A, @B) @(@A, @B) [@A, @B])` три аргумента-массива. Первые два поданы как адреса двух вхождений безымянной Structure, третий — как значение Array. При трёх соответствующих полях DATA каждый аргумент заполняет своё поле двумя адресами. Операция `@` и группировка действуют одинаково в любой позиции любого вызова. Ссылка типа `lmx` в выражении обрабатывается как группа в собственных границах. [Группировка и взятие адреса](../../docs/spec/EXPRESSION_ALGORITHM.md#address-in-path)
+ 
+@@ -72,13 +81,13 @@ P2 и C идут параллельно с P3 и P4. Каждая фаза — 
+ 
+ Роли `VALUE`, `PLACE`, `DATA` и `BODY` запрашивает потребитель. В пределах одного динамического вычисления вхождения повторный запрос получает прежнее значение или отказ производителя. Выбор `cells[nextIndex()]` вычисляет индекс один раз. После записи 9 чтение через то же место даёт 9, а ранее прочитанный `VALUE` сохраняет своё значение. Удержанное `BODY` исполняется по требованию. Новое исполнение тела и каждая проверка условия `while` начинают новое вычисление.
+ 
+-Приёмка общего пути включает обычный метод с тремя полями DATA и публичные `sys\translate` и `sys\compile`. Проверить число аргументов и порядок обхода входов. Передать один `myArray` с элементами `@A`, `@B` в поля `lmx` и `[]@` обычного приёмника. После замены первого слота источника на `@B` поле `lmx` читает `@B`, а поле `[]@` по-прежнему читает `@A`.
++Приёмка общего пути включает обычный метод с тремя полями DATA и публичные `sys.translate` и `sys.compile`. Проверить число аргументов и порядок обхода входов. Передать один `myArray` с элементами `@A`, `@B` в поля `lmx` и `[]@` обычного приёмника. После замены первого слота источника на `@B` поле `lmx` читает `@B`, а поле `[]@` по-прежнему читает `@A`.
+ 
+ В первой сборке P3 отклоняет `catch`, `throw` и `finally` с кодом B9. Сквозная проверка отказа при копировании массива зависит от общей доставки именованного отказа в нативном P5. При выходе из области выполняются её `finally`, затем обычный `catch` обрабатывает `OutOfMemory` в вызывающем контексте. [Приём аргумента-массива](P5-LOWERING.md#array-actual-copy) · [Порядок очистки](../../docs/spec/LMX_semantics.ru.md#exits)
+ 
+ Операцию выполняет отдельный L3 Thread компилятора с общими типами и необходимыми сведениями загруженной программы. Здесь компилятор включает транслятор и интерпретатор. По умолчанию отдельный модуль сначала разбирает Message в другом процессе. При работе в одном процессе сохраняется тот же договор загрузки и компиляции. Внутренний вход получает адреса входов, представление видимых корней программы и профиль цели. Физический parent выбранного метода и его лексические связи сохраняются. [Видимость объявлений](../../docs/spec/LMX_semantics.ru.md#declaration-visibility) · [Корни контекста связывания](P3-BINDING.md)
+ 
+-Владельцем видимости служит экземпляр явно загруженной программы и его граф. Общий корень задаёт лексическое дерево. Когда загрузчик держит документы отдельными корнями, он предоставляет их упорядоченное представление с теми же правилами видимости и повторений. `sys\fromLmx(text)` возвращает самостоятельный граф. Несколько таких графов получают общую видимость при явном составлении программы. Отдельно разобранный одноимённый модуль в той же арене не влияет на выбранную программу.
++Владельцем видимости служит экземпляр явно загруженной программы и его граф. Общий корень задаёт лексическое дерево. Когда загрузчик держит документы отдельными корнями, он предоставляет их упорядоченное представление с теми же правилами видимости и повторений. `sys.fromLmx(text)` возвращает самостоятельный граф. Несколько таких графов получают общую видимость при явном составлении программы. Отдельно разобранный одноимённый модуль в той же арене не влияет на выбранную программу.
+ 
+ Профиль цели принадлежит операции трансляции. CLI передаёт настроенные ОС и ABI. Публичный `sys` получает профиль из инициализированного контекста компилятора, по умолчанию ABI исполняющейся программы. Все стадии запроса используют один профиль. Один граф можно переводить для нескольких целей. Строки путей и `LMX_LOWER_*` принадлежат стенду. В нативном L2 действуют возможности машинного исполнения. Интерпретация L2 и L3 и нативный L3 выполняют предусмотренные проверки.
+ 
+@@ -116,7 +125,7 @@ Message через donor/attach сохраняет адреса в общем к
+ `LowerText` копируются в арену ответа до освобождения задания. Карта оригиналов
+ и удерживающие их корни принадлежат владельцу до завершения запроса.
+ 
+-Обязательные тесты `sys\compile`, изменяющие принимаемый граф, исполняются у
++Обязательные тесты `sys.compile`, изменяющие принимаемый граф, исполняются у
+ его владельца с обычными эффектами. При отказе выполненные действия сохраняются
+ вместе с прежней нативной реализацией. При успехе дескрипторы регистрируются
+ по исходным методам и активируются на `endturn`. Проверка удерживает два
+@@ -155,11 +164,11 @@ CODE, повторный вход в почту, блокировки и сох
+ Для публичных приёмников остаются следующие задачи.
+ 
+ - Подключить общий внутренний вход к CLI и публичному `sys`. Проверить два отдельных модуля, явно составленных в одну программу. Для одной цели оба входа должны дать одинаковые L1 и диагностику, продукт — 42. Добавленный посторонний Leaf в той же арене результата не меняет. Отсутствующий достигнутый Leaf даёт ошибку, ошибочная недостигнутая ветвь не мешает успешному входу.
+-- Проверить один вход через `sys\compile([@A])` и два через `sys\compile([@A, @B])` и `sys\compile(@(@A, @B))`. Для тех же точек передать переменную-массив. Все три подачи A и B должны давать одинаковые адреса входов. После одной компиляции выполнить обе ветви косвенного вызова. У обычного метода проверить передачу трёх массивов в три поля DATA, у `sys\compile(@A, @B)` — штатный отказ на лишний позиционный аргумент. Повторить публичный путь после разбора Message и внутри одного процесса. Для `os:` проверить обе цели независимо от ОС хоста.
++- Проверить один вход через `sys.compile([@A])` и два через `sys.compile([@A, @B])` и `sys.compile(@(@A, @B))`. Для тех же точек передать переменную-массив. Все три подачи A и B должны давать одинаковые адреса входов. После одной компиляции выполнить обе ветви косвенного вызова. У обычного метода проверить передачу трёх массивов в три поля DATA, у `sys.compile(@A, @B)` — штатный отказ на лишний позиционный аргумент. Повторить публичный путь после разбора Message и внутри одного процесса. Для `os:` проверить обе цели независимо от ОС хоста.
+ - Поддержать вход R0 без DATA и повторное связывание при появлении статического значения (§6).
+ - Собирать объявления ABI по зависимостям достигнутых методов. Сейчас `LowerPlan\registries` читает все корневые `layout` и `tls`. Учитывать тип из сигнатуры или места по адресу его записи, включая типы полей и требуемый заголовок `foreign`. Тип может жить в модуле, из которого не вызван ни один метод. Для TLS учитывать выбранное платформенное место. Проверить три случая на одном наборе модулей. Посторонняя неисправная запись не мешает выбранному входу, нужный тип из отдельного модуля попадает в C, а явный вызов приёмника для целого реестра обрабатывает его записи по договору этого приёмника. [Сборка единицы](../../lmx-dev/kernel-draft/kernel/lower_unit.lm2)
+-- Вернуть из `sys\translate` обычную Structure с `l1` и `errors`. При ошибке готовый L1 отсутствует.
+-- Продолжить тот же путь для `sys\compile` через C, интерпретацию сборочных тестов и машинную компиляцию. Зарегистрировать принятые входы и сигнатуры для `endturn`. [Порядок компиляции](../../docs/spec/LMX_semantics.en.md#explicit-compilation)
++- Вернуть из `sys.translate` обычную Structure с `l1` и `errors`. При ошибке готовый L1 отсутствует.
++- Продолжить тот же путь для `sys.compile` через C, интерпретацию сборочных тестов и машинную компиляцию. Зарегистрировать принятые входы и сигнатуры для `endturn`. [Порядок компиляции](../../docs/spec/LMX_semantics.en.md#explicit-compilation)
+ 
+ ## 5. Первая сборка
+ 
+diff --git a/design/stage-3-translator/INVENTORY.md b/design/stage-3-translator/INVENTORY.md
+index 87793633c..64082e78f 100644
+--- a/design/stage-3-translator/INVENTORY.md
++++ b/design/stage-3-translator/INVENTORY.md
+@@ -1,5 +1,9 @@
+ # Этап 3: опись прежнего ядра для переводчика
+ 
++**Текущая запись служебных основ.** Эта опись и её привязанные к прошлой базе таблицы сохраняют историческое
++написание. По решению DOT действующие формы — `sys.fromLmx`, `sys.compile`, `sys.c\…`; первый переход от
++служебной основы записывается точкой, следующие — обычным путём. Старые записи описи не служат проверкой DOT.
++
+ **Статус.** Опись без кода, 8 декабря 2026, по поручению Opus («подготовить этап 3», [work_plan.md](../../work_plan.md#stage-3)). База: `4a6d73777` (первая опись); раунд 2 по замечаниям Opus: вызовы интерпретатора из прежнего фронтенда и графового инструмента; тела семи файлов прочитаны и классифицированы; кандидаты M11 подтверждены или отвергнуты по строкам. Раунд 3 (Opus, 8 Dec): канонический `convert_impl.lm2` установлен по сборке a4e (раздел 1.9, пункт 5 раздела 5); режимы печати `forced` и `walker` помечены этапом 4 (разделы 1.9, 1.10, 4); сравнение владения с черновиком — раздел 3.1. Документ ничего не переносит и не меняет исходников. Он фиксирует: какие файлы прежнего ядра относятся к компонентам этапа 3 и что каждый делает; какие механизмы новое ядро не содержит и чем они заменяются; что уже есть в черновике `lmx-dev/kernel-draft/`; в каком порядке переносить по зависимостям. Связь переводчика с интерпретатором этапа 4 разорвана: переводчик не включает `lmx_graph_run`. Субагенты не использовались.
+ 
+ ## 0. Что проверено и как
+diff --git a/design/stage-3-translator/P1-TYPES.md b/design/stage-3-translator/P1-TYPES.md
+index 3be3a66ad..8375464a1 100644
+--- a/design/stage-3-translator/P1-TYPES.md
++++ b/design/stage-3-translator/P1-TYPES.md
+@@ -1,5 +1,7 @@
+ # P1: таблица преобразований и примитивы (`types`) — проект до кода
+ 
++> **ASTRA-DOT, 13 декабря.** В актуальном договоре ASTRA-DOT служебные `up.`, `sys.`, `math.` отделены от обычных имён `up`, `sys`, `math`, `node`. Первый шаг сервисного пути пишется с точкой, например `sys.c\layout`; остальные шаги — обычным путём. Прежние исходники и результаты с `sys\...` ниже относятся к своим снимкам и не доказывают реализацию DOT.
++
+ **Статус.** Проект без кода, 8 декабря 2026, для одобрения Opus до написания кода. Поручение Opus: этап 3, фаза P1 (пробел типов черновика). Опись: [INVENTORY.md](INVENTORY.md), раздел 4, фаза P1.
+ 
+ **Пробел.** В черновике `lmx-dev/kernel-draft/kernel/` нет таблицы преобразований и `satisfies`: поиск по `*.lm2` по словам `satisf`, `conver`, `primitive` пуст. Есть `types.lm2` (модуль `Types:`) и `admission.lm2` (модуль `Admission:`).
+@@ -70,13 +72,13 @@ Primitives:
+         return: int         # 1 — допущено, 0 — нет
+ ```
+ 
+-- Приёмник строки — **идентичность метода LMX**, не имя C. Имя C (`lm_stg_convert_*`) печатает приёмник блока `sys\c` из фактов, записанных в LMX; вручную C-декларации не пишутся ([CORE.md](../../docs/spec/CORE.md), строка 62, правило 8; [AGENT_RULES.md](../../AGENT_RULES.md), строка 79).
++- Приёмник строки — **идентичность метода LMX**, не имя C. Имя C (`lm_stg_convert_*`) печатает приёмник блока `sys.c` из фактов, записанных в LMX; вручную C-декларации не пишутся ([CORE.md](../../docs/spec/CORE.md), строка 62, правило 8; [AGENT_RULES.md](../../AGENT_RULES.md), строка 79).
+ - `c.*` стоит только внутри переиспользуемого метода-приёмника ([L2_L3_CODING_INSTRUCTION.md](../../docs/spec/L2_L3_CODING_INSTRUCTION.md), строки 326–332). Методы таблиц (`description`, `row`, `admits`) не содержат `c.*`.
+ - Колонка «имя C99» `primitive.lm2` — факт интерфейса: переходит в двери `cdoor` ([CORE.md](../../docs/spec/CORE.md), §0.5), в таблицу типов не входит.
+ 
+ ## 6. Что не переносится и что проверяется
+ 
+-- Не переносится: имена C из таблицы (печатаются приёмником `sys\c`); строки с колонкой «имя C99».
++- Не переносится: имена C из таблицы (печатаются приёмником `sys.c`); строки с колонкой «имя C99».
+ - Проверка выхода P1 (после одобрения): для каждой строки таблицы допущенная пара имеет приёмник; 96 имён приёмников — 71 определённых и 25 решённых (раздел 7); случаи `satisfies` из книги семантики (в проверке документов: 14 случаев `satisfies`).
+ 
+ ## 7. Вопросы к Opus до кода
+@@ -84,7 +86,7 @@ Primitives:
+ 1. **Q46.** Таблицы живут в арене переводчика: неизменяемы, читаются любым Thread. Утвердить?
+ 2. **L3-поток.** Переиспользовать адрес (предложено) или копировать таблицу в арену потока?
+ 3. **24 приёмника на исключённых примитивах (28 строк).** Комментарий строки 9 `primitive.lm2` говорит, что такие примитивы не импортируются в активный профиль. Варианты: (а) убрать эти строки из активной таблицы `convert` (они ссылаются на непринятые примитивы); (б) оставить их и считать допуск для них отказом. Предлагаю (а); решение за Opus.
+-4. **`u32 → FILE` (непрозрачный, оба конца в профиле).** Единственная строка без реализации между импортированными примитивами (`lm_stg_convert_u32_FILE`). Варианты: (а) метод LMX с приёмником `sys\c`; (б) отказ при допуске с явным кодом. Предлагаю (б) до решения: строка не допускается, но и не удаляется молча.
++4. **`u32 → FILE` (непрозрачный, оба конца в профиле).** Единственная строка без реализации между импортированными примитивами (`lm_stg_convert_u32_FILE`). Варианты: (а) метод LMX с приёмником `sys.c`; (б) отказ при допуске с явным кодом. Предлагаю (б) до решения: строка не допускается, но и не удаляется молча.
+ 
+ ## Ссылки на правила
+ 
+diff --git a/design/stage-3-translator/P2-C-BODIES.md b/design/stage-3-translator/P2-C-BODIES.md
+index 82fa04798..10d1d8058 100644
+--- a/design/stage-3-translator/P2-C-BODIES.md
++++ b/design/stage-3-translator/P2-C-BODIES.md
+@@ -1,5 +1,7 @@
+ # Этап 3, фазы P2 и C: опись тел девяти файлов
+ 
++> **ASTRA-DOT, 13 декабря.** Актуальный договор ASTRA-DOT: служебный первый шаг обозначен `up.`, `sys.` или `math.`, например `sys.c\layout`; голые `up`, `sys`, `math`, `node` — обычные имена. Далее пути читаются обычным образом. Записи ниже о датированных срезах и их исходниках, текстах C и прогонах сохраняют старое написание и не доказывают реализацию DOT; для новых случаев используйте договор выше.
++
+ **Статус.** Черновик Haiku, 9 декабря 2026. Шаг 1 по поручению ведущего (Opus) после принятия [записки](P2-C-NOTE.md):
+ опись тел и границы групп до кода. Решения ведущего на вопросы описи учтены в разделе 6, состояние фазы C и эталон
+ прежней линии — в разделе 7. Таблицы созданы скриптом из текущего checkout, где девять файлов совпадают с `31cf94bcc`.
+@@ -66,19 +68,19 @@
+ | THROW-EMIT | печать `throw`, `catch`, `finally` | 7 | 244 | 173 | 76 | l1_emit_stmt | переписать по реестру групп REG-FN; `fn:`-часть не переносится (M1) | M1, M2 |
+ | SCAN | обход графа: есть ли кадр `L1` | 1 | 19 | 6 | 6 | l1_state | переписать обход на графе (P0-дерево здесь не нужно) | M2 |
+ | PLAT | платформа: пути, рабочий каталог, замена файла, `os:` | 8 | 86 | 35 | 11 | l1_platform | одна часть с ветвями `os:` (как kernel/platform.lm2); `c.` — только здесь (M5) | M5 |
+-| DRV | драйвер, CLI, временные файлы | 7 | 383 | 349 | 100 | P6 (драйвер и CLI) | в P6 по решению Опуса; разбор через `c.lm_p0_parse_*` заменяется `sys\fromLmx` (DESIGN §1) | M2 |
+-| CDOOR | двери C: библиотечные доступы и `ptrdiff_t` | 3 | 12 | 8 | 1 | фаза C | записи C-интерфейса и приёмники `sys\c…` (фаза C) | M5 |
++| DRV | драйвер, CLI, временные файлы | 7 | 383 | 349 | 100 | P6 (драйвер и CLI) | в P6 по решению Опуса; разбор через `c.lm_p0_parse_*` заменяется `sys.fromLmx` (DESIGN §1) | M2 |
++| CDOOR | двери C: библиотечные доступы и `ptrdiff_t` | 3 | 12 | 8 | 1 | фаза C | записи C-интерфейса и приёмники `sys.c\…` (фаза C) | M5 |
+ | P5 | разность указателей | 1 | 8 | 2 | 0 | фаза P5 | не переносится в C: отложено до P5 (решение Опуса) | M3, M8 |
+ | **Итого** | | **193** | **7146** | **3868** | **1661** | | | |
+ 
+ ## 4. Наблюдения, которые меняют перенос
+ 
+ 1. **P0 заменяется графом (M2).** 150 из 193 тел обращаются к P0-типам или P0-парсеру; в трёх
+-   больших файлах это 1650 обращений. Узлы читаются через чистый граф `sys\fromLmx` (единый парсер):
++   больших файлах это 1650 обращений. Узлы читаются через чистый граф `sys.fromLmx` (единый парсер):
+    модуль `l1_graph` (группа GRAPH, 11 тел) стоит перед `l1_text` (раздел 6, пункт 1).
+ 2. **Разбор файлов внутри тел.** Вызовы парсера P0 (`c.lm_p0_*`) — 61 в 5 телах:
+    `l1_emit_imported` (18), `l1_translate_unit` (16), `l1_translate_header` (15), `l1_hdr_register_path` (7), `l1_emit_assign_index` (5). Импорт (`l1_emit_imported`, `l1_hdr_register_path`) — в P2, квадратный разбор (`l1_emit_assign_index`)
+-   — в фазе G; драйверы (P6) заменяют разбор на `sys\fromLmx` (раздел 6, пункты 4 и 5).
++   — в фазе G; драйверы (P6) заменяют разбор на `sys.fromLmx` (раздел 6, пункты 4 и 5).
+ 3. **`fn:`/`sub:` не переносятся (M1).** Реестр функций и анализ `throw` (группа REG-FN, 19 тел) и печать
+    `fn:` (`l1_emit_fn`) построены на `fn:`/`sub:`. В новой семантике тело — это метод с DATA и CODE. Реестр
+    переписывается по методам графа; сам `fn:`/`sub:` не переносится.
+@@ -99,24 +101,24 @@
+ 
+ - **Драйвер и CLI (группа DRV, 7 тел) — в P6.** По решению ведущего: `l1_translate*`, `l1_cli_main`,
+   `l1_commit_temp`, `l1_unit_id_from_source`, `l1_discard_temp`. Драйвер разбирает файлы через P0-парсер
+-  (`l1_translate_unit`, `l1_translate_header`); в новом пути это `sys\fromLmx`.
++  (`l1_translate_unit`, `l1_translate_header`); в текущем сервисном написании это `sys.fromLmx`.
+ - **Фаза C:** `l1_stdout`, `l1_stderr` (двери библиотеки) и `lm_compiler_ptrdiff_type` (запись `ptrdiff_t`).
+ - **Фаза P5:** `lm_compiler_pointer_difference`. Его проверки прежнего компилятора в C не переносятся.
+ 
+ ## 6. Решения ведущего на вопросы описи (9 декабря)
+ 
+-1. **`l1_graph`.** Да. Модуль читает чистый граф текста L1 через `sys\fromLmx` (один парсер) вместо всего P0-доступа;
++1. **`l1_graph`.** Да. Модуль читает чистый граф текста L1 через `sys.fromLmx` (один парсер) вместо всего P0-доступа;
+    стоит перед `l1_text`.
+ 2. **Печать заголовков.** Заголовки печатаются из узлов L1 в P2; декларации двери C — только из записей.
+ 3. **`l1_emit_fn`.** P2: модуль печатает функцию L1 как C (L1_spec §11–12). P5 строит L1, P2 его печатает.
+-4. **Импорт.** P2 владеет импортом: чтение импортируемого `.h.lm1` (его граф через `sys\fromLmx`) и регистрация его
++4. **Импорт.** P2 владеет импортом: чтение импортируемого `.h.lm1` (его граф через `sys.fromLmx`) и регистрация его
+    деклараций — это смысл самого L1. Место файла и чтение — через `l1_platform`; обвязка вокруг них — P6.
+ 5. **Квадратный разбор.** Индекс и срез в L1 читает квадратный анализ фазы G (`grammar_square`), тот же, что для L2;
+    второго квадратного разборщика нет.
+ 6. **`l1_discard_temp`.** P6, подтверждено.
+ 7. **Блок по норме 1.4.3.** Писатель выбирает N так, чтобы каждая серия `=` в значении была короче N (3 ≤ N ≤ 80), то
+    же правило, что для серий кавычек.
+-8. **Приёмники `sys\c…`.** Идут вместе с `l1_text` в P2: они печатают через писатель.
++8. **Приёмники `sys.c\…`.** Идут вместе с `l1_text` в P2: они печатают через писатель.
+ 9. **`FILE`.** Факт, а не объявление: `<stdio.h>` его определяет, известен только по указателю. Приёмники печатают
+    `#include <stdio.h>` и никогда не печатают структуру. Потоки `stdout` и `stderr` — записи типа указателя на `FILE`,
+    значение берётся из C.
+@@ -126,7 +128,7 @@
+ ## 7. Порядок, состояние фазы C и эталон прежней линии
+ 
+ **Порядок.** По записке: фаза C первой (записи и пробу), затем P2 в порядке `l1_graph`, `l1_text` (с приёмниками
+-`sys\c…`), `l1_state`, `l1_emit_expr`, `l1_emit_decl`, `l1_emit_stmt`, `l1_platform`.
++`sys.c\…`), `l1_state`, `l1_emit_expr`, `l1_emit_decl`, `l1_emit_stmt`, `l1_platform`.
+ 
+ **Состояние фазы C на 9 декабря.**
+ - **Проба `c_call_one_actual`** — [`lmx-dev/kernel-draft/tests/c_call_one_actual.lm2`](../../lmx-dev/kernel-draft/tests/c_call_one_actual.lm2).
+@@ -171,6 +173,8 @@
+ - Эталон P2 — корневой `l1src/` (то, что старая сборка реально переводила) с ожидаемым выводом из `lm1/build`.
+   Наборы `dev/…` — черновики, эталоном не считаются (решение ведущего).
+ 
++> Дальнейшие датированные срезы, ссылки на исходники и распечатки сохраняют фактическое написание их снимка `sys\...`; новые задачи и примеры используют `sys.` и отдельно проверяют DOT.
++
+ ## 7a. Первый модуль фазы P2: `l1_graph`
+ 
+ Модуль [`kernel/l1_graph.lm2`](../../lmx-dev/kernel-draft/kernel/l1_graph.lm2) (группа `L1Graph`) читает клеточный граф,
+@@ -243,9 +247,9 @@
+ - Проверка `L1TextCheck\run` на Windows: код 0. Контроли: неверное ключевое слово — 10; неверное расширение `x.lm2` — 51;
+   C-написание системных TYPE (`ctype`): `uint` → `unsigned int`, `byte` → `unsigned char`, `lmx` без написания — коды 60–63.
+ - Ошибка в самой проверке (длина строки 9 вместо 10) исправлена: нормализатор честно вернул `a` для `a/./b/../`.
+-- Приёмники `sys\c\…` до перевода новым переводчиком (P5) вызываются методами (`include_job`). По решению ведущего
+-  при переводе черновика новым переводчиком вызов переименуется в `sys\c\include`; то же для всех приёмников
+-  `sys\c\…`.
++- В прежнем срезе приёмники `sys\c\…` до перевода новым переводчиком (P5) вызываются методами (`include_job`);
++  старый план называл целевой вызов `sys\c\include`. По ASTRA-DOT целевое сервисное написание — `sys.c\include`,
++  аналогично другим приёмникам `sys.c\…`. Прежняя проверка старой формы не доказывает реализацию новой.
+ 
+ ## 7d. Состояние писателя: первый срез `l1_state` (TYPE и SCAN)
+ 
+diff --git a/design/stage-3-translator/P2-C-NOTE.md b/design/stage-3-translator/P2-C-NOTE.md
+index 04f866277..815b65c09 100644
+--- a/design/stage-3-translator/P2-C-NOTE.md
++++ b/design/stage-3-translator/P2-C-NOTE.md
+@@ -1,5 +1,7 @@
+ # Этап 3, фазы P2 и C: записка о модулях (до кода)
+ 
++> **ASTRA-DOT, 13 декабря.** По ASTRA-DOT служебный первый шаг обозначается `up.`, `sys.` или `math.`; голые `up`, `sys`, `math`, `node` — обычные имена. Сервисный путь `sys.c\layout` отличается от пользовательского `sys\c\layout`; следующие шаги читаются обычным образом. Реализация DOT и её приёмка остаются открытыми.
++
+ **Статус.** Черновик Haiku, 9 декабря 2026. Ведущему (Opus) до кода. Основа: [DESIGN](DESIGN.md) §4,
+ [опись](INVENTORY.md) §1.5, §1.6 и §4 (P1, P2), [PORT-INVENTORY](PORT-INVENTORY.md) §3, журнал
+ [module-ledger](../../lmx-dev/kernel-draft/module-ledger.json) (эффективные источники), [L1_spec_en](../../docs/spec/L1_spec_en.md),
+@@ -27,7 +29,7 @@
+ 
+ **C (двери C)**
+ - `cdoor_records.lm2` — записи C-интерфейса в порядке раскладки C: примитивы C99, `FILE`, `stdout`/`stderr`, `ptrdiff_t` (CORE §0.5: дерево типизированных записей LMX).
+-- `cdoor_receivers.lm2` — приёмники блока `sys\c…`: `include`, `typedef`, `struct`, `enum`, `fnptr`, `prototype`. Они печатают объявления из записей через писатель `l1_text`; руками C-объявление не пишется.
++- `cdoor_receivers.lm2` — приёмники блока `sys.c\…`: `include`, `typedef`, `struct`, `enum`, `fnptr`, `prototype`. Они печатают объявления из записей через писатель `l1_text`; руками C-объявление не пишется.
+ - Проба `lmx-dev/kernel-draft/tests/c_call_one_actual.lm2` и её корневой двойник — из `selfbuild/tests/cdoor/`.
+ 
+ **P2 (печать L1 → C)**
+@@ -37,11 +39,11 @@
+ - `l1_platform.lm2` — платформенные тела (см. таблицу).
+ 
+ Не входят в P2 (предложение, вопрос 1): драйвер `l1_translate*`, `l1_translate_unit`, `l1_cli_main`, `l1_commit_temp`,
+-`l1_unit_id_from_source` — это P6 (инструмент и `sys\compile`).
++`l1_unit_id_from_source` — это P6 (инструмент и `sys.compile`).
+ 
+ ## 3. Данные
+ 
+-- **Вход.** L1-текст переводчика разбирается `sys\fromLmx` в чистый граф; узлы — записи `{type value}`. Обходится граф, не P0-дерево (M2).
++- **Вход.** L1-текст переводчика разбирается `sys.fromLmx` в чистый граф; узлы — записи `{type value}`. Обходится граф, не P0-дерево (M2).
+ - **Состояние.** Писатель и эмиттеры держат записи LMX в арене (типизированные деревья, именованные фактические аргументы).
+   Побочных таблиц и глобальных массивов нет: вся логика — в графе (правило «никаких теневых структур»).
+ - **Имена.** Типы, имена и операции — канонические строки, не числовые коды (M8).
+diff --git a/design/stage-3-translator/P2-CALLBACK-CARRIER.md b/design/stage-3-translator/P2-CALLBACK-CARRIER.md
+index c35e673b8..63eed5495 100644
+--- a/design/stage-3-translator/P2-CALLBACK-CARRIER.md
++++ b/design/stage-3-translator/P2-CALLBACK-CARRIER.md
+@@ -1,4 +1,6 @@
+-# Фаза P2: носитель callback для `sys\c\callback` (записка до кода)
++# Фаза P2: носитель callback для `sys.c\callback` (записка до кода)
++
++> **ASTRA-DOT, 13 декабря.** По ASTRA-DOT целевое написание службы callback — `sys.c\callback`: точка задаёт первый служебный шаг, далее `\` остаётся обычным путём. Голое `sys` — пользовательское имя. Исходники и результаты старой затравки ниже сохранены с их фактическим `sys\c\callback`; это не приёмка нового DOT.
+ 
+ **Статус.** Черновик Haiku, 9 декабря 2026, версия 2: ответы Опуса на Q1–Q7 записаны в раздел 6; факты 4 и 5 исправлены; ссылка README бутстрапа исправлена. LMX-сторона (запись `CallbackFields` и методы create, enter, outcome, release) — раздел 7. Печать ресивера пока не начата.
+ 
+@@ -6,7 +8,7 @@
+ 
+ Основа: [P2-C-BODIES](P2-C-BODIES.md) раздел 7s (callback — открытый пункт фазы C); [P2-C-NOTE](P2-C-NOTE.md) (приёмники `fnptr`, `struct`); [README бутстрапа](../../lmx-dev/bootstrap/README.md) 299–338 и 399; спецификация: [CORE](../../docs/spec/CORE.md) §7 (строки 671–699), [CORE_FUNCTIONS](../../docs/spec/CORE_FUNCTIONS.md) строка 32, [L2 spec](../../docs/spec/L2_spec_en.md) строки 515, 578, 1171, [C_ABI_TYPES](../../docs/spec/C_ABI_TYPES_2026-11-29.md) §4 и §6, [kernel-implementation](../../docs/spec/kernel-implementation.en.md) §6.3 и §7, [L2_L3](../../docs/spec/L2_L3_CODING_INSTRUCTION.md) 301–312, [redesign](../astra/redesign.md) 254–266.
+ 
+-Сейчас `sys\c\callback` отвергается правилом `native_callback` (`kernel/l1_emit_expr.lm2:88–89, 855–856`).
++В описанном снимке `sys\c\callback` отвергается правилом `native_callback` (`kernel/l1_emit_expr.lm2:88–89, 855–856`).
+ 
+ ## 1. Контракт носителя по бутстрапу
+ 
+@@ -82,7 +84,7 @@
+ 11. **Счётчики.** Решено по существу: состояние арены LMX, без глобалов (Q5). Реализация не начата.
+ 12. **Имя `release_context`.** Исправлено (раздел 6, факт 5).
+ 
+-## 4. Что печатает ресивер `sys\c\callback` (эскиз; представление ссылки на метод в C открыто)
++## 4. Что печатает ресивер `sys.c\callback` (эскиз; представление ссылки на метод в C открыто)
+ 
+ Ресивер получает четыре факта:
+ - **F1.** Типизированная ссылка на метод и его C-имя по разделу 7n (`c_name_of`, `kernel/l1_emit_fn.lm2:264`), например `l_RunningWork_payload_begin_<hash>` для `RunningWork\payload\begin`.
+@@ -90,7 +92,7 @@
+ - **F3.** Запись `CallbackFields` (раздел 7). Её C-struct печатает слой раскладки, рукописного C нет.
+ - **F4.** Выражение полезной нагрузки (указатель).
+ 
+-Ресивер печатает то, без чего C не обойтись: C-обёртки потока (с сигнатурой C) и форму `sys\c\callback` (адрес входа с полезной нагрузкой). Всё остальное — обычные методы LMX, которые печатает тот же L1-печатник.
++Ресивер печатает то, без чего C не обойтись: C-обёртки потока (с сигнатурой C) и форму `sys.c\callback` (адрес входа с полезной нагрузкой). Всё остальное — обычные методы LMX, которые печатает тот же L1-печатник.
+ 
+ Эскиз. Имена с `<hash>` — заглушки; настоящий хеш считает `c_name_of`. Представление типизированной ссылки в C решается при печати формы.
+ 
+@@ -125,7 +127,7 @@ static void *make_RunningWork_payload_begin(void *arena, void *payload)
+ 
+ - **Что ядро уже описывает для носителя.** Контекст: `KernelContext` в арене Thread (`layout.lm2:368–377`). Вход: `Enter`, `Bridge`, `Entry` (раздел 2). Полезная нагрузка: `KernelContext` и элемент арены вызывающего. Результат: `status` и `finished` в `RunningWork`. Освобождение: после join (`running_work.lm2:40–47`, `process_deadline.lm2:57–62`) и при уничтожении арены (`arena.lm2:174–177`). Метки отката на ходе нет (`thread.lm2`), записи носителя нет, операции fork нет.
+ - **Чего не хватает в LMX.** Раздел 3: запись носителя (теперь есть), создание, вход, освобождение (теперь есть), создание Thread как fork (нет), канонические таблицы (открыто), счётчики (открыто).
+-- **Что печатает ресивер из фактов.** Раздел 4: C-обёртки потока и форма `sys\c\callback`. Запись печатает слой раскладки. Создание, вход, исход и освобождение — LMX-код.
++- **Что печатает ресивер из фактов.** Раздел 4: C-обёртки потока и форма `sys.c\callback`. Запись печатает слой раскладки. Создание, вход, исход и освобождение — LMX-код.
+ 
+ <a id="callback-decisions"></a>
+ ## 6. Решения Опуса (9 декабря) и их основания
+@@ -172,7 +174,7 @@ static void *make_RunningWork_payload_begin(void *arena, void *payload)
+ <a id="callback-owner-lifetime"></a>
+ ## 8. Владелец пакета и вход из C
+ 
+-Архитектурное решение этапа 3 от 11 декабря. У `sys\c\callback(ref payload)` два явных аргумента. `payload` может быть нулём, адресом памяти C или адресом записи LMX. Планировщик или владелец наблюдателя явно передаёт исполняющий Thread внутренней операции ядра. [Решения Q1, Q4 и Q7](#callback-decisions) · [Переходники P5, §7.4](P5-LOWERING.md#callback-context).
++Архитектурное решение этапа 3 от 11 декабря; целевое написание с ASTRA-DOT — `sys.c\callback`. У `sys.c\callback(ref payload)` два явных аргумента. `payload` может быть нулём, адресом памяти C или адресом записи LMX. Планировщик или владелец наблюдателя явно передаёт исполняющий Thread внутренней операции ядра. [Решения Q1, Q4 и Q7](#callback-decisions) · [Переходники P5, §7.4](P5-LOWERING.md#callback-context).
+ 
+ | Где создаётся пакет | Кто задаёт владельца | До какого момента пакет жив |
+ | --- | --- | --- |
+diff --git a/design/stage-3-translator/P3-BINDING.md b/design/stage-3-translator/P3-BINDING.md
+index ceaaa505a..418f655b2 100644
+--- a/design/stage-3-translator/P3-BINDING.md
++++ b/design/stage-3-translator/P3-BINDING.md
+@@ -1,5 +1,7 @@
+ # Этап 3, фаза P3: связывание на ресиверах
+ 
++> **ASTRA-DOT, 13 декабря.** Авторское уточнение ASTRA-DOT: первый шаг служебного корня пишется `up.`, `sys.` или `math.`; голые `up`, `sys`, `math`, `node` доступны программе как обычные имена. После сервисного первого шага действует обычный путь: `up.(1)int\field`, `sys.c\layout`, `math.cephes\sqrt`; пользовательское `up\var` остаётся своим путём. `up.` и `math.` допустимы отдельно, `sys.` — в допустимой роли, в том числе `copy: math.`. `c.*` и `py.*`, строки, защищённые имена, числа и `.(...)` сохраняют свои правила. Список остальных корней и детали пробелов здесь не устанавливаются; голое `node` не сохраняет прежний служебный смысл. Старые срезы P3 и их результаты ниже не доказывают реализацию DOT.
++
+ **Статус.** Проект Sonnet, 9 декабря 2026; принят Opus тем же днём; фазы P3a–P3f сделаны, 9 декабря переведены на чистый граф без разметки G
+ (подраздел R1 раздела 9). Основа: [DESIGN](DESIGN.md) §2 ([ресиверы](DESIGN.md#receivers)), [INVENTORY](INVENTORY.md) §1.2 и §4 (P3), нормы
+ [kernel-implementation §3.4–3.5](../../docs/spec/kernel-implementation.en.md#call-receivers) и [§5](../../docs/spec/kernel-implementation.en.md#named-field-lookup),
+@@ -24,7 +26,7 @@ this common argument sequence; the selected operation's contract specifies each
+ корни модулей, цель по ОС, модель данных. Решает:
+ 
+ 1. **Слово — к чему оно относится.** Первое слово ссылки идёт по видимости вверх от места вхождения и ищет объявление; его вид: переменная,
+-   Structure (группа или метод), TYPE, дверь C (`c.x`), системная форма (`sys\x`, `cast`, `sizeof`, `length`, `parent`), оператор. Вид и цель —
++   Structure (группа или метод), TYPE, дверь C (`c.x`), системная форма (`sys.x`, `cast`, `sizeof`, `length`, `parent`), оператор. Вид и цель —
+    единственный результат анализа слова ([П4](../plan-first-item/REVIEW-FIXES.md#p4)).
+ 2. **Шаги пути.** Первая `\` после значения открывает шаг; дополнительные `\` перед его правой частью разыменовывают результат этого шага,
+    прежде чем начинается следующий. Шаг — член владельца: поле Structure, поле записи, поле того, на что указывает
+@@ -73,8 +75,10 @@ this common argument sequence; the selected operation's contract specifies each
+ затравка: ускорение меньше 10 % не нужно (порог автора).
+ 
+ **Корни.** Видимость заканчивается корнями программы: корень каждого загруженного модуля; члены корня `layout:` каждого модуля — записи
+-раскладки C, чьё голое имя — TYPE (так читает и затравка; приёмник `sys\c\layout:` фазы C печатает их в C); зарезервированные `sys`, `c`, `py`.
+-Список корней даёт контекст компиляции, не глобальный реестр.
++раскладки C, чьё голое имя — TYPE (так читает и затравка; приёмник `sys.c\layout:` фазы C печатает их в C).
++Служебные `up.`, `sys.`, `math.` выбирают первый шаг своей службы; обычные имена `up`, `sys`, `math`, `node`
++не зарезервированы этим договором. Двери `c.*` и `py.*` сохраняют свои правила. Список корней даёт контекст
++компиляции, не глобальный реестр.
+ 
+ **Журнал чтения.** Обход ведёт ещё два журнала, по которым группирует P4 и которые не читают граф заново: таблицу списков `BindingList` — по записи на каждый список, который обход
+ открыл, в порядке открытия (Structure, класс чтения, роль DATA или CODE, способ открытия, слот поля, которое открыло список) — и таблицу полей `BindingField` — по записи на каждое поле такого
+@@ -185,16 +189,17 @@ CODE вводит новую Structure `int` с полем `fresh`; индекс
+ ### 3.4 Слово по виду и оператор
+ 
+ Вид слова по цели: слот-запись — `variable`; Structure без CODE — `structure`; Structure с CODE, вызываемая как голова, — `method`; слово системного
+-TYPE и слово записи раскладки — `type`; `c.x` — `door`; `sys\x`, `cast`, `sizeof`, `length`, `parent` — `system`. Слово в позиции операции — `operator`,
++TYPE и слово записи раскладки — `type`; `c.x` — `door`; сервисный `sys.x`, `cast`, `sizeof`, `length`, `parent` — системные формы по их договору. Слово в позиции операции — `operator`,
+ когда `satisfies` по шаблону держит DATA цели; шаблоны и приоритет — по таблице [EXPRESSION_ALGORITHM](../../docs/spec/EXPRESSION_ALGORITHM.md).
+-Знаки C — встроенные операторы, их цели нет. Библиотечные структуры (`sys\…`, `Clock\…`) ведут себя как пользовательские: путь выбирает метод,
+-`sys\` правил не меняет (автор, 9 декабря); пока у `sys` нет объявлений `alignof`, `changeParent` и других, его шаги не проверяются.
++Знаки C — встроенные операторы, их цели нет. Первый шаг `sys.` выбирает службу, а `sys\…` — обычный путь от
++пользовательского имени `sys`. После выбранного первого шага `sys.c\layout` и другие пути читаются обычным связыванием.
+ 
+ ### 3.5 Вне первой сборки
+ 
+-Черновик не использует `dynamic`, `required`, `immutable`, `independent`, `uninit`, `node`, `import`, `catch`, `throw`, `finally`, `for`, `switch`,
+-`merge`, `satisfies`, `test`, `private` и `implements`. Слово, встреченное в компилируемом методе (голова или ссылка), получает отказ B9 «вне первой
+-сборки», а не молчаливый перевод. `const` и `::` — в первой сборке.
++Для исторического черновика список B9 содержал `dynamic`, `required`, `immutable`, `independent`, `uninit`, `node`, `import`, `catch`, `throw`, `finally`, `for`, `switch`,
++`merge`, `satisfies`, `test`, `private` и `implements`: его проверка отказывала при встрече слова в компилируемом методе. Это свидетельство прежнего снимка.
++По ASTRA-DOT обычное имя `node` доступно программе, и прежний B9 сам по себе не запрещает такое имя. Голое `node` не является прежним служебным псевдонимом.
++`const` и `::` — в первой сборке.
+ 
+ ### 3.6 Ресиверы и их договоры
+ 
+@@ -204,7 +209,7 @@ TYPE и слово записи раскладки — `type`; `c.x` — `door`;
+ | Голова | Договор: роль полей |
+ | --- | --- |
+ | слово TYPE в голове | В объявлении голова задаёт TYPE объявляемого места; именованный инициализатор записывается через `:=`. Одинаковое имя ранее объявленного места само не превращает новое объявление в запись: см. §3.1. |
+-| `cast`, `sizeof`, `alignof`, `zero` | первое поле — TYPE: Structure там — TYPE, а не адрес, который берётся; остальные — значения (`alignof` и `zero` — шаги под `sys`, `sys\alignof(T)` и `sys\c\zero(T)`: одна таблица договоров, четыре строки, решение Opus 9 декабря). Structure или псевдоним TYPE, которым кончается путь (`@Calls\Host`), сохраняют класс TYPE; роль следующего знака определяется контекстом, как в §3.2 |
++| `cast`, `sizeof`, `alignof`, `zero` | первое поле — TYPE: Structure там — TYPE, а не адрес, который берётся; остальные — значения (`alignof` и `zero` — сервисные шаги, `sys.alignof(T)` и `sys.c\zero(T)`: одна таблица договоров, четыре строки, решение Opus 9 декабря). Structure или псевдоним TYPE, которым кончается путь (`@Calls\Host`), сохраняют класс TYPE; роль следующего знака определяется контекстом, как в §3.2 |
+ | `os` | поля — ветви, названные платформами (B8); читается ветвь цели, на месте приёмника |
+ | `const` (и другие модификаторы) | тело — объявления, читаемые в роли списка, где стоит модификатор; модификатор вне первой сборки — B9 |
+ | `if`, `else`, `while`, `until`, `return`, `end`, `break`, `continue` | поля по порядку, как у вызова; роль слова задаёт место: `return: int` в DATA — описание результата (TYPE), в CODE — выражение; других особых ролей нет |
+@@ -291,7 +296,7 @@ VALUE expressions inside a TYPE requirement. … The TYPE consumer obtains each
+ 
+ | Имя | Кто даёт | Условие |
+ | --- | --- | --- |
+-| B1 | связывание | слово не видно и не корень программы; слово с точкой, которое ничего не называет; голова в кавычках |
++| B1 | связывание | обычное слово не видно и не корень программы; обычное слово с точкой, которое ничего не называет; строковый литерал в голове. Сервисный первый шаг распознаётся отдельно |
+ | B2 | связывание | шаг пути: у владельца нет такого члена |
+ | B3 | связывание | шаг через значение без Structure и без указателя на неё; указатель глубже одного уровня без явной `\` |
+ | B4 | прежняя реализация | исторический отказ повторного объявления; новая норма разрешает повторы и не принимает этот отказ как правило |
+@@ -302,11 +307,16 @@ VALUE expressions inside a TYPE requirement. … The TYPE consumer obtains each
+ | B9 | связывание; договор модификатора | слово вне первой сборки (см. 3.5): голова, ссылка или модификатор |
+ | S9 | договор TYPE | имя объявления или Structure в DATA не портативной формы `[A-Za-z_][A-Za-z0-9_]*` |
+ 
+-Прежние отказы G имеют новых владельцев: D036 и D049 (слово с точкой, которое ничего не называет) — B1; S1 (строка в голове) — B1; одинокий знак `.`
++Исторические отказы G имели новых владельцев: D036 и D049 (обычное слово с точкой, которое ничего не называет) — B1; при этом сервисные первые шаги с `up.`, `sys.`, `math.` не относятся к blanket-отказу за точку. S1 (строка в голове) — B1; одинокий знак `.`
+ — группировка (нет шаблона); D050 — E9 группировки P4; S3 — допуск литерала P4; S9 — договор объявляющего ресивера (таблица выше). Строки
+ COMPILE-REFUSALS: D056, D109–D115, D122 и счёт D037 принадлежат P4. Присваивание `1 + v := 2 + 3` группируется как `(1 + v) := (2 + 3)`, а отказ
+ даёт договор присваивания (левая группа должна дать места, 14.2), не группировка.
+ 
++Контроли ASTRA-DOT — ещё не приёмка: пользовательские `up`, `sys`, `math`, `node` рядом со службами;
++`up\var` и `up.(1)int\field`; `sys.c\layout` и пользовательское `sys\c\layout`; `math.cephes\sqrt`
++и `copy: math.`. Проверять также границы строк, защищённых имён, `c.*`/`py.*`, чисел и `.(...)`.
++Остальные служебные корни и допуск пробелов не определяются этой записью.
++
+ ## 5. Случаи
+ 
+ Ожидания пишутся по правилам, не по прогонам. Эталон — `tests/binding-reference.txt`, порождается `lmx-dev/redesign/sonnet/binding/binding_samples.py`;
+@@ -359,10 +369,12 @@ COMPILE-REFUSALS: D056, D109–D115, D122 и счёт D037 принадлежа
+ | P3b | пути: владелец, шаги, указатель, `\[N]имя`; B2, B3, B5 (сделан, раздел 9) |
+ | P3c | голова вызова, формальные, запрос `formals`, `os`, `const`; сигнатуры; B6–B9 (сделан, раздел 9) |
+ | P3d | квадраты и слова-операторы по `satisfies`; шаблоны (сделан, раздел 9) |
+-| P3e | ворота: обход дерева вызовов от входов, каждый метод связан без отказа; это же ядро драйвера `sys\compile` (P6) (сделан вместе с P3c; остаётся сам драйвер, P6) |
++| P3e | ворота: обход дерева вызовов от входов, каждый метод связан без отказа; целевое ядро драйвера `sys.compile` (P6). Прежний срез P3c сделан со старым написанием и DOT не проверял; сам драйвер остаётся |
+ | P3f | квадраты составных голов — списками журнала (`head`): слова связаны, видимость от Frame, слот отказа — Frame головы (сделан 9 декабря, раздел 9) |
+ | R1 | G удалён; обход на чистом графе по ресиверам; таблица результатов; 101 случай, ворота (сделан 9 декабря, раздел 9) |
+ 
++> Разделы 8–10 сохраняют старые решения и результат проверок их снимков, включая прежнее `sys\...`; они не задают роль текущего сервисного `sys.` и не доказывают реализацию ASTRA-DOT.
++
+ ## 8. Решения ведущего (Opus, 9 декабря)
+ 
+ 1. Один результат на узел ([П4](../plan-first-item/REVIEW-FIXES.md#p4)): копии дерева на стадию нет; результаты — собственные данные переводчика
+diff --git a/design/stage-3-translator/P4-EXPRESSIONS.md b/design/stage-3-translator/P4-EXPRESSIONS.md
+index 7add0d6ca..ebcfbc5fc 100644
+--- a/design/stage-3-translator/P4-EXPRESSIONS.md
++++ b/design/stage-3-translator/P4-EXPRESSIONS.md
+@@ -1,5 +1,7 @@
+ # Этап 3, фаза P4: выражения (проект до кода)
+ 
++> **ASTRA-DOT, 13 декабря.** По ASTRA-DOT первый шаг службы пишется `up.`, `sys.`, `math.`; голые `up`, `sys`, `math`, `node` остаются обычными именами. После первого шага путь группируется обычным способом, например `up.(1)int\field`; `copy: math.` сохраняет самостоятельный service root. `c.*`/`py.*`, числа, строки, защищённые имена и `.(...)` не подменяются этим правилом. Датированные пробы ниже отражают старые снимки и не доказывают DOT.
++
+ **Статус.** Проект Sonnet, 9 декабря 2026, ведущему (Opus) до кода; переписан на ресиверах (подпарсера G нет). Основа: [DESIGN](DESIGN.md) §2 ([ресиверы](DESIGN.md#receivers)) и §4, [INVENTORY](INVENTORY.md) §1.2 и §4 (P4),
+ [P3-BINDING](P3-BINDING.md), [P1-TYPES](P1-TYPES.md), [P2-C-BODIES](P2-C-BODIES.md), [SQUARES](SQUARES.md),
+ [BUILDER-CASES](BUILDER-CASES.md), [COMPILE-REFUSALS](COMPILE-REFUSALS.md); нормы [EXPRESSION_ALGORITHM](../../docs/spec/EXPRESSION_ALGORITHM.md),
+@@ -31,7 +33,7 @@
+    на дерево операций: приоритеты как у C, добавки LMX, шаблоны `left/depth/right`, глубина `.(E)`. Присваивание — обычная операция низшего
+    приоритета: что оно требует от левой группы, говорит его ресивер, а не группировка.
+ 2. **Смысл квадрата и пары `?:`.** Индекс, срез, матричная операция или литерал Array; какое двоеточие отвечает `?`, какие — разделители среза.
+-3. **Сопоставление фактических с формальными** (формальные даёт P3), в том числе системные формы с договором (`cast`, `sizeof`, `length`, `sys\alignof`).
++3. **Сопоставление фактических с формальными** (формальные даёт P3), в том числе системные формы с договором (`cast`, `sizeof`, `length`, `sys.alignof`).
+ 4. **Тип узла и допуск**: тип каждого вхождения до контекстного преобразования и допуск в принимающую позицию по таблице преобразований.
+ 5. **Статические значения**: целочисленные константные выражения (протяжённость `[2*3]int`, номер вхождения `\(N)имя`, `sizeof`, `PRIORITY`); по правилу автора от 12 декабря 2026 года построитель графа вычисляет конечное значение и в значении объявления — черновик его ещё не строит ([раздел 8](#8-статические-значения)).
+ 6. **Отказы** по этим правилам ([раздел 9](#9-отказы)).
+@@ -126,10 +128,10 @@ TYPE и для `cast` нет: решение принимает одна фун
+ 
+ Знаки, которых нет в нормах числом (`~ @ \ ++ --` как префиксы, `?:` 15, суффикс 150), взяты по порядку C и затравке (одна граница 130 у всех её унарных); различие
+ видно только рядом со `**`, которого в черновике нет. Числа утверждены ведущим 9 декабря. Шаг пути `\` стоит в строке постфикса таблицы [семантики 6.1](../../html/LMX_semantics.en.md#assignment-inside-expression)
+-(вызовы, индексы, доступ к полю и постфиксные обновления — одна строка), поэтому его приоритет — тот же 150 и связь влево: `\p\name` — `\(p\name)`, `@x\y` — `@(x\y)`. `.(E)` и квадратное семейство не меняют приоритет базовой операции. Слово-операция берёт приоритет из `PRIORITY` в DATA своей цели (`const: int: PRIORITY sys\priority("+")` — значение статическое, [раздел 8](#8-статические-значения)). Значения читает вызов
++(вызовы, индексы, доступ к полю и постфиксные обновления — одна строка), поэтому его приоритет — тот же 150 и связь влево: `\p\name` — `\(p\name)`, `@x\y` — `@(x\y)`. `.(E)` и квадратное семейство не меняют приоритет базовой операции. Слово-операция берёт приоритет из `PRIORITY` в DATA своей цели (`const: int: PRIORITY sys.priority("+")` — значение статическое, [раздел 8](#8-статические-значения)). Значения читает вызов
+ `Expression\walk_words_to_int\priorities` **до группировки** (P4e2): группировщик не может спросить `Extent` — группировщик → `Extent` → группировщик есть круг в графе вызовов и повторный вход в группу, — поэтому
+ вызов драйвера кладёт строки целей (приоритет, порог 130, вид `word`) в таблицу `words` обхода, и `Expression\walk_slot_to_ref_word\row` отдаёт строку цели группировщику; общей строки
+-нет: слово, чья цель не имеет `PRIORITY` или имеет не статическое целое, которое держит `int` (имя, вызов, число с точкой, число вне `int`, строка `sys\priority`, которая не называет знак), — отказ E19 на слове
++нет: слово, чья цель не имеет `PRIORITY` или имеет не статическое целое, которое держит `int` (имя, вызов, число с точкой, число вне `int`, строка `sys.priority`, которая не называет знак), — отказ E19 на слове
+ (книга 6.2: «The operation has an explicit ready constant `PRIORITY`»; L2: «never an invented priority»; ведущий, 9 декабря). Таблица знаков — данные модуля
+ (как замкнутый набор типов в `types.lm2`), не таблица рядом с графом: знаки языка закрыты, слова-операции читаются из графа.
+ 
+@@ -223,10 +225,10 @@ E1–E9 в порядке открытия списков, вторым — до
+ - присваивание не целиком (в составе другого выражения, или с левой частью-путём) пишет место принимающего вызова и фактического не создаёт ([6.1.3](../../html/LMX_semantics.en.md#assignment-inside-expression)); его назначение — имя поля DATA цели, оно не ищется в кадре вызывающего (P3 для него слов не связывает);
+ - отказы: имя без формального — E10 (слот — слово метки); формальное заполнено дважды — E11 (слот — слово метки); больше фактических, чем мест — E12; безымянный после именованного не на месте — E13 (слот E12 и E13 — первое поле фактического). Пропущенные места держат умолчание и общий DATA, как в норме ([CORE §4.4](../../docs/spec/CORE.md));
+ - `.(E)` у вызова — последний именованный фактический `depth := E` ([грамматика 5.6](../../html/LMX_grammar.en.md#operation-depth)): у вызываемого должен быть вход `depth` (иначе E10, слот — поле модификатора) и он не заполнен ранее (E11);
+-- формальные — то, что даёт связывание: переменные DATA вызываемой в порядке объявления (под модификаторами тоже); вызов, о цели которого связывание не знает входов (указатель на метод, дверь, форма языка, `sys\alignof`), ничего не заполняет и не отказывается.
++- формальные — то, что даёт связывание: переменные DATA вызываемой в порядке объявления (под модификаторами тоже); вызов, о цели которого связывание не знает входов (указатель на метод, дверь, форма языка, `sys.alignof`), ничего не заполняет и не отказывается.
+ 
+ **Системные формы** договором, а не счётчиком: `cast: T value` — первый корень TYPE (слово вида `type` или группа из одного такого, включая `(@char)`), второй — значение; `sizeof(T)` и `sizeof(value)` — один корень (TYPE или значение);
+-`length(value)` — одно значение; `sys\alignof(T)` — TYPE. Скобки вокруг TYPE ничего не дают ([журнал](../../LMX_blog/2026-12-09-unsuitable-argument-unary.md)). Договор `cast` читает первое поле как TYPE ([P3, 3.6](P3-BINDING.md#36-ресиверы-и-их-договоры)):
++`length(value)` — одно значение; `sys.alignof(T)` — TYPE. Скобки вокруг TYPE ничего не дают ([журнал](../../LMX_blog/2026-12-09-unsuitable-argument-unary.md)). Договор `cast` читает первое поле как TYPE ([P3, 3.6](P3-BINDING.md#36-ресиверы-и-их-договоры)):
+ Structure там — TYPE, поэтому `(@API)` и `(@Call)` не значения, и прежнего предела разметки здесь нет.
+ Вызов через указатель на метод и через именованную сигнатуру берёт формальные из цели указателя или шаблона. Допуск B7 — вызов по сигнатуре держит `satisfies` типов формальных ([раздел 7](#7-типы-и-допуск)).
+ 
+@@ -247,7 +249,7 @@ Structure там — TYPE, поэтому `(@API)` и `(@Call)` не значе
+ 1. литерал — тип записи построителя: у числа и символа — цель семейства записи (`int`, `uint`, `long`, …, `char`), у строки — Array `[]char` (протяжённость не часть типа);
+ 2. слово — объявленный TYPE того, что оно называет: запись переменной (у объявления без значения — цель «отсутствия»), голова Frame (`Builder\arena_head\type`: система, указатели и оси), а где описания P1 нет — Structure, которую нашло связывание, и число указателей (`owner`, `levels`); `@` в начале слова — указатели над типом слова, а у пути `@x\y` указатели первого слова относятся ко всему пути;
+ 3. путь — тип последнего члена; разыменование `\p` — цель указателя; `@x` — указатель на тип; индекс — цель указателя или элемент Array с одной осью (Array с несколькими осями индекс даёт «неизвестно», пока нет случая, которому нужен срез осей);
+-4. вызов — то, что метод описывает после `return` в своём DATA, «неизвестно», если не описывает; `cast` и `sys\c\zero` — TYPE, который они берут (первое поле, класс TYPE); `sizeof`, `length` и `sys\alignof` — `size_t`; объявление — объявленный TYPE;
++4. вызов — то, что метод описывает после `return` в своём DATA, «неизвестно», если не описывает; `cast` и `sys.c\zero` — TYPE, который они берут (первое поле, класс TYPE); `sizeof`, `length` и `sys.alignof` — `size_t`; объявление — объявленный TYPE;
+ 5. арифметика и битовые операции — обычные арифметические преобразования C99 (6.3.1.8) над описаниями P1: плавающий сильнее целого, шире сильнее уже после повышения (`bool`, `char`, `short` и уже `int`), при равной ширине и одном знаке выше ранг (`int`, `long`, `long long`), при разных знаках беззнаковый, если его ранг не ниже, иначе беззнаковый того же ранга, что у знакового; сдвиг — повышенный левый аргумент; сравнения и логические — `int`; указатель ± число — указатель, число + указатель — указатель, указатель − указатель — `ptrdiff_t`; присваивание — тип левой стороны; `++`, `--` — тип аргумента; `?:` — тип арм, если он один, или общий числовой; `**` и остальные знаки — «неизвестно»;
+ 6. чего тип не знает (`type` и `owner` равны 0), в допуске не судится: ни одно место не отказывает по неизвестному.
+ 
+@@ -275,7 +277,7 @@ Structure там — TYPE, поэтому `(@API)` и `(@Call)` не значе
+ ## 8. Статические значения
+ 
+ Один анализ: статическое значение узла — ячейка того же узла, что и его TYPE, а не второй вычислитель; её даёт тот же проход `Typing`, сразу после TYPE узла и из значений узлов, из которых он сделан. Статичны: число и символ как они записаны, `sizeof(T)` и `sizeof(value)` скалярного TYPE (число, указатель) и
+-`sys\alignof(T)` по модели данных цели, `cast: (T) v` статического целого в целый TYPE, который его держит, операции C над целыми (`+ - * / % << >> < <= > >= = != & ^ | && || ! ~`, унарные `+ -`), `?:`, группа, которая держит одно выражение. Слово переменной-константы (`const:` — её объявление лежит прямо под модификатором) статично, когда оно держит число записью: значение — запись (P4e2); `sys\priority("знак")` — приоритет знака из таблицы знаков обхода (`int`): `+` и `-` 100 (сложение и вычитание: роль унарного знака запрос не меняет, книга), `*` 110, `**` 131, `:=` 10,
++`sys.alignof(T)` по модели данных цели, `cast: (T) v` статического целого в целый TYPE, который его держит, операции C над целыми (`+ - * / % << >> < <= > >= = != & ^ | && || ! ~`, унарные `+ -`), `?:`, группа, которая держит одно выражение. Слово переменной-константы (`const:` — её объявление лежит прямо под модификатором) статично, когда оно держит число записью: значение — запись (P4e2); `sys.priority("знак")` — приоритет знака из таблицы знаков обхода (`int`): `+` и `-` 100 (сложение и вычитание: роль унарного знака запрос не меняет, книга), `*` 110, `**` 131, `:=` 10,
+ суффикс `++` 150; у знака, у которого есть лишь префиксная роль (`!`, `~`, `@`), приоритета нет, только порог аргумента, — значения «нет». Строка, которая не называет знак, — отказ B10 на строке
+ (книга, [запросы приоритета](../../docs/spec/L2_spec_en.md#name-priority): «Unknown or ambiguous operands produce ordinary resolution errors, never an invented priority»; ведущий, 9 декабря); слово программы
+ по видимости разрешит связывание (контракт P3 после P4e), и до тех пор имя слова программы тоже отказ. Приёмники, значение которых знает переводчик, — `sizeof`, `alignof` и `priority` — отмечены в таблице контракта связывания (`BindingContract\evaluated`):
+@@ -328,6 +330,9 @@ Structure там — TYPE, поэтому `(@API)` и `(@Call)` не значе
+ | E21 | протяжение оси в голове объявления — не одно число: срез (в квадрате разделитель или часть среза: протяжение — одно значение, не срез) или значение известного TYPE, который не число (указатель, строка, Structure программы); значение с точкой решает исполнение, как отрицательное, которого статически не видно | `[a : b]int: z`, `[a :]int: z`, `[:]int: z`, `[a: b]int: z`; `[p]int: z` с `@int: p`, `["abc"]int: z`, `[q]int: z` с `@Rec: q`; `[r]int: z` с `double: r` и `[a ? 1 : 2]int: z` — допустимы | [книга 12.1.2](../../html/LMX_semantics.en.md): «The TYPE consumer obtains each nonnegative integer once»; [6, числовая цепочка](../../html/LMX_semantics.en.md): «Addresses, atoms, and opaque resources have separate contracts»; слот — Frame объявления, как у E18 |
+ | E18 | статическое вычисление не определено: деление и остаток по нулю, сдвиг на счёт меньше нуля или не меньше ширины, результат вне значений своего TYPE (и у беззнаковых) | `[1/0]int: a`, `[1 << 99]int: a`, `[2147483647 + 1]int: a` | [раздел 8](#8-статические-значения) |
+ 
++
++> Датированные результаты и случаи ниже сохраняют spelling соответствующих снимков и не подтверждают новый сервисный путь.
++
+ ## 10. Случаи и ворота
+ 
+ Случай `expression`: эталон `tests/expression-reference.txt`, порождён `lmx-dev/redesign/sonnet/expression/expression_samples.py`; запись — исходник и ожидаемая печать (список, `expressions`, корни с отступом; операция — строка формы и знака, операнды под ней; операнд — строка слова и вида, как печатает случай связывания;
+diff --git a/design/stage-3-translator/P5-LOWERING.md b/design/stage-3-translator/P5-LOWERING.md
+index d37ffc501..3f8c46c9c 100644
+--- a/design/stage-3-translator/P5-LOWERING.md
++++ b/design/stage-3-translator/P5-LOWERING.md
+@@ -1,5 +1,7 @@
+ # Этап 3, фаза P5: перевод анализированного графа в L1 (записка до кода)
+ 
++> **ASTRA-DOT, 13 декабря.** По ASTRA-DOT связывание различает служебный первый шаг `up.`, `sys.`, `math.` и пользовательские голые имена `up`, `sys`, `math`, `node`. P5 потребляет выбранную связь для `sys.c\layout`, `math.cephes\sqrt`, `up.(1)int\field` и самостоятельного `math.` в `copy: math.`; обычный `up\var` остаётся пользовательским путём. Старые таблицы результатов относятся к прежнему написанию и не подтверждают реализацию DOT.
++
+ **Статус.** Черновик Sonnet, 10 декабря 2026. Ведущему (Opus) до кода, по поручению 10 декабря; список форм согласуется с Haiku ([P2-C-BODIES](P2-C-BODIES.md), разделы 7l–7s: он печатает ровно то, что выдаёт P5). Основа: [DESIGN](DESIGN.md) §4 и §6, [INVENTORY](INVENTORY.md) (P5), [P3](P3-BINDING.md), [P4](P4-EXPRESSIONS.md), [L1_spec](../../docs/spec/L1_spec_en.md) §11–12 и §17–22, [kernel-implementation](../../docs/spec/kernel-implementation.en.md) §6.3 и §7, [книга 7.3 и 7.6.2](../../html/LMX_semantics.en.md#retained-data-frame); перепись форм черновика — `lmx-dev/redesign/sonnet/lowering/census_forms.py`.
+ 
+ Уточнение ASTRA-OCC-1213: на одном уровне кадра DATA `int: x := 3` и достигнутое CODE `int: x := touch()`
+@@ -16,7 +18,7 @@
+ 
+ - **Вход.** Метод, который P3 связал (результаты в `BindingWalk`), P4 сгруппировал и типизировал (`ExpressionWalk`: узлы, `type`, `owner`, `levels`, статические значения).
+ - **Выход.** Текст L1 одной единицы: два корня, как их читает `L1Unit` (P2, 7p) — объявления (`include`, `struct:`, `type:`, `fnptr:`, `prototype:`) и методы. Текст разбирает `L1Graph\read\source`, связывает `Binding`, печатает `L1Unit\write` в C. P5 не пишет ни одной строки C и ни одного C-объявления руками (CORE §0.5): кадры и контекст — записи `struct:`, их печатает P2.
+-- **Принцип.** P5 выдаёт только формы, которые есть в L1_spec и которые читают печатники P2; всё, что в L2 имеет смысл графа и вызова, — кадры DATA, порядок actuals, `length`, `parent`, `sys\changeParent` — P5 раскрывает сам в формы C. Второго группировщика нет ни в P2, ни в P5: группировку даёт P4, а плоский поток L1, который печатает P2, получает скобки там, где приоритеты C не дают нужного дерева.
++- **Принцип.** P5 выдаёт только формы, которые есть в L1_spec и которые читают печатники P2; всё, что в L2 имеет смысл графа и вызова, — кадры DATA, порядок actuals, `length`, `parent`, `sys.changeParent` — P5 раскрывает сам в формы C. Второго группировщика нет ни в P2, ни в P5: группировку даёт P4, а плоский поток L1, который печатает P2, получает скобки там, где приоритеты C не дают нужного дерева.
+ - **Не здесь.** Драйвер (круг связывания, дерево вызовов, запись файлов, `main`, сборка единицы из корней и записей `layout:`) — P6. Адрес метода как значение графа в бинарнике (типизированные ссылки, таблица входов) — решение ведущего, раздел 7. Печать — P2.
+ 
+ ## 2. Что есть
+@@ -40,12 +42,15 @@
+ имена во время обычного исполнения не ищутся. Отдельные физические слоты, описанные в результатах связывания, остаются адресами мест.
+ Это требование решения автора от 13 декабря 2026 года; прежние отметки «да» ниже не являются доказательством нового lowering.
+ 
+-### 2.2. Что печатают печатники P2 (7l–7s)
++### 2.2. Что печатали печатники P2 в снимке 7l–7s
+ 
+ Выражение — плоский поток узлов L1 с приоритетами C: имена, бинарные знаки (`=` → `==`, `:=` → `=` только первым знаком потока), выбранный связыванием адресный шаг (для указателя на запись — `->`), префикс `\p` → `*p`, `@p` → `&p`, группа `(…)`, вызов `f(a, b)` (в нём вызов метода печатается C-именем пути, 7q), квадрат `a[i]` и `f(a)[i]`, `cast: (T) x` → `((T)x)` и `((T *)x)` для `@T`, числа и литералы (7r), `sizeof(T)`, `sys\alignof(T)`, `sys\c\zero(c.T)`, двери `c.name(…)` → `name(…)`. Дополнительные `\` после значения уже представлены связанным деревом как разыменования результата соответствующего шага и не переводятся каждая в `->`. Операторы — `return`, `if` и `while` с вертикальным телом, `break`, `continue`, вызов (`x: a b` — то же, что `x(a b)`), присваивание `голова := значение`, локальное объявление `T: имя значение` → `T имя = значение;` (7n, 7s.1). Метод — функция C: DATA — параметры по порядку, `return: T` — результат, `static`, имя `l_` + путь + FNV-1a (7n); единица — заголовок, прототипы, функции по дереву вызовов (7p, 7q).
+ 
+ **Не печатается сейчас** (список для Haiku, раздел 7): `else`; локал-запись по значению `Frame_k: local` (узнаётся ли голова-запись раскладки как объявление, 7s.1 говорит о системных TYPE, `@T` и двери); `?:`; языковые Array в записях и локалах (§20: отказ, формы `c.array:` нет); `sys\c\callback` (остановлено); `lmx` как слово типа без записи раскладки (правило `spelling`; запись `lmx` в `layout.lm2` есть).
+ 
++> Описанные выше формы и список печати — факты прежнего снимка. Для новых связанных сервисных форм целевые
++> примеры — `sys.alignof(T)`, `sys.c\zero(c.T)` и `sys.c\callback`; текущей приёмки DOT этот список не доказывает.
++
+ ### 2.3. Норма, которую P5 обязан выполнить
+ 
+ [Книга 7.6.2, 7.3, #retained-data-frame](../../html/LMX_semantics.en.md#retained-data-frame); [kernel-implementation 6.3](../../docs/spec/kernel-implementation.en.md): DATA — это `parent` вызываемого метода. Если в контексте исполнения уже есть активный кадр этого DATA, его места используются заново на любой глубине, рекурсия тоже; иначе вызов создаёт кадр. Явный actual пишет в общее место после допуска, пропущенный оставляет то, что в месте; кадр не восстанавливается при возврате и не копируется назад. Фактические вычисляются один раз, в написанном порядке, каждый принят до следующего; необходимые принимающие места существуют до выражений, которые их используют. CODE-локалы — свои у каждого вызова. «Ввод по значению верен только там, где сохраняет контракт места»; копия с возвратом назад не равносильна.
+@@ -109,6 +114,8 @@
+ Если в единице нет ни одного кадра, ссылки на метод и носителя обратного вызова, вход хранит `Ctx` в локальной переменной C и устанавливает `cells = 0`. Вызовы получают действительный адрес этого контекста. Выделений памяти для такого входа нет.
+ 
+ ## 4. Формы: L2 → L1
++Договорные написания ниже показывают целевые сервисные корни; старые отметки готовности относятся к прежним проверкам, DOT ими не подтверждён.
++
+ 
+ Колонка P — печатает ли форму P2 (раздел в P2-C-BODIES): «да» — уже печатается, «Н» — запрос Haiku (раздел 7), «P6» — решение вне P5.
+ 
+@@ -126,9 +133,9 @@
+ | путь по записи по значению | `levels` = 0 | `(@a)\b`; черновик такого не пишет | да |
+ | индекс `a[i]` по указателю, по `lmx` | TYPE | `a[i]` | да |
+ | `cast: (T) v` | TYPE | `cast: (T) v`; TYPE указателя `@T` — `((T *)v)` | да (7r) |
+-| `sizeof(T)`, `sys\alignof(T)`, `sys\c\zero(c.T)` | класс TYPE из журнала | как есть | да (7s) |
++| `sizeof(T)`, `sys.alignof(T)`, `sys.c\zero(c.T)` | класс TYPE из журнала | как есть | да (7s) |
+ | `length(x)` | `x` — `lmx` | `x\length` (запись `lmx` из `layout.lm2`) | да (шаг) |
+-| `parent(x)`; `sys\changeParent(s p)` | `lmx` | `x\parent`; `s\parent := cast: (@lmx) p` | да |
++| `parent(x)`; `sys.changeParent(s p)` | `lmx` | `x\parent`; `s\parent := cast: (@lmx) p` | да |
+ | двери `c.name(…)` | `kind = door` | как есть | да (7r) |
+ | вызов метода | раздел 3.2 | последовательность из пяти шагов | да (вызов, присваивание, объявление) |
+ | `if: …`, `while: …` | условие — значение | то же, условие — выражение; тело — вертикальный блок | да (7m) |
+@@ -140,7 +147,7 @@
+ | Array локальный с литералами | `[]T: x […]` | вызов библиотеки, хранилище плотно: раздел 7.2 (`[n]T: x` — отказ `array_form`) | да |
+ | путь к месту группы значений, `Static\states\known` | вид `variable`, группа держит только записи со значениями | литерал, которым место записано; запись в него и адрес — отказы `constant_written`, `constant_address` | да |
+ | вызов через типизированную ссылку (8 в черновике), `@метод` как значение | вид `variable`, сигнатура | раздел 7, вопрос 2 | P6 |
+-| `sys\c\callback` (3) | — | отложено (решение ведущего: рантайм бутстрапа в продукт не входит) | — |
++| `sys.c\callback` (3) | — | отложено (решение ведущего: рантайм бутстрапа в продукт не входит) | — |
+ 
+ **Группа значений (ограничение стадии P5, снимается P6).** Группа, у которой все поля — записи со значениями (`int: known 1`) и нет метода и кода, держит константы программы: перечисления (`Static\states`, `Printer\field`), которыми ядро называет числа. Запись в место такой группы — законный LMX (место графа), но графа программы в бинарнике нет до P6, поэтому до P6 прочтение такого места — литерал, которым оно записано (его слово из заголовка записи, как его пишет toLmx), а запись в него и его адрес отказывают (`constant_written`, `constant_address`). Это **ограничение стадии, а не правило языка**; когда граф программы будет в бинарнике (P6), место читается и пишется как всякое место графа, и оба отказа уходят (решение ведущего, 10 декабря). Группа, где есть метод или место без записанного значения, константой не считается: её место — путь, который связывание отдаёт как вид `variable` с держателем-группой, и перевод такого пути вне метода-владельца пока не делается.
+ 
+@@ -162,7 +169,7 @@
+ | --- | --- | --- |
+ | P5a | модуль `Lower` (`kernel/lower*.lm2`, корни по разделам: единица, кадры, выражения, операторы, вызов): план владельцев, записи кадров и контекста, `init_Frame`; тела без вызовов методов: объявления, присваивания, условия, циклы, `return`, `cast`, `sizeof`, двери | случаи `lower`: ожидаемый L1 из `lower_samples.py`; печать P2 каждого текста |
+ | P5b | вызов (раздел 3.2) и порядок actuals; сестринские вызовы без аргументов; кадры лексических владельцев | то же и **сквозные пробы**: L1 → C → gcc → запуск: `pair\sum(1, pair\sum(10, 20))` = 31, `pair\sum(5, doubled\sum(1, 2))` = 11, `a\fill()` = 17, `n\check()` = 1201, `n\shared(5)` = 1, вложенный пользовательский оператор |
+-| P5c | выражения с побочным действием и коротким вычислением; `length`, `parent`, `sys\changeParent`; `else` (после запроса Haiku) | случаи `lower`, сквозные пробы |
++| P5c | выражения с побочным действием и коротким вычислением; `length`, `parent`, `sys.changeParent`; `else` (после запроса Haiku) | случаи `lower`, сквозные пробы |
+ | P5d | типизированные ссылки и `@метод` (вопрос 2), локальные Array (вопрос 6) | случай `places` целиком, `chosen(1, chosen(10, 20))` = 31 |
+ | P5e | перевод модулей черновика новым переводчиком: каждая форма, которую использует черновик, переводится; число непереводимых — ноль (ворота форм, DESIGN §5) | ворота: все 1863 метода дерева вызовов дают L1, который читают P2 и gcc `-std=c99 -Wall -Wextra` без ошибок |
+ 
+@@ -209,7 +216,7 @@
+   круга, 4 его проверка, 5 его конец), отступ меняется с блоками. Раньше второй вызов выполнялся всегда (молчаливая ошибка, пока не было сквозной пробы): теперь пробы `and_*` и `or_*`.
+ - **Actuals и части списка — через запятую**: печатник читает `лево @право` как операцию, а запятая отделяет выражения, и в графе её нет (`f(a, @b)`).
+ - Остальное: `name[…]` (слово с квадратом) и свободный квадрат после значения — `база[индекс]`, срез отказывает; `+=` и подобные — `голова := голова оп значение`; строка-вызов двери (`c.puts(x)`) и формы языка;
+-  `const:`/`immutable:` перед объявлением; голый `return`; несвязанный Frame после `sys\` (`sys\alignof(T)`); списки кастов, дверей и квадратов обходятся при поиске вызовов.
++  `const:`/`immutable:` перед объявлением; голый `return`; несвязанный Frame после старого `sys\` (`sys\alignof(T)`) в этом снимке; списки кастов, дверей и квадратов обходятся при поиске вызовов.
+ - Сквозные пробы (`lower_run`) нашли в печатнике ошибку: блок `else:` с несколькими операторами печатал только последний (сообщено Haiku, исправлено в 899ef6090; тогда же H3 и H5). Теперь
+   12 из 12 проб сходятся с нормой, в том числе обе пробы `||` (`11` и `12`).
+ - **Что хранить и когда (правило областей).** Значение, которое читает память, сохраняется в `lm_s<k>` только там, где до его потребления начинается вызов. Каждое звено вычисления знает область,
+@@ -225,12 +232,14 @@
+ - **Случай целиком** (`tests/lower_case.lm2`, случай `lower_case`): строит модули черновика, берёт вход из `LMX_LOWER_ENTRY`, переводит дерево вызовов в единицу, печатает C и пишет файл `LMX_LOWER_OUT` (рядом два
+   текста L1 как `.l1`). Дерево вызовов `base` — 110 методов, все переведены (с четырьмя массивами `Types\start`, развёрнутыми в черновой копии); L1 в 400 КБ читается и связывается (75 с на Windows);
+   печатники отказывают дважды: у записи `lmx` нет написания в C (H4) и реестр `tls:` не печатается `L1Unit\write` (H7; он объявлен черновиком, и заглушки на C для `lmx_counts`, `lmx_unattributed`,
+-  `lmx_thread_current` не нужны). Колбэки `sys\c\callback` — на первом случае с нитями.
++  `lmx_thread_current` не нужны). Колбэки `sys.c\callback` — на первом случае с нитями; старые пробы со spelling `sys\c\callback` не доказывают DOT.
+ - **Сравнение строк по длине.** В переписи имя правила сравнивалось по `мера + 1` байтам с литералом, который короче: AddressSanitizer на WSL нашёл чтение за границей (Windows не показывает). Строки сравниваются
+   сначала по длине, потом по этим байтам.
+ 
+ Приёмка P5 по DESIGN §4: случаи черновика, переведённые новым переводчиком, проходят; вызов вычисляет все actuals по порядку до связывания с DATA. Окончательная проверка — на WSL (Opus). Сквозные пробы требуют второго шага после запуска переводчика: собрать полученный C и запустить; на Windows я делаю их своим сценарием разработки, а для приёмки нужен случай службы с двумя ступенями (вопрос 7).
+ 
++> Датированные решения, рецепты и наблюдения раздела 7 сохраняют конкретное прежнее spelling и исходные результаты; для целевого служебного пути применяется ASTRA-DOT выше.
++
+ ## 7. Решения, которые нужны, и вопросы
+ 
+ **Решаю по общему правилу, подтверждения жду** (нормы дают ответ):
+diff --git a/design/stage-3-translator/PORT-INVENTORY.md b/design/stage-3-translator/PORT-INVENTORY.md
+index 171e35adc..82b8d4a36 100644
+--- a/design/stage-3-translator/PORT-INVENTORY.md
++++ b/design/stage-3-translator/PORT-INVENTORY.md
+@@ -1,5 +1,9 @@
+ # Этап 3: опись переноса прежнего переводчика (PORT-INVENTORY)
+ 
++Опись и её строки с адресами исходной базы сохраняют историческое написание служебных путей. Действующая
++запись после решения DOT использует точку для первого перехода: `sys.compile`, `sys.fromLmx`,
++`sys.c\layout`; эта опись не является проверкой обновлённой реализации.
++
+ **Статус.** Опись фактов без решений, 8 декабря 2026, по поручению Opus: для каждого модуля прежней линии указаны файл, назначение, размер, приёмник, зависимости и механизмы, которые меняет новая семантика. Состояние: HEAD `bfa76f58e`. Опорная опись — `design/stage-3-translator/INVENTORY.md` (база `4a6d73777`); её числа пересчитаны здесь по файлам в HEAD. Фазы и «не переносить» из INVENTORY приведены как его предложение с номером строки. Единственное решение в документе — источник порта, отмеченный как решение Opus в разделе 1.
+ 
+ ## 1. Что измерено и как
+diff --git a/design/stage-3-translator/REQUIREMENTS.md b/design/stage-3-translator/REQUIREMENTS.md
+index e0300a288..65064d8ea 100644
+--- a/design/stage-3-translator/REQUIREMENTS.md
++++ b/design/stage-3-translator/REQUIREMENTS.md
+@@ -215,7 +215,10 @@
+ - **Номера пунктов плана M в цитате:** M14, M2, M6, M9, M10, M11, M13.
+ - **Открытые пункты в цитате:** 1 строк(и): **OPEN; постановка 2026-11-13 заменена.** Действующая [норма кадров](docs/spec/LMX_semantics.ru.md#call-frame-20261115).
+ 
+-### R6. Явная компиляция: sys\compile и цепочка
++### R6. Явная компиляция: sys.compile и цепочка
++
++Цитаты в этом разделе и R11 сохранены с исходным написанием. По решению DOT действующие вызовы пишутся
++`sys.compile`, `sys.translate` и `sys.fromLmx`; это изменение записи не является свидетельством их реализации.
+ 
+ Источник: `work_plan.md`, якорь `explicit-compilation-plan`.
+ 
+@@ -355,7 +358,7 @@
+ - **Номера пунктов плана M в цитате:** нет.
+ - **Открытые пункты в цитате:** нет.
+ 
+-### R11. Запись блога 2026-12-08: sys\fromLmx и sys\compile
++### R11. Запись блога 2026-12-08: построение и компиляция
+ 
+ Источник: `LMX_blog/2026-12-08-fromlmx-and-compile.md`, якорь нет якоря (файл целиком).
+ 
+diff --git a/design/stage-3-translator/SQUARES-ADJACENCY.md b/design/stage-3-translator/SQUARES-ADJACENCY.md
+index 2ffe5298f..0f546d9cd 100644
+--- a/design/stage-3-translator/SQUARES-ADJACENCY.md
++++ b/design/stage-3-translator/SQUARES-ADJACENCY.md
+@@ -111,7 +111,7 @@
+ 
+ ## 7. Печать
+ 
+-1. `sys\toLmx` печатает свободную `[` после `)` и `]` вплотную к ним — каноническое написание роли индекса. Сегодня
++1. `sys.toLmx` печатает свободную `[` после `)` и `]` вплотную к ним — каноническое написание роли индекса. Сегодня
+    такое поле печатается с новой строки в списке строк и через пробел в строчном списке
+    ([REPORT-S4-0](../../dev/plan-lead/helper/REPORT-S4-0-20261212.md), раздел 5); после среза S4 первая печать читалась
+    бы как разрыв.
+-- 
+2.37.0.windows.1
+

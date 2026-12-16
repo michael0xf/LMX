@@ -1,0 +1,1486 @@
+# Archive of the worktree codex-sol-k2-catalogue-select (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/sol-k2-catalogue-select/LMX
+# HEAD at removal: a3d7d593b1e4fc2b261180aba7db9dc7ecfe72e6 Record the catalogue result selection checks
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 10 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 498f9fdbe3b0f84a61892ab1b657fe0fdedfd24c Mon Sep 17 00:00:00 2001
+From: Sol <sol@codex.local>
+Date: Sun, 13 Dec 2026 22:19:26 -0300
+Subject: [PATCH 01/10] Use an explicit initializer in the graph translation
+ probe
+
+---
+ tools/lmx_dev/tests/test_graph_tools.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index 4a90c55d6..f9e27ecda 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -56,7 +56,7 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual({r['kind'] for r in kinds['items']},{'structure','leaf'})
+ 
+     def test_static_and_translation_facts_and_no_execution(self):
+-        self.path.write_text('include: "<stdio.h>"\nP:\n    int: x 1\n    return: int\n    run:\n        c.puts("would execute")\n        return: x\n')
++        self.path.write_text('include: "<stdio.h>"\nP:\n    int: x := 1\n    return: int\n    run:\n        c.puts("would execute")\n        return: x\n')
+         built=self.build('translate')
+         facts=built['items'][0]
+         query=self.tools.query_catalogue(sql='SELECT (SELECT COUNT(*) FROM decl) AS declarations,(SELECT COUNT(*) FROM csym) AS symbols,(SELECT COUNT(*) FROM ref) AS refs')
+-- 
+2.37.0.windows.1
+
+
+From 962c0126350793e105bfcfe261f3d0ffeb9abbca Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:27:04 -0300
+Subject: [PATCH 02/10] Retain current translation facts after syntax inventory
+
+---
+ tools/lmx_dev/catalogue_scope.py        | 74 ++++++++++++++++++++
+ tools/lmx_dev/graph_tools.py            | 93 ++++++-------------------
+ tools/lmx_dev/new_sources.py            | 18 ++++-
+ tools/lmx_dev/source_catalogue.py       | 86 ++++++++++++++++++++---
+ tools/lmx_dev/tests/test_graph_tools.py | 47 ++++++++++++-
+ 5 files changed, 235 insertions(+), 83 deletions(-)
+ create mode 100644 tools/lmx_dev/catalogue_scope.py
+
+diff --git a/tools/lmx_dev/catalogue_scope.py b/tools/lmx_dev/catalogue_scope.py
+new file mode 100644
+index 000000000..aafb8e72d
+--- /dev/null
++++ b/tools/lmx_dev/catalogue_scope.py
+@@ -0,0 +1,74 @@
++"""Select the source and target profile shared by graph builds and live queries."""
++
++import json
++import os
++from pathlib import Path
++
++from .new_sources import source_set
++from .tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree
++
++
++class ScopeConflict(ValueError):
++    def __init__(self, reason, message, **options):
++        super().__init__(message)
++        self.reason=reason
++        self.options=options
++
++
++def project_path(root,value,exists=True):
++    if not isinstance(value,str) or not value or '\0' in value:raise ValueError('Expected a project-relative path')
++    path=(root/value).resolve()
++    if not path.is_relative_to(root):raise ValueError('Path escapes the project')
++    if exists and not path.exists():raise ValueError('Path does not exist: '+value)
++    return path
++
++def select_scope(root,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
++    tree=select_tree(root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
++    kernel2=root/KERNEL2_TREE
++    values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/']))
++    files=set();entries=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
++    for value in values:
++        lexical=Path(os.path.abspath(root/value)) if isinstance(value,str) else root
++        path=project_path(root, value)
++        if tree.name == KERNEL2_TREE and (not lexical.is_relative_to(tree.path) or not path.is_relative_to(tree.path)):
++            raise ValueError('Catalogue scope must stay in the selected tree')
++        if tree.name == DEFAULT_TREE and (lexical.is_relative_to(kernel2) or path.is_relative_to(kernel2)):
++            raise ValueError('Select kernel-2 to index its sources')
++        manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
++        if manifest and manifest.is_file():
++            if tree.name == KERNEL2_TREE and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
++                raise ValueError('The selected tree must use its own bootstrap-check manifest')
++            data=json.loads(manifest.read_text(encoding='utf-8-sig'))
++            candidates=[]
++            for item in data.get('inputs',[]):
++                p=(manifest.parent/item).resolve()
++                if not p.is_relative_to(root):raise ValueError('Manifest input escapes project')
++                candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
++            if not candidates:raise ValueError('Manifest has no source inputs')
++            selected=source_set(root,candidates[0],entry_override if require_entry else '',
++                                manifest_override=manifest)
++            files.update(Path(p) for p in selected['sources']);model={'data_model':selected['data_model'],'target_os':selected['target_os']};profiles.add((selected['data_model'],selected['target_os']));manifests.append(manifest)
++            if require_entry and selected['entry']:
++                entries.add(selected['entry'])
++        elif path.is_dir():
++            files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1')
++                         and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
++        else:files.add(path)
++    if not files:raise ValueError('No source files in scope')
++    if len(profiles)>1:
++        available=[{'dataModel':model,'targetOs':target_os} for model,target_os in sorted(profiles)]
++        raise ScopeConflict('mixedProfiles','Catalogue scope combines different data_model/target_os profiles',
++                            availableProfiles=available)
++    if require_entry and not entry_override and len(entries)>1:
++        raise ScopeConflict('multipleEntries','Catalogue scope names different entries; choose one entry explicitly',
++                            availableEntries=sorted(entries))
++    entry=entry_override if require_entry and entry_override else next(iter(entries),'') if require_entry else ''
++    names=[]
++    for path in sorted(files):
++        actual=project_path(root, path.relative_to(root).as_posix())
++        if tree.name == KERNEL2_TREE and not actual.is_relative_to(tree.path):
++            raise ValueError('Catalogue input escapes the selected tree')
++        if tree.name == DEFAULT_TREE and actual.is_relative_to(kernel2):
++            raise ValueError('Another kernel tree requires its own catalogue')
++        names.append(actual.relative_to(root).as_posix())
++    return names,entry,model,manifests
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index 41f5d46df..ef4a66d06 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -12,20 +12,14 @@ import time
+ import uuid
+ 
+ from .catalogue_export import open_export
+-from .new_sources import source_set,settings
++from .catalogue_scope import ScopeConflict, project_path, select_scope
++from .new_sources import settings
+ from .process import execute
+-from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
++from .runner import Runner,Unavailable,machine_lock,snapshot,write_json
+ from .source_catalogue import SourceCatalogue,producer_hash,page
+ from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
+ 
+ 
+-class ScopeConflict(ValueError):
+-    def __init__(self, reason, message, **options):
+-        super().__init__(message)
+-        self.reason=reason
+-        self.options=options
+-
+-
+ class GraphTools:
+     def __init__(self,root:Path,config:Path|None=None,cancel=None):
+         self.root=Path(root).resolve()
+@@ -33,12 +27,8 @@ class GraphTools:
+         self.catalogue=SourceCatalogue(self.root)
+         self.cancel=cancel or threading.Event()
+ 
+-    def _path(self,value,exists=True):
+-        if not isinstance(value,str) or not value or '\0' in value:raise ValueError('Expected a project-relative path')
+-        path=(self.root/value).resolve()
+-        if not path.is_relative_to(self.root):raise ValueError('Path escapes the project')
+-        if exists and not path.exists():raise ValueError('Path does not exist: '+value)
+-        return path
++    def _path(self, value, exists=True):
++        return project_path(self.root, value, exists)
+ 
+     def _revision(self,value='HEAD'):
+         if not isinstance(value,str) or value.startswith('-') or '\0' in value:raise ValueError('Invalid git revision')
+@@ -47,56 +37,8 @@ class GraphTools:
+         if result.returncode:raise ValueError('Unknown git revision: '+value)
+         return result.stdout.strip()
+ 
+-    def _scope(self,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
+-        tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+-        kernel2=self.root/KERNEL2_TREE
+-        values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/']))
+-        files=set();entries=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
+-        for value in values:
+-            lexical=Path(os.path.abspath(self.root/value)) if isinstance(value,str) else self.root
+-            path=self._path(value)
+-            if tree.name == KERNEL2_TREE and (not lexical.is_relative_to(tree.path) or not path.is_relative_to(tree.path)):
+-                raise ValueError('Catalogue scope must stay in the selected tree')
+-            if tree.name == DEFAULT_TREE and (lexical.is_relative_to(kernel2) or path.is_relative_to(kernel2)):
+-                raise ValueError('Select kernel-2 to index its sources')
+-            manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
+-            if manifest and manifest.is_file():
+-                if tree.name == KERNEL2_TREE and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
+-                    raise ValueError('The selected tree must use its own bootstrap-check manifest')
+-                data=json.loads(manifest.read_text(encoding='utf-8-sig'))
+-                candidates=[]
+-                for item in data.get('inputs',[]):
+-                    p=(manifest.parent/item).resolve()
+-                    if not p.is_relative_to(self.root):raise ValueError('Manifest input escapes project')
+-                    candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
+-                if not candidates:raise ValueError('Manifest has no source inputs')
+-                selected=source_set(self.root,candidates[0],entry_override if require_entry else '',
+-                                    manifest_override=manifest)
+-                files.update(Path(p) for p in selected['sources']);model={'data_model':selected['data_model'],'target_os':selected['target_os']};profiles.add((selected['data_model'],selected['target_os']));manifests.append(manifest)
+-                if require_entry and selected['entry']:
+-                    entries.add(selected['entry'])
+-            elif path.is_dir():
+-                files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1')
+-                             and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
+-            else:files.add(path)
+-        if not files:raise ValueError('No source files in scope')
+-        if len(profiles)>1:
+-            available=[{'dataModel':model,'targetOs':target_os} for model,target_os in sorted(profiles)]
+-            raise ScopeConflict('mixedProfiles','Catalogue scope combines different data_model/target_os profiles',
+-                                availableProfiles=available)
+-        if require_entry and not entry_override and len(entries)>1:
+-            raise ScopeConflict('multipleEntries','Catalogue scope names different entries; choose one entry explicitly',
+-                                availableEntries=sorted(entries))
+-        entry=entry_override if require_entry and entry_override else next(iter(entries),'') if require_entry else ''
+-        names=[]
+-        for path in sorted(files):
+-            actual=self._path(path.relative_to(self.root).as_posix())
+-            if tree.name == KERNEL2_TREE and not actual.is_relative_to(tree.path):
+-                raise ValueError('Catalogue input escapes the selected tree')
+-            if tree.name == DEFAULT_TREE and actual.is_relative_to(kernel2):
+-                raise ValueError('Another kernel tree requires its own catalogue')
+-            names.append(actual.relative_to(self.root).as_posix())
+-        return names,entry,model,manifests
++    def _scope(self, scope, tree_root=DEFAULT_TREE, entry_override='', require_entry=True):
++        return select_scope(self.root, scope, tree_root, entry_override, require_entry)
+ 
+     def ingest_export(self,path,request):
+         mapping=request.get('sourceMapping',{})
+@@ -140,10 +82,12 @@ class GraphTools:
+                 run_dir=self.root/'build/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
+                 run_dir.mkdir(parents=True)
+                 request={'root':str(self.root),'operation':operation,'sources':sources,'producer':producer,
+-                         'sourceHashes':{name:sha(self.root/name) for name in sources} if operation!='graph_diff' else {},
++                         'sourceHashes':{name:before[str(self._path(name))] for name in sources} if operation!='graph_diff' else {},
+                          'sourceMapping':{name:name for name in sources},'output':str(run_dir/'result.json'),**(extra or {})}
+                 if ledger is not None:
+                     request['ledgerHash']=before[str(ledger)]
++                    request['manifestHashes'] = {path.relative_to(self.root).as_posix(): before[str(path)]
++                                                 for path in watch_extra}
+                 write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
+                 state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
+                     self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
+@@ -152,9 +96,17 @@ class GraphTools:
+                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
+                 membership_changed=False
+                 if operation=='catalogue_build' and request.get('scope') is not None:
+-                    try:membership_changed=self._scope(request['scope'],request.get('treeRoot',DEFAULT_TREE),
+-                                                       request.get('entry',''),request.get('phase')!='syntax')[0]!=sources
+-                    except (ValueError,OSError):membership_changed=True
++                    try:
++                        selected_sources, entry, profile, manifests = self._scope(
++                            request['scope'], request['treeRoot'], request['entry'], request['phase'] != 'syntax')
++                        membership_changed = (
++                            selected_sources != sources
++                            or bool(request['phase'] != 'syntax' and entry != request['entry'])
++                            or any(request[key] != value for key, value in profile.items())
++                            or {path.relative_to(self.root).as_posix() for path in manifests} != request['manifestHashes'].keys()
++                        )
++                    except (ValueError, OSError):
++                        membership_changed = True
+                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
+                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
+                         'runDirectory':run_dir.relative_to(self.root).as_posix()}
+@@ -166,7 +118,8 @@ class GraphTools:
+                     else:
+                         if operation=='catalogue_build' and payload.get('export'):
+                             export=payload.pop('export');write_json(run_dir/'catalogue.json',export)
+-                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request)
++                            result['catalogue']=self.ingest_export(
++                                run_dir/'catalogue.json', dict(request, catalogueResult=payload['result']))
+                             payload['items']=[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
+                                 'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']]
+                         result.update(payload)
+diff --git a/tools/lmx_dev/new_sources.py b/tools/lmx_dev/new_sources.py
+index 23dd90856..e28adf7ff 100644
+--- a/tools/lmx_dev/new_sources.py
++++ b/tools/lmx_dev/new_sources.py
+@@ -16,7 +16,7 @@ import time
+ import uuid
+ 
+ from .process import available_memory_mb, execute
+-from .tree_selection import KERNEL2_TREE, tree_for_source
++from .tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree, tree_for_source
+ 
+ # The folder name written by run(): UTC second, then twelve hex digits. Lexical order is chronological.
+ RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
+@@ -262,7 +262,19 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
+                 watch.append(Path(request["manifest"]))
+             if runner.config.exists():
+                 watch.append(runner.config)
++            if catalogue and 'ledger' not in request:
++                tree = select_tree(runner.root, DEFAULT_TREE, require_exists=False)
++                catalogue_ledger = tree.member(tree.ledger)
++                watch.append(catalogue_ledger)
++            else:
++                catalogue_ledger = None
+             before = snapshot(watch)
++            if catalogue:
++                request['checkSource'] = source.relative_to(runner.root).as_posix()
++                request['manifestHashes'] = ({Path(request['manifest']).relative_to(runner.root).as_posix():
++                                              before[request['manifest']]} if request['manifest'] else {})
++                if catalogue_ledger is not None:
++                    request['catalogueLedgerHash'] = before[str(catalogue_ledger)]
+             write_json(run_dir / "inputs-before.json", before)
+             common = Path(os.path.commonpath([Path(path).parent for path in request["sources"]]))
+             request.update(sourceMapping={Path(path).relative_to(common).as_posix():
+@@ -332,7 +344,9 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
+                 export = Path(request["catalogue_output"])
+                 if export.is_file():
+                     from .graph_tools import GraphTools
+-                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(export, request)
++                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(
++                        export, dict(request, catalogueResult=result['result'],
++                                     ledgerHash=request.get('ledgerHash', request.get('catalogueLedgerHash'))))
+     except Unavailable as error:
+         result["message"] = str(error)
+     except KeyboardInterrupt:
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index 15bb72135..9233a2c01 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -9,6 +9,8 @@ import re
+ import sqlite3
+ import time
+ from datetime import datetime, timezone
++from .catalogue_scope import select_scope
++from .new_sources import source_set
+ from .tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree
+ 
+ SCHEMA = '''
+@@ -102,13 +104,51 @@ class SourceCatalogue:
+         if current.name == KERNEL2_TREE and self.path.resolve() != self.path:
+             raise ValueError('Selected catalogue path must not resolve through a link')
+ 
++    def _selection_is_current(self, closure):
++        # Reapply the original selection so new files in an input directory are visible.
++        manifests = closure.get('manifestHashes', {})
++        entry = closure.get('entry', '')
++        profile = {key: closure.get(key) for key in ('data_model', 'target_os')}
++        if 'scope' in closure:
++            sources, _, current_profile, paths = select_scope(
++                self.root, closure['scope'], self.tree.name, entry, bool(entry))
++        elif 'checkSource' in closure:
++            selected = source_set(self.root, self._source_path(closure['checkSource']), entry, profile)
++            sources = [Path(name).relative_to(self.root).as_posix() for name in selected['sources']]
++            current_profile = {key: selected[key] for key in profile}
++            paths = [Path(selected['manifest'])] if selected['manifest'] else []
++        else:
++            return True
++        return (set(sources) == closure['sources'].keys()
++                and current_profile == profile
++                and {path.relative_to(self.root).as_posix() for path in paths} == manifests.keys())
++
++    def _manifest_hashes_match(self, manifests):
++        return all(digest(self._source_path(name)) == expected for name, expected in manifests.items())
++
+     def ingest(self, export: dict, mapping: dict, hashes: dict, producer: str, phase: str, context=None):
+         self._check_tree()
+         if export.get('format')!='lmx-source-graph-1' or phase not in PHASES:
+             raise ValueError('Unsupported source graph export')
+         for name in hashes:
+             self._source_path(name)
+-        expected_ledger=(context or {}).get('ledgerHash',_NO_LEDGER_HASH)
++        context = context or {}
++        expected_ledger = context.get('ledgerHash', _NO_LEDGER_HASH)
++        closure_fields = {'sources': hashes, 'entry': context.get('entry', ''),
++                          'data_model': context.get('data_model'), 'target_os': context.get('target_os')}
++        closure_fields.update({key: context[key] for key in ('scope', 'checkSource', 'manifestHashes', 'ledgerHash')
++                               if key in context})
++        closure = json.dumps(closure_fields, sort_keys=True, separators=(',', ':'))
++        manifests = closure_fields.get('manifestHashes', {})
++        if not self._manifest_hashes_match(manifests) or not self._selection_is_current(closure_fields):
++            raise ValueError('Source selection changed before catalogue publication')
++        clean_syntax = (phase == context.get('phase') == 'syntax'
++                        and context.get('catalogueResult') == 'passed'
++                        and 'manifestHashes' in closure_fields)
++        preserve_stronger = context.get('catalogueResult', 'passed') == 'passed' and context.get('phase', phase) == phase
++        syntax_snapshot = {key: value for key, value in closure_fields.items()
++                           if key not in ('entry', 'scope', 'checkSource')}
++        compatible = {}
+         if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+             raise ValueError('Selected module ledger changed before catalogue publication')
+         self.path.parent.mkdir(parents=True,exist_ok=True)
+@@ -129,11 +169,22 @@ class SourceCatalogue:
+                     if expected is None or digest(path)!=expected:
+                         raise ValueError('Source changed before catalogue publication: '+name)
+                     previous=db.execute('SELECT id,sha256,producer,phase,closure FROM file WHERE path=?',(name,)).fetchone()
+-                    closure=json.dumps({'sources':hashes,'entry':(context or {}).get('entry',''),
+-                                        'data_model':(context or {}).get('data_model'),'target_os':(context or {}).get('target_os')},sort_keys=True,separators=(',',':'))
+-                    if previous and previous[1]==expected and previous[2]==producer and previous[4]==closure and PHASES[previous[3]]>PHASES[phase]:
+-                        # A later syntax check must not erase completed lowering.
+-                        continue
++                    if (previous and previous[1] == expected and previous[2] == producer
++                            and PHASES[previous[3]] > PHASES[phase] and preserve_stronger and not item['diagnostics']):
++                        prior_closure = previous[4]
++                        if prior_closure not in compatible:
++                            prior = json.loads(prior_closure)
++                            prior_snapshot = {key: value for key, value in prior.items()
++                                              if key not in ('entry', 'scope', 'checkSource')}
++                            same_entry = not closure_fields['entry'] or closure_fields['entry'] == prior.get('entry', '')
++                            matches_snapshot = clean_syntax and same_entry and prior_snapshot == syntax_snapshot
++                            try:
++                                compatible[prior_closure] = (prior_closure == closure
++                                    or (matches_snapshot and self._selection_is_current(prior)))
++                            except (ValueError, OSError):
++                                compatible[prior_closure] = False
++                        if compatible[prior_closure]:
++                            continue
+                     if previous:
+                         db.execute('DELETE FROM file WHERE id=?',(previous[0],))
+                     file_id=db.execute('INSERT INTO file(path,sha256,producer,indexedAt,phase,closure) VALUES(?,?,?,?,?,?)',
+@@ -159,6 +210,8 @@ class SourceCatalogue:
+                     for diag in item['diagnostics']:
+                         db.execute('INSERT INTO diag(file,phase,code,message,line,col) VALUES(?,?,?,?,?,?)',
+                             (fid,diag.get('phase',phase),diag.get('code'),diag['message'],diag.get('line',1),diag.get('column',diag.get('col',1))))
++                if not self._manifest_hashes_match(manifests) or not self._selection_is_current(closure_fields):
++                    raise ValueError('Source selection changed during catalogue publication')
+                 self._ledger(db,expected_ledger)
+                 if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+                     raise ValueError('Selected module ledger changed during catalogue publication')
+@@ -220,10 +273,23 @@ class SourceCatalogue:
+                     else:
+                         hashes[name]=digest(path)
+                 return hashes[name]
++            live_closures = {}
++            current_ledger = digest(self.tree.member(self.tree.ledger))
+             for row in files:
+-                closure=json.loads(row['closure'])
+-                source_hashes=closure.get('sources',closure)
+-                good=row['producer']==producer and row['sha256']==live_hash(row['path']) and all(live_hash(name)==sha for name,sha in source_hashes.items())
++                serialized = row['closure']
++                good = row['producer'] == producer and row['sha256'] == live_hash(row['path'])
++                if good and serialized not in live_closures:
++                    closure = json.loads(serialized)
++                    try:
++                        live_closures[serialized] = (
++                            all(live_hash(name) == sha for name, sha in closure.get('sources', closure).items())
++                            and all(live_hash(name) == sha for name, sha in closure.get('manifestHashes', {}).items())
++                            and closure.get('ledgerHash', current_ledger) == current_ledger
++                            and self._selection_is_current(closure)
++                        )
++                    except (ValueError, OSError):
++                        live_closures[serialized] = False
++                good = good and live_closures[serialized]
+                 (current if good else stale).append(row['id'] if good else row['path'])
+             ids=','.join(str(i) for i in current) or '-1'
+             db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
+@@ -233,7 +299,7 @@ class SourceCatalogue:
+             db.execute('CREATE TEMP TABLE diag AS SELECT * FROM main.diag WHERE file IN (SELECT id FROM temp.file)')
+             db.execute('CREATE TEMP TABLE csym AS SELECT * FROM main.csym WHERE decl IN (SELECT id FROM temp.decl)')
+             ledger_hash=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
+-            ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.tree.member(self.tree.ledger)))
++            ledger_live=bool(ledger_hash and ledger_hash[0]==current_ledger)
+             db.execute('CREATE TEMP TABLE ledger AS SELECT * FROM main.ledger'+('' if ledger_live else ' WHERE 0'))
+             views={'file','node','decl','ref','diag','csym','ledger'}
+             functions={'count','min','max','avg','sum','total','length','lower','upper','substr','substring','instr','coalesce','ifnull','nullif','abs','round','like','glob','replace','trim','ltrim','rtrim','printf','format','json_extract','json_type','json_array_length','hex','unicode','char','typeof'}
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index f9e27ecda..997e4ea91 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -70,8 +70,53 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual(self.tools.query_catalogue(query='definition',parameters={'name':'r_n'})['items'],[])
+         self.assertFalse(built['executesProgram'])
+         self.assertEqual(list((self.root/built['runDirectory']).glob('*.c')),[])
+-        self.build('syntax')
++        persisted = [
++            'SELECT * FROM file ORDER BY path',
++            'SELECT * FROM decl ORDER BY id',
++            'SELECT * FROM ref ORDER BY id',
++            'SELECT * FROM csym ORDER BY decl,cName',
++        ]
++        translated = [self.tools.query_catalogue(sql=statement)['items'] for statement in persisted]
++        syntax = self.build('syntax')
++        self.assertEqual(syntax['items'][0]['phase'], 'syntax')
++        self.assertEqual(syntax['catalogue']['filesUpdated'], 0)
++        self.assertNotEqual(syntax['runDirectory'], built['runDirectory'])
++        self.assertFalse(syntax['executesProgram'])
++        self.assertEqual(list((self.root/syntax['runDirectory']).glob('*.c')), [])
+         self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'][0]['phase'],'translate')
++        self.assertEqual([self.tools.query_catalogue(sql=statement)['items'] for statement in persisted], translated)
++
++    def test_changed_manifest_profile_invalidates_prior_translation(self):
++        self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n')
++        self.build('translate')
++        manifest = self.path.parent/'bootstrap-check.json'
++        profile = json.loads(manifest.read_bytes())
++        profile.update(data_model='llp64', targetOs='win')
++        manifest.write_text(json.dumps(profile))
++        query = self.tools.query_catalogue(sql='SELECT phase FROM file')
++        self.assertEqual(query['items'], [])
++        self.assertEqual(query['staleFiles'], 1)
++        self.assertEqual(self.build()['catalogue']['filesUpdated'], 1)
++        self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'], [{'phase': 'syntax'}])
++
++    def test_directory_membership_and_sibling_bytes_invalidate_translation(self):
++        self.path.write_text('P:\n    return: int\n    run:\n        return: Other\\\\value()\n')
++        directory = self.path.parent/'parts'
++        directory.mkdir()
++        sibling = directory/'other.lm2'
++        sibling.write_text('Other:\n    return: int\n    value:\n        return: 2\n')
++        manifest = self.path.parent/'bootstrap-check.json'
++        profile = json.loads(manifest.read_bytes())
++        profile['inputs'].append('parts')
++        manifest.write_text(json.dumps(profile))
++        self.build('translate')
++        sibling.write_text(sibling.read_text() + '# new bytes\n')
++        self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['staleFiles'], 2)
++        self.build('translate')
++        (directory/'added.lm2').write_text('Added:\n')
++        query = self.tools.query_catalogue(sql='SELECT phase FROM file')
++        self.assertEqual(query['items'], [])
++        self.assertEqual(query['staleFiles'], 2)
+ 
+     def test_stale_source_and_producer_are_hidden(self):
+         self.build()
+-- 
+2.37.0.windows.1
+
+
+From 63c2ced9a4219ce084aa53a7ddd01f19341305bb Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:29:00 -0300
+Subject: [PATCH 03/10] Correct the cross-file catalogue test path
+
+---
+ tools/lmx_dev/tests/test_graph_tools.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index 997e4ea91..34b73893a 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -100,7 +100,7 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'], [{'phase': 'syntax'}])
+ 
+     def test_directory_membership_and_sibling_bytes_invalidate_translation(self):
+-        self.path.write_text('P:\n    return: int\n    run:\n        return: Other\\\\value()\n')
++        self.path.write_text('P:\n    return: int\n    run:\n        return: Other\\value()\n')
+         directory = self.path.parent/'parts'
+         directory.mkdir()
+         sibling = directory/'other.lm2'
+-- 
+2.37.0.windows.1
+
+
+From 38871a0234c0ab93ba7f2c1e27686835300cbd01 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:32:08 -0300
+Subject: [PATCH 04/10] Recheck the inferred entry before starting catalogue
+ work
+
+---
+ tools/lmx_dev/graph_tools.py            | 32 ++++++++++++++-----------
+ tools/lmx_dev/new_sources.py            |  1 +
+ tools/lmx_dev/source_catalogue.py       | 23 +++++++++++-------
+ tools/lmx_dev/tests/test_graph_tools.py | 20 ++++++++++++++++
+ 4 files changed, 54 insertions(+), 22 deletions(-)
+
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index ef4a66d06..640ea93bd 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -40,6 +40,19 @@ class GraphTools:
+     def _scope(self, scope, tree_root=DEFAULT_TREE, entry_override='', require_entry=True):
+         return select_scope(self.root, scope, tree_root, entry_override, require_entry)
+ 
++    def _scope_matches(self, request):
++        try:
++            semantic = request['phase'] != 'syntax'
++            sources, entry, profile, manifests = self._scope(
++                request['scope'], request['treeRoot'], request['entryOverride'], semantic)
++        except (ValueError, OSError):
++            return False
++        return (sources == request['sources']
++                and (not semantic or entry == request['entry'])
++                and all(request[key] == value for key, value in profile.items())
++                and {path.relative_to(self.root).as_posix() for path in manifests}
++                == request['manifestHashes'].keys())
++
+     def ingest_export(self,path,request):
+         mapping=request.get('sourceMapping',{})
+         hashes={}
+@@ -88,25 +101,15 @@ class GraphTools:
+                     request['ledgerHash']=before[str(ledger)]
+                     request['manifestHashes'] = {path.relative_to(self.root).as_posix(): before[str(path)]
+                                                  for path in watch_extra}
++                if ledger is not None and not self._scope_matches(request):
++                    raise ValueError('Source selection changed before starting catalogue worker')
+                 write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
+                 state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
+                     self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
+                     cancel or self.cancel,config.get('memory_floor_mb',0))
+                 watched=list(set(watched+list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))))
+                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
+-                membership_changed=False
+-                if operation=='catalogue_build' and request.get('scope') is not None:
+-                    try:
+-                        selected_sources, entry, profile, manifests = self._scope(
+-                            request['scope'], request['treeRoot'], request['entry'], request['phase'] != 'syntax')
+-                        membership_changed = (
+-                            selected_sources != sources
+-                            or bool(request['phase'] != 'syntax' and entry != request['entry'])
+-                            or any(request[key] != value for key, value in profile.items())
+-                            or {path.relative_to(self.root).as_posix() for path in manifests} != request['manifestHashes'].keys()
+-                        )
+-                    except (ValueError, OSError):
+-                        membership_changed = True
++                membership_changed = ledger is not None and not self._scope_matches(request)
+                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
+                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
+                         'runDirectory':run_dir.relative_to(self.root).as_posix()}
+@@ -141,7 +144,8 @@ class GraphTools:
+         if phase!='syntax' and not (entry or manifest_entry):
+             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
+         actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])
+-        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit)
++        return self._work('catalogue_build',sources,{'phase': phase, 'entry': entry or manifest_entry, 'entryOverride': entry,
++                           **model, 'scope': actual_scope, 'treeRoot': tree.name},manifests,offset=offset,limit=limit)
+ 
+     def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):
+         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')
+diff --git a/tools/lmx_dev/new_sources.py b/tools/lmx_dev/new_sources.py
+index e28adf7ff..af38195e4 100644
+--- a/tools/lmx_dev/new_sources.py
++++ b/tools/lmx_dev/new_sources.py
+@@ -271,6 +271,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
+             before = snapshot(watch)
+             if catalogue:
+                 request['checkSource'] = source.relative_to(runner.root).as_posix()
++                request['entryOverride'] = entry
+                 request['manifestHashes'] = ({Path(request['manifest']).relative_to(runner.root).as_posix():
+                                               before[request['manifest']]} if request['manifest'] else {})
+                 if catalogue_ledger is not None:
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index 9233a2c01..75accf033 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -110,10 +110,16 @@ class SourceCatalogue:
+         entry = closure.get('entry', '')
+         profile = {key: closure.get(key) for key in ('data_model', 'target_os')}
+         if 'scope' in closure:
+-            sources, _, current_profile, paths = select_scope(
+-                self.root, closure['scope'], self.tree.name, entry, bool(entry))
++            semantic = closure.get('selectionPhase') != 'syntax' and bool(entry)
++            sources, current_entry, current_profile, paths = select_scope(
++                self.root, closure['scope'], self.tree.name, closure.get('entryOverride', entry), semantic)
++            if semantic and current_entry != entry:
++                return False
+         elif 'checkSource' in closure:
+-            selected = source_set(self.root, self._source_path(closure['checkSource']), entry, profile)
++            selected = source_set(self.root, self._source_path(closure['checkSource']),
++                                  closure.get('entryOverride', entry), profile)
++            if selected['entry'] != entry:
++                return False
+             sources = [Path(name).relative_to(self.root).as_posix() for name in selected['sources']]
+             current_profile = {key: selected[key] for key in profile}
+             paths = [Path(selected['manifest'])] if selected['manifest'] else []
+@@ -136,8 +142,10 @@ class SourceCatalogue:
+         expected_ledger = context.get('ledgerHash', _NO_LEDGER_HASH)
+         closure_fields = {'sources': hashes, 'entry': context.get('entry', ''),
+                           'data_model': context.get('data_model'), 'target_os': context.get('target_os')}
+-        closure_fields.update({key: context[key] for key in ('scope', 'checkSource', 'manifestHashes', 'ledgerHash')
++        closure_fields.update({key: context[key] for key in ('scope', 'checkSource', 'entryOverride', 'manifestHashes', 'ledgerHash')
+                                if key in context})
++        if 'scope' in closure_fields:
++            closure_fields['selectionPhase'] = context.get('phase')
+         closure = json.dumps(closure_fields, sort_keys=True, separators=(',', ':'))
+         manifests = closure_fields.get('manifestHashes', {})
+         if not self._manifest_hashes_match(manifests) or not self._selection_is_current(closure_fields):
+@@ -146,8 +154,8 @@ class SourceCatalogue:
+                         and context.get('catalogueResult') == 'passed'
+                         and 'manifestHashes' in closure_fields)
+         preserve_stronger = context.get('catalogueResult', 'passed') == 'passed' and context.get('phase', phase) == phase
+-        syntax_snapshot = {key: value for key, value in closure_fields.items()
+-                           if key not in ('entry', 'scope', 'checkSource')}
++        snapshot_fields = ('sources', 'data_model', 'target_os', 'manifestHashes', 'ledgerHash')
++        syntax_snapshot = {key: closure_fields[key] for key in snapshot_fields if key in closure_fields}
+         compatible = {}
+         if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+             raise ValueError('Selected module ledger changed before catalogue publication')
+@@ -174,8 +182,7 @@ class SourceCatalogue:
+                         prior_closure = previous[4]
+                         if prior_closure not in compatible:
+                             prior = json.loads(prior_closure)
+-                            prior_snapshot = {key: value for key, value in prior.items()
+-                                              if key not in ('entry', 'scope', 'checkSource')}
++                            prior_snapshot = {key: prior[key] for key in snapshot_fields if key in prior}
+                             same_entry = not closure_fields['entry'] or closure_fields['entry'] == prior.get('entry', '')
+                             matches_snapshot = clean_syntax and same_entry and prior_snapshot == syntax_snapshot
+                             try:
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index 34b73893a..69483dd06 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -6,6 +6,7 @@ import shutil
+ import subprocess
+ import tempfile
+ import unittest
++from unittest.mock import patch
+ 
+ from tools.lmx_dev.graph_tools import GraphTools
+ 
+@@ -86,6 +87,25 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'][0]['phase'],'translate')
+         self.assertEqual([self.tools.query_catalogue(sql=statement)['items'] for statement in persisted], translated)
+ 
++    def test_changed_manifest_entry_between_selection_and_worker(self):
++        self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n    next:\n        return: 2\n')
++        manifest = self.path.parent/'bootstrap-check.json'
++        profile = json.loads(manifest.read_bytes())
++        self.build('translate')
++        work = self.tools._work
++
++        def changed_manifest(*args, **kwargs):
++            manifest.write_text(json.dumps(dict(profile, entry='P\\next')))
++            return work(*args, **kwargs)
++
++        with patch.object(self.tools, '_work', side_effect=changed_manifest), patch(
++                'tools.lmx_dev.graph_tools.execute', side_effect=AssertionError('worker used stale entry')):
++            result = self.tools.catalogue_build('lmx-dev/sample', phase='translate')
++        self.assertEqual(result['result'], 'notRun', result)
++        self.assertIn('Source selection changed before starting catalogue worker', result['message'])
++        self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['staleFiles'], 1)
++        self.assertEqual(self.build('translate')['catalogue']['filesUpdated'], 1)
++
+     def test_changed_manifest_profile_invalidates_prior_translation(self):
+         self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n')
+         self.build('translate')
+-- 
+2.37.0.windows.1
+
+
+From be696f81064e3362983b26530e068d691220f539 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:33:15 -0300
+Subject: [PATCH 05/10] Preserve the catalogue result across both source-only
+ entry points
+
+---
+ tools/lmx_dev/graph_tools.py            |  7 ++++---
+ tools/lmx_dev/source_catalogue.py       |  8 ++++++--
+ tools/lmx_dev/tests/test_graph_tools.py | 13 +++++++++++++
+ 3 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index 640ea93bd..23baf0dcc 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -92,17 +92,18 @@ class GraphTools:
+                     watched.append(ledger)
+                 if self.runner.config.is_file():watched.append(self.runner.config)
+                 before=snapshot(watched)
+-                run_dir=self.root/'build/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
+-                run_dir.mkdir(parents=True)
+                 request={'root':str(self.root),'operation':operation,'sources':sources,'producer':producer,
+                          'sourceHashes':{name:before[str(self._path(name))] for name in sources} if operation!='graph_diff' else {},
+-                         'sourceMapping':{name:name for name in sources},'output':str(run_dir/'result.json'),**(extra or {})}
++                         'sourceMapping':{name:name for name in sources},**(extra or {})}
+                 if ledger is not None:
+                     request['ledgerHash']=before[str(ledger)]
+                     request['manifestHashes'] = {path.relative_to(self.root).as_posix(): before[str(path)]
+                                                  for path in watch_extra}
+                 if ledger is not None and not self._scope_matches(request):
+                     raise ValueError('Source selection changed before starting catalogue worker')
++                run_dir=self.root/'build/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
++                run_dir.mkdir(parents=True)
++                request['output'] = str(run_dir/'result.json')
+                 write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
+                 state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
+                     self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index 75accf033..add8bf62e 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -147,6 +147,7 @@ class SourceCatalogue:
+         if 'scope' in closure_fields:
+             closure_fields['selectionPhase'] = context.get('phase')
+         closure = json.dumps(closure_fields, sort_keys=True, separators=(',', ':'))
++        comparable_closure = {key: value for key, value in closure_fields.items() if key != 'selectionPhase'}
+         manifests = closure_fields.get('manifestHashes', {})
+         if not self._manifest_hashes_match(manifests) or not self._selection_is_current(closure_fields):
+             raise ValueError('Source selection changed before catalogue publication')
+@@ -185,9 +186,12 @@ class SourceCatalogue:
+                             prior_snapshot = {key: prior[key] for key in snapshot_fields if key in prior}
+                             same_entry = not closure_fields['entry'] or closure_fields['entry'] == prior.get('entry', '')
+                             matches_snapshot = clean_syntax and same_entry and prior_snapshot == syntax_snapshot
++                            same_selection = prior_closure == closure or {
++                                key: value for key, value in prior.items() if key != 'selectionPhase'
++                            } == comparable_closure
+                             try:
+-                                compatible[prior_closure] = (prior_closure == closure
+-                                    or (matches_snapshot and self._selection_is_current(prior)))
++                                compatible[prior_closure] = same_selection or (
++                                    matches_snapshot and self._selection_is_current(prior))
+                             except (ValueError, OSError):
+                                 compatible[prior_closure] = False
+                         if compatible[prior_closure]:
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index 69483dd06..aa482e8e9 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -9,6 +9,7 @@ import unittest
+ from unittest.mock import patch
+ 
+ from tools.lmx_dev.graph_tools import GraphTools
++from tools.lmx_dev import new_sources
+ 
+ ROOT=Path(__file__).resolve().parents[3]
+ SOURCE='''P:
+@@ -78,6 +79,7 @@ class GraphToolsTests(unittest.TestCase):
+             'SELECT * FROM csym ORDER BY decl,cName',
+         ]
+         translated = [self.tools.query_catalogue(sql=statement)['items'] for statement in persisted]
++        self.assertEqual(self.build('static')['catalogue']['filesUpdated'], 0)
+         syntax = self.build('syntax')
+         self.assertEqual(syntax['items'][0]['phase'], 'syntax')
+         self.assertEqual(syntax['catalogue']['filesUpdated'], 0)
+@@ -87,6 +89,17 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'][0]['phase'],'translate')
+         self.assertEqual([self.tools.query_catalogue(sql=statement)['items'] for statement in persisted], translated)
+ 
++    def test_check_file_preserves_current_catalogue_translation(self):
++        self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n')
++        self.build('translate')
++        translated = self.tools.query_catalogue(sql='SELECT * FROM file')['items']
++        result = new_sources.run(self.tools.runner, 'check:syntax', self.path.relative_to(self.root).as_posix(),
++                                 self.tools.cancel, 'python-bootstrap', '')
++        self.assertEqual(result['result'], 'passed', result)
++        self.assertFalse(result['executesProgram'])
++        self.assertEqual(result['catalogue']['filesUpdated'], 0)
++        self.assertEqual(self.tools.query_catalogue(sql='SELECT * FROM file')['items'], translated)
++
+     def test_changed_manifest_entry_between_selection_and_worker(self):
+         self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n    next:\n        return: 2\n')
+         manifest = self.path.parent/'bootstrap-check.json'
+-- 
+2.37.0.windows.1
+
+
+From 5601eda8403f926ad0850119b06f8096449681d7 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:35:15 -0300
+Subject: [PATCH 06/10] Keep the original result coverage and receipt in the
+ source catalogue
+
+---
+ tools/lmx_dev/graph_tools.py            |  5 ++++-
+ tools/lmx_dev/new_sources.py            |  2 ++
+ tools/lmx_dev/source_catalogue.py       | 14 ++++++++++++--
+ tools/lmx_dev/tests/test_graph_tools.py |  6 ++++++
+ 4 files changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index 23baf0dcc..8a5c542ae 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -123,7 +123,10 @@ class GraphTools:
+                         if operation=='catalogue_build' and payload.get('export'):
+                             export=payload.pop('export');write_json(run_dir/'catalogue.json',export)
+                             result['catalogue']=self.ingest_export(
+-                                run_dir/'catalogue.json', dict(request, catalogueResult=payload['result']))
++                                run_dir/'catalogue.json', dict(
++                                    request, catalogueResult=payload['result'],
++                                    receipt=(run_dir/'receipt.json').relative_to(self.root).as_posix(),
++                                    targetCoverage=payload.get('targetCoverage')))
+                             payload['items']=[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
+                                 'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']]
+                         result.update(payload)
+diff --git a/tools/lmx_dev/new_sources.py b/tools/lmx_dev/new_sources.py
+index af38195e4..80deca126 100644
+--- a/tools/lmx_dev/new_sources.py
++++ b/tools/lmx_dev/new_sources.py
+@@ -347,6 +347,8 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
+                     from .graph_tools import GraphTools
+                     result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(
+                         export, dict(request, catalogueResult=result['result'],
++                                     receipt=(run_dir/'receipt.json').relative_to(runner.root).as_posix(),
++                                     targetCoverage=result.get('targetCoverage'),
+                                      ledgerHash=request.get('ledgerHash', request.get('catalogueLedgerHash'))))
+     except Unavailable as error:
+         result["message"] = str(error)
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index add8bf62e..5951a7fc7 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -146,8 +146,18 @@ class SourceCatalogue:
+                                if key in context})
+         if 'scope' in closure_fields:
+             closure_fields['selectionPhase'] = context.get('phase')
++        provenance_keys = ('selectionPhase', 'evidence')
++        comparable_closure = {key: value for key, value in closure_fields.items() if key not in provenance_keys}
++        if context.get('receipt') or context.get('targetCoverage'):
++            coverage = context.get('targetCoverage') or {}
++            # The receipt holds full coverage, including the source maps. The raw
++            # snapshot is already in this closure and should not be repeated here.
++            closure_fields['evidence'] = {
++                'receipt': context.get('receipt'),
++                'coverage': {key: value for key, value in coverage.items()
++                             if key not in ('sourceTextHashes', 'rawSourceHashes')},
++            }
+         closure = json.dumps(closure_fields, sort_keys=True, separators=(',', ':'))
+-        comparable_closure = {key: value for key, value in closure_fields.items() if key != 'selectionPhase'}
+         manifests = closure_fields.get('manifestHashes', {})
+         if not self._manifest_hashes_match(manifests) or not self._selection_is_current(closure_fields):
+             raise ValueError('Source selection changed before catalogue publication')
+@@ -187,7 +197,7 @@ class SourceCatalogue:
+                             same_entry = not closure_fields['entry'] or closure_fields['entry'] == prior.get('entry', '')
+                             matches_snapshot = clean_syntax and same_entry and prior_snapshot == syntax_snapshot
+                             same_selection = prior_closure == closure or {
+-                                key: value for key, value in prior.items() if key != 'selectionPhase'
++                                key: value for key, value in prior.items() if key not in provenance_keys
+                             } == comparable_closure
+                             try:
+                                 compatible[prior_closure] = same_selection or (
+diff --git a/tools/lmx_dev/tests/test_graph_tools.py b/tools/lmx_dev/tests/test_graph_tools.py
+index aa482e8e9..cde6860ed 100644
+--- a/tools/lmx_dev/tests/test_graph_tools.py
++++ b/tools/lmx_dev/tests/test_graph_tools.py
+@@ -88,6 +88,12 @@ class GraphToolsTests(unittest.TestCase):
+         self.assertEqual(list((self.root/syntax['runDirectory']).glob('*.c')), [])
+         self.assertEqual(self.tools.query_catalogue(sql='SELECT phase FROM file')['items'][0]['phase'],'translate')
+         self.assertEqual([self.tools.query_catalogue(sql=statement)['items'] for statement in persisted], translated)
++        evidence = json.loads(translated[0][0]['closure'])['evidence']
++        self.assertEqual(evidence['receipt'], built['runDirectory'] + '/receipt.json')
++        self.assertEqual(evidence['coverage']['resultId'], built['targetCoverage']['resultId'])
++        self.assertEqual(evidence['coverage']['physicalGraph'], built['targetCoverage']['physicalGraph'])
++        receipt = json.loads((self.root/evidence['receipt']).read_bytes())
++        self.assertEqual(receipt['targetCoverage'], built['targetCoverage'])
+ 
+     def test_check_file_preserves_current_catalogue_translation(self):
+         self.path.write_text('P:\n    return: int\n    run:\n        return: 1\n')
+-- 
+2.37.0.windows.1
+
+
+From a5481f6b82beaa96e4b3a8c3cf8054054197e164 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:36:51 -0300
+Subject: [PATCH 07/10] Record catalogue provenance and phase acceptance
+
+---
+ work_plan.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/work_plan.md b/work_plan.md
+index 7e3403af7..3ac803cda 100644
+--- a/work_plan.md
++++ b/work_plan.md
+@@ -168,6 +168,24 @@ stdio на том же малом входе прошёл три фазы `check
+ свидетельства. SHA‑256 сводки `1f0ddd6c0a9d75be39dd6f86584ff5e5e56c1c56eed52a699fc717f73e59499b`.
+ Эта короткая проверка не запускала компилятор и не проверяла замыкание ядра.
+ 
++<a id="source-catalogue-phase-20261213"></a>
++
++Каталог исходников сохраняет актуальный результат перевода после успешной чистой
++`syntax`-описи того же набора источников и профиля. Отдельная квитанция описи
++сохраняет реальную фазу `syntax`. `SELECT phase FROM file` возвращает `translate`,
++пока действительны байты исходников, состав набора, манифест, параметры и producer.
++В каталоге сохраняются исходные декларации, ссылки, символы, идентификатор, покрытие
++и ссылка на квитанцию перевода. Свежий семантический отказ заменяет прежние сведения
++своей диагностикой. Неоднозначность выбора профилей и результатов остаётся отдельной
++проверкой M2 до SQL-соединений.
++
++На `498f9fdbe3b0f84a61892ab1b657fe0fdedfd24c` после явного `:=` проба дошла до ошибки
++`syntax != translate`. На `5601eda8403f926ad0850119b06f8096449681d7` в WSL прошли
++39 проверок каталога, штатных входов, изоляции деревьев, профилей и ledger.
++SHA‑256 журнала отказа `fd98a0b71f3a42428e0c8718aaba6deeb68cd35a1430e0335d04994cf49a25b4`,
++журнала проверки `354bc8775125a703726fa2b271683fcbd7207e194d070df204113672eee4b99d`.
++Пробы не строили ELF и не исполняли LMX.
++
+ Для проверки адресного доступа прочитать выданный C из квитанции `20261213-190457-93a0ef365380`.
+ Метод `Probe\Referenced\read` обращается к двум связанным полям через слоты `storage[0]` и
+ `storage[1]` внутри одной TYPE-головы. Проверка NAME относится к построению и явному чтению графа.
+-- 
+2.37.0.windows.1
+
+
+From fc96eb1d567fdb924ee18a6e975c165584b8dacb Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:43:04 -0300
+Subject: [PATCH 08/10] Select one live catalogue result before SQL
+
+---
+ tools/astra_mcp/tool_registry.py              |   7 +-
+ tools/lmx_dev/__main__.py                     |   7 +-
+ tools/lmx_dev/graph_tools.py                  |   8 +-
+ tools/lmx_dev/server.py                       |  16 ++-
+ tools/lmx_dev/source_catalogue.py             | 111 ++++++++++++++--
+ .../tests/test_catalogue_result_selection.py  | 121 ++++++++++++++++++
+ tools/lmx_dev/worker.py                       |   4 +-
+ 7 files changed, 252 insertions(+), 22 deletions(-)
+ create mode 100644 tools/lmx_dev/tests/test_catalogue_result_selection.py
+
+diff --git a/tools/astra_mcp/tool_registry.py b/tools/astra_mcp/tool_registry.py
+index d05e28ee3..b3a366a15 100644
+--- a/tools/astra_mcp/tool_registry.py
++++ b/tools/astra_mcp/tool_registry.py
+@@ -51,10 +51,11 @@ TOOLS = [
+          "analysis. Saves a derived SQLite catalogue under build/lmx_dev, takes the existing lock, and "
+          "does not execute LMX or edit sources. Backend diagnostics and freshness checks are preserved.",
+          {"scope": {"anyOf": [FILES, {"type": "string"}]}, "phase": PHASE, "entry": TEXT(), **PAGE}, ["scope"]),
+-    tool("query_catalogue", "Read current graph facts with the backend's named query or bounded read-only "
+-         "SELECT. Existing authorizer, timeout, stale-file checks and pagination apply; no arbitrary SQL writes.",
++    tool("query_catalogue", "Read current graph facts with a named query or a bounded read-only SELECT. "
++         "Choose a profile and result before SQL. The named files query lists sources with result attribution.",
+          {"query": TEXT(), "parameters": {"type": ["object", "null"], "default": None}, "sql": TEXT(),
+-          **PAGE, "timeout_ms": NUMBER(1000)}),
++          **PAGE, "timeout_ms": NUMBER(1000), "tree_root": TEXT("lmx-dev/kernel-draft"),
++          "data_model": TEXT(), "target_os": TEXT(), "result_id": TEXT()}),
+     tool("check_doc_examples", "Parse LMX Markdown fences with the existing bootstrap syntax parser and "
+          "its exact invalid-example exceptions. No execution. Parsing is not a claim of semantic/runtime correctness.",
+          {"files": deepcopy(FILES), **PAGE}, ["files"]),
+diff --git a/tools/lmx_dev/__main__.py b/tools/lmx_dev/__main__.py
+index 8057df1fa..f01b9bd25 100644
+--- a/tools/lmx_dev/__main__.py
++++ b/tools/lmx_dev/__main__.py
+@@ -82,6 +82,9 @@ def main() -> int:
+     query.add_argument("--sql", default="")
+     query.add_argument("--timeout-ms", type=int, default=1000)
+     query.add_argument("--tree-root", default="lmx-dev/kernel-draft")
++    query.add_argument("--data-model")
++    query.add_argument("--target-os")
++    query.add_argument("--result-id")
+     examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
+     examples.add_argument("files", nargs="+")
+     difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
+@@ -127,7 +130,9 @@ def main() -> int:
+                 if not isinstance(parameters, dict):
+                     raise ValueError("Named query parameters must be a JSON object")
+                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
+-                                               args.limit, args.timeout_ms, args.tree_root)
++                                               args.limit, args.timeout_ms, args.tree_root,
++                                               data_model=args.data_model, target_os=args.target_os,
++                                               result_id=args.result_id)
+             elif args.command == "check-doc-examples":
+                 result = graph.check_doc_examples(args.files, args.offset, args.limit)
+             else:
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index 8a5c542ae..1f8377ffa 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -151,12 +151,14 @@ class GraphTools:
+         return self._work('catalogue_build',sources,{'phase': phase, 'entry': entry or manifest_entry, 'entryOverride': entry,
+                            **model, 'scope': actual_scope, 'treeRoot': tree.name},manifests,offset=offset,limit=limit)
+ 
+-    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):
++    def query_catalogue(self, query='', parameters=None, sql='', offset=0, limit=100, timeout_ms=1000,
++                        tree_root=DEFAULT_TREE, *, data_model=None, target_os=None, result_id=None):
+         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')
+         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+         catalogue=self.catalogue if tree.name == DEFAULT_TREE else SourceCatalogue(self.root,tree.name)
+-        result=(catalogue.query(sql,parameters,offset,limit,timeout_ms) if sql else
+-                catalogue.named(query,parameters,offset=offset,limit=limit,timeout_ms=timeout_ms))
++        scope = {'data_model': data_model or None, 'target_os': target_os or None, 'result_id': result_id or None}
++        result = (catalogue.query(sql, parameters, offset, limit, timeout_ms, **scope) if sql else
++                  catalogue.named(query, parameters, offset=offset, limit=limit, timeout_ms=timeout_ms, **scope))
+         result['treeRoot']=tree.name
+         result['revision']=self._revision();return result
+ 
+diff --git a/tools/lmx_dev/server.py b/tools/lmx_dev/server.py
+index 4e790d4fa..99a82fbf5 100644
+--- a/tools/lmx_dev/server.py
++++ b/tools/lmx_dev/server.py
+@@ -139,15 +139,21 @@ def create_server(runner) -> FastMCP:
+     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
+                               offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
+-                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
++                              tree_root: str = "lmx-dev/kernel-draft", data_model: str | None = None,
++                              target_os: str | None = None, result_id: str | None = None) -> dict:
+         """Read current source graph facts with a named query or a bounded read-only SELECT.
+ 
+-        Named queries: definition, references, forms, diagnostics, symbol, ledger. SQL runs on a
+-        read-only connection with a read authorizer and a time limit. INSERT, ATTACH and PRAGMA are
+-        refused. Results report stale-file counts and explicit pagination.
++        Named queries are files, definition, references, forms, diagnostics, symbol and ledger.
++        Queries select one current result before SQL runs. Supply both data_model and target_os
++        to select a profile, or result_id to select a result. The files query lists sources with
++        result attribution. Named queries with a file select that file's result.
++
++        SQL uses a read-only connection with a read authorizer and a time limit. Results report
++        stale-file counts and pagination.
+         """
+         return await worker("query", {"query": query, "parameters": parameters, "sql": sql, "offset": offset,
+-                                      "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root})
++                                      "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root,
++                                      "data_model": data_model, "target_os": target_os, "result_id": result_id})
+ 
+     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+     async def check_doc_examples(files: list[str], offset: int = 0, limit: int = 100) -> dict:
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index 5951a7fc7..f9996ef83 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -265,14 +265,44 @@ class SourceCatalogue:
+                 db.execute('INSERT INTO ledger VALUES(?,?,?,?)',(str(old),str(new),str(row.get('transfer_state',row.get('status',row.get('state','')))),json.dumps(row,ensure_ascii=False,sort_keys=True)))
+         db.execute("INSERT OR REPLACE INTO metadata VALUES('ledgerHash',?)",(h or '',))
+ 
+-    def query(self, sql: str, parameters=None, offset=0, limit=100, timeout_ms=1000):
++    def _result_groups(self, live_files):
++        groups = {}
++        for row, closure in live_files:
++            evidence = closure.get('evidence', {})
++            coverage = evidence.get('coverage', {})
++            if row['phase'] == 'syntax':
++                result_id = 'syntax-' + hashlib.sha256(row['closure'].encode()).hexdigest()
++                model = target_os = None
++            else:
++                primary = coverage.get('primary', {})
++                model, target_os = primary.get('dataModel'), primary.get('targetOs')
++                result_id = coverage.get('resultId')
++                if (not result_id or not model or not target_os or coverage.get('phase') != row['phase']
++                        or model != closure.get('data_model') or target_os != closure.get('target_os')):
++                    continue
++            input_sources = closure.get('sources', closure)
++            summary = dict(resultId=result_id, phase=row['phase'], entry=coverage.get('entry', closure.get('entry')),
++                           dataModel=model, targetOs=target_os, sourceFileCount=len(input_sources),
++                           receipt=evidence.get('receipt'))
++            group = groups.setdefault(result_id, {'summary': summary, 'files': {}, 'sources': input_sources,
++                                                   'producer': row['producer'], 'consistent': True})
++            if group['summary'] != summary or group['sources'] != input_sources or group['producer'] != row['producer']:
++                group['consistent'] = False
++            group['files'][row['path']] = row['id']
++        return {key: group for key, group in groups.items() if group['consistent']}
++
++    def query(self, sql: str, parameters=None, offset=0, limit=100, timeout_ms=1000, *,
++              data_model=None, target_os=None, result_id=None, local_file=None, inventory=False, tree_ledger=False):
++
+         self._check_tree()
+         page([],offset,limit)
+         if not isinstance(timeout_ms,int) or not 1<=timeout_ms<=5000:
+             raise ValueError('timeout_ms must be 1..5000')
+-        if not re.match(r'^\s*SELECT\b',sql,re.I):
++        if (data_model is None) != (target_os is None):
++            raise ValueError('Select a profile with both data_model and target_os')
++        if not inventory and not re.match(r'^\s*SELECT\b',sql,re.I):
+             raise ValueError('Only a SELECT query is accepted')
+-        if not public_tables_only(sql):
++        if not inventory and not public_tables_only(sql):
+             return {'result':'rejected','message':'Only the current public catalogue tables may be queried.',
+                     'items':[],'truncated':False,'nextOffset':None}
+         if not self.path.is_file():
+@@ -281,7 +311,9 @@ class SourceCatalogue:
+         try:
+             db.row_factory=sqlite3.Row
+             db.execute('PRAGMA temp_store=MEMORY')
+-            current=[]; stale=[]
++            db.execute('BEGIN')
++            live_files = []
++            stale = []
+             producer=producer_hash(self.root)
+             files=list(db.execute('SELECT * FROM file'))
+             hashes={}
+@@ -295,12 +327,14 @@ class SourceCatalogue:
+                         hashes[name]=digest(path)
+                 return hashes[name]
+             live_closures = {}
++            decoded_closures = {}
+             current_ledger = digest(self.tree.member(self.tree.ledger))
+             for row in files:
+                 serialized = row['closure']
+                 good = row['producer'] == producer and row['sha256'] == live_hash(row['path'])
+                 if good and serialized not in live_closures:
+                     closure = json.loads(serialized)
++                    decoded_closures[serialized] = closure
+                     try:
+                         live_closures[serialized] = (
+                             all(live_hash(name) == sha for name, sha in closure.get('sources', closure).items())
+@@ -311,7 +345,61 @@ class SourceCatalogue:
+                     except (ValueError, OSError):
+                         live_closures[serialized] = False
+                 good = good and live_closures[serialized]
+-                (current if good else stale).append(row['id'] if good else row['path'])
++                if good:
++                    live_files.append((row, decoded_closures[serialized]))
++                else:
++                    stale.append(row['path'])
++            status = {'staleFiles': len(stale), 'stalePaths': stale[:100], 'stalePathsTruncated': len(stale) > 100,
++                      'producer': producer}
++            groups = self._result_groups(live_files)
++            canonical_file = self._source_path(local_file).relative_to(self.root).as_posix() if local_file else None
++            options = []
++            by_path = {}
++            for group_id, group in sorted(groups.items()):
++                base = group['summary']
++                paths = group['files']
++                summary = dict(base, coveredFileCount=len(paths),
++                               coverage='full' if len(paths) == base['sourceFileCount'] else 'partial')
++                matches = ((canonical_file is None or canonical_file in paths)
++                           and (data_model is None or (summary['dataModel'], summary['targetOs']) == (data_model, target_os))
++                           and (result_id is None or group_id == result_id))
++                if matches:
++                    options.append(summary)
++                for path in paths:
++                    by_path[path] = summary
++            if inventory:
++                if not options and (data_model is not None or result_id is not None):
++                    return {'result': 'notRun', 'profileStatus': 'notFound',
++                            **status, **page([], offset, limit)}
++                rows = []
++                matched_ids = {item['resultId'] for item in options}
++                for row, _ in live_files:
++                    if canonical_file is not None and row['path'] != canonical_file:
++                        continue
++                    info = by_path.get(row['path'])
++                    if (data_model is not None or result_id is not None) and (
++                            not info or info['resultId'] not in matched_ids):
++                        continue
++                    facts = {key: row[key] for key in ('path', 'phase', 'sha256', 'indexedAt')}
++                    rows.append(dict(facts, **(info or {'coverage': 'unconfirmed', 'resultId': None})))
++                rows.sort(key=lambda item: item['path'])
++                return {'result': 'passed', **status, **page(rows, offset, limit)}
++            if tree_ledger and data_model is None and result_id is None:
++                selected = None
++                current = []
++            elif len(options) > 1:
++                choices = page(options, offset, limit)
++                return {'result': 'notRun', 'profileStatus': 'ambiguous',
++                        **status, **choices, 'availableResults': choices['items'], 'items': []}
++            elif options:
++                selected = options[0]
++                current = groups[selected['resultId']]['files'].values()
++            elif data_model is not None or result_id is not None or (canonical_file is not None and groups):
++                return {'result': 'notRun', 'profileStatus': 'notFound',
++                        **status, **page([], offset, limit)}
++            else:
++                selected = None
++                current = []
+             ids=','.join(str(i) for i in current) or '-1'
+             db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
+             db.execute('CREATE TEMP TABLE node AS SELECT * FROM main.node WHERE file IN (SELECT id FROM temp.file)')
+@@ -343,8 +431,7 @@ class SourceCatalogue:
+                 rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
+                 more=len(rows)>limit
+                 return {'result':'passed','items':rows[:limit],'truncated':more,'nextOffset':offset+limit if more else None,
+-                        'staleFiles':len(stale),'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
+-                        'producer':producer,'ledgerStale':not ledger_live}
++                        **status, 'selectedResult': selected, 'ledgerStale': not ledger_live}
+             except sqlite3.Error as error:
+                 return {'result':'rejected','message':str(error),'items':[],'truncated':False,'nextOffset':None,
+                         'staleFiles':len(stale),'producer':producer}
+@@ -353,6 +440,8 @@ class SourceCatalogue:
+ 
+     def named(self, query, parameters=None, **paging):
+         p=parameters or {}
++        if query == 'files':
++            return self.query('', local_file=p.get('file'), inventory=True, **paging)
+         projection='n.*, f.path AS filePath'
+         join=' FROM node n JOIN file f ON f.id=n.file '
+         if query=='definition':
+@@ -360,7 +449,7 @@ class SourceCatalogue:
+             args={'name':p.get('name',''),'suffix':'\\'+p.get('name','')}
+             if p.get('file'): sql+=' AND f.path=:file';args['file']=p['file']
+         elif query=='references':
+-            sql='SELECT r.*,f.path AS filePath,n.line,n.col FROM ref r JOIN node n ON n.id=r.node JOIN file f ON f.id=n.file LEFT JOIN decl d ON d.id=r.decl WHERE r.name=:name OR d.name=:name OR substr(d.name,-length(:suffix))=:suffix'
++            sql='SELECT r.*,f.path AS filePath,n.line,n.col FROM ref r JOIN node n ON n.id=r.node JOIN file f ON f.id=n.file LEFT JOIN decl d ON d.id=r.decl WHERE (r.name=:name OR d.name=:name OR substr(d.name,-length(:suffix))=:suffix)'
+             args={'name':p.get('name',''),'suffix':'\\'+p.get('name','')}
+         elif query=='forms':
+             sql='SELECT '+projection+',p.head AS parentHead,s.head AS prevSiblingHead'+join+' LEFT JOIN node p ON p.id=n.parent LEFT JOIN node s ON s.parent=n.parent AND s.idx=n.idx-1 WHERE n.head=:head'
+@@ -382,4 +471,8 @@ class SourceCatalogue:
+         elif query=='ledger':
+             sql='SELECT * FROM ledger WHERE module=:module OR substr(module,-length(:suffix))=:suffix';args={'module':p.get('module',''),'suffix':'/'+p.get('module','')}
+         else: raise ValueError('Unknown named query: '+query)
+-        return self.query(sql+' ORDER BY 1',args,**paging)
++        if p.get('file') and query in ('references', 'symbol'):
++            sql += ' AND f.path=:file'
++            args['file'] = p['file']
++        return self.query(sql+' ORDER BY 1', args, local_file=p.get('file'),
++                          tree_ledger=query == 'ledger', **paging)
+diff --git a/tools/lmx_dev/tests/test_catalogue_result_selection.py b/tools/lmx_dev/tests/test_catalogue_result_selection.py
+new file mode 100644
+index 000000000..54187a55a
+--- /dev/null
++++ b/tools/lmx_dev/tests/test_catalogue_result_selection.py
+@@ -0,0 +1,121 @@
++"""Select one source graph result before a catalogue query can combine rows."""
++
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++from tools.lmx_dev.graph_tools import GraphTools
++
++
++ROOT = Path(__file__).resolve().parents[3]
++
++
++class CatalogueResultSelectionTests(unittest.TestCase):
++    def setUp(self):
++        temporary = tempfile.TemporaryDirectory()
++        self.addCleanup(temporary.cleanup)
++        self.root = Path(temporary.name)
++        shutil.copytree(ROOT/'lmx-dev/bootstrap', self.root/'lmx-dev/bootstrap',
++                        ignore=shutil.ignore_patterns('__pycache__'))
++        shutil.copytree(ROOT/'tools/lmx_dev', self.root/'tools/lmx_dev',
++                        ignore=shutil.ignore_patterns('__pycache__', 'tests', 'previous-lmx-implementation'))
++        self.git('init', '-q', '-b', 'main')
++        self.git('-c', 'user.email=graph-test@example.invalid', '-c', 'user.name=Graph test',
++                 'commit', '--allow-empty', '-qm', 'base')
++        self.graph = GraphTools(self.root)
++
++    def git(self, *args):
++        subprocess.run(['git', '-C', str(self.root), *args], check=True)
++
++    def package(self, name, model='lp64', target='linux'):
++        folder = self.root/'src'/name
++        folder.mkdir(parents=True)
++        path = folder/'unit.lm2'
++        path.write_text(f'{name}:\n    return: int\n    run:\n        return: 1\n', encoding='utf-8')
++        manifest = folder/'bootstrap-check.json'
++        manifest.write_text(json.dumps({'format': 'lmx-bootstrap-check-1', 'inputs': ['unit.lm2'],
++                                        'entry': name+'\\run', 'data_model': model, 'targetOs': target}),
++                            encoding='utf-8')
++        return path.relative_to(self.root).as_posix()
++
++    def translate(self, scope, entry=''):
++        built = self.graph.catalogue_build(scope, phase='translate', entry=entry)
++        self.assertEqual(built['result'], 'passed', built)
++        self.assertFalse(built['executesProgram'])
++        return built['targetCoverage']['resultId']
++
++    def test_profile_ambiguity_is_decided_before_any_select(self):
++        first = self.package('First')
++        second = self.package('Second', 'ilp32')
++        first_id = self.translate('src/First')
++        second_id = self.translate('src/Second')
++        for sql in ('SELECT path FROM file', 'SELECT count(*) FROM csym', 'SELECT * FROM absent'):
++            verdict = self.graph.query_catalogue(sql=sql)
++            self.assertEqual(verdict['profileStatus'], 'ambiguous', verdict)
++            self.assertEqual(verdict['items'], [])
++            self.assertEqual({item['resultId'] for item in verdict['availableResults']}, {first_id, second_id})
++        selected = self.graph.query_catalogue(sql='SELECT path FROM file', data_model='ilp32', target_os='linux')
++        self.assertEqual(selected['items'], [{'path': second}])
++        self.assertEqual(selected['selectedResult']['resultId'], second_id)
++        absent = self.graph.query_catalogue(sql='SELECT path FROM file', data_model='llp64', target_os='win')
++        self.assertEqual(absent['profileStatus'], 'notFound')
++        self.assertEqual(absent['result'], 'notRun')
++        incompatible = self.graph.query_catalogue(sql='SELECT path FROM file', data_model='ilp32',
++                                                  target_os='linux', result_id=first_id)
++        self.assertEqual(incompatible['profileStatus'], 'notFound')
++        self.assertEqual(incompatible['items'], [])
++        empty = self.graph.query_catalogue(sql="SELECT path FROM file WHERE path='absent'", result_id=first_id)
++        self.assertEqual(empty['result'], 'passed')
++        self.assertEqual(empty['items'], [])
++        self.assertEqual(empty['selectedResult']['resultId'], first_id)
++        (self.root/second).write_text('Second:\n', encoding='utf-8')
++        live = self.graph.query_catalogue(sql='SELECT path FROM file')
++        self.assertEqual(live['items'], [{'path': first}])
++        self.assertEqual(live['stalePaths'], [second])
++
++    def test_same_profile_selects_one_result_and_named_file_has_provenance(self):
++        first = self.package('First')
++        second = self.package('Second')
++        first_id = self.translate('src/First')
++        second_id = self.translate('src/Second')
++        combined = self.graph.query_catalogue(sql='SELECT count(*) FROM csym', data_model='lp64', target_os='linux')
++        self.assertEqual(combined['profileStatus'], 'ambiguous')
++        definitions = self.graph.query_catalogue(query='definition', parameters={'name': 'run', 'file': second})
++        self.assertEqual(definitions['selectedResult']['resultId'], second_id)
++        self.assertEqual([row['name'] for row in definitions['items']], ['Second\\run'])
++        inventory = self.graph.query_catalogue(query='files')
++        self.assertEqual([(row['path'], row['resultId']) for row in inventory['items']],
++                         [(first, first_id), (second, second_id)])
++        self.assertEqual(inventory['items'][0]['dataModel'], 'lp64')
++        missing = self.graph.query_catalogue(query='files', result_id='absent')
++        self.assertEqual(missing['profileStatus'], 'notFound')
++
++    def test_partial_result_keeps_original_source_coverage(self):
++        first = self.package('First')
++        second = self.package('Second')
++        original = self.translate([first, second], 'First\\run')
++        replacement = self.translate(second, 'Second\\run')
++        self.assertNotEqual(original, replacement)
++        first_result = self.graph.query_catalogue(sql='SELECT path FROM file', result_id=original)
++        info = first_result['selectedResult']
++        self.assertEqual(first_result['items'], [{'path': first}])
++        self.assertEqual((info['coverage'], info['coveredFileCount'], info['sourceFileCount']), ('partial', 1, 2))
++        self.assertEqual(self.graph.query_catalogue(sql='SELECT path FROM file', result_id=replacement)['items'],
++                         [{'path': second}])
++
++    def test_independent_syntax_results_keep_files_and_queries_separate(self):
++        first = self.package('First')
++        second = self.package('Second')
++        for folder in ('src/First', 'src/Second'):
++            self.assertEqual(self.graph.catalogue_build(folder, phase='syntax')['result'], 'passed')
++        ambiguous = self.graph.query_catalogue(sql='SELECT path FROM file')
++        self.assertEqual(ambiguous['profileStatus'], 'ambiguous')
++        inventory = self.graph.query_catalogue(query='files')
++        self.assertEqual([row['path'] for row in inventory['items']], [first, second])
++        first_id = inventory['items'][0]['resultId']
++        self.assertNotEqual(first_id, inventory['items'][1]['resultId'])
++        explicit = self.graph.query_catalogue(sql='SELECT phase FROM file', result_id=first_id)
++        self.assertEqual(explicit['items'], [{'phase': 'syntax'}])
+diff --git a/tools/lmx_dev/worker.py b/tools/lmx_dev/worker.py
+index 7839e02e9..8db0c5c1e 100644
+--- a/tools/lmx_dev/worker.py
++++ b/tools/lmx_dev/worker.py
+@@ -71,7 +71,9 @@ def _query(root: Path, config: Path, args: dict) -> dict:
+     return GraphTools(root, config).query_catalogue(args.get("query", ""), args.get("parameters"), args.get("sql", ""),
+                                                     args.get("offset", 0), args.get("limit", 100),
+                                                     args.get("timeout_ms", 1000),
+-                                                    args.get("tree_root", "lmx-dev/kernel-draft"))
++                                                    args.get("tree_root", "lmx-dev/kernel-draft"),
++                                                    data_model=args.get("data_model"), target_os=args.get("target_os"),
++                                                    result_id=args.get("result_id"))
+ 
+ 
+ def _spec(root: Path, config: Path, args: dict) -> dict:
+-- 
+2.37.0.windows.1
+
+
+From 65d73804393b8cd7feb22a682bd7c21ecb6e8b54 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:44:31 -0300
+Subject: [PATCH 09/10] Select the source result in the streaming export probe
+
+---
+ tools/lmx_dev/tests/test_catalogue_export_streaming.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/tools/lmx_dev/tests/test_catalogue_export_streaming.py b/tools/lmx_dev/tests/test_catalogue_export_streaming.py
+index c2309dab5..d4bde782a 100644
+--- a/tools/lmx_dev/tests/test_catalogue_export_streaming.py
++++ b/tools/lmx_dev/tests/test_catalogue_export_streaming.py
+@@ -226,9 +226,13 @@ class CatalogueExportStreaming(unittest.TestCase):
+                     result = tools.ingest_export(path, request)
+                 self.assertEqual(result["filesUpdated"], 1)
+                 self.assertEqual(offset % 64, 63)
+-                query = SourceCatalogue(self.root, KERNEL2_TREE).query(
++                catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
++                file_path = f"{KERNEL2_TREE}/tests/{name}"
++                inventory = catalogue.named("files", {"file": file_path})
++                self.assertEqual(len(inventory["items"]), 1, inventory)
++                query = catalogue.query(
+                     "SELECT n.value FROM node n JOIN file f ON f.id=n.file WHERE f.path=:path",
+-                    {"path": f"{KERNEL2_TREE}/tests/{name}"})
++                    {"path": file_path}, result_id=inventory["items"][0]["resultId"])
+                 self.assertEqual(query["result"], "passed", query)
+                 self.assertEqual(query["items"], [{"value": value}])
+ 
+-- 
+2.37.0.windows.1
+
+
+From a3d7d593b1e4fc2b261180aba7db9dc7ecfe72e6 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:46:40 -0300
+Subject: [PATCH 10/10] Record the catalogue result selection checks
+
+---
+ work_plan.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/work_plan.md b/work_plan.md
+index 3ac803cda..cad942ce7 100644
+--- a/work_plan.md
++++ b/work_plan.md
+@@ -186,6 +186,16 @@ SHA‑256 журнала отказа `fd98a0b71f3a42428e0c8718aaba6deeb68cd35a1
+ журнала проверки `354bc8775125a703726fa2b271683fcbd7207e194d070df204113672eee4b99d`.
+ Пробы не строили ELF и не исполняли LMX.
+ 
++Выбор результата перед SQL проверен на `65d73804393b8cd7feb22a682bd7c21ecb6e8b54`.
++На предыдущем снимке общий `COUNT(csym)` объединял два результата как для Linux lp64/ilp32,
++так и для двух входов Linux lp64. Новый запрос перечисляет варианты до исполнения SQL.
++Связка профиля и `result_id` выбирает только совместимый с ними результат. Именованный `files`
++показывает происхождение каждого файла, запрос с файлом использует результат этого файла.
++Частичное покрытие сохраняет исходное число файлов, отсутствующий результат имеет отдельный статус.
++На точном коммите прошли 43 проверки WSL, живой MCP stdio и CLI.
++SHA‑256 журнала `17bd68594ee4f5d5637ef0e4fe62c9cc64fee51683f671a2c3cdd812eb8bc1c9`,
++сводки MCP/CLI `706892738fb632fb4b07a6b3e9772d0e7ab0d4fbbf500ee4d68a9fea5aa57adb`.
++
+ Для проверки адресного доступа прочитать выданный C из квитанции `20261213-190457-93a0ef365380`.
+ Метод `Probe\Referenced\read` обращается к двум связанным полям через слоты `storage[0]` и
+ `storage[1]` внутри одной TYPE-головы. Проверка NAME относится к построению и явному чтению графа.
+-- 
+2.37.0.windows.1
+

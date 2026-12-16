@@ -1,0 +1,114 @@
+# Archive of the worktree codex-luna-k3-castdocs-carry (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/luna-k3-castdocs-carry/LMX
+# HEAD at removal: d1098330e538697f4e64be1124442091e6f849c2 work_plan: kernel-3 state after the publications of 15 Dec afternoon
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 0 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/docs/core_catalog/examples/more_data_gumbo_html.lm3 b/docs/core_catalog/examples/more_data_gumbo_html.lm3
+index c7209cf0c..9b7b83a32 100644
+--- a/docs/core_catalog/examples/more_data_gumbo_html.lm3
++++ b/docs/core_catalog/examples/more_data_gumbo_html.lm3
+@@ -8,9 +8,9 @@ GumboHtml:
+         output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+         Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+         @GumboNative\Node:
+-            body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
+-            paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
+-            text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
++            body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
++            paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
++            text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+         Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+         id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+diff --git a/docs/core_catalog/examples/more_data_hiredis_resp.lm3 b/docs/core_catalog/examples/more_data_hiredis_resp.lm3
+index f2054f804..d1fba48d3 100644
+--- a/docs/core_catalog/examples/more_data_hiredis_resp.lm3
++++ b/docs/core_catalog/examples/more_data_hiredis_resp.lm3
+@@ -12,7 +12,7 @@ HiredisResp:
+         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+         Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+-        reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
++        reply :@HiredisNative\Reply (cast: (@HiredisNative\Reply) decoded)
+         Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+         Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+         Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+diff --git a/html/operators/db-redis.en.md b/html/operators/db-redis.en.md
+index 0a466a728..d86b4750a 100644
+--- a/html/operators/db-redis.en.md
++++ b/html/operators/db-redis.en.md
+@@ -2024,7 +2024,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
+           Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+           Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+           Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+-          reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
++          reply :@HiredisNative\Reply (cast: (@HiredisNative\Reply) decoded)
+           Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+           Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+           Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+diff --git a/html/operators/db-redis.ru.md b/html/operators/db-redis.ru.md
+index 656cf8172..8a263a916 100644
+--- a/html/operators/db-redis.ru.md
++++ b/html/operators/db-redis.ru.md
+@@ -2009,7 +2009,7 @@ RESP-парсер принимает порции байтов и собирае
+           Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+           Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+           Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+-          reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
++          reply :@HiredisNative\Reply (cast: (@HiredisNative\Reply) decoded)
+           Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+           Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+           Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+diff --git a/html/operators/document-markup.en.md b/html/operators/document-markup.en.md
+index 9e8c613ac..3f811057c 100644
+--- a/html/operators/document-markup.en.md
++++ b/html/operators/document-markup.en.md
+@@ -568,9 +568,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
+           output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+           Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+           @GumboNative\Node:
+-              body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
+-              paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
+-              text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
++              body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
++              paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
++              text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+           Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+           id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+diff --git a/html/operators/document-markup.ru.md b/html/operators/document-markup.ru.md
+index b6483aaac..d033c7cf6 100644
+--- a/html/operators/document-markup.ru.md
++++ b/html/operators/document-markup.ru.md
+@@ -568,9 +568,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот
+           output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+           Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+           @GumboNative\Node:
+-              body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
+-              paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
+-              text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
++              body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
++              paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
++              text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+           Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+           id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+diff --git a/tests/parser/current/t236_h01_cast_path_operand.lmx b/tests/parser/current/t236_h01_cast_path_operand.lmx
+index fb049c66d..474c52a06 100644
+--- a/tests/parser/current/t236_h01_cast_path_operand.lmx
++++ b/tests/parser/current/t236_h01_cast_path_operand.lmx
+@@ -1 +1 @@
+-z :int (cast: (@(Holder\f)) x)
++z :int (cast: (@Holder\f) x)
+diff --git a/tests/parser/current/t236_h06_exact_name_path.lmx b/tests/parser/current/t236_h06_exact_name_path.lmx
+index e00b58e05..4cf3b0453 100644
+--- a/tests/parser/current/t236_h06_exact_name_path.lmx
++++ b/tests/parser/current/t236_h06_exact_name_path.lmx
+@@ -1 +1 @@
+-z :int (cast: (@(`a b`\f)) x)
++z :int (cast: (@`a b`\f) x)

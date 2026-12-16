@@ -1,0 +1,256 @@
+# Archive of the worktree codex-terra-choose-map (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-choose-map/LMX
+# HEAD at removal: 78e749fb4883fedcac2eca3e4e5428d35bf7d443 Record type selection source shape probes
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 78e749fb4883fedcac2eca3e4e5428d35bf7d443 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:35:43 -0300
+Subject: [PATCH] Record type selection source shape probes
+
+---
+ .../tests/fixtures/choose_type_cases.lm2      |  40 ++++
+ .../tests/test_choose_type_shapes.py          | 179 ++++++++++++++++++
+ 2 files changed, 219 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/fixtures/choose_type_cases.lm2
+ create mode 100644 lmx-dev/bootstrap/tests/test_choose_type_shapes.py
+
+diff --git a/lmx-dev/bootstrap/tests/fixtures/choose_type_cases.lm2 b/lmx-dev/bootstrap/tests/fixtures/choose_type_cases.lm2
+new file mode 100644
+index 000000000..a6f22c4db
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/fixtures/choose_type_cases.lm2
+@@ -0,0 +1,40 @@
++# Source-only design probe. The bootstrap does not yet implement type/choose selection.
++P:
++    # The values distinguish three written field occurrences; source parsing alone
++    # does not prove their physical addresses or their selection.
++    S:
++        int:
++            double:
++                int: field := 11
++            int:
++                int: field := 33
++        double:
++            int:
++                int: field := 22
++    Select:
++        int: x
++        return: int
++        choose:
++            return: x
++    int: a := 1
++    double: b := 2
++    successive:
++        return: S\choose(type(a))\choose(type(b))\field
++    two_actuals:
++        return: S\choose(type(a) type(b))\field
++    grouped:
++        return: S\choose(type(a b))\field
++    reverse:
++        return: S\choose(type(b a))\field
++    repeated:
++        return: S\choose(type(a a))\field
++    ordinary:
++        return: Select\choose(1)
++    collision_type:
++        return: Select\choose(type(a))
++    collision_value:
++        lmx: T := type(a)
++        return: Select\choose(T)
++    return: int
++    run:
++        return: 0
+diff --git a/lmx-dev/bootstrap/tests/test_choose_type_shapes.py b/lmx-dev/bootstrap/tests/test_choose_type_shapes.py
+new file mode 100644
+index 000000000..c2b857924
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_choose_type_shapes.py
+@@ -0,0 +1,179 @@
++"""Written choose/type cases; source parsing is not semantic acceptance.
++
++The nested TYPE-head fixture is parsed only. The current bootstrap does not
++resolve type(a), grouped type results or choose as type selection. In
++particular the written field occurrences below do not prove graph addresses.
++"""
++
++from pathlib import Path
++import sys
++import unittest
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++
++from compiler import Backend
++from flow import validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import ExprCache, parse_expression, parse_source
++
++
++FIXTURE = TESTS / "fixtures" / "choose_type_cases.lm2"
++
++
++def named(children, name):
++    matches = [node for node in children if node.tokens[0].text == name]
++    if len(matches) != 1:
++        raise AssertionError(f"expected one written {name!r}, got {len(matches)}")
++    return matches[0]
++
++
++def result_expression(method, cache=None):
++    statement = method.children[-1]
++    if [t.text for t in statement.tokens[:2]] != ["return", ":"]:
++        raise AssertionError("the fixture's last statement must be return")
++    return parse_expression(statement.tokens[2:], cache)
++
++
++def type_args(node):
++    if node.kind != "call" or node.args[0].kind != "name" or node.args[0].value != "type":
++        raise AssertionError("expected the original type(...) call")
++    return [child.value for child in node.args[1:]]
++
++
++def chosen_before_field(node):
++    if node.kind != "path" or node.value != "field":
++        raise AssertionError("expected the written field path")
++    call = node.args[0]
++    if call.kind != "call" or call.args[0].kind != "path" or call.args[0].value != "choose":
++        raise AssertionError("expected the written choose(...) step")
++    return call
++
++
++class ChooseTypeShapes(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.source = FIXTURE.read_text(encoding="utf-8")
++        cls.root = parse_source(cls.source, str(FIXTURE))[0]
++
++    def test_three_written_branch_occurrences_remain_distinct(self):
++        structure = named(self.root.children, "S")
++        first, second = structure.children
++        self.assertEqual([first.tokens[0].text, second.tokens[0].text], ["int", "double"])
++        self.assertEqual([node.tokens[0].text for node in first.children], ["double", "int"])
++        self.assertEqual([node.tokens[0].text for node in second.children], ["int"])
++        fields = [first.children[0].children[0], second.children[0].children[0],
++                  first.children[1].children[0]]
++        self.assertEqual([[token.text for token in field.tokens] for field in fields], [
++            ["int", ":", "field", ":=", "11"],
++            ["int", ":", "field", ":=", "22"],
++            ["int", ":", "field", ":=", "33"],
++        ])
++        self.assertEqual(len({id(field) for field in fields}), 3)
++        self.assertEqual(len({(field.source, field.line, field.column) for field in fields}), 3)
++
++    def test_successive_two_actual_and_grouped_shapes_are_different(self):
++        outer = chosen_before_field(result_expression(named(self.root.children, "successive")))
++        self.assertEqual([type_args(arg) for arg in outer.args[1:]], [["b"]])
++        first = outer.args[0].args[0]
++        self.assertEqual(first.kind, "call")
++        self.assertEqual(first.args[0].value, "choose")
++        self.assertEqual([type_args(arg) for arg in first.args[1:]], [["a"]])
++
++        two = chosen_before_field(result_expression(named(self.root.children, "two_actuals")))
++        grouped = chosen_before_field(result_expression(named(self.root.children, "grouped")))
++        self.assertEqual([type_args(arg) for arg in two.args[1:]], [["a"], ["b"]])
++        self.assertEqual([type_args(arg) for arg in grouped.args[1:]], [["a", "b"]])
++
++    def test_reverse_and_repeated_type_inputs_keep_order_and_occurrences(self):
++        for name, expected in (("reverse", ["b", "a"]), ("repeated", ["a", "a"])):
++            with self.subTest(name=name):
++                statement = named(self.root.children, name).children[-1]
++                cache = ExprCache()
++                node = parse_expression(statement.tokens[2:], cache)
++                self.assertIs(node, parse_expression(statement.tokens[2:], cache))
++                key = chosen_before_field(node).args[1]
++                self.assertEqual(type_args(key), expected)
++                written = [token for token in statement.tokens if token.text in {"a", "b"}]
++                self.assertEqual([arg.token for arg in key.args[1:]], written)
++                for argument, token in zip(key.args[1:], written):
++                    self.assertIs(argument.token, token)
++                self.assertEqual(len(key.written), 2)
++                for retained, token in zip(key.written, written):
++                    self.assertIs(retained, token)
++                self.assertIsNot(key.args[1].token, key.args[2].token)
++
++    def test_collision_inputs_are_written_differently(self):
++        by_type = result_expression(named(self.root.children, "collision_type"))
++        method = named(self.root.children, "collision_value")
++        computed = method.children[0]
++        self.assertEqual([token.text for token in computed.tokens],
++                         ["lmx", ":", "T", ":=", "type", "(", "a", ")"])
++        by_value = result_expression(method)
++        self.assertEqual(by_type.args[0].value, "choose")
++        self.assertEqual(type_args(by_type.args[1]), ["a"])
++        self.assertEqual(by_value.args[0].value, "choose")
++        self.assertEqual((by_value.args[1].kind, by_value.args[1].value), ("name", "T"))
++
++    def test_written_fields_have_distinct_graph_places(self):
++        # Translate a separate entry that never performs a selection. This
++        # checks the captured graph, not execution or native pointer identity.
++        abi = NumericABI.for_model("lp64")
++        program = analyze([("choose_type_cases.lm2", self.source)], abi=abi,
++                          target_os="linux", entry="P\\run")
++        method = resolve(program.roots[0], "P\\run", program)
++        validate_entry(program, method)
++        backend = Backend(program, abi)
++        backend.compile(method, [], capture_graph=True)
++        fields = [node for node in backend.graph_result.nodes if node.head == "field"]
++        self.assertEqual([(node.type, node.value) for node in fields],
++                         [("scalar:int", "11"), ("scalar:int", "33"), ("scalar:int", "22")])
++        places = [(node.runtime_parent, node.runtime_slot) for node in fields]
++        self.assertEqual(len(set(places)), 3)
++        self.assertTrue(all(parent is not None and slot is not None for parent, slot in places))
++        by_id = {node.id: node for node in backend.graph_result.nodes}
++        inner = [by_id[by_id[node.parent].parent] for node in fields]
++        outer = [by_id[node.parent] for node in inner]
++        self.assertEqual([(outer_node.head, inner_node.head)
++                          for outer_node, inner_node in zip(outer, inner)],
++                         [("int", "double"), ("int", "int"), ("double", "int")])
++        self.assertEqual(len({node.parent for node in outer}), 1)
++        self.assertEqual(by_id[outer[0].parent].head, "S")
++        written = named(self.root.children, "S")
++        origins = [written.children[0].children[0].children[0],
++                   written.children[0].children[1].children[0],
++                   written.children[1].children[0].children[0]]
++        self.assertEqual([node.start[0] for node in fields], [node.line for node in origins])
++
++    def test_existing_user_choose_is_an_ordinary_call(self):
++        abi = NumericABI.for_model("lp64")
++        program = analyze([("choose_type_cases.lm2", self.source)], abi=abi,
++                          target_os="linux", entry="P\\ordinary")
++        method = resolve(program.roots[0], "P\\ordinary", program)
++        validate_entry(program, method)
++        self.assertIn("body_l_P_Select_choose", Backend(program, abi).compile(method, []))
++
++    @unittest.skip("OPEN: choose/type semantic binding and three selected field addresses")
++    def test_semantic_selection_and_physical_addresses(self):
++        pass
++
++    @unittest.skip("OPEN: TypeRef identity and reversed/repeated keys at the same owner")
++    def test_key_identity_and_order_after_binding(self):
++        pass
++
++    @unittest.skip("OPEN: choose lowering, effects and native execution")
++    def test_translated_selection_and_effects(self):
++        pass
++
++    @unittest.skip("OPEN: a user choose method when the actual is type(a)")
++    def test_user_choose_collision_with_type_actual(self):
++        pass
++
++    @unittest.skip("OPEN: a user choose method when T was computed from type(a)")
++    def test_user_choose_collision_with_computed_type_value(self):
++        pass
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+

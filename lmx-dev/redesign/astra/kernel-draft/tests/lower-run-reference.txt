@@ -448,7 +448,7 @@ f:
     fact:
         if: n <= 1
             return: 1
-        return: n * fact(n - 1)
+        return: fact(n - 1) * n
 == bump_leaves_the_caller_place 106 173
 probe:
     return: int
@@ -461,7 +461,7 @@ g:
         x := x + 1
         return: x
     run:
-        return: x + bump(5)
+        return: bump(5) + x
 == declared_value_in_the_entry 5 63
 probe:
     x :int 5
